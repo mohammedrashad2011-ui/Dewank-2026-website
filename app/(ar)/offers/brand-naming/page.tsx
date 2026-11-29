@@ -196,6 +196,17 @@ export default function BrandNamingOfferPage() {
 
       <NamingReviews locale="ar" />
 
+      <section className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
+        <div>
+          <h2 id="brand-naming-case-title">BITHAN: علامة مجوهرات راقية في قطر</h2>
+          <p>اختار العميل اسم BITHAN بعد موجز استراتيجي وقائمة مختصرة وجولة تطوير وفحص مبدئي للدومين والتشابه، وهو فحص ليس تصريحًا قانونيًا. والهوية البصرية التي تلت الاسم خارج نطاق هذه الباقة.</p>
+        </div>
+        <div>
+          <NamingCaseFile locale="ar" />
+          <Link className="brand-naming-case-link" href="/work/bithan">اطّلع على دراسة الحالة كاملة ↗</Link>
+        </div>
+      </section>
+
       <section className="shell bn2-steps" aria-labelledby="bn2-steps-title">
         <div className="bn2-section-head">
           <h2 id="bn2-steps-title">من رسالة واتساب إلى اسم تختاره بثقة</h2>
@@ -214,17 +225,6 @@ export default function BrandNamingOfferPage() {
           <p>نقارن الخيارات وفق التميز، سهولة النطق، قابلية التذكر، ملاءمة السوق، المرونة المستقبلية، والتوفر الرقمي. الهدف ليس اسمًا يعجبنا فقط، بل اسمًا يمكن بناء علامة حوله.</p>
         </div>
         <NameToIdentity locale="ar" />
-      </section>
-
-      <section className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
-        <div>
-          <h2 id="brand-naming-case-title">BITHAN: علامة مجوهرات راقية في قطر</h2>
-          <p>اختار العميل اسم BITHAN بعد موجز استراتيجي وقائمة مختصرة وجولة تطوير وفحص مبدئي للدومين والتشابه، وهو فحص ليس تصريحًا قانونيًا. والهوية البصرية التي تلت الاسم خارج نطاق هذه الباقة.</p>
-        </div>
-        <div>
-          <NamingCaseFile locale="ar" />
-          <Link className="brand-naming-case-link" href="/work/bithan">اطّلع على دراسة الحالة كاملة ↗</Link>
-        </div>
       </section>
 
       <section className="shell offer-faq" id="faq"><div className="offer-faq-head"><h2>قبل ما تختار اسمك</h2></div><div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
