@@ -102,7 +102,7 @@ export default function HomeSelectedOffers() {
             <h3>{offer.title}</h3>
             <p>{offer.text}</p>
             <div className="home-offer-bottom">
-              <div className="dp-card-price-stack"><div className="home-offer-price"><strong>{new Intl.NumberFormat("ar", { maximumFractionDigits: 0 }).format(price.amount)}</strong><span>{price.currencyLabel}</span></div><PromotionalSaving quote={price} /></div>
+              <div className="dp-card-price-stack"><div className="home-offer-price"><strong>{new Intl.NumberFormat("ar", { numberingSystem: "latn", maximumFractionDigits: 0 }).format(price.amount)}</strong><span>{price.currencyLabel}</span></div><PromotionalSaving quote={price} /></div>
               <b>شاهد العرض</b>
             </div>
           </Link>
