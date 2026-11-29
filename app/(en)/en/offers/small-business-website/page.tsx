@@ -162,9 +162,9 @@ export default function SmallBusinessWebsiteOfferPage() {
       <WebsiteSectors locale="en" />
 
       <section className="shell offer-faq small-website-faq">
-        <span className="section-label">Frequently asked questions</span>
-        <h2>Before you book</h2>
-        <div>{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className="offer-faq-head"><span className="section-label">Frequently asked questions</span>
+        <h2>Before you book</h2></div>
+        <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final-cta small-website-final">

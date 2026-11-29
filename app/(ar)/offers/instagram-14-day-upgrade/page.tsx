@@ -166,8 +166,8 @@ export default function Instagram14DayUpgradeOffer() {
       <OfferGuide offer="instagram" locale="ar" />
 
       <section className="shell offer-faq">
-        <span className="section-label">أسئلة شائعة</span><h2>قبل أن تبدأ</h2>
-        <div>{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className="offer-faq-head"><span className="section-label">أسئلة شائعة</span><h2>قبل أن تبدأ</h2></div>
+        <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final instagram-upgrade-final">
