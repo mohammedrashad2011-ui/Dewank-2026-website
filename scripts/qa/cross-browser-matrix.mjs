@@ -3,7 +3,8 @@
 import { chromium, firefox, webkit } from "playwright";
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const offers = ["ai-video-production","brand-naming","30-day-content-package","visual-identity","small-business-website","landing-page-package","whatsapp-automation-starter","google-ads-launch","name-identity","seo-audit","instagram-14-day-upgrade"];
-const routes = ["/offers", "/en/offers", ...offers.flatMap(o => ["/offers/" + o, "/en/offers/" + o])];
+const extra = ["/", "/en", "/services", "/en/services", "/conversion-rate-optimization", "/en/conversion-rate-optimization"];
+const routes = ["/offers", "/en/offers", ...offers.flatMap(o => ["/offers/" + o, "/en/offers/" + o]), ...extra];
 const widths = [390, 1280];
 const engines = [["chromium", chromium], ["firefox", firefox], ["webkit", webkit]];
 const failures = [];
