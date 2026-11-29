@@ -96,3 +96,38 @@ Blocking items:
 3. Visual sign-off of the pricing cards is manual and not yet done.
 4. Firefox and WebKit not tested.
 5. Real-user Core Web Vitals not measured (lab only).
+
+## Final gate report (commit 7dc47ec + this section)
+
+### Done and evidenced
+- Playwright: permanent solution = Chrome channel "chrome" (no admin). Shared launcher at %USERPROFILE%\tools\playwright-shared, registered in Claude Tools Registry (row lib.playwright-shared).
+- Cross-browser CI (GitHub Actions, ubuntu-24.04): Chromium and Firefox pass on 24 routes × 2 widths. WebKit fails with React #418 on all 24 Arabic routes.
+- WebKit #418 is pre-existing: the same workflow on main (temporary branch, deleted afterwards) fails identically on all 24 Arabic routes. Not fixed; no PR opened, per owner instruction. Recommend a separate fix.
+- Visual evidence: 14 screenshots in docs/qa/screenshots (AR/EN × mobile/desktop: hub, hub price card, brand-naming top, FAQ open).
+- Sticky CTA (mobile): hidden at top, visible after scrolling. Desktop: not shown (mobile-only design).
+- WhatsApp: AR messages state the displayed package amount (490 ريال سعودي). EN messages are generic (no price), identical on main.
+- Automated matrix: 240/240 HTTP 200, 0 horizontal overflow, 0 real console errors (33 aborted third-party requests excluded).
+- SEO diff main vs PR: 0 differences on 24 routes.
+- Performance (lab, mobile, single run, LCP not captured): PR adds ~2 KB HTML and ~5 KB JS on /offers. Within noise. Field CWV not measured.
+
+### Consent and tracking (no changes made)
+- Per owner decision (22 Nov), no consent banner is shown in the current design. With no stored choice, analytics and advertising measurement are ON by default; a stored choice replaces this.
+- Recommendation (not implemented): confirm that default-on advertising measurement without a banner is the intended privacy position for the EU/UK-facing audience. Risk: privacy and consent-policy exposure. Owner decision required before any change.
+- No changes made to Consent Banner, Consent Mode, cookie defaults, GTM, GA4, Google Ads tracking, Clarity, dataLayer event names or conversion mechanisms.
+
+### Hostinger (read-only plan)
+- SSH: no stored target (user/host/port) was found in settings, registry, docs or memory. Earlier attempts with the default key were rejected (publickey) for M.Rashad on the two known hosts. The target and user must be provided by the owner. Not guessed.
+- Documented hosting facts (runbook, 13 Oct, read-only in hPanel): GitHub-connected auto-deploy from main, Node 22, npm install, no environment variables, CDN s-maxage one year (purge needed for visible changes), Redeploy rebuilds current branch head (not a historical commit), rollback = git revert.
+- Isolated test plan for the campaign→regular switch (not executed): build two immutable artifacts from the same commit with the snapshot variable set explicitly; verify each on a staging copy with check-pricing-snapshot.mjs and the matrix; schedule a switch only after owner approval; purge CDN HTML caches only after approval; keep a rollback artifact. No scheduler installed, no restart, no cache change.
+
+### Found issues (not fixed; need your approval)
+1. WebKit React #418 hydration mismatch on Arabic pages (pre-existing on main).
+2. No consent banner with default-on measurement (privacy decision).
+3. Hostinger SSH target not on file.
+4. Future non-SAR price table: approved by owner; kept as is.
+
+### Readiness for merge
+**NOT READY.** Blocking: (a) the owner has not approved the visual design; (b) the Hostinger staging dry run is not done (needs SSH target); (c) the WebKit hydration issue is pre-existing but is a real defect; the owner must decide whether it blocks. Non-blocking: field Core Web Vitals (post-deploy monitoring plan needed).
+
+### Commits
+- Latest head: 7dc47ec (CI fixes and evidence). This report section adds one docs commit.
