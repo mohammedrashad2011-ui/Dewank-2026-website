@@ -70,6 +70,6 @@ export function useOfferPrice(key: OfferPriceKey) {
   const price = resolveCurrentOfferPrice(key, country);
   return {
     ...price,
-    formattedAmount: new Intl.NumberFormat("ar", { maximumFractionDigits: 0 }).format(price.amount),
+    formattedAmount: new Intl.NumberFormat("ar", { numberingSystem: "latn", maximumFractionDigits: 0 }).format(price.amount),
   };
 }

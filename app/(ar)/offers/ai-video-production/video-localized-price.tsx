@@ -14,7 +14,7 @@ export const setVideoOfferCountry = setOfferCountry;
 export function getVideoOfferPrice(key: OfferPriceKey, country: string | null, locale: Locale) {
   const offer = resolveCurrentOfferPrice(key, country);
   const label = locale === "en" ? offer.currency : offer.currencyLabel;
-  const amount = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(offer.amount);
+  const amount = new Intl.NumberFormat(locale, { numberingSystem: "latn", maximumFractionDigits: 0 }).format(offer.amount);
   return { amount: offer.amount, currency: offer.currency, currencyLabel: label, digits: amount, formatted: amount + " " + label };
 }
 
