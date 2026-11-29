@@ -35,3 +35,10 @@
 ## Future-price table (commercial approval required)
 - File: docs/qa/future-price-table-2026-11-29.md (17 packages × SA, AE, BH, KW, QA, OM, US).
 - Flag for owner: several non-SAR amounts equal the SAR number (e.g. 790 SAR and 790 AED). Owner must confirm each currency value. No price was changed.
+
+## Batch 2 — follow-up (local builds: PR head vs main)
+- Consent accepted (analytics + advertising): WhatsApp CTA click on /offers/brand-naming produced 0 dataLayer events on PR head. Local build has no GTM loaded (vendors off outside production), so events are not observable here.
+- Consent rejected: same result, 0 events.
+- Baseline main (ddce16b, same local method): WhatsApp CTA also produced 0 dataLayer events with consent accepted. Conclusion: the missing event is NOT introduced by PR #241 (pre-existing or local-build limitation); not a regression.
+- Price on main with dewank_offer_country=SA: shows fixed "130 دولار أمريكي". PR head shows 490 ريال for the same stored country. This is the intended localization change of PR #241, not a regression, but it confirms the Saudi price now differs from main.
+- Not done in this pass: full back-navigation sweep over all offers in both languages, sticky CTA visibility at scroll positions, cookie banner UI interaction (accept/reject tested via stored consent only), and browser checks in Chromium/Firefox/WebKit.
