@@ -11,7 +11,7 @@ let total = 0;
 for (const [name, engine] of engines) {
   const browser = await engine.launch({ headless: true, ...(name === "chromium" ? { channel: "chrome" } : {}) });
   for (const width of widths) {
-    const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: width < 768 });
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: width < 768 && name !== "firefox" });
     for (const route of routes) {
       total++;
       const page = await ctx.newPage();
