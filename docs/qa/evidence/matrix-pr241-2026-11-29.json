@@ -1,0 +1,2708 @@
+[
+ {
+  "width": 320,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 320,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 320,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 320,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 360,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 360,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 360,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 375,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 375,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 375,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 375,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 390,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 390,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 390,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 430,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 430,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 430,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 430,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 768,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 768,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 768,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1024,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1024,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1024,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1280,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1280,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1280,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1440,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1440,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "تسويق إلكتروني بباقات وأسعار معلنة | عروض ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 15,
+  "title": "Digital Marketing Packages and Pricing for Small Business | ",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1920,
+  "route": "/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إنتاج فيديوهات بالذكاء الاصطناعي AI وريلز إعلانية | ديوانك",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/ai-video-production",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "AI Video Production, AI Video Ads and Reels Editing | Dewank",
+  "consoleErrors": 1,
+  "errorSample": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": 1
+ },
+ {
+  "width": 1920,
+  "route": "/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/brand-naming",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "Brand Naming Services: 10–15 Names and 3 Taglines | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/30-day-content-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Social Media Post Design and Content Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم شعار وهوية بصرية وتجارية لشركتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/visual-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Logo Design Services and Brand Identity Package | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/small-business-website",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Small Business Website Design Package: Five Pages, Ready to ",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 7,
+  "title": "تصميم صفحة هبوط Landing Page (لاندنج بيج) لإعلاناتك | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/landing-page-package",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 8,
+  "title": "Landing Page Design Services: Copy, Design and Tracking | De",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "بوت واتساب للشركات وأتمتة الرد الآلي | باقة تأسيسية | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/whatsapp-automation-starter",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "WhatsApp Chatbot and Automation for Business: Starter | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "إعداد حملة إعلانات جوجل (قوقل ادز) | باقة إطلاق Google Ads |",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/google-ads-launch",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Google Ads Setup for Small Business: Search Campaign | Dewan",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "اسم تجاري وتصميم شعار وهوية تجارية في باقة واحدة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/name-identity",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Branding Package: Brand Name and Logo Design | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "فحص الموقع وتحليل سيو SEO خلال 48 ساعة | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/seo-audit",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "SEO Audit Services: Website and AEO Audit in 48 Hours | Dewa",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 5,
+  "title": "تطوير حساب انستقرام: بايو وهايلايت وتصميم 6 منشورات | ديوانك",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ },
+ {
+  "width": 1920,
+  "route": "/en/offers/instagram-14-day-upgrade",
+  "status": 200,
+  "overflow": 0,
+  "priceCount": 6,
+  "title": "Instagram Profile Optimization and Audit: 14 Days | Dewank",
+  "consoleErrors": 0,
+  "errorSample": [],
+  "failedRequests": 0
+ }
+]

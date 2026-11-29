@@ -56,3 +56,43 @@
 
 ## Resume point
 Continue from Batch 3 (remaining widths, pricing cards, FAQ), then Batch 4 (SEO/perf vs main), Batch 5 (expiry logic test already in tests/promotional-pricing.test.mjs; Hostinger staging dry run pending owner-approved staging access), Batch 6, Phase 7 preview review (preview protected by Vercel auth — use local build), Phase 8 gate (do not merge).
+
+## Playwright diagnosis (resolved without admin rights)
+- Node: v26.0.0 (Playwright evaluated under Node 22 via npx). Playwright client: playwright-core 1.56.0 (installed outside the repo at %TEMP%\pwtools).
+- The bundled chromium-1248 executable in %LOCALAPPDATA%\ms-playwright is 4.5 MB and fails to spawn (`spawn UNKNOWN`). Not a sandbox or permission issue; the bundled binary is incomplete.
+- Installed Google Chrome 158.0.8127.88 at "C:\Program Files\Google\Chrome\Application\chrome.exe" launches headless from PowerShell (exit 0) and from Playwright with `channel: "chrome"`.
+- Permanent fix for future projects: use `chromium.launch({ channel: "chrome" })` and do not depend on the bundled Chromium.
+- No administrator rights, Defender exclusion or security setting changed.
+- The Claude Tools Registry has only a pinned Playwright MCP entry (0.0.86) and no Playwright library entry; the library was installed in a scratch folder, not in the repo.
+
+## Automated matrix (local build of head 1477532, Chrome 158)
+- Routes: 24 (AR/EN hubs + 11 offers each). Widths: 320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920. Total 240 page loads.
+- Results: 240/240 HTTP 200; 0 horizontal overflow; 0 price-less pages; 0 real console errors.
+- 33 entries show one console "ERR_FAILED" each. These are third-party requests intentionally aborted by the test route filter, not application errors.
+- Evidence: docs/qa/evidence/matrix-pr241-2026-11-29.json and matrix.js.
+
+## Batch 3 — completed (automated)
+- Matrix above covers widths and routes.
+- FAQ accordion (6 routes, both languages): summaries focusable, keyboard Enter opens and closes. PASS.
+- Pricing card visual hierarchy: not verified by automated assertion; only structure and layout overflow checked. Visual sign-off remains a manual owner review.
+- Firefox and WebKit: not run. Playwright can use channel "chrome" only; other browsers were not installed.
+
+## Batch 4 — SEO and performance (main vs PR, local builds)
+- SEO diff on 24 routes (title, meta description, canonical, hreflang count, robots, JSON-LD count, H1 count): 0 differences. Evidence: docs/qa/evidence/seo-diff.js.
+- Lab performance, mobile 390 (single run each, no throttling, LCP not captured): PR adds about 1.6–2 KB HTML on /offers and 5 KB JS on /offers. Load times within run-to-run noise. Not a field measurement.
+
+## Batch 5 — expiry and Hostinger: NOT COMPLETED
+- Expiry logic: covered by the 7 unit tests (boundary 2026-12-31T21:00:00Z = 2027-01-01 00:00 UTC+3).
+- Hostinger staging dry run: NOT performed. No authorized Hostinger staging access, supervisor inspection or scheduler verification is available. Per the release-gate document, the production switch is not implemented.
+
+## Batch 6 — final regression
+- Unit tests: 7/7 PASS at this head (no code changes since the test run).
+- Build: local production build passed at the PR code head. Docs-only commits since then.
+
+## Phase 8 verdict: NOT READY
+Blocking items:
+1. Hostinger expiry switch and staging dry run not done (Batch 5).
+2. Future non-SAR prices: owner approved the table; keep as approved.
+3. Visual sign-off of the pricing cards is manual and not yet done.
+4. Firefox and WebKit not tested.
+5. Real-user Core Web Vitals not measured (lab only).
