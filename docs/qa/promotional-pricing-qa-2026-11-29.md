@@ -131,3 +131,12 @@ Blocking items:
 
 ### Commits
 - Latest head: 7dc47ec (CI fixes and evidence). This report section adds one docs commit.
+
+## Isolated switch test (local only, no server touched)
+- Built the same commit twice locally: NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT=campaign (port 3982) and =regular (port 3984).
+- /api/pricing-snapshot: campaign → {"snapshot":"campaign"}; regular → {"snapshot":"regular"}.
+- Saudi brand-naming, mobile, stored country SA:
+  - campaign: shows 490 (current), 690 (future), savings 200; WhatsApp text uses 490. Correct.
+  - regular: shows 690, no 490, no savings 200; WhatsApp text uses 690. Correct.
+- Unit tests (7/7) cover the expiry boundary 2026-12-31T21:00:00Z.
+- Not done: any Hostinger action (no SSH target), scheduler, cache purge, restart. Those need owner approval and the SSH target.
