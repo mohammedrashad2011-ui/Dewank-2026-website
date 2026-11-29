@@ -22,7 +22,7 @@ export function NameIdentitySaving() {
   const country = useLocalizedOfferCountry();
   const { separate, saving, currencyLabel } = getNameIdentityBundleSaving(country, getPricingSnapshotTime());
   if (saving <= 0) return null;
-  const format = (n: number) => new Intl.NumberFormat("ar", { maximumFractionDigits: 0 }).format(n);
+  const format = (n: number) => new Intl.NumberFormat("ar", { numberingSystem: "latn", maximumFractionDigits: 0 }).format(n);
   return (
     <p className="offer-bundle-saving">
       توفر {format(saving)} {currencyLabel} مقارنة بطلب الباقتين منفصلتين ({format(separate)} {currencyLabel})
