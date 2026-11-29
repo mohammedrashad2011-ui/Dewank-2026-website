@@ -20,3 +20,18 @@
 4. SEO and performance regression
 5. Expiry and Hostinger staging dry run (no production change)
 6. Final regression, then Phase 7 preview review
+
+## Preview access
+- Latest Vercel preview for head 864fa0d: https://dewank-2026-website-40eaueyaj-dewank-marketing.vercel.app
+- Status: protected by Vercel Authentication (every path returns 302 to login). Not usable for automated QA without an authorized Vercel session.
+- Fallback used: local production build of the same commit, served on port 3982 (`scripts/build-next.mjs`, then `next start`).
+
+## Batch 2 — results (local build, browser pane)
+- Saudi market (localStorage dewank_offer_country=SA), /offers/brand-naming: shows 490 ريال, future 690, savings 200. WhatsApp text states "باقة الـ490 ريال سعودي". PASS.
+- Unknown/EG market: shows 130 USD. PASS (matches test expectation).
+- Back navigation /offers → /offers/brand-naming → Back: first price element identical (16px, same colour) to a fresh load. PASS for this card only; other detail pages not yet checked.
+- WhatsApp CTA click with navigation blocked: no dataLayer events recorded. INCONCLUSIVE — the local build and consent state (analytics off) may suppress events; needs a baseline comparison with main before any conclusion.
+
+## Future-price table (commercial approval required)
+- File: docs/qa/future-price-table-2026-11-29.md (17 packages × SA, AE, BH, KW, QA, OM, US).
+- Flag for owner: several non-SAR amounts equal the SAR number (e.g. 790 SAR and 790 AED). Owner must confirm each currency value. No price was changed.
