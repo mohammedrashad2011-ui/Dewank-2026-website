@@ -31,3 +31,11 @@
 .dp-pilot-panel .dp-pilot-secondary .offer-bundle-saving { font-size: .8rem; font-weight: 500; line-height: 1.7; color: var(--offer-ivory); margin: 0; }
 .dp-pilot-exclusions summary { cursor: pointer; font-size: .8rem; line-height: 1.6; }
 .dp-pilot-exclusions p { font-size: .8rem; line-height: 1.7; margin: 6px 0 0; }
+
+/* Decision hierarchy on comparison cards; preserve existing grid and theme. */
+.dp-decision-card .dp-promotion-label, .vs-package-body .dp-promotion-decision .dp-promotion-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.dp-decision-card .dp-promotion-label .dp-card-saving, .vs-package-body .dp-promotion-label .dp-card-saving { margin: 0; }
+.dp-decision-card .dp-promotion-next, .vs-package-body .dp-promotion-decision .dp-promotion-next { justify-content: flex-start; }
+.dp-decision-card .dp-promotion-saving, .vs-package-body .dp-promotion-decision .dp-promotion-saving { padding: 0; border: 0; }
+.dp-decision-card .dp-pilot-deadline, .vs-package-body .dp-pilot-deadline { color: inherit; margin-block: 6px; }
+.dp-decision-card .dp-pilot-exclusions { margin-block-start: 8px; }

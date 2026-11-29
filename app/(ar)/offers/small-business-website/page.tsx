@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -131,13 +131,15 @@ export default function SmallBusinessWebsiteOfferPage() {
           </div>
           <Link className="offer-work-link" href="/work">شاهد أعمال ديوانك ودراسات الحالة ←</Link>
         </div>
-        <aside id="order-panel" className="offer-price-panel small-website-price-panel">
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel">
           <small>الباقة كاملة من</small>
-          <PromotionalPrice offerKey="small-business-website" />
-          <div className="offer-trust-inline"><span>حتى 5 صفحات</span><span>متجاوب مع الجوال</span><span>واتساب وتحليلات</span></div>
-          <p>يشمل حتى 5 صفحات. لا يشمل الدومين والاستضافة أو البرمجة الخاصة والخدمات الخارجية المدفوعة.</p>
+          <PromotionalPrice offerKey="small-business-website" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>حتى 5 صفحات</li><li>متجاوب مع الجوال</li><li>واتساب وتحليلات</li></ul>
+          
           <p className="sw-assure">مراجعة كاملة قبل الإطلاق، و7 أيام دعم تقني بعده ضمن السعر.</p>
           <SmallWebsiteWhatsApp id="order-panel-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" />
+          <PromotionalDeadline offerKey="small-business-website" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>يشمل حتى 5 صفحات. لا يشمل الدومين والاستضافة أو البرمجة الخاصة والخدمات الخارجية المدفوعة.</p></details></div>
         </aside>
       </section>
 

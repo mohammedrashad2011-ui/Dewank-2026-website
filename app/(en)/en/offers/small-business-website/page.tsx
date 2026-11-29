@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -123,13 +123,15 @@ export default function SmallBusinessWebsiteOfferPage() {
           </div>
           <Link className="offer-work-link" href="/en/work">See Dewank work and case studies →</Link>
         </div>
-        <aside id="order-panel" className="offer-price-panel small-website-price-panel">
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel">
           <small>Complete package from</small>
-          <PromotionalPrice offerKey="small-business-website" locale="en" />
-          <div className="offer-trust-inline"><span>Up to 5 pages</span><span>Mobile-friendly</span><span>WhatsApp and analytics</span></div>
-          <p>Includes up to five pages. The domain, hosting, bespoke programming and paid external services are not included.</p>
+          <PromotionalPrice offerKey="small-business-website" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>Up to 5 pages</li><li>Mobile-friendly</li><li>WhatsApp and analytics</li></ul>
+          
           <p className="sw-assure">A full review before launch and seven days of technical support after it are included in the price.</p>
           <a id="order-panel-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a>
+          <PromotionalDeadline offerKey="small-business-website" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>Includes up to five pages. The domain, hosting, bespoke programming and paid external services are not included.</p></details></div>
         </aside>
       </section>
 

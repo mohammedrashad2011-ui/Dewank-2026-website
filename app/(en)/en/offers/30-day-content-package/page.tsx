@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -103,13 +103,14 @@ export default function ContentOfferPage() {
           <div className="sales-proof-strip" aria-label="Package summary"><span>12 posts</span><span>3 stories</span><span>1 reel</span><span>30-day plan</span></div>
         </div>
 
-        <aside className="offer-price-panel sales-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel sales-price-panel">
           <small>Full package price</small>
-          <PromotionalPrice offerKey="30-day-content-package" locale="en" />
+          <PromotionalPrice offerKey="30-day-content-package" locale="en" decisionLayout />
           <p className="sales-price-promise">We review your business first and explain whether this package is the right fit.</p>
-          <div className="offer-trust-inline" aria-label="Trust and reassurance"><span>No monthly contract</span><span>Direction approved first</span><span>Two revision rounds</span></div>
+          <ul className="dp-pilot-benefits" aria-label="Trust and reassurance"><li>No monthly contract</li><li>Direction approved first</li><li>Two revision rounds</li></ul>
           <p className="cp-assure">You approve the direction before production, and two rounds of design revisions are included in the price.</p>
           <a id="order-panel" className="button primary sales-primary-cta offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a>
+          <PromotionalDeadline offerKey="30-day-content-package" locale="en" />
           <small className="sales-cta-note">WhatsApp, direct · Free initial consultation</small>
         </aside>
 

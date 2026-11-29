@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -116,12 +116,14 @@ export default function SeoAuditOfferPage() {
             <span>You receive a diagnosis of the technical, content, speed, keyword, conversion and AEO issues, then a PDF report and a 30-day improvement plan in priority order.</span>
           </div>
         </div>
-        <aside className="offer-price-panel seo-audit-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel seo-audit-price-panel">
           <small>Full audit · one-time</small>
-          <PromotionalPrice offerKey="seo-audit" locale="en" />
-          <div className="offer-trust-inline"><span>PDF report</span><span>30-day plan</span><span>No subscription</span></div>
-          <p>The price covers the audit, the report and the recommendations. Implementing the fixes and ongoing SEO management are not included.</p>
+          <PromotionalPrice offerKey="seo-audit" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>PDF report</li><li>30-day plan</li><li>No subscription</li></ul>
+          
           <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Audit my website <span>→</span></a>
+          <PromotionalDeadline offerKey="seo-audit" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>The price covers the audit, the report and the recommendations. Implementing the fixes and ongoing SEO management are not included.</p></details></div>
         </aside>
       </section>
 

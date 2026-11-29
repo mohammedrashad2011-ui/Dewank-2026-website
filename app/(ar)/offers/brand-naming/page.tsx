@@ -1,3 +1,4 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import type { Metadata } from "next";
 import "@/app/components/crm-contact-preview.css";
@@ -6,7 +7,7 @@ import { CrmOfferActions } from "@/app/components/crm-offer-actions";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl, servedMarkets } from "../../../lib/seo";
-import { BrandNamingInlinePrice, BrandNamingOfferPrice, BrandNamingStickyCta, BrandNamingWhatsApp } from "./localized-brand-naming-offer";
+import { BrandNamingInlinePrice, BrandNamingStickyCta, BrandNamingWhatsApp } from "./localized-brand-naming-offer";
 import { NameToIdentity } from "./name-to-identity";
 import { NamingCaseFile, NamingReviews, NamingRisk, NamingSectors, extraFaqs } from "./naming-extras";
 import "../offers-page.css";
@@ -190,12 +191,14 @@ export default function BrandNamingOfferPage() {
             {deliverables.map(([item, text]) => <li key={item}><b>{item}</b><p>{text}</p></li>)}
           </ul>
         </div>
-        <aside className="offer-price-panel brand-naming-price-panel bn2-price" aria-label="سعر الباقة">
+        <aside className="offer-price-panel dp-pilot-panel brand-naming-price-panel bn2-price" aria-label="سعر الباقة">
           <small>الباقة الجاهزة</small>
-          <BrandNamingOfferPrice />
+          <PromotionalPrice offerKey="brand-naming" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>10–15 اسمًا مدروسًا</li><li>أفضل 3 ترشيحات</li><li>3 شعارات لفظية</li></ul>
           <p className="bn2-price-note">سعر ثابت يشمل البحث والتسمية والقائمة المختصرة والشعارات اللفظية والتوجه الأولي للعلامة.</p>
           <p className="bn3-assure">إذا لم تحسم اختيارك من الجولة الأولى، فجولة تطوير واحدة ضمن السعر.</p>
           <BrandNamingWhatsApp className="button primary offer-consultation-cta bn2-cta" label="ابدأ اختيار اسمك" />
+          <PromotionalDeadline offerKey="brand-naming" />
           <details className="bn2-excludes">
             <summary>ما الذي لا يشمله العرض؟</summary>
             <p>لا يشمل رسوم الجهات الرسمية، تسجيل العلامة، شراء الدومين، تصميم الشعار أو الهوية الكاملة، أو بحثًا قانونيًا متخصصًا في عدة فئات وأسواق. الفحص الذي نقدمه مبدئي وليس رأيًا قانونيًا أو ضمان تسجيل.</p>

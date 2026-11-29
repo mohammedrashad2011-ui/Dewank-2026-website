@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { OfferPriceKey } from "../offer-pricing";
-import { PromotionalPriceDisplay } from "../promotional-price";
+import { PromotionalPriceDisplay, PromotionalDeadline } from "../promotional-price";
 import { getVideoOfferPrice, setVideoOfferCountry, useVideoOfferCountry } from "./video-localized-price";
 import { videoPackages, type VideoPackageId } from "./video-offer-content";
 import { pushVideoEvent } from "./video-events";
@@ -148,7 +148,7 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
                 <p className="vs-package-fit">{item[locale].fit}{item.id === "ai" && <span>{t.recommended}</span>}</p>
                 <h3>{item[locale].title}</h3>
                 <p className="vs-package-desc">{item[locale].description}</p>
-                <PromotionalPriceDisplay offerKey={item.priceKey} locale={locale} country={country} amountClassName="vs-package-price" startingAt={t.startingAt} />
+                <PromotionalPriceDisplay offerKey={item.priceKey} locale={locale} country={country} amountClassName="vs-package-price" startingAt={t.startingAt} decisionLayout />
                 <p className="vs-package-spec">{item.count} {t.quantity} · {item.length} {t.seconds}</p>
                 <ul>{item[locale].features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
                 <p className="vs-package-note">{item[locale].note}</p>
@@ -161,6 +161,7 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
                     document.getElementById("video-brief")?.scrollIntoView({ behavior: "auto", block: "start" });
                   }}
                 >{active ? t.chosen : t.choose}<span aria-hidden="true">{ar ? "←" : "→"}</span></button>
+                <PromotionalDeadline offerKey={item.priceKey} locale={locale} />
               </div>
             </article>
           );

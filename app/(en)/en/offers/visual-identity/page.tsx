@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -111,13 +111,15 @@ export default function MiniVisualIdentityOffer() {
             <p className="vi-microcopy">No commitment. Send us your brand name and business type, and we will reply with the next step.</p>
           </div>
         </div>
-        <aside className="offer-price-panel mini-identity-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel mini-identity-price-panel">
           <small>Essential package from</small>
-          <PromotionalPrice offerKey="mini-visual-identity" locale="en" />
-          <div className="offer-trust-inline"><span>Primary logo</span><span>3 applications</span><span>Two revision rounds</span></div>
-          <p>It does not include a full brand strategy, naming, content management or extended applications beyond the agreed scope.</p>
+          <PromotionalPrice offerKey="mini-visual-identity" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>Primary logo</li><li>3 applications</li><li>Two revision rounds</li></ul>
+          
           <p className="vi-assure">Two revision rounds are included in the price, after the initial direction is presented.</p>
           <a id="order-panel" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your brand identity <span>→</span></a>
+          <PromotionalDeadline offerKey="mini-visual-identity" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>It does not include a full brand strategy, naming, content management or extended applications beyond the agreed scope.</p></details></div>
         </aside>
       </section>
 

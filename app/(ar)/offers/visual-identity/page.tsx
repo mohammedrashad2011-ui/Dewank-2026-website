@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -104,13 +104,15 @@ export default function MiniVisualIdentityOffer() {
             <p className="vi-microcopy">بدون أي التزام. اكتب اسم مشروعك ونشاطك، ونخبرك بالخطوة التالية.</p>
           </div>
         </div>
-        <aside className="offer-price-panel mini-identity-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel mini-identity-price-panel">
           <small>الباقة الأساسية</small>
-          <PromotionalPrice offerKey="mini-visual-identity" />
-          <div className="offer-trust-inline"><span>شعار أساسي</span><span>3 تطبيقات</span><span>جولتا تعديل</span></div>
-          <p>لا تشمل استراتيجية براند كاملة أو اختيار الاسم أو إدارة المحتوى أو تطبيقات موسعة خارج النطاق المتفق عليه.</p>
+          <PromotionalPrice offerKey="mini-visual-identity" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>شعار أساسي</li><li>3 تطبيقات</li><li>جولتا تعديل</li></ul>
+          
           <p className="vi-assure">جولتا تعديل ضمن السعر بعد عرض الاتجاه الأولي.</p>
           <MiniIdentityWhatsApp id="order-panel" className="button primary offer-consultation-cta" label="ابدأ تصميم هويتك" />
+          <PromotionalDeadline offerKey="mini-visual-identity" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>لا تشمل استراتيجية براند كاملة أو اختيار الاسم أو إدارة المحتوى أو تطبيقات موسعة خارج النطاق المتفق عليه.</p></details></div>
         </aside>
       </section>
 

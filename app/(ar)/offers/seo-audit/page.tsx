@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -134,12 +134,14 @@ export default function SeoAuditOfferPage() {
             <span>تحصل على تشخيص تقني ومحتوى وسرعة وكلمات وتحويل وAEO، ثم تقرير PDF وخطة تحسين مرتبة لمدة 30 يومًا.</span>
           </div>
         </div>
-        <aside className="offer-price-panel seo-audit-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel seo-audit-price-panel">
           <small>فحص شامل · مرة واحدة</small>
-          <PromotionalPrice offerKey="seo-audit" />
-          <div className="offer-trust-inline"><span>تقرير PDF</span><span>خطة 30 يوم</span><span>بدون اشتراك</span></div>
-          <p>السعر يشمل الفحص والتقرير والتوصيات. تنفيذ الإصلاحات أو إدارة SEO الشهرية غير مشمولين.</p>
+          <PromotionalPrice offerKey="seo-audit" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>تقرير PDF</li><li>خطة 30 يوم</li><li>بدون اشتراك</li></ul>
+          
           <SeoAuditWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="اطلب فحص موقعك" />
+          <PromotionalDeadline offerKey="seo-audit" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>السعر يشمل الفحص والتقرير والتوصيات. تنفيذ الإصلاحات أو إدارة SEO الشهرية غير مشمولين.</p></details></div>
         </aside>
       </section>
 

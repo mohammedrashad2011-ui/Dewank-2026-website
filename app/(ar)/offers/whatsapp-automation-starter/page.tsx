@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -77,7 +77,9 @@ export default function WhatsAppAutomationStarterOffer() {
           </div>
           <div className="whatsapp-starter-answer" aria-label="الإجابة المختصرة"><b>الإجابة المختصرة</b><span>هذه باقة تأسيسية وليست نظامًا كاملًا لإدارة العملاء، ومناسبة لو مشكلتك الأساسية هي بطء الرد وتكرار الأسئلة وضياع العملاء قبل وصولهم للفريق</span></div>
         </div>
-        <aside className="offer-price-panel whatsapp-starter-price-panel"><small>باقة التأسيس</small><PromotionalPrice offerKey="whatsapp-automation-starter" /><div className="offer-trust-inline"><span>رد وتأهيل</span><span>تحويل للموظف</span><span>دعم 7 أيام</span></div><p>تشمل إعداد المسار الأساسي والاختبار والتشغيل، ولا تشمل رسوم واتساب أو الأدوات الخارجية أو نظامًا كاملًا لإدارة العملاء</p><WhatsAppStarterLink id="order-cta" className="button primary offer-consultation-cta" label="ابدأ أتمتة واتساب" /></aside>
+        <aside className="offer-price-panel dp-pilot-panel whatsapp-starter-price-panel"><small>باقة التأسيس</small><PromotionalPrice offerKey="whatsapp-automation-starter" decisionLayout /><ul className="dp-pilot-benefits"><li>رد وتأهيل</li><li>تحويل للموظف</li><li>دعم 7 أيام</li></ul><WhatsAppStarterLink id="order-cta" className="button primary offer-consultation-cta" label="ابدأ أتمتة واتساب" />
+          <PromotionalDeadline offerKey="whatsapp-automation-starter" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>تشمل إعداد المسار الأساسي والاختبار والتشغيل، ولا تشمل رسوم واتساب أو الأدوات الخارجية أو نظامًا كاملًا لإدارة العملاء</p></details></div></aside>
       </section>
 
       <AutomationJourney locale="ar" />

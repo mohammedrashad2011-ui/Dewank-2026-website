@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -104,12 +104,14 @@ export default function Instagram14DayUpgradeOffer() {
             <span>هذه الباقة لحساب قائم يحتاج وضوحًا وشكلًا أكثر احترافية، وليست إدارة يومية للحساب ولا باقة محتوى شهر كامل.</span>
           </div>
         </div>
-        <aside className="offer-price-panel instagram-upgrade-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel instagram-upgrade-price-panel">
           <small>باقة تطوير لمدة 14 يومًا</small>
-          <PromotionalPrice offerKey="instagram-14-day-upgrade" />
-          <div className="offer-trust-inline"><span>مراجعة شاملة</span><span>6 تصميمات</span><span>خطة 14 يومًا</span></div>
-          <p>سعر الباقة يشمل التطوير والنماذج والخطة فقط. لا يشمل الإعلانات أو التصوير أو الإدارة اليومية المستمرة.</p>
+          <PromotionalPrice offerKey="instagram-14-day-upgrade" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>مراجعة شاملة</li><li>6 تصميمات</li><li>خطة 14 يومًا</li></ul>
+          
           <InstagramUpgradeWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="طوّر حسابك" />
+          <PromotionalDeadline offerKey="instagram-14-day-upgrade" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>سعر الباقة يشمل التطوير والنماذج والخطة فقط. لا يشمل الإعلانات أو التصوير أو الإدارة اليومية المستمرة.</p></details></div>
         </aside>
       </section>
 

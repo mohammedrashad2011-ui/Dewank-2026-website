@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -102,12 +102,14 @@ export default function Instagram14DayUpgradeOffer() {
             <span>This package is for an existing account that needs clarity and a more professional look. It is not daily account management, and it is not a full month of content.</span>
           </div>
         </div>
-        <aside className="offer-price-panel instagram-upgrade-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel instagram-upgrade-price-panel">
           <small>14-day upgrade package from</small>
-          <PromotionalPrice offerKey="instagram-14-day-upgrade" locale="en" />
-          <div className="offer-trust-inline"><span>Full review</span><span>Six designs</span><span>14-day plan</span></div>
-          <p>The price covers the development, the designs and the plan only. It does not include advertising, photography or ongoing daily management.</p>
+          <PromotionalPrice offerKey="instagram-14-day-upgrade" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>Full review</li><li>Six designs</li><li>14-day plan</li></ul>
+          
           <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Upgrade my account <span>→</span></a>
+          <PromotionalDeadline offerKey="instagram-14-day-upgrade" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>The price covers the development, the designs and the plan only. It does not include advertising, photography or ongoing daily management.</p></details></div>
         </aside>
       </section>
 
