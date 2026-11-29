@@ -1,4 +1,4 @@
-import { PromotionalPrice } from "@/app/(ar)/offers/promotional-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -94,13 +94,16 @@ export default function NameIdentityBundle() {
             <OfferMicro offer="bundle" locale="ar" />
           </div>
         </div>
-        <aside className="offer-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel">
           <small>الباقة المجمعة</small>
-          <PromotionalPrice offerKey="name-identity-bundle" />
-          <NameIdentitySaving />
-          <div className="offer-trust-inline"><span>10–15 اسمًا</span><span>شعار وهوية أساسية</span><span>3 تطبيقات</span></div>
-          <p>لا تشمل حجز الاسم أو تسجيل العلامة أو الرسوم الرسمية، ولا استراتيجية براند كاملة.</p>
+          <PromotionalPrice offerKey="name-identity-bundle" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>10–15 اسمًا</li><li>شعار وهوية أساسية</li><li>3 تطبيقات</li></ul>
           <NameIdentityWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ اسمك وهويتك" />
+          <PromotionalDeadline offerKey="name-identity-bundle" />
+          <div className="dp-pilot-secondary">
+          <NameIdentitySaving />
+            <details className="dp-pilot-exclusions"><summary>ما لا تشمله الباقة</summary><p>لا تشمل حجز الاسم أو تسجيل العلامة أو الرسوم الرسمية، ولا استراتيجية براند كاملة.</p></details>
+          </div>
         </aside>
       </section>
 
