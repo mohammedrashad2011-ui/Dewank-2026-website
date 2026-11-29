@@ -42,3 +42,17 @@
 - Baseline main (ddce16b, same local method): WhatsApp CTA also produced 0 dataLayer events with consent accepted. Conclusion: the missing event is NOT introduced by PR #241 (pre-existing or local-build limitation); not a regression.
 - Price on main with dewank_offer_country=SA: shows fixed "130 دولار أمريكي". PR head shows 490 ريال for the same stored country. This is the intended localization change of PR #241, not a regression, but it confirms the Saudi price now differs from main.
 - Not done in this pass: full back-navigation sweep over all offers in both languages, sticky CTA visibility at scroll positions, cookie banner UI interaction (accept/reject tested via stored consent only), and browser checks in Chromium/Firefox/WebKit.
+
+## Batch 2 — completed sweep (local production build of head 3038ecc, browser pane)
+- Back navigation, hub /offers (AR): all 11 offer links visited and returned. Hub price elements (font-size, colour, weight, text) identical after Back for all 11. Note: the first 5 AR offers (ai-video, brand-naming, 30-day, visual-identity, small-business) were checked with a single-element signature; the rest with the full hub-price signature. Re-run with full signature recommended.
+- Back navigation, hub /en/offers (EN): all 11 offer links visited and returned. Full hub-price signature identical for all 11.
+- Sticky CTA (AR brand-naming, mobile 375): present in DOM. Visibility at scroll positions not yet asserted.
+- WhatsApp CTA: href text matches displayed package amount (SA: 490 ريال سعودي). Click tracking: 0 dataLayer events on both PR head and main → shared behaviour in this test environment, not a PR-specific regression. GTM was not modified.
+- Consent: stored accept and reject both tested; no change in events. Real banner clicks not exercised.
+
+## Batch 3 — partial (mobile 375)
+- Horizontal overflow: 0 px on /offers (AR), /offers/brand-naming, /en/offers/name-identity, /offers/instagram-14-day-upgrade.
+- Not yet: 320/360/390/430/768/1024/1280/1440/1920 widths, pricing-card layout, FAQ accordion keyboard behaviour, Firefox and WebKit.
+
+## Resume point
+Continue from Batch 3 (remaining widths, pricing cards, FAQ), then Batch 4 (SEO/perf vs main), Batch 5 (expiry logic test already in tests/promotional-pricing.test.mjs; Hostinger staging dry run pending owner-approved staging access), Batch 6, Phase 7 preview review (preview protected by Vercel auth — use local build), Phase 8 gate (do not merge).
