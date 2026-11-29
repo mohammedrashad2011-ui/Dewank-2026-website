@@ -1,0 +1,28 @@
+name: pricing-cross-browser
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/year-end-promotional-pricing]
+jobs:
+  cross-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright@1.56.0
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Start production server
+        run: |
+          npx next start -p 3000 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:3000/offers && break; sleep 2; done
+      - name: Cross-browser route matrix
+        env:
+          BASE_URL: http://127.0.0.1:3000
+        run: node scripts/qa/cross-browser-matrix.mjs
