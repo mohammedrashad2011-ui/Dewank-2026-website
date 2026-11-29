@@ -8,7 +8,7 @@ import { Header } from "../_en/parity/header";
 import { whatsappHref } from "../_en/lib/site";
 import { siteUrl, organizationId, servedMarkets } from "../../../lib/seo";
 import { CroPackageWhatsAppEn } from "./cro-packages-en";
-import { OfferPrice } from "../_en/lib/localized-price";
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 // Shared section system from the Arabic SEO page and the CRO page, reused unchanged. English direction and type follow.
 import "../../../(ar)/seo-aeo/seo-aeo-page.css";
 import "../../../(ar)/seo-aeo/seo-cluster.css";
@@ -217,19 +217,20 @@ export default function ConversionRateOptimizationEnglishPage() {
         </div>
         <div className="cro-package-grid">
           {packages.map((pkg) => (
-            <article key={pkg.offerKey} className={pkg.recommended ? "cro-package-card cro-package-recommended" : "cro-package-card"}>
+            <article key={pkg.offerKey} className={pkg.recommended ? "cro-package-card cro-package-recommended dp-decision-card" : "cro-package-card dp-decision-card"}>
               {pkg.recommended ? <span className="cro-package-badge">Recommended</span> : null}
               <small>{pkg.label}</small>
               <h3>{pkg.name}</h3>
               <p className="cro-package-purpose">{pkg.purpose}</p>
-              <OfferPrice offerKey={pkg.offerKey} className="cro-price" />
+              <PromotionalPrice offerKey={pkg.offerKey} locale="en" amountClassName="cro-price" decisionLayout />
               <p className="cro-package-payment">Full payment in advance, before work begins</p>
               <p className="cro-package-delivery"><strong>Delivery:</strong> {pkg.delivery}</p>
               <h4>What you receive</h4>
               <ul className="cro-list">{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-              <h4>Not included</h4>
-              <ul className="cro-list cro-package-excluded">{pkg.excludes.map((item) => <li key={item}>{item}</li>)}</ul>
+              
               <CroPackageWhatsAppEn offerKey={pkg.offerKey} packageName={pkg.name} className="button primary cro-package-cta offer-consultation-cta" label={pkg.cta} />
+              <PromotionalDeadline offerKey={pkg.offerKey} locale="en" />
+              <details className="dp-pilot-exclusions"><summary>Not included</summary><ul className="cro-list cro-package-excluded">{pkg.excludes.map((item) => <li key={item}>{item}</li>)}</ul></details>
             </article>
           ))}
         </div>

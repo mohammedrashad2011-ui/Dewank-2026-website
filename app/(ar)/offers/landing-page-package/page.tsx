@@ -1,3 +1,5 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
+import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -9,7 +11,7 @@ import { offerExtras } from "../offer-extras-data";
 import { InlineOfferPrice } from "../inline-offer-price";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl, servedMarkets, serviceId } from "../../../lib/seo";
-import { LandingOfferPrice, LandingOfferSticky, LandingOfferWhatsApp } from "./localized-landing-offer";
+import { LandingOfferSticky, LandingOfferWhatsApp } from "./localized-landing-offer";
 import { OfferClientProof } from "../offer-client-proof";
 import "../offers-page.css";
 import "../offer-trust.css";
@@ -52,8 +54,8 @@ export default function LandingPageOffer() {
     provider: { "@id": organizationId },
     areaServed: servedMarkets,
     offers: [
-      { "@type": "Offer", name: "باقة صفحة الهبوط", price: "1490", priceCurrency: "SAR" },
-      { "@type": "Offer", name: "الباقة الكاملة مع دومين واستضافة", price: "1890", priceCurrency: "SAR" },
+      { "@type": "Offer", name: "باقة صفحة الهبوط", price: String(resolveCurrentOfferPrice("landing-page-package", null).amount), priceCurrency: "SAR" },
+      { "@type": "Offer", name: "الباقة الكاملة مع دومين واستضافة", price: String(resolveCurrentOfferPrice("landing-page-package-full", null).amount), priceCurrency: "SAR" },
     ],
   };
 
@@ -86,12 +88,14 @@ export default function LandingPageOffer() {
           </div>
           <Link className="offer-work-link" href="/work">شاهد أعمال ديوانك ودراسات الحالة ←</Link>
         </div>
-        <aside id="order-panel" className="offer-price-panel">
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel">
           <small>الباقة الأساسية</small>
-          <LandingOfferPrice kind="base" />
-          <div className="offer-trust-inline"><span>صفحة مخصصة</span><span>50% لبدء العمل</span><span>تتبع كامل</span></div>
-          <p>تشمل التصميم والكتابة والربط والتتبع. لا تشمل رسوم الدومين أو الاستضافة.</p>
+          <PromotionalPrice offerKey="landing-page-package" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>صفحة مخصصة</li><li>50% لبدء العمل</li><li>تتبع كامل</li></ul>
+          
           <LandingOfferWhatsApp kind="base" id="order-cta" className="button primary offer-consultation-cta" label="ابدأ صفحتك" />
+          <PromotionalDeadline offerKey="landing-page-package" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>تشمل التصميم والكتابة والربط والتتبع. لا تشمل رسوم الدومين أو الاستضافة.</p></details></div>
         </aside>
       </section>
 
@@ -107,19 +111,21 @@ export default function LandingPageOffer() {
         <span className="section-label">اختر ما يناسبك</span>
         <h2>صفحة فقط<br/>أو انطلاقة كاملة</h2>
         <div className="offer-fit-grid landing-package-grid">
-          <article className="offer-fit-card good landing-package-card">
+          <article className="offer-fit-card good landing-package-card dp-decision-card">
             <small>لمن لديه دومين واستضافة</small>
             <h3>باقة صفحة الهبوط</h3>
-            <LandingOfferPrice kind="base" />
+            <PromotionalPrice offerKey="landing-page-package" decisionLayout />
             <ul><li>تصميم وكتابة صفحة واحدة</li><li>ربط واتساب ونموذج البيانات</li><li>GA4 وGTM وتتبع التحويلات</li><li>SEO أساسي وSSL والنشر</li><li>جولتا تعديل</li></ul>
             <LandingOfferWhatsApp kind="base" className="button secondary offer-consultation-cta" label="ابدأ صفحتك" />
+            <PromotionalDeadline offerKey="landing-page-package" />
           </article>
-          <article className="offer-fit-card limits landing-package-card featured">
+          <article className="offer-fit-card limits landing-package-card dp-decision-card featured">
             <small>لمن يبدأ من الصفر</small>
             <h3>الباقة الكاملة</h3>
-            <LandingOfferPrice kind="full" />
+            <PromotionalPrice offerKey="landing-page-package-full" decisionLayout />
             <ul><li>كل ما في الباقة الأساسية</li><li>دومين لمدة عام باسم العميل</li><li>استضافة لمدة عام</li><li>ربط الدومين وSSL والإعداد</li><li>بريد مهني واحد عند توفره</li></ul>
             <LandingOfferWhatsApp kind="full" className="button primary offer-consultation-cta" label="ابدأ بالباقة الكاملة" />
+            <PromotionalDeadline offerKey="landing-page-package-full" />
           </article>
         </div>
       </section>

@@ -1,3 +1,5 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
+import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -60,7 +62,7 @@ export default function LandingPageOffer() {
         serviceType: ["Landing page design", "Conversion copywriting", "Web analytics setup"],
         provider: { "@id": "https://dewank.com/#organization" },
         areaServed: "Worldwide",
-        offers: [{ "@type": "Offer", price: "1490", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/landing-page-package" }, { "@type": "Offer", price: "1890", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/landing-page-package" }],
+        offers: [{ "@type": "Offer", price: String(resolveCurrentOfferPrice("landing-page-package", null).amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/landing-page-package" }, { "@type": "Offer", price: String(resolveCurrentOfferPrice("landing-page-package-full", null).amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/landing-page-package" }],
         url: "https://dewank.com/en/offers/landing-page-package",
         inLanguage: "en",
       },
@@ -89,12 +91,14 @@ export default function LandingPageOffer() {
           </div>
           <Link className="offer-work-link" href="/en/work">See Dewank work and case studies →</Link>
         </div>
-        <aside id="order-panel" className="offer-price-panel">
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel">
           <small>Base package from</small>
-          <OfferPrice offerKey="landing-page-package" className="offer-price" />
-          <div className="offer-trust-inline"><span>Custom page</span><span>50% to start</span><span>Full tracking</span></div>
-          <p>Includes design, copy, connections and tracking. Domain and hosting fees are not included.</p>
+          <PromotionalPrice offerKey="landing-page-package" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>Custom page</li><li>50% to start</li><li>Full tracking</li></ul>
+          
           <a id="order-cta" className="button primary offer-consultation-cta" href={contactBase} target="_blank" rel="noopener noreferrer">Start your page <span>→</span></a>
+          <PromotionalDeadline offerKey="landing-page-package" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>Includes design, copy, connections and tracking. Domain and hosting fees are not included.</p></details></div>
         </aside>
       </section>
 
@@ -110,19 +114,21 @@ export default function LandingPageOffer() {
         <span className="section-label">Choose what suits you</span>
         <h2>The page only<br/>Or a full launch</h2>
         <div className="offer-fit-grid landing-package-grid">
-          <article className="offer-fit-card good landing-package-card">
+          <article className="offer-fit-card good landing-package-card dp-decision-card">
             <small>If you already have a domain and hosting</small>
             <h3>Landing page package</h3>
-            <OfferPrice offerKey="landing-page-package" className="offer-price" />
+            <PromotionalPrice offerKey="landing-page-package" locale="en" decisionLayout />
             <ul><li>Design and copy for one page</li><li>WhatsApp and lead form connections</li><li>GA4, GTM and conversion tracking</li><li>Basic SEO, SSL and publishing</li><li>Two rounds of revisions</li></ul>
             <a className="button secondary offer-consultation-cta" href={contactBase} target="_blank" rel="noopener noreferrer">Start your page <span>→</span></a>
+            <PromotionalDeadline offerKey="landing-page-package" locale="en" />
           </article>
-          <article className="offer-fit-card limits landing-package-card featured">
+          <article className="offer-fit-card limits landing-package-card dp-decision-card featured">
             <small>If you are starting from scratch</small>
             <h3>Full package</h3>
-            <OfferPrice offerKey="landing-page-package-full" className="offer-price" />
+            <PromotionalPrice offerKey="landing-page-package-full" locale="en" decisionLayout />
             <ul><li>Everything in the base package</li><li>A domain for one year, registered in your name</li><li>Hosting for one year</li><li>Domain connection, SSL and setup</li><li>One professional email address where available</li></ul>
             <a className="button primary offer-consultation-cta" href={contactFull} target="_blank" rel="noopener noreferrer">Start the full package <span>→</span></a>
+            <PromotionalDeadline offerKey="landing-page-package-full" locale="en" />
           </article>
         </div>
       </section>

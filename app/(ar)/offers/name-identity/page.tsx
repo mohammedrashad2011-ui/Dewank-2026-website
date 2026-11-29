@@ -1,3 +1,4 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -8,9 +9,9 @@ import { offerExtras } from "../offer-extras-data";
 import { InlineOfferPrice } from "../inline-offer-price";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl, servedMarkets } from "../../../lib/seo";
-import { offerPricing } from "../offer-pricing";
+import { resolveCurrentOfferPrice } from "../offer-pricing";
 import { OfferClientProof } from "../offer-client-proof";
-import { NameIdentityPrice, NameIdentitySaving, NameIdentitySticky, NameIdentityWhatsApp } from "./localized-name-identity";
+import { NameIdentitySaving, NameIdentitySticky, NameIdentityWhatsApp } from "./localized-name-identity";
 import "../offers-page.css";
 import "../offer-trust.css";
 
@@ -62,7 +63,7 @@ export default function NameIdentityBundle() {
         serviceType: ["Brand Naming", "Visual Identity Design", "Logo Design"],
         provider: { "@id": organizationId },
         areaServed: servedMarkets,
-        offers: { "@type": "Offer", price: String(offerPricing["name-identity-bundle"].initial.amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
+        offers: { "@type": "Offer", price: String(resolveCurrentOfferPrice("name-identity-bundle", null).amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
         url,
       },
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: allFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
@@ -93,13 +94,16 @@ export default function NameIdentityBundle() {
             <OfferMicro offer="bundle" locale="ar" />
           </div>
         </div>
-        <aside className="offer-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel">
           <small>الباقة المجمعة</small>
-          <NameIdentityPrice />
-          <NameIdentitySaving />
-          <div className="offer-trust-inline"><span>10–15 اسمًا</span><span>شعار وهوية أساسية</span><span>3 تطبيقات</span></div>
-          <p>لا تشمل حجز الاسم أو تسجيل العلامة أو الرسوم الرسمية، ولا استراتيجية براند كاملة.</p>
+          <PromotionalPrice offerKey="name-identity-bundle" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>10–15 اسمًا</li><li>شعار وهوية أساسية</li><li>3 تطبيقات</li></ul>
           <NameIdentityWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ اسمك وهويتك" />
+          <PromotionalDeadline offerKey="name-identity-bundle" />
+          <div className="dp-pilot-secondary">
+          <NameIdentitySaving />
+            <details className="dp-pilot-exclusions"><summary>ما لا تشمله الباقة</summary><p>لا تشمل حجز الاسم أو تسجيل العلامة أو الرسوم الرسمية، ولا استراتيجية براند كاملة.</p></details>
+          </div>
         </aside>
       </section>
 

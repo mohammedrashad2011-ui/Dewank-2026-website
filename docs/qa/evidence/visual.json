@@ -1,0 +1,116 @@
+{
+ "screenshots": [
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-mobile-offers-hub.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-mobile-hub-price-card.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-mobile-brand-naming-top.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-mobile-faq-open.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-mobile-offers-hub.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-mobile-hub-price-card.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-mobile-brand-naming-top.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-mobile-faq-open.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-desktop-offers-hub.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-desktop-hub-price-card.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/ar-desktop-brand-naming-top.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-desktop-offers-hub.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-desktop-hub-price-card.png",
+  "C:\\Users\\MB474~1.RAS\\AppData\\Local\\Temp/pr241/docs/qa/screenshots/en-desktop-brand-naming-top.png"
+ ],
+ "checks": {
+  "ar-mobile-wa-price-match": {
+   "displaysSAR490": true,
+   "waMentions490": true,
+   "waCount": 5
+  },
+  "ar-mobile-sticky-cta": [
+   {
+    "y": 0,
+    "visible": false
+   },
+   {
+    "y": 1200,
+    "visible": true
+   },
+   {
+    "y": 2400,
+    "visible": true
+   },
+   {
+    "y": 99999,
+    "visible": true
+   }
+  ],
+  "en-mobile-wa-price-match": {
+   "displaysSAR490": true,
+   "waMentions490": false,
+   "waCount": 5
+  },
+  "en-mobile-sticky-cta": [
+   {
+    "y": 0,
+    "visible": false
+   },
+   {
+    "y": 1200,
+    "visible": true
+   },
+   {
+    "y": 2400,
+    "visible": true
+   },
+   {
+    "y": 99999,
+    "visible": true
+   }
+  ],
+  "ar-desktop-wa-price-match": {
+   "displaysSAR490": true,
+   "waMentions490": true,
+   "waCount": 5
+  },
+  "ar-desktop-sticky-cta": [
+   {
+    "y": 0,
+    "visible": false
+   },
+   {
+    "y": 1200,
+    "visible": false
+   },
+   {
+    "y": 2400,
+    "visible": false
+   },
+   {
+    "y": 99999,
+    "visible": false
+   }
+  ],
+  "en-desktop-wa-price-match": {
+   "displaysSAR490": true,
+   "waMentions490": false,
+   "waCount": 5
+  },
+  "en-desktop-sticky-cta": [
+   {
+    "y": 0,
+    "visible": false
+   },
+   {
+    "y": 1200,
+    "visible": false
+   },
+   {
+    "y": 2400,
+    "visible": false
+   },
+   {
+    "y": 99999,
+    "visible": false
+   }
+  ],
+  "consentBanner": {
+   "found": true,
+   "buttons": []
+  }
+ }
+}

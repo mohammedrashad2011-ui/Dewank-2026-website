@@ -1,3 +1,5 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
+import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -8,7 +10,7 @@ import { offerExtras } from "../offer-extras-data";
 import { InlineOfferPrice } from "../inline-offer-price";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl, servedMarkets } from "../../../lib/seo";
-import { InstagramUpgradePrice, InstagramUpgradeSticky, InstagramUpgradeWhatsApp } from "./localized-instagram-upgrade";
+import { InstagramUpgradeSticky, InstagramUpgradeWhatsApp } from "./localized-instagram-upgrade";
 import { OfferClientProof } from "../offer-client-proof";
 import "../offers-page.css";
 import "../offer-trust.css";
@@ -59,7 +61,7 @@ export default function Instagram14DayUpgradeOffer() {
         serviceType: ["Instagram Profile Optimization", "Social Media Content Strategy", "Social Media Design"],
         provider: { "@id": organizationId },
         areaServed: servedMarkets,
-        offers: { "@type": "Offer", price: "590", priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
+        offers: { "@type": "Offer", price: String(resolveCurrentOfferPrice("instagram-14-day-upgrade", null).amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
         url,
       },
       {
@@ -102,12 +104,14 @@ export default function Instagram14DayUpgradeOffer() {
             <span>هذه الباقة لحساب قائم يحتاج وضوحًا وشكلًا أكثر احترافية، وليست إدارة يومية للحساب ولا باقة محتوى شهر كامل.</span>
           </div>
         </div>
-        <aside className="offer-price-panel instagram-upgrade-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel instagram-upgrade-price-panel">
           <small>باقة تطوير لمدة 14 يومًا</small>
-          <InstagramUpgradePrice />
-          <div className="offer-trust-inline"><span>مراجعة شاملة</span><span>6 تصميمات</span><span>خطة 14 يومًا</span></div>
-          <p>سعر الباقة يشمل التطوير والنماذج والخطة فقط. لا يشمل الإعلانات أو التصوير أو الإدارة اليومية المستمرة.</p>
+          <PromotionalPrice offerKey="instagram-14-day-upgrade" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>مراجعة شاملة</li><li>6 تصميمات</li><li>خطة 14 يومًا</li></ul>
+          
           <InstagramUpgradeWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="طوّر حسابك" />
+          <PromotionalDeadline offerKey="instagram-14-day-upgrade" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>سعر الباقة يشمل التطوير والنماذج والخطة فقط. لا يشمل الإعلانات أو التصوير أو الإدارة اليومية المستمرة.</p></details></div>
         </aside>
       </section>
 
@@ -164,8 +168,8 @@ export default function Instagram14DayUpgradeOffer() {
       <OfferGuide offer="instagram" locale="ar" />
 
       <section className="shell offer-faq">
-        <span className="section-label">أسئلة شائعة</span><h2>قبل أن تبدأ</h2>
-        <div>{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className="offer-faq-head"><span className="section-label">أسئلة شائعة</span><h2>قبل أن تبدأ</h2></div>
+        <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final instagram-upgrade-final">

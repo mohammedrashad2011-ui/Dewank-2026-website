@@ -1,0 +1,41 @@
+.dp-promotion { min-width: 0; }
+.dp-promotion-label { font-size: .82rem; font-weight: 650; color: inherit; }
+.dp-promotion .offer-price { flex-wrap: wrap; }
+.dp-promotion-details { display: grid; gap: 7px; margin-block: 8px 14px; font-size: .82rem; line-height: 1.65; }
+.dp-promotion-next { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; opacity: .85; }
+.dp-promotion-saving { width: fit-content; max-width: 100%; padding: 3px 9px; border: 1px solid currentColor; border-radius: 6px; color: inherit; font-weight: 650; }
+.dp-promotion-end { font-size: .75rem; opacity: .85; }
+@media (max-width: 480px) {
+  .dp-promotion-next { justify-content: flex-start; column-gap: 8px; }
+}
+
+.dp-card-saving { display: block; width: fit-content; max-width: 100%; font-size: .75rem !important; font-weight: 700; line-height: 1.5; margin-block-start: 4px; color: inherit; }
+.oh-feature-price > .dp-card-saving { flex-basis: 100%; }
+.dp-card-price-stack { min-width: 0; }
+
+/* Decision-card pilot: strictly scoped to the name + identity panels. */
+.offer-price-panel.dp-pilot-panel { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.dp-pilot-panel .dp-promotion-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.dp-pilot-panel .dp-promotion-label .dp-card-saving { color: #91deb1; margin: 0; font-size: .85rem !important; }
+.dp-pilot-panel .dp-promotion .offer-price { margin: 8px 0; gap: 8px; }
+.dp-pilot-panel .dp-promotion .offer-price span { color: var(--offer-ivory); font-size: .95rem; }
+.dp-pilot-panel .dp-promotion-details { margin: 0; }
+.dp-pilot-panel .dp-promotion-next { justify-content: flex-start; gap: 4px 8px; opacity: 1; color: var(--offer-ivory); }
+.dp-pilot-panel .dp-promotion-saving { border: 0; padding: 0; color: #91deb1; }
+.dp-pilot-benefits { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,.17); display: grid; gap: 7px; font-size: .9rem; line-height: 1.6; }
+.dp-pilot-benefits li { display: flex; align-items: baseline; gap: 8px; }
+.dp-pilot-benefits li::before { content: "✓"; color: #91deb1; font-weight: 800; }
+.dp-pilot-panel > .button { width: 100%; margin: 0; justify-content: center; }
+.dp-pilot-deadline { text-align: center; opacity: 1; color: var(--offer-ivory); }
+.dp-pilot-secondary { border-top: 1px solid rgba(255,255,255,.17); padding-top: 10px; display: grid; gap: 10px; }
+.dp-pilot-panel .dp-pilot-secondary .offer-bundle-saving { font-size: .8rem; font-weight: 500; line-height: 1.7; color: var(--offer-ivory); margin: 0; }
+.dp-pilot-exclusions summary { cursor: pointer; font-size: .8rem; line-height: 1.6; }
+.dp-pilot-exclusions p { font-size: .8rem; line-height: 1.7; margin: 6px 0 0; }
+
+/* Decision hierarchy on comparison cards; preserve existing grid and theme. */
+.dp-decision-card .dp-promotion-label, .vs-package-body .dp-promotion-decision .dp-promotion-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.dp-decision-card .dp-promotion-label .dp-card-saving, .vs-package-body .dp-promotion-label .dp-card-saving { margin: 0; }
+.dp-decision-card .dp-promotion-next, .vs-package-body .dp-promotion-decision .dp-promotion-next { justify-content: flex-start; }
+.dp-decision-card .dp-promotion-saving, .vs-package-body .dp-promotion-decision .dp-promotion-saving { padding: 0; border: 0; }
+.dp-decision-card .dp-pilot-deadline, .vs-package-body .dp-pilot-deadline { color: inherit; margin-block: 6px; }
+.dp-decision-card .dp-pilot-exclusions { margin-block-start: 8px; }

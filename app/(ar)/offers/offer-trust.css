@@ -166,3 +166,12 @@
 .offer-price-panel .offer-bundle-saving { color: #8be0a8; }
 .offer-bundle-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; }
 .offer-bundle-links a { color: inherit; font-size: 14px; opacity: .75; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Shared accessible FAQ affordance, independent of native marker direction. */
+.offer-faq-list > details > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; min-height: 44px; }
+.offer-faq-list > details > summary::-webkit-details-marker { display: none; }
+.offer-faq-list > details > summary::marker { content: ""; }
+.offer-faq-list > details > summary::after { content: "+"; flex: 0 0 24px; text-align: center; font-size: 20px; line-height: 1; font-weight: 500; color: inherit; }
+.offer-faq-list > details[open] > summary::after { content: "−"; }
+.offer-faq-list > details > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.offer-faq-list { min-width: 0; }

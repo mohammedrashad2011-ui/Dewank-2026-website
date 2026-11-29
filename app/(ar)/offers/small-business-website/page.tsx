@@ -1,3 +1,5 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
+import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -5,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, siteUrl, servedMarkets, serviceId, organizationId } from "../../../lib/seo";
-import { SmallWebsitePrice, SmallWebsiteSticky, SmallWebsiteWhatsApp } from "./localized-small-website";
+import { SmallWebsiteSticky, SmallWebsiteWhatsApp } from "./localized-small-website";
 import { OfferClientProof } from "../offer-client-proof";
 import { InlineOfferPrice } from "../inline-offer-price";
 import { WebsitePlan, WebsiteProblems, WebsiteSectors, websiteExtraFaqs } from "./website-extras";
@@ -88,7 +90,7 @@ export default function SmallBusinessWebsiteOfferPage() {
         url: `${siteUrl}/offers/small-business-website`,
         offers: {
           "@type": "Offer",
-          price: "1990",
+          price: String(resolveCurrentOfferPrice("small-business-website", null).amount),
           priceCurrency: "SAR",
           availability: "https://schema.org/InStock",
           url: `${siteUrl}/offers/small-business-website`,
@@ -129,13 +131,15 @@ export default function SmallBusinessWebsiteOfferPage() {
           </div>
           <Link className="offer-work-link" href="/work">شاهد أعمال ديوانك ودراسات الحالة ←</Link>
         </div>
-        <aside id="order-panel" className="offer-price-panel small-website-price-panel">
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel">
           <small>الباقة كاملة من</small>
-          <SmallWebsitePrice />
-          <div className="offer-trust-inline"><span>حتى 5 صفحات</span><span>متجاوب مع الجوال</span><span>واتساب وتحليلات</span></div>
-          <p>يشمل حتى 5 صفحات. لا يشمل الدومين والاستضافة أو البرمجة الخاصة والخدمات الخارجية المدفوعة.</p>
+          <PromotionalPrice offerKey="small-business-website" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>حتى 5 صفحات</li><li>متجاوب مع الجوال</li><li>واتساب وتحليلات</li></ul>
+          
           <p className="sw-assure">مراجعة كاملة قبل الإطلاق، و7 أيام دعم تقني بعده ضمن السعر.</p>
           <SmallWebsiteWhatsApp id="order-panel-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" />
+          <PromotionalDeadline offerKey="small-business-website" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>يشمل حتى 5 صفحات. لا يشمل الدومين والاستضافة أو البرمجة الخاصة والخدمات الخارجية المدفوعة.</p></details></div>
         </aside>
       </section>
 
@@ -168,9 +172,9 @@ export default function SmallBusinessWebsiteOfferPage() {
       <WebsiteSectors locale="ar" />
 
       <section className="shell offer-faq small-website-faq">
-        <span className="section-label">أسئلة شائعة</span>
-        <h2>قبل حجز الباقة</h2>
-        <div>{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className="offer-faq-head"><span className="section-label">أسئلة شائعة</span>
+        <h2>قبل حجز الباقة</h2></div>
+        <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final-cta small-website-final">

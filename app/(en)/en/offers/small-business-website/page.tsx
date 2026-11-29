@@ -1,3 +1,5 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
+import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -86,7 +88,7 @@ export default function SmallBusinessWebsiteOfferPage() {
         serviceType: ["Website Design", "Website Development", "Basic SEO"],
         provider: { "@id": "https://dewank.com/#organization" },
         areaServed: "Worldwide",
-        offers: { "@type": "Offer", price: "1990", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/small-business-website" },
+        offers: { "@type": "Offer", price: String(resolveCurrentOfferPrice("small-business-website", null).amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/small-business-website" },
         url,
         inLanguage: "en",
       },
@@ -121,13 +123,15 @@ export default function SmallBusinessWebsiteOfferPage() {
           </div>
           <Link className="offer-work-link" href="/en/work">See Dewank work and case studies →</Link>
         </div>
-        <aside id="order-panel" className="offer-price-panel small-website-price-panel">
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel">
           <small>Complete package from</small>
-          <OfferPrice offerKey="small-business-website" className="offer-price" />
-          <div className="offer-trust-inline"><span>Up to 5 pages</span><span>Mobile-friendly</span><span>WhatsApp and analytics</span></div>
-          <p>Includes up to five pages. The domain, hosting, bespoke programming and paid external services are not included.</p>
+          <PromotionalPrice offerKey="small-business-website" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>Up to 5 pages</li><li>Mobile-friendly</li><li>WhatsApp and analytics</li></ul>
+          
           <p className="sw-assure">A full review before launch and seven days of technical support after it are included in the price.</p>
           <a id="order-panel-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a>
+          <PromotionalDeadline offerKey="small-business-website" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>Includes up to five pages. The domain, hosting, bespoke programming and paid external services are not included.</p></details></div>
         </aside>
       </section>
 
@@ -160,9 +164,9 @@ export default function SmallBusinessWebsiteOfferPage() {
       <WebsiteSectors locale="en" />
 
       <section className="shell offer-faq small-website-faq">
-        <span className="section-label">Frequently asked questions</span>
-        <h2>Before you book</h2>
-        <div>{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className="offer-faq-head"><span className="section-label">Frequently asked questions</span>
+        <h2>Before you book</h2></div>
+        <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final-cta small-website-final">

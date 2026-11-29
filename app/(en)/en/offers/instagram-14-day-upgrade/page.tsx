@@ -1,3 +1,5 @@
+import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
+import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -60,7 +62,7 @@ export default function Instagram14DayUpgradeOffer() {
         serviceType: ["Instagram Profile Optimization", "Social Media Content Strategy", "Social Media Design"],
         provider: { "@id": "https://dewank.com/#organization" },
         areaServed: "Worldwide",
-        offers: { "@type": "Offer", price: "590", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/instagram-14-day-upgrade" },
+        offers: { "@type": "Offer", price: String(resolveCurrentOfferPrice("instagram-14-day-upgrade", null).amount), priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://dewank.com/en/offers/instagram-14-day-upgrade" },
         url,
         inLanguage: "en",
       },
@@ -100,12 +102,14 @@ export default function Instagram14DayUpgradeOffer() {
             <span>This package is for an existing account that needs clarity and a more professional look. It is not daily account management, and it is not a full month of content.</span>
           </div>
         </div>
-        <aside className="offer-price-panel instagram-upgrade-price-panel">
+        <aside className="offer-price-panel dp-pilot-panel instagram-upgrade-price-panel">
           <small>14-day upgrade package from</small>
-          <OfferPrice offerKey="instagram-14-day-upgrade" className="offer-price" />
-          <div className="offer-trust-inline"><span>Full review</span><span>Six designs</span><span>14-day plan</span></div>
-          <p>The price covers the development, the designs and the plan only. It does not include advertising, photography or ongoing daily management.</p>
+          <PromotionalPrice offerKey="instagram-14-day-upgrade" locale="en" decisionLayout />
+          <ul className="dp-pilot-benefits"><li>Full review</li><li>Six designs</li><li>14-day plan</li></ul>
+          
           <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Upgrade my account <span>→</span></a>
+          <PromotionalDeadline offerKey="instagram-14-day-upgrade" locale="en" />
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>The price covers the development, the designs and the plan only. It does not include advertising, photography or ongoing daily management.</p></details></div>
         </aside>
       </section>
 
@@ -162,8 +166,8 @@ export default function Instagram14DayUpgradeOffer() {
       <OfferGuide offer="instagram" locale="en" />
 
       <section className="shell offer-faq">
-        <span className="section-label">Frequently asked questions</span><h2>Before you start</h2>
-        <div>{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className="offer-faq-head"><span className="section-label">Frequently asked questions</span><h2>Before you start</h2></div>
+        <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final instagram-upgrade-final">
