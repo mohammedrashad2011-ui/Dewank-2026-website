@@ -164,24 +164,12 @@ export default function BrandNamingOfferPage() {
         </figure>
       </section>
 
-      <NamingReviews locale="ar" />
-
       <section className="shell bn2-fit" aria-labelledby="bn2-fit-title">
         <h2 id="bn2-fit-title">الباقة مناسبة لك إذا كنت</h2>
         <div className="bn2-fit-grid">
           {fits.map(([head, text]) => <article key={head}><h3>{head}</h3><p>{text}</p></article>)}
         </div>
         <NamingRisk locale="ar" />
-      </section>
-
-      <section className="shell bn2-steps" aria-labelledby="bn2-steps-title">
-        <div className="bn2-section-head">
-          <h2 id="bn2-steps-title">من رسالة واتساب إلى اسم تختاره بثقة</h2>
-          <p>لا نماذج طويلة ولا اجتماعات. ملخص قصير عن مشروعك يكفي لنبدأ البحث.</p>
-        </div>
-        <ol className="bn2-steps-list">
-          {steps.map(([when, head, text]) => <li key={head}><small>{when}</small><h3>{head}</h3><p>{text}</p></li>)}
-        </ol>
       </section>
 
       <section className="shell bn2-offer" aria-labelledby="bn2-offer-title">
@@ -206,6 +194,8 @@ export default function BrandNamingOfferPage() {
         </aside>
       </section>
 
+      <NamingReviews locale="ar" />
+
       <section className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
         <div>
           <h2 id="brand-naming-case-title">BITHAN: علامة مجوهرات راقية في قطر</h2>
@@ -215,6 +205,16 @@ export default function BrandNamingOfferPage() {
           <NamingCaseFile locale="ar" />
           <Link className="brand-naming-case-link" href="/work/bithan">اطّلع على دراسة الحالة كاملة ↗</Link>
         </div>
+      </section>
+
+      <section className="shell bn2-steps" aria-labelledby="bn2-steps-title">
+        <div className="bn2-section-head">
+          <h2 id="bn2-steps-title">من رسالة واتساب إلى اسم تختاره بثقة</h2>
+          <p>لا نماذج طويلة ولا اجتماعات. ملخص قصير عن مشروعك يكفي لنبدأ البحث.</p>
+        </div>
+        <ol className="bn2-steps-list">
+          {steps.map(([when, head, text]) => <li key={head}><small>{when}</small><h3>{head}</h3><p>{text}</p></li>)}
+        </ol>
       </section>
 
       <NamingSectors locale="ar" />
