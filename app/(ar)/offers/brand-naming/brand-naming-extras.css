@@ -149,7 +149,7 @@
 /* Phones: tighter spacing so the page stays short. The text is unchanged. */
 @media (max-width: 639px) {
   .bn2 .bn2-hero, .bn2 .bn2-fit, .bn2 .bn2-steps, .bn2 .bn2-offer { padding-bottom: 40px; }
-  .bn2 .bn2-fit-grid article { padding: 14px 16px; }
+  html[lang="ar"] .bn2 .bn2-fit-grid article { padding: 0 0 4px; }
   .bn2 .bn2-steps-list li { padding-block: 14px; }
   .bn2 .bn2-steps-list li::before { inset-block: 14px; }
   .bn2 .bn2-deliverables { gap: 2px; }
