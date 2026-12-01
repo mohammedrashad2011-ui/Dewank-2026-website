@@ -5,7 +5,7 @@ import { createMetadata, organizationId, siteUrl, servedMarkets } from "../../li
 import { InlineOfferPrice } from "../offers/inline-offer-price";
 import "./ai-automation.css";
 
-const title = "أتمتة الأعمال والعمليات بالذكاء الاصطناعي في السعودية | ديوانك";
+const title = "أتمتة الحجز والمتابعة بالذكاء الاصطناعي في السعودية | ديوانك";
 const description = "أتمتة الأعمال بالذكاء الاصطناعي للشركات في السعودية: أتمتة المبيعات والتسويق وخدمة العملاء عبر واتساب وCRM، والطلبات والتقارير، في سير عمل واضح وقابل للقياس.";
 
 export const metadata: Metadata = createMetadata({
