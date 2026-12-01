@@ -56,6 +56,13 @@ jobs:
           persist-credentials: false
       - name: Verify lockfile with clean installation
         run: npm ci --no-audit --no-fund
+      - name: Trust the MySQL 8.4 CI certificate (TLS, no verification bypass)
+        if: matrix.engine == 'mysql84'
+        run: |
+          cid="$(docker ps --filter ancestor=mysql:8.4 -q | head -n 1)"
+          test -n "$cid"
+          docker cp "$cid:/var/lib/mysql/ca.pem" "$RUNNER_TEMP/mysql-ci-ca.pem"
+          echo "NODE_EXTRA_CA_CERTS=$RUNNER_TEMP/mysql-ci-ca.pem" >> "$GITHUB_ENV"
       - name: Run CRM unit tests
         run: node --test tests/crm-validation.test.mjs tests/crm-capture.test.mjs
       - name: Test real isolated database (${{ matrix.engine }})
@@ -66,6 +73,7 @@ jobs:
           DB_NAME: crm_ci
           DB_USER: crm_ci
           DB_PASSWORD: ci_only_password
+          DB_TLS: ${{ matrix.engine == 'mysql84' && 'true' || 'false' }}
         run: node --test tests/crm-mysql.test.mjs
       - name: Check production build with capture enabled in CI
         env:
@@ -78,6 +86,7 @@ jobs:
           DB_NAME: crm_ci
           DB_USER: crm_ci
           DB_PASSWORD: ci_only_password
+          DB_TLS: ${{ matrix.engine == 'mysql84' && 'true' || 'false' }}
           CRM_CAPTURE_ENABLED: "false"
           CRM_NOTIFICATIONS_ENABLED: "false"
         run: |
@@ -98,6 +107,7 @@ jobs:
           DB_NAME: crm_ci
           DB_USER: crm_ci
           DB_PASSWORD: ci_only_password
+          DB_TLS: ${{ matrix.engine == 'mysql84' && 'true' || 'false' }}
         run: node --test tests/crm-http.test.mjs
       - name: Browser QA all offer CTAs at mobile and desktop widths
         if: matrix.engine == 'mysql84'
