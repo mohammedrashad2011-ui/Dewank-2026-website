@@ -9,7 +9,7 @@ import { WhatsAppStarterPrice } from "../offers/whatsapp-automation-starter/loca
 import "./whatsapp-automation.css";
 import "./whatsapp-automation-aeo-upgrade.css";
 
-const title = "أتمتة واتساب للشركات مع CRM في السعودية | ديوانك";
+const title = "أتمتة واتساب للأعمال في السعودية مع CRM | ديوانك";
 const description = "خدمة أتمتة واتساب للشركات في السعودية والخليج: رد آلي، تأهيل العملاء، الحجز والمتابعة وربط WhatsApp مع CRM ونظام المبيعات.";
 
 export const metadata: Metadata = createMetadata({
