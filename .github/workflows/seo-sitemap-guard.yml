@@ -1,0 +1,23 @@
+name: SEO Sitemap Guard
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  seo-sitemap-guard:
+    name: SEO Sitemap Guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Priority sitemap and guard unit tests
+        run: node --experimental-strip-types --test tests/priority-sitemap.test.mjs tests/sitemap-guard.test.mjs
+      - name: Check reviewed pages against the base branch
+        run: node scripts/sitemap-guard.mjs --base origin/${{ github.base_ref }} --build .next

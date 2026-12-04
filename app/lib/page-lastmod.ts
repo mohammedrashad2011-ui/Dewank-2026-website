@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import committedDates from "./sitemap-lastmod.json";
+import registry from "./priority-sitemap.json";
 
 // Sitemap <lastmod>: the date of the last commit that touched a page's own files (its page.tsx and the files beside it).
 // Read from git when the build has full history. Production (Hostinger) builds from a clone without it, so the dates
@@ -50,6 +51,12 @@ export function pageLastModified(publicPath: string): Date | undefined {
   if (!result) {
     const committed = (committedDates as Record<string, string>)[publicPath];
     if (committed) result = new Date(committed);
+  }
+  // A page recorded in reviewedUpdates is never older than its reviewed date (the priority sitemap uses the same date).
+  const reviewed = (registry.reviewedUpdates as Record<string, string>)[publicPath];
+  if (reviewed) {
+    const floor = new Date(`${reviewed}T00:00:00.000Z`);
+    if (!result || result < floor) result = floor;
   }
   cache.set(publicPath, result);
   return result;
