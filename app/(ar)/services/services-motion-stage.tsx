@@ -28,7 +28,7 @@ const localeCopy = {
     first:"DON'T START",
     second:"WITH A SERVICE",
     third:"START WITH IMPACT",
-    description:"Advertising, websites, content, brand and automation work as one system  Find the bottleneck first, then take the clearest route forward",
+    description:"Advertising, websites, content, brand and automation work as one system. Find the bottleneck first, then take the clearest route forward.",
     explore:"Explore our capabilities",
     marquee:["BRAND","CONTENT","GROWTH","WEB","MEASUREMENT","AUTOMATION"],
     stages:[
