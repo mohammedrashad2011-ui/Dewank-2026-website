@@ -1,6 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildPrioritySitemap } from "../app/lib/priority-sitemap.ts";
+import { readFileSync } from "node:fs";
+
+test("committed registry: no duplicate keys, every reviewed path is a real page, dates are valid and not in the future", () => {
+  const raw = readFileSync(new URL("../app/lib/priority-sitemap.json", import.meta.url), "utf8");
+  const registry = JSON.parse(raw);
+  const reviewedBlock = raw.slice(raw.indexOf('"reviewedUpdates"'));
+  const keys = [...reviewedBlock.matchAll(/"(\/[^"]*)"\s*:/g)].map(m => m[1]);
+  assert.equal(new Set(keys).size, keys.length, "duplicate reviewedUpdates key");
+  const pages = JSON.parse(readFileSync(new URL("../app/lib/sitemap-lastmod.json", import.meta.url), "utf8"));
+  const today = new Date().toISOString().slice(0, 10);
+  for (const [path, date] of Object.entries(registry.reviewedUpdates)) {
+    assert.ok(path in pages, `reviewed path is not a known page: ${path}`);
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `bad date format for ${path}`);
+    assert.ok(date <= today, `reviewed date is in the future for ${path}`);
+  }
+});
 
 test("only eligible canonical URLs; reviewed dates stay stable; new pages appear automatically", () => {
   const entries = [
