@@ -9,7 +9,7 @@ import { WhatsAppStarterPrice } from "../offers/whatsapp-automation-starter/loca
 import "./whatsapp-automation.css";
 import "./whatsapp-automation-aeo-upgrade.css";
 
-const title = "أتمتة واتساب للشركات مع CRM في السعودية | ديوانك";
+const title = "أتمتة واتساب للأعمال في السعودية مع CRM | ديوانك";
 const description = "خدمة أتمتة واتساب للشركات في السعودية والخليج: رد آلي، تأهيل العملاء، الحجز والمتابعة وربط WhatsApp مع CRM ونظام المبيعات.";
 
 export const metadata: Metadata = createMetadata({
@@ -169,7 +169,7 @@ export default function WhatsAppAutomation() {
 
       <section className="wa-ai-bridge shell">
         <div><span className="section-label">أبعد من واتساب؟</span><h2>واتساب هو القناة<br/>لكن الأتمتة ممكن تربط العملية كلها</h2><p>لو المشكلة تمتد للمبيعات أو العمليات أو التقارير أو أكثر من نظام، راجع صفحة أتمتة الأعمال بالذكاء الاصطناعي.</p></div>
-        <Link className="button primary" href="/ai-automation">استكشف AI Automation</Link>
+        <Link className="button primary" href="/ai-automation">استكشف أتمتة الأعمال بالذكاء الاصطناعي</Link>
       </section>
 
       <section className="shell wa-guides" aria-labelledby="wa-guides-title">

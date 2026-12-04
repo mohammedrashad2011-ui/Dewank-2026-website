@@ -2,7 +2,7 @@ import Link from "next/link";
 import { enMetadata } from "../../_en/metadata";
 import { GuideArticle } from "../_en/guide-article";
 
-const title = "Google Ads or Meta Ads: which is right for your business?";
+const title = "Google Ads or Meta Ads: which fits your business?";
 const description = "Google Ads versus Meta Ads by customer intent, offer type, budget, purchase cycle and measurement, and how to choose the right channel.";
 
 export const metadata = enMetadata(title, description, "/en/guides/google-ads-vs-meta-ads");

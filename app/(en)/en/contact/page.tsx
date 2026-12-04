@@ -107,7 +107,7 @@ function ContactPage() {
   );
 }
 
-export const metadata = enMetadata("Contact", "Send your project brief through the form, by email or on WhatsApp. We reply after reviewing it, with the next step and a custom quote.", "/en/contact");
+export const metadata = enMetadata("Contact Dewank: brand, marketing and automation","Send your project brief through the form, by email or on WhatsApp. We reply after reviewing it, with the next step and a custom quote.", "/en/contact");
 
 export default function Page() {
   return (

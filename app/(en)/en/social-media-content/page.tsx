@@ -17,7 +17,7 @@ import "../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
   "Social Media Management Services and Content",
-  "Social media management services for businesses worldwide: strategy, design, captions, publishing and reporting. Start with a 30-day package or monthly management.",
+  "Social media management services for businesses worldwide: strategy, design, captions, publishing and reporting. Start with a 30-day package or monthly plan.",
   "/en/social-media-content",
 );
 

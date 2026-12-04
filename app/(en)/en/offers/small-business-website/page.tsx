@@ -23,7 +23,7 @@ import "../../_en/styles/hide-arabic-widgets.css";
 const orderWatchIds = ["order-cta", "order-panel-cta", "order-final", "order-footer"];
 
 export const metadata = enMetadata(
-  "Small Business Website Design Package: Five Pages, Ready to Launch",
+  "Small Business Website Design: 5 Pages, Ready to Launch",
   "A small company website of up to five pages, with WhatsApp and a contact form, basic analytics and SEO, and a pre-launch review.",
   "/en/offers/small-business-website",
 );
