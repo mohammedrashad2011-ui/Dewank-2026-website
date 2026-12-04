@@ -17,10 +17,10 @@ import "../offer-trust.css";
 import "./google-ads-launch.css";
 
 const title = "إعداد وإطلاق حملة Google Ads في السعودية | باقة لمرة واحدة";
-const description = "إعداد حملة Google Ads Search للشركات في السعودية: بحث كلمات، كتابة الإعلانات، كلمات سلبية، تتبع تحويل أساسي وإطلاق منظم بسعر واضح. لمرة واحدة، لا إدارة شهرية.";
+const description = "إعداد حملة إعلانات جوجل Google Ads Search للشركات في السعودية: بحث كلمات، كتابة الإعلانات، كلمات سلبية، تتبع تحويل أساسي وإطلاق منظم بسعر واضح. لمرة واحدة، لا إدارة شهرية.";
 
 export const metadata: Metadata = createMetadata({
-  title: "باقة إعداد Google Ads (قوقل ادز) | ديوانك",
+  title: "باقة إعداد حملة إعلانات جوجل Google Ads (قوقل ادز) | ديوانك",
   description,
   path: "/offers/google-ads-launch",
   keywords: [
