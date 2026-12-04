@@ -80,6 +80,7 @@ const guideLinks = [
 ];
 
 const faqs = [
+  { question: "Why does marketing not bring customers despite regular posting?", answer: "Usually because posting measures activity, and decisions need something more. Check the links in order: does the message say who the offer is for and why now? Does the page lead to one clear action? Is every enquiry answered within hours? Are your measures tied to sales? Fix the weakest link first, since more posting on a broken link adds cost without enquiries." },
   { question: "Where should I start: SEO, advertising or social media?", answer: "Start with the problem, not the channel. Google advertising captures existing demand quickly but needs a budget and a suitable page. SEO builds visibility over time, without a guaranteed ranking. Social media builds presence and trust. If the website or follow-up is where people drop out, fix that before increasing spend." },
   { question: "How is this service different from the specialist services?", answer: "This page covers strategy, messaging, content, the customer journey and channel choice. Advertising, SEO, website design, WhatsApp automation and identity each have their own service with its own scope, and we direct you to them based on what the diagnosis shows." },
   { question: "Does the service include managing social media accounts?", answer: "It can cover strategy only, or execution and monthly management, depending on the scope. We first establish whether the problem is the direction or the capacity to execute, before recommending ongoing management." },
@@ -156,6 +157,20 @@ export default function DigitalMarketingPage() {
           <div>
             <p>When content works without a clear positioning, message or journey, it becomes daily effort that creates movement on the screen but not movement in sales.</p>
             <p>We identify where the customer stops, what they need to understand or believe, and then build content, channels and pages that lead them to the next step.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="dm-truth shell" aria-labelledby="dm-why-title">
+        <span className="dm-label">Why marketing does not bring customers</span>
+        <div className="dm-truth-grid">
+          <h2 id="dm-why-title">The gap is usually one link<br /><em>not the number of posts</em></h2>
+          <div>
+            <p>Marketing rarely brings customers because one of four links is weak: a message that does not say who the offer is for and why now, a page that does not show the next step, an enquiry answered too slowly, or measures not tied to sales. Fix the weakest link before adding more posts.</p>
+            <p><strong>Message:</strong> the post catches attention but does not show who the offer is for or why it matters now. <Link href="/en/guides/social-media-not-generating-leads">Diagnose the account and message</Link>.</p>
+            <p><strong>Page:</strong> visitors land on a page that does not explain the value or show a clear action. <Link href="/en/website-design">Website and landing page design</Link>.</p>
+            <p><strong>Follow-up:</strong> the enquiry arrives, the reply is delayed, and the lead cools before the first conversation. <Link href="/en/guides/whatsapp-crm-automation">WhatsApp automation and CRM</Link>.</p>
+            <p><strong>Measurement:</strong> the dashboard shows reach and engagement, but not orders or their value. <Link href="/en/guides/marketing-kpis">Marketing KPIs and how to read them</Link>.</p>
           </div>
         </div>
       </section>
