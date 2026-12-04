@@ -175,6 +175,17 @@ export default function WhatsAppAutomationPage() {
         <div className="wa-usecase-grid">{useCases.map(([number, heading, text]) => <article key={number}><small>{number}</small><h3>{heading}</h3><p>{text}</p></article>)}</div>
       </section>
 
+      <section className="shell wa-usecases wa-booking" aria-labelledby="wa-booking-title">
+        <div className="wa-section-head"><div><span className="section-label">Booking and follow-up</span><h2 id="wa-booking-title">From booking to follow-up in your CRM<br /><em>every step keeps the customer’s status</em></h2></div><p>The team can see who has booked, who is waiting for a reply and who needs follow-up, without relying on memory.</p></div>
+        <div className="wa-usecase-grid">
+          <article><small>01</small><h3>Save the customer and source</h3><p>The name, source and type of enquiry are saved in the CRM from the first message.</p></article>
+          <article><small>02</small><h3>Book within available times</h3><p>The system shows open slots and updates the customer to booked.</p></article>
+          <article><small>03</small><h3>Confirm and remind</h3><p>A confirmation message, then a reminder before the appointment. A reply asking to change the time updates the status automatically.</p></article>
+          <article><small>04</small><h3>Follow up after the visit or silence</h3><p>A customer who did not attend or did not reply to an offer enters a clear follow-up path, not an unordered list.</p></article>
+        </div>
+        <p>Messages sent outside the 24-hour window after the customer’s last reply need templates approved by Meta. Messages the business starts also need the customer’s prior opt-in; an approved template alone does not permit any outreach. <a className="article-link" href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">Meta’s WhatsApp Business policy</a>.</p>
+      </section>
+
       <section className="wa-ai-bridge shell">
         <div><span className="section-label">Beyond WhatsApp</span><h2>WhatsApp is the channel<br />Automation can connect the whole process</h2><p>If the problem reaches sales, operations, reporting or several systems, see our AI automation service.</p></div>
         <Link className="button primary" href="/en/ai-automation">Explore AI automation</Link>

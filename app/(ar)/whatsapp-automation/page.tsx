@@ -167,6 +167,17 @@ export default function WhatsAppAutomation() {
         <div className="wa-usecase-grid">{useCases.map(([number, heading, text]) => <article key={number}><small>{number}</small><h3>{heading}</h3><p>{text}</p></article>)}</div>
       </section>
 
+      <section className="shell wa-usecases wa-booking" aria-labelledby="wa-booking-title">
+        <div className="wa-section-head"><div><span className="section-label">الحجز والمتابعة</span><h2 id="wa-booking-title">من الحجز إلى المتابعة في CRM<br/><em>كل خطوة تحفظ حالة العميل</em></h2></div><p>الهدف أن يعرف الفريق من حجز، ومن ينتظر ردًا، ومن يحتاج متابعة، دون الاعتماد على الذاكرة.</p></div>
+        <div className="wa-usecase-grid">
+          <article><small>01</small><h3>حفظ العميل ومصدره</h3><p>الاسم والمصدر ونوع الاستفسار تُحفظ في CRM من أول رسالة.</p></article>
+          <article><small>02</small><h3>الحجز في الأوقات المتاحة</h3><p>يعرض النظام المواعيد المتاحة، ويُحدَّث العميل إلى حالة محجوز.</p></article>
+          <article><small>03</small><h3>تأكيد وتذكير</h3><p>رسالة تأكيد ثم تذكير قبل الموعد، والرد على التعديل يحدّث الحالة تلقائيًا.</p></article>
+          <article><small>04</small><h3>متابعة بعد الموعد أو بعد الصمت</h3><p>من لم يحضر أو لم يرد على عرض يدخل مسار متابعة واضحًا، لا قائمة بلا ترتيب.</p></article>
+        </div>
+        <p>الرسائل التي تُرسل خارج نافذة 24 ساعة من آخر رد للعميل تحتاج قوالب معتمدة من Meta. والرسائل التي تبدأها الشركة تحتاج أيضًا موافقة العميل المسبقة؛ فالقالب المعتمد وحده لا يبيح أي تواصل. <a className="article-link" href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">سياسة واتساب للأعمال لدى Meta</a>.</p>
+      </section>
+
       <section className="wa-ai-bridge shell">
         <div><span className="section-label">أبعد من واتساب؟</span><h2>واتساب هو القناة<br/>لكن الأتمتة ممكن تربط العملية كلها</h2><p>لو المشكلة تمتد للمبيعات أو العمليات أو التقارير أو أكثر من نظام، راجع صفحة أتمتة الأعمال بالذكاء الاصطناعي.</p></div>
         <Link className="button primary" href="/ai-automation">استكشف أتمتة الأعمال بالذكاء الاصطناعي</Link>
