@@ -3,7 +3,7 @@
 // from a clone without it, so this committed file is the fallback there. Run before merging page changes:
 //   npm run sitemap:lastmod
 import { execFileSync } from "node:child_process";
-import { readdirSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
@@ -31,6 +31,15 @@ function walk(dir) {
 }
 
 walk("app");
+
+// A page recorded in reviewedUpdates is never older than its reviewed date, so the main and the priority
+// sitemap agree. Reviewed dates are calendar dates; they only ever raise a lastmod, never lower it.
+const registry = JSON.parse(readFileSync(path.join(root, "app/lib/priority-sitemap.json"), "utf8"));
+for (const [route, date] of Object.entries(registry.reviewedUpdates ?? {})) {
+  const floor = `${date}T00:00:00.000Z`;
+  if (!dates[route] || dates[route] < floor) dates[route] = floor;
+}
+
 const sorted = Object.fromEntries(Object.entries(dates).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(path.join(root, "app/lib/sitemap-lastmod.json"), JSON.stringify(sorted, null, 2) + "\n");
 console.log(`[sitemap-lastmod] ${Object.keys(sorted).length} pages written to app/lib/sitemap-lastmod.json`);
