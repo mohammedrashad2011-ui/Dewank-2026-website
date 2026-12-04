@@ -145,9 +145,9 @@ export default function AiAutomationPage() {
         </div>
         <div className="ai-flow">
           <article><span>01</span><div><h3>Instant confirmation</h3><p>A message with the appointment or order details, and the record saved in your system with the right status.</p></div></article>
-          <article><span>02</span><div><h3>Reminder before the appointment</h3><p>A reminder at the time your business sets, with the option to confirm or change the appointment by replying.</p></div></article>
+          <article><span>02</span><div><h3>Reminder and rescheduling</h3><p>A reminder at the time your business sets. Replying to it confirms the appointment or opens a change.</p></div></article>
           <article><span>03</span><div><h3>Follow-up when the customer does not attend or reply</h3><p>One follow-up message offering to reschedule. If there is still no reply, the case moves to a person.</p></div></article>
-          <article><span>04</span><div><h3>Special cases go to a person</h3><p>An unusual request passes to your team with the full conversation, so the customer does not start again.</p></div></article>
+          <article><span>04</span><div><h3>A case the rules cannot settle</h3><p>A special price or an unusual request reaches your team with a short summary of the conversation, and the decision stays with them.</p></div></article>
         </div>
       </section>
 
