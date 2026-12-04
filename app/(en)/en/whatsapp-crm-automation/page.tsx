@@ -183,7 +183,7 @@ export default function WhatsAppAutomationPage() {
           <article><small>03</small><h3>Confirm and remind</h3><p>A confirmation message, then a reminder before the appointment. A reply asking to change the time updates the status automatically.</p></article>
           <article><small>04</small><h3>Follow up after the visit or silence</h3><p>A customer who did not attend or did not reply to an offer enters a clear follow-up path, not an unordered list.</p></article>
         </div>
-        <p>Messages sent outside the 24-hour window after the customer’s last reply need templates approved by Meta. Messages the business starts also need the customer’s prior opt-in; an approved template alone does not permit any outreach. <a className="article-link" href="https://developers.facebook.com/docs/whatsapp/overview" target="_blank" rel="noopener noreferrer">Meta’s WhatsApp Business policy</a>.</p>
+        <p>Messages sent outside the 24-hour window after the customer’s last reply need templates approved by Meta. Messages the business starts also need the customer’s prior opt-in; an approved template alone does not permit any outreach. <a className="article-link" href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">Meta’s WhatsApp Business policy</a>.</p>
       </section>
 
       <section className="wa-ai-bridge shell">

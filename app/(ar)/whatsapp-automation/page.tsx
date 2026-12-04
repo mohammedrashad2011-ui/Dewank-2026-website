@@ -175,7 +175,7 @@ export default function WhatsAppAutomation() {
           <article><small>03</small><h3>تأكيد وتذكير</h3><p>رسالة تأكيد ثم تذكير قبل الموعد، والرد على التعديل يحدّث الحالة تلقائيًا.</p></article>
           <article><small>04</small><h3>متابعة بعد الموعد أو بعد الصمت</h3><p>من لم يحضر أو لم يرد على عرض يدخل مسار متابعة واضحًا، لا قائمة بلا ترتيب.</p></article>
         </div>
-        <p>الرسائل التي تُرسل خارج نافذة 24 ساعة من آخر رد للعميل تحتاج قوالب معتمدة من Meta. والرسائل التي تبدأها الشركة تحتاج أيضًا موافقة العميل المسبقة؛ فالقالب المعتمد وحده لا يبيح أي تواصل. <a className="article-link" href="https://developers.facebook.com/docs/whatsapp/overview" target="_blank" rel="noopener noreferrer">سياسة واتساب للأعمال لدى Meta</a>.</p>
+        <p>الرسائل التي تُرسل خارج نافذة 24 ساعة من آخر رد للعميل تحتاج قوالب معتمدة من Meta. والرسائل التي تبدأها الشركة تحتاج أيضًا موافقة العميل المسبقة؛ فالقالب المعتمد وحده لا يبيح أي تواصل. <a className="article-link" href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">سياسة واتساب للأعمال لدى Meta</a>.</p>
       </section>
 
       <section className="wa-ai-bridge shell">
