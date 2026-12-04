@@ -175,6 +175,19 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
+      <section className="ai-workflow shell" aria-labelledby="ai-booking-title">
+        <div className="ai-section-head compact">
+          <span className="ai-label">BOOKING AND FOLLOW-UP</span>
+          <h2 id="ai-booking-title">بعد الحجز<br/><em>المتابعة لا تنتهي عند التأكيد</em></h2>
+        </div>
+        <div className="ai-flow">
+          <article><span>01</span><div><h3>تأكيد فوري</h3><p>رسالة تحمل الموعد أو الطلب، ويُسجَّل في النظام بالحالة الصحيحة.</p></div></article>
+          <article><span>02</span><div><h3>تذكير قبل الموعد</h3><p>تذكير بالوقت الذي يحدده النشاط، مع إمكانية تأكيد الموعد أو تعديله بالرد.</p></div></article>
+          <article><span>03</span><div><h3>متابعة عند عدم الحضور أو الرد</h3><p>رسالة متابعة واحدة تعرض إعادة الجدولة، ثم تنتقل الحالة إلى موظف إن لم يرد العميل.</p></div></article>
+          <article><span>04</span><div><h3>تحويل الحالات الخاصة</h3><p>الطلب الاستثنائي ينتقل إلى موظف مع سجل المحادثة كاملًا، فلا يبدأ العميل من جديد.</p></div></article>
+        </div>
+      </section>
+
       <section className="ai-logic shell">
         <div className="ai-logic-copy">
           <span className="ai-label">AI OR AUTOMATION?</span>
