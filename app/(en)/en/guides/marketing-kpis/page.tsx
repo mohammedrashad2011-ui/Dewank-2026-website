@@ -66,7 +66,7 @@ export default function MarketingKpisGuide() {
         <tr><td>CTR</td><td>Clicks ÷ impressions × 100</td><td>How well the message moves people to a visit</td></tr>
         <tr><td>Conversion rate</td><td>Conversions ÷ visits × 100</td><td>How well the page and the next step work</td></tr>
         <tr><td>CPL</td><td>Spend ÷ leads</td><td>The cost of an enquiry, not of a customer</td></tr>
-        <tr><td>Lead-to-sale rate</td><td>New customers ÷ qualified leads × 100</td><td>The quality of opportunities and follow-up</td></tr>
+        <tr><td>Lead-to-sale rate</td><td>New customers ÷ leads × 100</td><td>The quality of opportunities and follow-up</td></tr>
         <tr><td>CAC</td><td>Total acquisition cost ÷ new customers</td><td>The real cost of a customer, including attributable team and tool costs</td></tr>
         <tr><td>ROAS</td><td>Attributed revenue ÷ ad spend</td><td>The return on advertising alone</td></tr>
       </tbody></table></div>

@@ -62,7 +62,7 @@ export default function MarketingKpisGuide() {
             <tr><td>CTR</td><td>النقرات ÷ الظهور × 100</td><td>قدرة الرسالة على دفع الجمهور للزيارة</td></tr>
             <tr><td>Conversion Rate</td><td>التحويلات ÷ الزيارات × 100</td><td>جودة الصفحة ووضوح الخطوة التالية</td></tr>
             <tr><td>CPL</td><td>تكلفة الإعلان ÷ عدد الـLeads</td><td>تكلفة الاستفسار، لا تكلفة العميل</td></tr>
-            <tr><td>Lead-to-Sale Rate</td><td>العملاء الجدد ÷ الـLeads المؤهلة × 100</td><td>جودة الفرص والمتابعة</td></tr>
+            <tr><td>Lead-to-Sale Rate</td><td>العملاء الجدد ÷ الـLeads × 100</td><td>جودة الفرص والمتابعة</td></tr>
             <tr><td>CAC</td><td>إجمالي تكلفة الاكتساب ÷ عدد العملاء الجدد</td><td>التكلفة الفعلية للعميل، بما فيها تكلفة الفريق والأدوات المرتبطة</td></tr>
             <tr><td>ROAS</td><td>الإيراد المنسوب ÷ تكلفة الإعلان</td><td>العائد على الإعلان وحده</td></tr>
           </tbody></table></div>
