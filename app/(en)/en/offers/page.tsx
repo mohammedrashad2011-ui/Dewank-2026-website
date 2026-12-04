@@ -64,8 +64,8 @@ const faqSchema = {
 };
 
 export const metadata = enMetadata(
-  "Digital Marketing Packages and Pricing for Small Business",
-  `Digital marketing packages with a fixed scope and a clear starting price for small businesses: AI video and Reels, social media content, Google Ads, landing pages, websites, SEO audits, branding and WhatsApp automation.`,
+  "Marketing Packages and Pricing for Small Business",
+  `Digital marketing packages with fixed scope and starting prices: AI video, social, Google Ads, landing pages, websites, SEO, branding, WhatsApp automation.`,
   "/en/offers",
 );
 

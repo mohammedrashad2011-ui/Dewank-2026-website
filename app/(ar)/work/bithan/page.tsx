@@ -36,11 +36,8 @@ export const metadata: Metadata = {
   ...baseMetadata,
   category: "دراسة حالة براندينج",
   alternates: {
+    ...baseMetadata.alternates,
     canonical: `${siteUrl}/work/bithan`,
-    languages: {
-      ar: `${siteUrl}/work/bithan`,
-      "x-default": `${siteUrl}/work/bithan`,
-    },
   },
   openGraph: {
     ...baseMetadata.openGraph,

@@ -20,7 +20,7 @@ import "../../../../(ar)/offers/offer-trust.css";
 import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
-const description = "One package for a new brand: brand naming (10–15 considered names, preliminary checks, a top three) followed by an essential visual identity (logo, colours, typefaces, three applications), for less than ordering both separately.";
+const description = "New brand package: naming (10–15 considered names, a top three), then logo, colours, typefaces and three applications, for less than buying both separately.";
 
 export const metadata = enMetadata("Branding Package: Brand Name and Logo Design", description, "/en/offers/name-identity");
 

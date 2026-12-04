@@ -3,7 +3,7 @@ import VideoOfferPage from "../../../../(ar)/offers/ai-video-production/video-of
 
 export const metadata = enMetadata(
   "AI Video Production, AI Video Ads and Reels Editing",
-  "Short-form video editing, AI-generated creative and purpose-built ad videos. Three clear packages with starting prices, deliverables and a simple WhatsApp brief.",
+  "Short-form video editing, AI-generated creative and purpose-built ad videos. Three packages with starting prices, deliverables and a simple WhatsApp brief.",
   "/en/offers/ai-video-production",
 );
 
