@@ -33,6 +33,8 @@ export default function MarketingKpisGuide() {
         ["short-answer", "The short answer"],
         ["metrics", "The KPIs you need"],
         ["stages", "Measures by stage of the journey"],
+        ["formulas", "The core formulas"],
+        ["limits", "What each measure cannot tell you"],
         ["whole-journey", "Do not read the advert on its own"],
         ["decisions", "Turning measures into decisions"],
         ["faq", "Frequently asked questions"],
@@ -41,6 +43,8 @@ export default function MarketingKpisGuide() {
         ["How many KPIs should a business track?", "Choose one primary measure for each goal, and a small set of diagnostic measures to explain changes in it. A long list of numbers rarely changes a decision."],
         ["Which KPI matters most?", "The one closest to the business result you need, such as qualified opportunities or revenue. Reach and engagement are useful signals but rarely the goal."],
         ["Should I use ROAS or CAC?", "Use ROAS to judge campaigns and CAC to judge the business. Where the sales data is reliable, CAC gives a fuller picture of what a customer costs."],
+        ["Why does marketing not bring customers despite regular posting?", "Usually because posting measures activity, and decisions need something more. Check whether the message says who the offer is for and why now, whether the page leads to one clear action, whether enquiries are answered within hours, and whether the measures are tied to sales. Fix the weakest link first."],
+        ["Is ROAS enough to judge marketing?", "No. ROAS measures the return on advertising alone. Use it with CAC, profitability and attribution quality to see whether the business is actually growing."],
       ]}
       ctaHeading="Too many numbers?"
       ctaText="We decide which measures are worth tracking, and which to ignore, so that your reports become a tool for growth rather than an archive."
@@ -57,6 +61,32 @@ export default function MarketingKpisGuide() {
         <tr><td>Sales</td><td>Lead-to-sale rate, CAC, revenue, ROAS</td></tr>
         <tr><td>Retention</td><td>Repeat purchase, retention, and lifetime value where the data exists</td></tr>
       </tbody></table></div>
+      <h2 id="formulas">The core formulas</h2>
+      <div className="article-table"><table><thead><tr><th>Measure</th><th>Formula</th><th>What it tells you</th></tr></thead><tbody>
+        <tr><td>CTR</td><td>Clicks ÷ impressions × 100</td><td>How well the message moves people to a visit</td></tr>
+        <tr><td>Conversion rate</td><td>Conversions ÷ visits × 100</td><td>How well the page and the next step work</td></tr>
+        <tr><td>CPL</td><td>Spend ÷ leads</td><td>The cost of an enquiry, not of a customer</td></tr>
+        <tr><td>Lead-to-sale rate</td><td>New customers ÷ qualified leads × 100</td><td>The quality of opportunities and follow-up</td></tr>
+        <tr><td>CAC</td><td>Total acquisition cost ÷ new customers</td><td>The real cost of a customer, including attributable team and tool costs</td></tr>
+        <tr><td>ROAS</td><td>Attributed revenue ÷ ad spend</td><td>The return on advertising alone</td></tr>
+      </tbody></table></div>
+      <h3>A worked example</h3>
+      <p>Assume 10,000 currency units of ad spend, 40 leads, 10 new customers, 16,000 units of total acquisition cost and 30,000 units of attributed revenue. The figures are illustrative.</p>
+      <ul>
+        <li>CPL = 10,000 ÷ 40 = 250</li>
+        <li>Lead-to-sale rate = 10 ÷ 40 = 25%</li>
+        <li>CAC = 16,000 ÷ 10 = 1,600</li>
+        <li>ROAS = 30,000 ÷ 10,000 = 3.0</li>
+      </ul>
+      <p>ROAS looks healthy at 3.0. CAC, however, is 6.4 times the cost per lead (1,600 against 250). It is the figure that decides profitability once team and tool costs are included.</p>
+      <h2 id="limits">What each measure cannot tell you</h2>
+      <ul>
+        <li><strong>CTR:</strong> curious clicks can lift it without buyers. Read it alongside visit quality and qualified enquiries.</li>
+        <li><strong>CPL:</strong> a cheap enquiry is not always a customer. Do not judge a channel on this number alone.</li>
+        <li><strong>ROAS:</strong> depends on attribution, leaves out production, management and tool costs, and can lag in long sales cycles.</li>
+        <li><strong>CAC:</strong> needs reliable sales data, a defined time window and a clear rule for sharing team costs.</li>
+        <li><strong>Attribution:</strong> ad platforms each claim overlapping results, and GA4 and your CRM often disagree. Choose one source per decision and explain the gap.</li>
+      </ul>
       <h2 id="whole-journey">Do not read the advert on its own</h2>
       <p>If CTR is good but sales are weak, the problem may lie in the page, the offer or the follow-up. Review <Link className="article-link" href="/en/paid-advertising">paid advertising</Link>, <Link className="article-link" href="/en/seo-geo-aeo">SEO and AEO</Link>, and <Link className="article-link" href="/en/whatsapp-crm-automation">WhatsApp automation and CRM</Link> as connected parts of the same measurement path.</p>
       <h2 id="decisions">Turning measures into decisions</h2>
