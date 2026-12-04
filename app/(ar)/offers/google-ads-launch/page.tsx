@@ -20,7 +20,7 @@ const title = "إعداد وإطلاق حملة Google Ads في السعودية
 const description = "إعداد حملة Google Ads Search للشركات في السعودية: بحث كلمات، كتابة الإعلانات، كلمات سلبية، تتبع تحويل أساسي وإطلاق منظم بسعر واضح. لمرة واحدة، لا إدارة شهرية.";
 
 export const metadata: Metadata = createMetadata({
-  title: "إعداد حملة إعلانات جوجل (قوقل ادز) | إطلاق Google Ads | ديوانك",
+  title: "باقة إعداد Google Ads (قوقل ادز) | ديوانك",
   description,
   path: "/offers/google-ads-launch",
   keywords: [

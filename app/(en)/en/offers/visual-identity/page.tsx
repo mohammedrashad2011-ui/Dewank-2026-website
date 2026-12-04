@@ -24,7 +24,7 @@ import "../../_en/styles/hide-arabic-widgets.css";
 
 const baseMetadata = enMetadata(
   "Logo Design Services and Brand Identity Package",
-  "Logo and brand identity for small businesses: logo, colours, typefaces, visual direction and three applications, in 7–10 working days at a clear price.",
+  "Logo design and brand identity for small businesses: logo, colours, typefaces, visual direction and three applications, in 7–10 working days at a clear price.",
   "/en/offers/visual-identity",
 );
 // Page-specific social card (served from app/offers/visual-identity/opengraph-image.tsx).

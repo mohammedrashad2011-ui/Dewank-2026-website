@@ -2,7 +2,7 @@ import Link from "next/link";
 import { enMetadata } from "../../_en/metadata";
 import { GuideArticle } from "../_en/guide-article";
 
-const title = "How WhatsApp and a CRM reduce lost customers";
+const title = "WhatsApp automation and CRM: fewer lost leads";
 const description = "Connecting WhatsApp with a CRM for replies, qualification, follow-up, booking and reminders, with the measures to track and the mistakes to avoid.";
 const metaWhatsapp = "https://whatsappbusiness.com/products/business-app/";
 const metaPlatform = "https://whatsappbusiness.com/products/business-platform/";
