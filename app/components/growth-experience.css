@@ -215,6 +215,13 @@
 .dw-editorial-hero[dir="rtl"] .dw-ed-headline-mask-2 .dw-ed-headline-word {
   -webkit-text-stroke:clamp(.8px,.1vw,1.5px) #171413;
 }
+/* Desktop: the outlined third word crosses the static ink band; a flame stroke keeps it visible over both. Width unchanged. */
+@media(min-width:461px){
+  .dw-editorial-hero[dir="rtl"] .dw-ed-headline-mask-2 .dw-ed-headline-word,
+  .dw-editorial-hero:not([dir="rtl"]) .dw-ed-headline-mask-2 .dw-ed-headline-word {
+    -webkit-text-stroke-color:var(--dw-flame);
+  }
+}
 .dw-editorial-hero .dw-ed-side-label {
   position:absolute;z-index:4;
   bottom:23px;inset-inline-end:6%;
