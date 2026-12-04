@@ -546,7 +546,7 @@ html body .en-parity.studio-home .dw-ed-tail span:last-child{text-align:end!impo
 /* Keep the Arabic outlined headline legible on small screens and avoid letter clipping. */
 @media(max-width:460px){
   .dw-editorial-hero[dir="rtl"] .dw-ed-headline-mask-2 .dw-ed-headline-word{
-    color:#181413;
+    color:#f34a2c;
     -webkit-text-stroke:0;
     text-shadow:none;
   }
