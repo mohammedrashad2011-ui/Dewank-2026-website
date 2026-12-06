@@ -5,8 +5,9 @@ import { offerPricing, offerFuturePricing, getOfferQuote, yearEndOffer, resolveC
 const expiry = Date.parse(yearEndOffer.endsAt);
 const countries = [null, "SA", "AE", "BH", "KW", "QA", "OM", "US", "EG"];
 
-test("all seventeen packages have an approved current price and a future market price", () => {
-  assert.equal(Object.keys(offerPricing).length, 17);
+test("all twenty packages have an approved current price and a future market price", () => {
+  // 17 existing packages + 3 AI product photography tiers (preview only; see offer-pricing.ts).
+  assert.equal(Object.keys(offerPricing).length, 20);
   assert.deepEqual(Object.keys(offerFuturePricing).sort(), Object.keys(offerPricing).sort());
   for (const key of Object.keys(offerPricing)) {
     for (const country of countries) {

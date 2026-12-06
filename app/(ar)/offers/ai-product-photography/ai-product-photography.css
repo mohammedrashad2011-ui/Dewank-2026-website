@@ -1,0 +1,39 @@
+/* AI product photography — preview page. Mobile-first, RTL. Placeholder frames are replaced before acceptance. */
+.aipp-page { color-scheme: dark; }
+.aipp-preview-banner { margin: 0 0 16px; padding: 10px 14px; border: 1px dashed currentColor; border-radius: 8px; font-size: 14px; opacity: .85; }
+.aipp-hero { display: grid; gap: 24px; align-items: center; padding: 32px 0 48px; }
+.aipp-eyebrow { margin: 0 0 8px; font-size: 14px; letter-spacing: .02em; opacity: .75; }
+.aipp-hero h1 { margin: 0 0 16px; font-size: clamp(28px, 6vw, 56px); line-height: 1.2; font-weight: 700; }
+.aipp-lede { margin: 0 0 24px; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.7; max-width: 36em; opacity: .9; }
+.aipp-cta { display: inline-block; padding: 14px 24px; border-radius: 999px; background: currentColor; color: #0b0b0b; font-weight: 700; text-decoration: none; min-height: 44px; }
+.aipp-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.aipp-stage { position: relative; margin: 0; aspect-ratio: 4 / 5; }
+.aipp-frame { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(160deg, #1d1d1f, #2b2a27); display: grid; place-items: center; padding: 16px; text-align: center; font-size: 13px; opacity: .95; }
+.aipp-frame::after { content: attr(data-placeholder); padding: 8px 12px; border: 1px dashed rgba(255,255,255,.35); border-radius: 8px; }
+.aipp-frame-mid { inset: 10% 8% 18% 12%; background: linear-gradient(160deg, #3a332c, #1b1a18); }
+.aipp-frame-front { inset: 26% 22% 8% 30%; background: linear-gradient(170deg, #5b4a36, #241d15); }
+.aipp-frame-back { background: radial-gradient(circle at 70% 20%, #2e2a25, #0c0c0c 70%); }
+.aipp-section { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.aipp-section h2 { margin: 0 0 16px; font-size: clamp(22px, 4vw, 32px); }
+.aipp-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.aipp-steps li { display: grid; gap: 4px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; }
+.aipp-steps li span { opacity: .8; line-height: 1.6; }
+.aipp-compare { position: relative; display: grid; gap: 12px; aspect-ratio: 4 / 5; max-width: 560px; }
+.aipp-compare .aipp-frame { position: static; aspect-ratio: 4 / 5; }
+.aipp-note { font-size: 14px; opacity: .75; line-height: 1.7; }
+.aipp-packages { display: grid; gap: 16px; }
+.aipp-package { padding: 20px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; }
+.aipp-package-featured { border-color: currentColor; }
+.aipp-package h3 { margin: 0 0 8px; font-size: 20px; }
+.aipp-package p { margin: 0 0 12px; line-height: 1.7; opacity: .85; }
+.aipp-faq { margin: 0; display: grid; gap: 12px; }
+.aipp-faq dt { font-weight: 700; margin-bottom: 4px; }
+.aipp-faq dd { margin: 0; line-height: 1.7; opacity: .85; }
+@media (min-width: 768px) {
+  .aipp-hero { grid-template-columns: 1fr 1fr; padding: 56px 0 72px; }
+  .aipp-steps { grid-template-columns: repeat(4, 1fr); }
+  .aipp-packages { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aipp-page * { animation: none !important; transition: none !important; }
+}
