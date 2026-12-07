@@ -1,5 +1,7 @@
 import { PromotionalPrice, PromotionalDeadline } from "../../../../(ar)/offers/promotional-price";
 import { PackageWhatsAppCta } from "../../../../(ar)/offers/ai-product-photography/package-cta";
+import { BeforeAfterSlider } from "../../../../(ar)/offers/ai-product-photography/before-after-slider";
+import { Reveal } from "../../../../(ar)/offers/ai-product-photography/reveal";
 import { enMetadata } from "../../_en/metadata";
 import { Footer } from "../../_en/parity/footer";
 import { Header } from "../../_en/parity/header";
@@ -23,6 +25,12 @@ const steps = [
   ["We set the art direction", "Lighting, environment, depth and mood chosen for your brand."],
   ["We generate and check", "Shape, label, logo and colour are verified before anything is delivered."],
   ["You receive finished images", "Formats for your store and social channels. Extra angles are requested when needed."],
+];
+
+const portraitScenes = [
+  { src: "dewank-demo-coffee-editorial-portrait", alt: "Concept coffee pouch on handmade sand paper with three beans on a diagonal", caption: "Quiet editorial" },
+  { src: "dewank-demo-coffee-lifestyle-portrait", alt: "Concept coffee pouch on a stone counter with a pour-over dripper and morning light", caption: "Your morning" },
+  { src: "dewank-demo-coffee-seasonal-winter", alt: "Concept coffee pouch on frosted glass with cardamom pods and a winter sunbeam", caption: "Winter seasonal" },
 ];
 
 const faqs = [
@@ -49,10 +57,12 @@ export default function AiProductPhotographyEnPreview() {
           </p>
           <a className="aipp-cta" href="#aipp-packages-en">Choose a package</a>
         </div>
-        <figure className="aipp-stage" aria-label="Illustrative scene">
-          <div className="aipp-frame aipp-frame-back" data-placeholder="Virtual studio backdrop — image in production" />
-          <div className="aipp-frame aipp-frame-mid" data-placeholder="Midground environment — image in production" />
-          <div className="aipp-frame aipp-frame-front" data-placeholder="Hero product — image in production" />
+        <figure className="aipp-stage">
+          <picture>
+            <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="(min-width: 900px) 56vw, 100vw" />
+            <img src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="Concept coffee pouch on black marble with a single warm light shaft and rising steam" fetchPriority="high" />
+          </picture>
+          <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
         </figure>
       </section>
 
@@ -61,6 +71,14 @@ export default function AiProductPhotographyEnPreview() {
         <p>Your phone photo tells people what the product is. The scene tells them why it matters.</p>
         <p>We start with what you already have: simple smartphone shots. Then we bring the light in slowly, add depth and place the product in an environment your customers can picture.</p>
       </section>
+
+      <figure className="aipp-interlude">
+        <picture>
+          <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp 1280w" sizes="100vw" />
+          <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="Concept scene: a stream of liquid coffee arcs across cracked desert clay toward the pouch" loading="lazy" />
+        </picture>
+        <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
+      </figure>
 
       <section className="aipp-section" aria-labelledby="aipp-how-en">
         <h2 id="aipp-how-en">How it works</h2>
@@ -73,10 +91,24 @@ export default function AiProductPhotographyEnPreview() {
 
       <section className="aipp-section aipp-before-after" aria-labelledby="aipp-transform-en">
         <h2 id="aipp-transform-en">From a phone photo to a commercial scene</h2>
-        <p className="aipp-note">The example is a concept coffee pouch for a fictional brand. The &ldquo;before&rdquo; frame is a simulated illustration, not a real phone photo, and the &ldquo;after&rdquo; is an illustrative scene. The pair will be replaced with approved real images after the fidelity test on a real product.</p>
-        <div className="aipp-compare">
-          <div className="aipp-frame" data-placeholder="Coffee pouch — before (simulated illustration) — in production" />
-          <div className="aipp-frame aipp-frame-after" data-placeholder="Coffee pouch — commercial result — in production" />
+        <p className="aipp-note">The example is a concept coffee pouch for a fictional brand. The result shown is an illustrative scene, not a client project. The matching &ldquo;before&rdquo; frame will be added after the fidelity test on a real product.</p>
+        <Reveal>
+          <BeforeAfterSlider
+            labels={{ before: "Before", after: "After", range: "Before and after comparison: drag to move the divider", simulated: "Before: simulated phone-photo stand-in — illustrative, not a client photo / مشروع تجريبي" }}
+            beforeAlt="Simulated phone photo of a concept coffee pouch on a plain surface in ordinary light"
+            afterAlt="Illustrative commercial scene of a concept coffee pouch with a single light shaft"
+          />
+        </Reveal>
+        <div className="aipp-gallery">
+          {portraitScenes.map((s) => (
+            <figure key={s.src} className="aipp-gallery-card">
+              <picture>
+                <source type="image/webp" srcSet={`/offers/ai-product-photography/${s.src}-640.webp 640w, /offers/ai-product-photography/${s.src}-1122.webp 1122w`} sizes="(min-width: 900px) 30vw, 100vw" />
+                <img src={`/offers/ai-product-photography/${s.src}-1122.webp`} width={1122} height={1402} alt={s.alt} loading="lazy" />
+              </picture>
+              <figcaption>{s.caption} · <span className="aipp-concept-tag">Concept project / مشروع تجريبي</span></figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -113,6 +145,12 @@ export default function AiProductPhotographyEnPreview() {
             <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
           ))}
         </dl>
+      </section>
+
+      <section className="aipp-section aipp-final" aria-labelledby="aipp-final-en">
+        <h2 id="aipp-final-en">Ready for images that fit your product?</h2>
+        <p className="aipp-note">Send your product photos and get a provisional recommendation for the right package. Prices stay provisional until the fidelity test is approved.</p>
+        <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" locale="en" />
       </section>
 
       <Footer />

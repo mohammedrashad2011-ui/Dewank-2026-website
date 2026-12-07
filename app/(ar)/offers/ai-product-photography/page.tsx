@@ -3,6 +3,8 @@ import { createMetadata } from "../../../lib/seo";
 import type { Metadata } from "next";
 import { Footer, Header } from "../../../components/site-shell";
 import { PackageWhatsAppCta } from "./package-cta";
+import { BeforeAfterSlider } from "./before-after-slider";
+import { Reveal } from "./reveal";
 import "../offers-page.css";
 import "./ai-product-photography.css";
 
@@ -22,6 +24,12 @@ const steps = [
   ["نبني الاتجاه الفني", "نحدد الإضاءة والبيئة والعمق والجو الذي يناسب علامتك."],
   ["نولّد المشاهد ونفحصها", "نتحقق من الشكل والملصق والشعار والألوان قبل أي تسليم."],
   ["تستلم الصور الجاهزة", "صيغ مناسبة للمتجر والسوشال، مع طلب صور إضافية عند الحاجة."],
+];
+
+const portraitScenes = [
+  { src: "dewank-demo-coffee-editorial-portrait", alt: "كيس قهوة مفترض على ورق رملي مع ثلاث حبات بن في خط مائل", caption: "هدوء تحريري" },
+  { src: "dewank-demo-coffee-lifestyle-portrait", alt: "كيس قهوة مفترض على كاونتر حجري مع مُقطّرة قهوة وضوء صباحي", caption: "صباحك" },
+  { src: "dewank-demo-coffee-seasonal-winter", alt: "كيس قهوة مفترض على زجاج مثلج مع حبهان وشعاع شتوي", caption: "موسم الشتاء" },
 ];
 
 const faqs = [
@@ -48,10 +56,12 @@ export default function AiProductPhotographyPreview() {
           </p>
           <a className="aipp-cta" href="#aipp-packages">اختر باقتك</a>
         </div>
-        <figure className="aipp-stage" aria-label="مشهد توضيحي">
-          <div className="aipp-frame aipp-frame-back" data-placeholder="خلفية الاستوديو الافتراضي — صورة قيد الإنتاج" />
-          <div className="aipp-frame aipp-frame-mid" data-placeholder="البيئة المتوسطة — صورة قيد الإنتاج" />
-          <div className="aipp-frame aipp-frame-front" data-placeholder="المنتج الأمامي — صورة قيد الإنتاج" />
+        <figure className="aipp-stage">
+          <picture>
+            <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="(min-width: 900px) 56vw, 100vw" />
+            <img src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="كيس قهوة مفترض على رخام أسود مع شعاع ضوء دافئ وبخار خفيف" fetchPriority="high" />
+          </picture>
+          <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
         </figure>
       </section>
 
@@ -60,6 +70,14 @@ export default function AiProductPhotographyPreview() {
         <p>صورة الهاتف تقول ما هو المنتج. المشهد يقول لماذا يهمّ.</p>
         <p>نبدأ بما تملكه: صور بسيطة من هاتفك. ثم نفتح الضوء ببطء، ونضيف العمق والبيئة، حتى يظهر المنتج في المكان الذي يتخيله عملاؤك: هادئًا وواضحًا.</p>
       </section>
+
+      <figure className="aipp-interlude">
+        <picture>
+          <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp 1280w" sizes="100vw" />
+          <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="مشهد توضيحي: تيار من القهوة السائلة يقوس نحو الكيس فوق طين صحراوي متشقق" loading="lazy" />
+        </picture>
+        <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
+      </figure>
 
       <section className="aipp-section" aria-labelledby="aipp-how">
         <h2 id="aipp-how">كيف يعمل</h2>
@@ -72,10 +90,24 @@ export default function AiProductPhotographyPreview() {
 
       <section className="aipp-section aipp-before-after" aria-labelledby="aipp-transform">
         <h2 id="aipp-transform">من صورة الهاتف إلى مشهد تجاري</h2>
-        <p className="aipp-note">المثال هنا كيس قهوة مفترض. الحالة «قبل» محاكاة توضيحية وليست صورة هاتف حقيقية، والنتيجة مشهد توضيحي. سيُستبدل الزوج بصور حقيقية مُعتمدة بعد اختبار الدقة على منتج فعلي.</p>
-        <div className="aipp-compare">
-          <div className="aipp-frame" data-placeholder="كيس قهوة — قبل (محاكاة توضيحية) — قيد الإنتاج" />
-          <div className="aipp-frame aipp-frame-after" data-placeholder="كيس قهوة — النتيجة التجارية — قيد الإنتاج" />
+        <p className="aipp-note">المثال هنا كيس قهوة مفترض. النتيجة المعروضة مشهد توضيحي وليست مشروع عميل. صورة «قبل» المقابلة ستُضاف بعد اختبار الدقة على منتج فعلي.</p>
+        <Reveal>
+          <BeforeAfterSlider
+            labels={{ before: "قبل", after: "بعد", range: "مقارنة قبل وبعد: اسحب لتغيير الموضع", simulated: "قبل: محاكاة لصورة هاتف — توضيحي وليس صورة عميل" }}
+            beforeAlt="محاكاة لصورة هاتف لكيس قهوة مفترض على سطح بسيط بإضاءة عادية"
+            afterAlt="مشهد تجاري توضيحي لكيس قهوة مع شعاع ضوء واحد"
+          />
+        </Reveal>
+        <div className="aipp-gallery">
+          {portraitScenes.map((s) => (
+            <figure key={s.src} className="aipp-gallery-card">
+              <picture>
+                <source type="image/webp" srcSet={`/offers/ai-product-photography/${s.src}-640.webp 640w, /offers/ai-product-photography/${s.src}-1122.webp 1122w`} sizes="(min-width: 900px) 30vw, 100vw" />
+                <img src={`/offers/ai-product-photography/${s.src}-1122.webp`} width={1122} height={1402} alt={s.alt} loading="lazy" />
+              </picture>
+              <figcaption>{s.caption} · <span className="aipp-concept-tag">Concept project / مشروع تجريبي</span></figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -112,6 +144,12 @@ export default function AiProductPhotographyPreview() {
             <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
           ))}
         </dl>
+      </section>
+
+      <section className="aipp-section aipp-final" aria-labelledby="aipp-final-title">
+        <h2 id="aipp-final-title">جاهز لصورة تليق بمنتجك؟</h2>
+        <p className="aipp-note">أرسل صور منتجك واحصل على تقدير مبدئي للباقة المناسبة. الأسعار مبدئية حتى اعتماد الاختبار التجريبي.</p>
+        <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" />
       </section>
 
       <Footer />
