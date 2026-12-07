@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Footer, Header } from "../../../components/site-shell";
 import { PackageWhatsAppCta } from "./package-cta";
 import { DevelopStage } from "./develop-stage";
+import { HeroVideo } from "./hero-video";
 import "../offers-page.css";
 import "./ai-product-photography.css";
 
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
   }),
   robots: { index: false, follow: false },
 };
+
+const heroVideoSources = [
+  { src: "/offers/ai-product-photography/dewank-hero-motion-coffee-1280.webm", type: "video/webm" },
+  { src: "/offers/ai-product-photography/dewank-hero-motion-coffee-1280.mp4", type: "video/mp4" },
+];
 
 const steps = [
   ["أرسل صور منتجك", "من هاتفك، من 4 إلى 6 زوايا، مع شعارك ومعلومات المنتج."],
@@ -55,13 +61,11 @@ export default function AiProductPhotographyPreview() {
       <section className="aipp-cine" aria-labelledby="aipp-title">
         <div className="aipp-cine-media" aria-hidden="true">
           <picture>
+            <source media="(max-width: 899px)" type="image/webp" srcSet="/offers/ai-product-photography/dewank-hero-portrait-640.webp 640w, /offers/ai-product-photography/dewank-hero-portrait-941.webp 941w" sizes="100vw" />
             <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="100vw" />
             <img className="aipp-cine-img" src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="" fetchPriority="high" />
           </picture>
-          <video className="aipp-cine-video" autoPlay muted loop playsInline preload="none" poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp">
-            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.webm" type="video/webm" />
-            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.mp4" type="video/mp4" />
-          </video>
+          <HeroVideo poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" sources={heroVideoSources} />
         </div>
         <div className="aipp-cine-copy">
           <p className="aipp-eyebrow">استوديو تصوير تجاري عن بُعد</p>

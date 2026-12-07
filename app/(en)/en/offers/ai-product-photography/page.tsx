@@ -1,6 +1,7 @@
 import { PromotionalPrice, PromotionalDeadline } from "../../../../(ar)/offers/promotional-price";
 import { PackageWhatsAppCta } from "../../../../(ar)/offers/ai-product-photography/package-cta";
 import { DevelopStage } from "../../../../(ar)/offers/ai-product-photography/develop-stage";
+import { HeroVideo } from "../../../../(ar)/offers/ai-product-photography/hero-video";
 import { enMetadata } from "../../_en/metadata";
 import { Footer } from "../../_en/parity/footer";
 import { Header } from "../../_en/parity/header";
@@ -18,6 +19,11 @@ export const metadata = {
   ),
   robots: { index: false, follow: false },
 };
+
+const heroVideoSources = [
+  { src: "/offers/ai-product-photography/dewank-hero-motion-coffee-1280.webm", type: "video/webm" },
+  { src: "/offers/ai-product-photography/dewank-hero-motion-coffee-1280.mp4", type: "video/mp4" },
+];
 
 const steps = [
   ["Send your product photos", "Four to six smartphone shots from different angles, plus your logo and product details."],
@@ -56,13 +62,11 @@ export default function AiProductPhotographyEnPreview() {
       <section className="aipp-cine" aria-labelledby="aipp-title-en">
         <div className="aipp-cine-media" aria-hidden="true">
           <picture>
+            <source media="(max-width: 899px)" type="image/webp" srcSet="/offers/ai-product-photography/dewank-hero-portrait-640.webp 640w, /offers/ai-product-photography/dewank-hero-portrait-941.webp 941w" sizes="100vw" />
             <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="100vw" />
             <img className="aipp-cine-img" src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="" fetchPriority="high" />
           </picture>
-          <video className="aipp-cine-video" autoPlay muted loop playsInline preload="none" poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp">
-            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.webm" type="video/webm" />
-            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.mp4" type="video/mp4" />
-          </video>
+          <HeroVideo poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" sources={heroVideoSources} />
         </div>
         <div className="aipp-cine-copy">
           <p className="aipp-eyebrow">Remote commercial studio</p>

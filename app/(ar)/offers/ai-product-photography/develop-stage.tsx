@@ -45,11 +45,11 @@ export function DevelopStage({ labels, inputAlt, outputAlt, eyebrow, headline, h
     <section ref={ref} className="aipp-develop" aria-label={labels.output}>
       <div className="aipp-develop-stage">
         <div className="aipp-develop-layer aipp-develop-base">
-          <img src={`${BASE}/dewank-demo-coffee-before-simulated-1672.webp`} width={1672} height={941} alt={inputAlt} loading="lazy" />
+          <img src={`${BASE}/dewank-demo-coffee-before-simulated-1280.webp`} srcSet={`${BASE}/dewank-demo-coffee-before-simulated-640.webp 640w, ${BASE}/dewank-demo-coffee-before-simulated-1280.webp 1280w, ${BASE}/dewank-demo-coffee-before-simulated-1672.webp 1672w`} sizes="100vw" width={1672} height={941} alt={inputAlt} loading="lazy" decoding="async" />
           <span className="aipp-develop-tag aipp-develop-tag-input">{labels.input}</span>
         </div>
         <div className="aipp-develop-layer aipp-develop-out">
-          <img src={`${BASE}/dewank-demo-coffee-cinematic-hero-1672.webp`} width={1672} height={941} alt={outputAlt} loading="lazy" />
+          <img src={`${BASE}/dewank-develop-after-1280.webp`} srcSet={`${BASE}/dewank-develop-after-640.webp 640w, ${BASE}/dewank-develop-after-1280.webp 1280w, ${BASE}/dewank-develop-after-1672.webp 1672w`} sizes="(min-width: 900px) 100vw, 100vw" width={1672} height={941} alt={outputAlt} loading="lazy" decoding="async" />
           <span className="aipp-develop-tag aipp-develop-tag-output">{labels.output}</span>
         </div>
         {(eyebrow || headline) && (
