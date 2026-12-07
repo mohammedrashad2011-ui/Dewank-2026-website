@@ -50,9 +50,6 @@ export default function AiProductPhotographyPreview() {
   return (
     <main className="inner-page offers-page aipp-page" dir="rtl" lang="ar">
       <Header />
-      <div className="aipp-preview-banner" role="note">
-        نسخة معاينة داخلية — الأسعار مبدئية ولم تُنشر بعد
-      </div>
 
       <link rel="preload" as="image" type="image/webp" fetchPriority="high" imageSrcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w" imageSizes="100vw" />
       <section className="aipp-cine" aria-labelledby="aipp-title">

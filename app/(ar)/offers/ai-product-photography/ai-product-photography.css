@@ -152,7 +152,7 @@
 .aipp-develop-head { position: absolute; inset-inline: 0; bottom: max(96px, 12svh); z-index: 2; padding: 72px 16px 16px; background: linear-gradient(to top, rgba(8,7,6,.9), rgba(8,7,6,0)); color: #f4eee3; }
 .aipp-develop-head .aipp-eyebrow { color: #d9b77a; opacity: 1; margin: 0 0 6px; }
 .aipp-develop-head h2 { margin: 0; color: #f4eee3; font-size: clamp(26px, 5vw, 56px); line-height: 1.1; }
-@media (min-width: 900px) { .aipp-develop { height: 280svh; } .aipp-develop-head { padding-inline: max(32px, calc(50vw - 560px)); bottom: max(96px, 12svh); } }
+@media (min-width: 900px) { .aipp-develop { height: 280svh; } .aipp-develop-head { padding-inline: max(32px, calc(50vw - 560px)); bottom: max(150px, 20svh); } }
 @media (prefers-reduced-motion: reduce) {
   .aipp-develop { height: auto; margin-inline: 0; }
   .aipp-develop-stage { position: relative; height: auto; display: grid; grid-template-columns: 1fr; gap: 12px; overflow: visible; background: none; }
