@@ -28,3 +28,26 @@ export function loadOrder(frameCount: number, strides: number[] = [8, 4, 2, 1]):
   }
   return out;
 }
+
+/** Scroll progress at which the copy beat changes: 0-35% first, 35-70% second, 70-100% third. */
+export const CAPTION_BREAKS: readonly [number, number] = [0.35, 0.7];
+
+/** Which of the three captions owns scroll progress p (0, 1 or 2). A pure function of p. */
+export function captionIndexForProgress(p: number, breaks: readonly [number, number] = CAPTION_BREAKS): number {
+  if (p < breaks[0]) return 0;
+  if (p < breaks[1]) return 1;
+  return 2;
+}
+
+/** Cross-fade opacity (0..1) of caption `index` at progress p. The fades overlap across each break, centred on it. */
+export function captionOpacity(p: number, index: number, fade = 0.06, breaks: readonly [number, number] = CAPTION_BREAKS): number {
+  const clamp = (x: number) => Math.min(1, Math.max(0, x));
+  const fadeIn = index === 0 ? 1 : clamp((p - (breaks[index - 1] - fade / 2)) / fade);
+  const fadeOut = index === 2 ? 1 : clamp((breaks[index] + fade / 2 - p) / fade);
+  return Math.min(fadeIn, fadeOut);
+}
+
+/** Warm glow strength (0..1) over the final share of progress (default: the last 30%). */
+export function warmGlow(p: number, from = 0.7): number {
+  return Math.min(1, Math.max(0, (p - from) / (1 - from)));
+}

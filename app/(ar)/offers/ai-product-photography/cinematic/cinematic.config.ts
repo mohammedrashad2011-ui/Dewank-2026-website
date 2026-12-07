@@ -27,8 +27,8 @@ export type CinematicConfig = {
   posterFrame: number;
   /** Frame shown when reduced motion is requested (1-based). */
   reducedMotionFrame: number;
-  /** Height of the scroll track in svh units. */
-  scrollLengthSvh: number;
+  /** Height of the scroll track in svh units, per viewport set. */
+  scrollLengthSvh: Record<CinematicVariant, number>;
   timing: CinematicTiming;
   /** Push-in anchor (pouch centre) as a fraction of the frame. */
   anchor: Record<CinematicVariant, { x: number; y: number }>;
@@ -55,14 +55,14 @@ export const cinematicConfig: CinematicConfig = {
   mobileMaxWidth: 767,
   posterFrame: 1,
   reducedMotionFrame: 190,
-  scrollLengthSvh: 400,
+  scrollLengthSvh: { desktop: 320, mobile: 250 },
   timing: { activeFrames: 108, activeShare: 0.7, holdShare: 0.02, zoomFrom: 1.0, zoomTo: 1.08 },
   anchor: {
     desktop: { x: 522 / 1280, y: 373 / 720 },
     mobile: { x: 0.5, y: 373 / 720 },
   },
   canvasSize: { desktop: { w: 960, h: 540 } },
-  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.84, pouchFrameShare: 0.61, mobileBiasY: -0.06 },
+  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.6, pouchFrameShare: 0.61, mobileBiasY: -0.1 },
 };
 
 export function frameUrl(cfg: CinematicConfig, variant: CinematicVariant, frame: number): string {
