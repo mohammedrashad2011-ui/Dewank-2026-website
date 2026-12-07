@@ -5,7 +5,7 @@ import { cinematicConfig, frameUrl, type CinematicConfig, type CinematicVariant 
 import { captionIndexForProgress, captionOpacity, loadOrder, progressToFrame, progressToZoom, warmGlow } from "./cinematic-timing";
 
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   headlineId: string;
   /** Three captions shown in order by scroll progress (0-35%, 35-70%, 70-100%). */
@@ -29,12 +29,19 @@ declare global {
 }
 
 const LOAD_CONCURRENCY = 6;
+/** Decoded-bitmap window around the current frame: frames outside it are released. */
+const DECODE_WINDOW = 10;
+const DECODE_CAP = 28;
+/** Frames are requested after the poster has loaded and the visitor shows intent (or after this delay). */
+const IDLE_START_MS = 6000;
 
 /**
  * Scroll-scrubbed cinematic sequence. A sticky canvas draws one pre-rendered frame per scroll position.
  * The frame index and zoom are pure functions of scroll progress (cinematic-timing.ts), so scrubbing back
- * and forth is identical. Frames load only after the section is near the viewport, only for the current
- * viewport's set, and never under reduced motion (the static final frame is shown instead, unpinned).
+ * and forth is identical. Frames load only after the page has loaded and the visitor scrolls or interacts
+ * (or after a short idle delay), only for the current viewport's set, and never under reduced motion
+ * (the static final frame is shown instead, unpinned). A small window of frames around the current one is
+ * kept as decoded bitmaps; the rest are released.
  * The canvas is decorative; the section heading and copy carry the meaning.
  */
 export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta, config = cinematicConfig }: Props) {
@@ -62,6 +69,8 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
       const mobile = variant === "mobile";
       const N = config.frameCount[variant];
       const frames: (HTMLImageElement | undefined)[] = new Array(N);
+      const bitmaps = new Map<number, ImageBitmap>();
+      const pendingBitmaps = new Set<number>();
       let loaded = 0;
       let current = -1;
       let lastKey = "";
@@ -107,8 +116,9 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
       };
 
       const draw = (i: number, p: number) => {
-        const img = frames[i];
-        if (!img) return;
+        const el = frames[i];
+        if (!el) return;
+        const img: ImageBitmap | HTMLImageElement = bitmaps.get(i) ?? el;
         const s = zoomAt(p);
         const cw = canvas.width;
         const ch = canvas.height;
@@ -122,8 +132,8 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
           ctx.drawImage(img, 0, 0, cw, ch);
         } else if (bgx && fgx) {
           // The pouch must fit with margin; the rest of the viewport is a dimmed, blurred copy of the frame.
-          const iw = img.naturalWidth;
-          const ih = img.naturalHeight;
+          const iw = el.naturalWidth;
+          const ih = el.naturalHeight;
           const cover = Math.max(cw / iw, ch / ih);
           const fit = (cw * lighting.pouchViewportShare) / (iw * lighting.pouchFrameShare);
           const sc = Math.max(cw / iw, Math.min(cover, fit));
@@ -180,12 +190,36 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
         }
       };
 
+      // Keep decoded bitmaps only for a window around the wanted frame; the image elements stay as the fallback source.
+      const warm = (center: number) => {
+        if (typeof createImageBitmap !== "function") return;
+        for (let k = Math.max(0, center - DECODE_WINDOW); k <= Math.min(N - 1, center + DECODE_WINDOW); k++) {
+          const el = frames[k];
+          if (!el || bitmaps.has(k) || pendingBitmaps.has(k)) continue;
+          pendingBitmaps.add(k);
+          createImageBitmap(el).then(
+            (b) => {
+              pendingBitmaps.delete(k);
+              if (dead) { b.close(); return; }
+              bitmaps.set(k, b);
+            },
+            () => { pendingBitmaps.delete(k); },
+          );
+        }
+        if (bitmaps.size > DECODE_CAP) {
+          for (const [k, b] of bitmaps) {
+            if (Math.abs(k - center) > DECODE_WINDOW) { b.close(); bitmaps.delete(k); }
+          }
+        }
+      };
+
       const tick = () => {
         raf = 0;
         if (dead) return;
         const p = progress();
         syncCopy(p);
         const want = Math.round(frameAt(p));
+        warm(want);
         const idx = nearest(want);
         if (idx < 0) return;
         const key = `${idx}:${zoomAt(p).toFixed(4)}:${canvas.width}x${canvas.height}`;
@@ -238,20 +272,51 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onResize);
 
+      // Poster first: the frame set is requested only once the page has loaded, the section is near the viewport,
+      // and the visitor has scrolled or interacted (or a short idle delay has passed).
+      let near = false;
+      let ready = false;
+      let idleTimer = 0;
+      const tryStart = () => {
+        if (near && ready) loadAll();
+      };
+      const markReady = () => {
+        if (ready) return;
+        ready = true;
+        window.removeEventListener("pointerdown", markReady);
+        window.removeEventListener("keydown", markReady);
+        window.removeEventListener("wheel", markReady);
+        window.removeEventListener("touchstart", markReady);
+        window.removeEventListener("scroll", markReady);
+        tryStart();
+      };
+      const armIntent = () => {
+        window.addEventListener("pointerdown", markReady, { passive: true });
+        window.addEventListener("keydown", markReady);
+        window.addEventListener("wheel", markReady, { passive: true });
+        window.addEventListener("touchstart", markReady, { passive: true });
+        window.addEventListener("scroll", markReady, { passive: true });
+        idleTimer = window.setTimeout(markReady, IDLE_START_MS);
+      };
+      if (document.readyState === "complete") armIntent();
+      else window.addEventListener("load", armIntent, { once: true });
+
       let io: IntersectionObserver | undefined;
       if ("IntersectionObserver" in window) {
         io = new IntersectionObserver(
           (entries) => {
             if (entries.some((e) => e.isIntersecting)) {
-              loadAll();
+              near = true;
               io?.disconnect();
+              tryStart();
             }
           },
-          { rootMargin: "1500px 0px" },
+          { rootMargin: "800px 0px" },
         );
         io.observe(track);
       } else {
-        loadAll();
+        near = true;
+        tryStart();
       }
 
       window.__lite = {
@@ -266,11 +331,16 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
         dead = true;
         if (raf) cancelAnimationFrame(raf);
         io?.disconnect();
+        window.clearTimeout(idleTimer);
+        window.removeEventListener("load", armIntent);
+        for (const ev of ["pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const) window.removeEventListener(ev, markReady);
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onResize);
         delete window.__lite;
         // Drop the decoded frames and stop in-flight requests.
         for (let i = 0; i < N; i++) frames[i] = undefined;
+        for (const b of bitmaps.values()) b.close();
+        bitmaps.clear();
       };
     };
 
@@ -310,7 +380,7 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
         <div className="aipp-cin-glow" aria-hidden="true" />
         <div className="aipp-cin-scrim" aria-hidden="true" />
         <div className="aipp-cin-copy">
-          <p className="aipp-eyebrow">{eyebrow}</p>
+          {eyebrow ? <p className="aipp-eyebrow">{eyebrow}</p> : null}
           <h2 id={headlineId}>{headline}</h2>
           <div ref={captionsRef} className="aipp-cin-captions" aria-live="off" data-caption="0">
             {captions.map((text, i) => (
