@@ -281,7 +281,7 @@ export function CinematicSequence({ eyebrow, headline, headlineId, body, config 
       style={trackStyle}
     >
       <div ref={stageRef} className="aipp-cin-stage">
-        <picture className="aipp-cin-poster" aria-hidden="true">
+        <picture className="aipp-cin-poster">
           <source media={`(prefers-reduced-motion: reduce) and ${mq}`} srcSet={base("mobile", config.reducedMotionFrame)} type="image/webp" />
           <source media="(prefers-reduced-motion: reduce)" srcSet={base("desktop", config.reducedMotionFrame)} type="image/webp" />
           <source media={mq} srcSet={base("mobile", config.posterFrame)} type="image/webp" />
