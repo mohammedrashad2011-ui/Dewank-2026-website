@@ -47,7 +47,7 @@ const packageBest = [
 const faqs = [
   ["هل المنتج نفسه يظهر في الصور؟", "نحافظ على شكل المنتج وملصقه وألوانه كما تظهر في صورك، ولا نضيف تفاصيل لم تظهر فيها. وإذا احتجنا زاوية إضافية طلبناها منك. ويسبق كل تسليم فحص دقة نطابق فيه النتيجة مع منتجك الفعلي."],
   ["هل أحتاج شحن المنتج؟", "لا. كل شيء يتم عن بُعد بصور الهاتف ومعلومات المنتج."],
-  ["ما الصور المعروضة في هذه الصفحة؟", "صور استعراضية لأساليب إخراج مختلفة: الإضاءة والتكوين والأجواء. وهي ليست نتائج عميل بعينه. أما صور منتجك فتبدأ بفحص دقة على منتجك نفسه، من الشكل والملصق والشعار والألوان."],
+  ["ما الصور المعروضة في هذه الصفحة؟", "صور استعراضية من إنتاج استوديو ديوانك الإبداعي، أُنجزت بأساليب رقمية بدعم من أدوات الذكاء الاصطناعي، تعرض أساليب إخراج مختلفة: الإضاءة والتكوين والأجواء. وهي ليست نتائج عميل بعينه. أما صور منتجك فتبدأ بفحص دقة على منتجك نفسه، من الشكل والملصق والشعار والألوان."],
   ["ماذا أستلم، ومتى؟", "صور نهائية لمنتجك في مشاهد تجارية تُنشأ رقميًا انطلاقًا من صور هاتفك، بعدد الصور والصيغ وجولات المراجعة المذكورة في كل باقة. التسليم تقديرًا بين 2 و7 أيام عمل بعد استلام المواد واعتماد الاتجاه."],
 ];
 
@@ -106,14 +106,14 @@ export default function AiProductPhotographyPreview() {
               <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-before-simulated-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-before-simulated-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw" />
               <img src="/offers/ai-product-photography/dewank-demo-coffee-before-simulated-1280.webp" width={1672} height={941} alt="كيس قهوة على مكتب بإضاءة يومية عادية" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>قبل</figcaption>
+            <figcaption>الصورة الأولية</figcaption>
           </figure>
           <figure>
             <picture>
               <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-develop-after-640.webp 640w, /offers/ai-product-photography/dewank-develop-after-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw" />
               <img src="/offers/ai-product-photography/dewank-develop-after-1280.webp" width={1672} height={941} alt="كيس قهوة مع شعاع ضوء دافئ على رخام أسود" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>بعد</figcaption>
+            <figcaption>الرؤية الإبداعية</figcaption>
           </figure>
         </div>
         <div className="aipp-gallery">

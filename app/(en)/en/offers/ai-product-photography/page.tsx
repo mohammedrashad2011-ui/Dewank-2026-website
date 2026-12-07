@@ -48,7 +48,7 @@ const packageBest = [
 const faqs = [
   ["Does the product in the images stay accurate?", "Yes. We keep the shape, label and colours of your product as they appear in your photos. We do not add details that are not in your photos; if we need another angle, we ask for it. Every delivery is preceded by a fidelity check against your actual product."],
   ["Do I need to ship my product?", "No. The whole process runs remotely from your smartphone photos and product details."],
-  ["What are the images on this page?", "Showcase images of different art-direction styles: light, composition and mood. They are not the results of a specific client. Your own images start with a fidelity check on your product, covering shape, label, logo and colour."],
+  ["What are the images on this page?", "Showcase images produced by the Dewank creative studio with digital, AI-assisted workflows, showing different art-direction styles: light, composition and mood. They are not the results of a specific client. Your own images start with a fidelity check on your product, covering shape, label, logo and colour."],
   ["What do I receive, and when?", "Finished images of your product in commercial scenes created digitally from your smartphone photos, with the number of images, formats and revision rounds stated in each package. Delivery is estimated at two to seven business days once materials are received and the direction is approved."],
 ];
 
@@ -107,14 +107,14 @@ export default function AiProductPhotographyEnPreview() {
               <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-before-simulated-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-before-simulated-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw" />
               <img src="/offers/ai-product-photography/dewank-demo-coffee-before-simulated-1280.webp" width={1672} height={941} alt="A coffee pouch photographed on a desk in everyday light" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>Before</figcaption>
+            <figcaption>Initial Visual</figcaption>
           </figure>
           <figure>
             <picture>
               <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-develop-after-640.webp 640w, /offers/ai-product-photography/dewank-develop-after-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw" />
               <img src="/offers/ai-product-photography/dewank-develop-after-1280.webp" width={1672} height={941} alt="A coffee pouch with a single warm light shaft on black marble" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>After</figcaption>
+            <figcaption>Creative Direction</figcaption>
           </figure>
         </div>
         <div className="aipp-gallery">
