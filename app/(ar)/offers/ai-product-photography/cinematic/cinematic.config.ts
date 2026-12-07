@@ -32,6 +32,8 @@ export type CinematicConfig = {
   timing: CinematicTiming;
   /** Push-in anchor (pouch centre) as a fraction of the frame. */
   anchor: Record<CinematicVariant, { x: number; y: number }>;
+  /** Internal canvas resolution of the desktop stage (the mobile canvas follows the viewport). */
+  canvasSize: { desktop: { w: number; h: number } };
   lighting: {
     /** Black overlay strength on the blurred mobile fill. */
     fillDim: number;
@@ -59,6 +61,7 @@ export const cinematicConfig: CinematicConfig = {
     desktop: { x: 522 / 1280, y: 373 / 720 },
     mobile: { x: 0.5, y: 373 / 720 },
   },
+  canvasSize: { desktop: { w: 960, h: 540 } },
   lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.84, pouchFrameShare: 0.61, mobileBiasY: -0.06 },
 };
 

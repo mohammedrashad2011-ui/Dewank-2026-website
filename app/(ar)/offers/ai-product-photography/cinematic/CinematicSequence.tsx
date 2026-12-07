@@ -1,0 +1,300 @@
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
+import { cinematicConfig, frameUrl, type CinematicConfig, type CinematicVariant } from "./cinematic.config";
+import { loadOrder, progressToFrame, progressToZoom } from "./cinematic-timing";
+
+type Props = {
+  eyebrow: string;
+  headline: string;
+  headlineId: string;
+  body: string;
+  config?: CinematicConfig;
+};
+
+declare global {
+  interface Window {
+    /** Test hook from the approved V2 reference. */
+    __lite?: {
+      frames: () => number;
+      progress: () => number;
+      current: () => number;
+      frameAt: (p: number) => number;
+      zoomAt: (p: number) => number;
+    };
+  }
+}
+
+const LOAD_CONCURRENCY = 6;
+
+/**
+ * Scroll-scrubbed cinematic sequence. A sticky canvas draws one pre-rendered frame per scroll position.
+ * The frame index and zoom are pure functions of scroll progress (cinematic-timing.ts), so scrubbing back
+ * and forth is identical. Frames load only after the section is near the viewport, only for the current
+ * viewport's set, and never under reduced motion (the static final frame is shown instead, unpinned).
+ * The canvas is decorative; the section heading and copy carry the meaning.
+ */
+export function CinematicSequence({ eyebrow, headline, headlineId, body, config = cinematicConfig }: Props) {
+  const trackRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    const canvas = canvasRef.current;
+    if (!track || !stage || !canvas) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const mobileMql = window.matchMedia(`(max-width: ${config.mobileMaxWidth}px)`);
+    const { timing, lighting } = config;
+
+    let teardown = () => {};
+
+    const start = () => {
+      const variant: CinematicVariant = mobileMql.matches ? "mobile" : "desktop";
+      const mobile = variant === "mobile";
+      const N = config.frameCount[variant];
+      const frames: (HTMLImageElement | undefined)[] = new Array(N);
+      let loaded = 0;
+      let current = -1;
+      let lastKey = "";
+      let raf = 0;
+      let dead = false;
+      let loadingStarted = false;
+      const anchor = config.anchor[variant];
+
+      // Offscreen helpers for the mobile ambient fill and the feathered image.
+      const bg = document.createElement("canvas");
+      bg.width = 36;
+      bg.height = 45;
+      const bgx = bg.getContext("2d");
+      const fg = document.createElement("canvas");
+      const fgx = fg.getContext("2d");
+
+      const size = () => {
+        if (mobile) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, Math.round(stage.clientWidth * dpr));
+          canvas.height = Math.max(1, Math.round(stage.clientHeight * dpr));
+        } else {
+          canvas.width = config.canvasSize.desktop.w;
+          canvas.height = config.canvasSize.desktop.h;
+        }
+      };
+
+      const progress = () => {
+        const rect = track.getBoundingClientRect();
+        const total = track.offsetHeight - stage.offsetHeight;
+        return total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      };
+      const frameAt = (p: number) => progressToFrame(p, timing, N);
+      const zoomAt = (p: number) => progressToZoom(p, timing);
+
+      const nearest = (i: number): number => {
+        if (frames[i]) return i;
+        for (let d = 1; d < N; d++) {
+          if (i - d >= 0 && frames[i - d]) return i - d;
+          if (i + d < N && frames[i + d]) return i + d;
+        }
+        return -1;
+      };
+
+      const draw = (i: number, p: number) => {
+        const img = frames[i];
+        if (!img) return;
+        const s = zoomAt(p);
+        const cw = canvas.width;
+        const ch = canvas.height;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, cw, ch);
+        if (!mobile) {
+          const ax = anchor.x * cw;
+          const ay = anchor.y * ch;
+          ctx.setTransform(s, 0, 0, s, ax * (1 - s), ay * (1 - s));
+          ctx.drawImage(img, 0, 0, cw, ch);
+        } else if (bgx && fgx) {
+          // The pouch must fit with margin; the rest of the viewport is a dimmed, blurred copy of the frame.
+          const iw = img.naturalWidth;
+          const ih = img.naturalHeight;
+          const cover = Math.max(cw / iw, ch / ih);
+          const fit = (cw * lighting.pouchViewportShare) / (iw * lighting.pouchFrameShare);
+          const sc = Math.max(cw / iw, Math.min(cover, fit));
+          const dw = iw * sc;
+          const dh = ih * sc;
+          const dx = (cw - dw) / 2;
+          const dy = (ch - dh) / 2 + lighting.mobileBiasY * ch;
+          const ax = dx + anchor.x * dw;
+          const ay = dy + anchor.y * dh;
+          ctx.setTransform(s, 0, 0, s, ax * (1 - s), ay * (1 - s));
+          bgx.imageSmoothingEnabled = true;
+          bgx.imageSmoothingQuality = "high";
+          bgx.drawImage(img, 0, 0, bg.width, bg.height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(bg, -cw * 0.1, -ch * 0.1, cw * 1.2, ch * 1.2);
+          ctx.fillStyle = `rgba(0,0,0,${lighting.fillDim})`;
+          ctx.fillRect(-cw * 0.1, -ch * 0.1, cw * 1.2, ch * 1.2);
+          if (dh >= ch - 1) {
+            ctx.drawImage(img, dx, dy, dw, dh);
+          } else {
+            // Feather the top and bottom edges of the sharp image into the fill.
+            if (fg.width !== Math.ceil(dw) || fg.height !== Math.ceil(dh)) {
+              fg.width = Math.ceil(dw);
+              fg.height = Math.ceil(dh);
+            }
+            fgx.globalCompositeOperation = "source-over";
+            fgx.clearRect(0, 0, fg.width, fg.height);
+            fgx.drawImage(img, 0, 0, fg.width, fg.height);
+            const g = fgx.createLinearGradient(0, 0, 0, fg.height);
+            g.addColorStop(0, "rgba(0,0,0,0)");
+            g.addColorStop(lighting.featherEdge, "rgba(0,0,0,1)");
+            g.addColorStop(1 - lighting.featherEdge, "rgba(0,0,0,1)");
+            g.addColorStop(1, "rgba(0,0,0,0)");
+            fgx.globalCompositeOperation = "destination-in";
+            fgx.fillStyle = g;
+            fgx.fillRect(0, 0, fg.width, fg.height);
+            ctx.drawImage(fg, dx, dy, dw, dh);
+          }
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        current = i;
+      };
+
+      const tick = () => {
+        raf = 0;
+        if (dead) return;
+        const p = progress();
+        const want = Math.round(frameAt(p));
+        const idx = nearest(want);
+        if (idx < 0) return;
+        const key = `${idx}:${zoomAt(p).toFixed(4)}:${canvas.width}x${canvas.height}`;
+        if (key !== lastKey) {
+          draw(idx, p);
+          lastKey = key;
+        }
+      };
+      const schedule = () => {
+        if (!raf && !dead) raf = requestAnimationFrame(tick);
+      };
+
+      const loadAll = () => {
+        if (loadingStarted) return;
+        loadingStarted = true;
+        const order = loadOrder(N);
+        let next = 0;
+        const pump = () => {
+          while (!dead && next < order.length && inflight < LOAD_CONCURRENCY) {
+            const i = order[next++];
+            const img = new Image();
+            img.decoding = "async";
+            inflight++;
+            img.onload = () => {
+              inflight--;
+              frames[i] = img;
+              loaded++;
+              schedule();
+              pump();
+            };
+            img.onerror = () => {
+              inflight--;
+              pump();
+            };
+            img.src = frameUrl(config, variant, i + 1);
+          }
+        };
+        let inflight = 0;
+        pump();
+      };
+
+      size();
+      const onResize = () => {
+        size();
+        lastKey = "";
+        schedule();
+      };
+      const onScroll = () => schedule();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onResize);
+
+      let io: IntersectionObserver | undefined;
+      if ("IntersectionObserver" in window) {
+        io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              loadAll();
+              io?.disconnect();
+            }
+          },
+          { rootMargin: "1500px 0px" },
+        );
+        io.observe(track);
+      } else {
+        loadAll();
+      }
+
+      window.__lite = {
+        frames: () => loaded,
+        progress,
+        current: () => current,
+        frameAt,
+        zoomAt,
+      };
+
+      teardown = () => {
+        dead = true;
+        if (raf) cancelAnimationFrame(raf);
+        io?.disconnect();
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onResize);
+        delete window.__lite;
+        // Drop the decoded frames and stop in-flight requests.
+        for (let i = 0; i < N; i++) frames[i] = undefined;
+      };
+    };
+
+    start();
+    // Switching between the phone and desktop breakpoint swaps the frame set.
+    const onBreakpoint = () => {
+      teardown();
+      start();
+    };
+    mobileMql.addEventListener("change", onBreakpoint);
+    return () => {
+      mobileMql.removeEventListener("change", onBreakpoint);
+      teardown();
+    };
+  }, [config]);
+
+  const base = (v: CinematicVariant, n: number) => frameUrl(config, v, n);
+  const mq = `(max-width: ${config.mobileMaxWidth}px)`;
+  const trackStyle = { "--cin-len": config.scrollLengthSvh } as CSSProperties;
+
+  return (
+    <section
+      ref={trackRef}
+      className="aipp-cin"
+      aria-labelledby={headlineId}
+      data-cinematic-version={config.version}
+      style={trackStyle}
+    >
+      <div ref={stageRef} className="aipp-cin-stage">
+        <picture className="aipp-cin-poster" aria-hidden="true">
+          <source media={`(prefers-reduced-motion: reduce) and ${mq}`} srcSet={base("mobile", config.reducedMotionFrame)} type="image/webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcSet={base("desktop", config.reducedMotionFrame)} type="image/webp" />
+          <source media={mq} srcSet={base("mobile", config.posterFrame)} type="image/webp" />
+          <img src={base("desktop", config.posterFrame)} width={960} height={540} alt="" loading="lazy" decoding="async" />
+        </picture>
+        <canvas ref={canvasRef} className="aipp-cin-canvas" aria-hidden="true" />
+        <div className="aipp-cin-scrim" aria-hidden="true" />
+        <div className="aipp-cin-copy">
+          <p className="aipp-eyebrow">{eyebrow}</p>
+          <h2 id={headlineId}>{headline}</h2>
+          <p className="aipp-cin-body">{body}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
