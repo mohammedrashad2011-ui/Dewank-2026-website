@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { cinematicConfig, frameUrl, type CinematicConfig, type CinematicVariant } from "./cinematic.config";
-import { loadOrder, progressToFrame, progressToZoom } from "./cinematic-timing";
+import { captionIndexForProgress, captionOpacity, loadOrder, progressToFrame, progressToZoom, warmGlow } from "./cinematic-timing";
 
 type Props = {
   eyebrow: string;
   headline: string;
   headlineId: string;
-  body: string;
+  /** Three captions shown in order by scroll progress (0-35%, 35-70%, 70-100%). */
+  captions: [string, string, string];
+  /** Small link shown with the last caption. */
+  cta: { label: string; href: string };
   config?: CinematicConfig;
 };
 
@@ -34,10 +37,11 @@ const LOAD_CONCURRENCY = 6;
  * viewport's set, and never under reduced motion (the static final frame is shown instead, unpinned).
  * The canvas is decorative; the section heading and copy carry the meaning.
  */
-export function CinematicSequence({ eyebrow, headline, headlineId, body, config = cinematicConfig }: Props) {
+export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta, config = cinematicConfig }: Props) {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const captionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -163,10 +167,24 @@ export function CinematicSequence({ eyebrow, headline, headlineId, body, config 
         current = i;
       };
 
+      const syncCopy = (p: number) => {
+        stage.style.setProperty("--cin-warm", warmGlow(p).toFixed(3));
+        const box = captionsRef.current;
+        if (!box) return;
+        box.dataset.caption = String(captionIndexForProgress(p));
+        for (let k = 0; k < box.children.length; k++) {
+          const el = box.children[k] as HTMLElement;
+          const o = captionOpacity(p, k);
+          el.style.opacity = o.toFixed(3);
+          el.style.visibility = o > 0 ? "visible" : "hidden";
+        }
+      };
+
       const tick = () => {
         raf = 0;
         if (dead) return;
         const p = progress();
+        syncCopy(p);
         const want = Math.round(frameAt(p));
         const idx = nearest(want);
         if (idx < 0) return;
@@ -210,6 +228,7 @@ export function CinematicSequence({ eyebrow, headline, headlineId, body, config 
       };
 
       size();
+      syncCopy(progress());
       const onResize = () => {
         size();
         lastKey = "";
@@ -270,7 +289,7 @@ export function CinematicSequence({ eyebrow, headline, headlineId, body, config 
 
   const base = (v: CinematicVariant, n: number) => frameUrl(config, v, n);
   const mq = `(max-width: ${config.mobileMaxWidth}px)`;
-  const trackStyle = { "--cin-len": config.scrollLengthSvh } as CSSProperties;
+  const trackStyle = { "--cin-len": config.scrollLengthSvh.desktop, "--cin-len-m": config.scrollLengthSvh.mobile } as CSSProperties;
 
   return (
     <section
@@ -288,11 +307,19 @@ export function CinematicSequence({ eyebrow, headline, headlineId, body, config 
           <img src={base("desktop", config.posterFrame)} width={960} height={540} alt="" loading="lazy" decoding="async" />
         </picture>
         <canvas ref={canvasRef} className="aipp-cin-canvas" aria-hidden="true" />
+        <div className="aipp-cin-glow" aria-hidden="true" />
         <div className="aipp-cin-scrim" aria-hidden="true" />
         <div className="aipp-cin-copy">
           <p className="aipp-eyebrow">{eyebrow}</p>
           <h2 id={headlineId}>{headline}</h2>
-          <p className="aipp-cin-body">{body}</p>
+          <div ref={captionsRef} className="aipp-cin-captions" aria-live="off" data-caption="0">
+            {captions.map((text, i) => (
+              <div key={i} className="aipp-cin-caption" style={i === 0 ? undefined : { opacity: 0, visibility: "hidden" }}>
+                <p className="aipp-cin-body">{text}</p>
+                {i === 2 ? <a className="aipp-cin-link" href={cta.href}>{cta.label}</a> : null}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
