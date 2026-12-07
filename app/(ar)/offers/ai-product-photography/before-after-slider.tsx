@@ -23,7 +23,7 @@ type Props = {
  * arrows, Home and End. The input is forced to LTR so the visual direction matches the clip.
  */
 export function BeforeAfterSlider({ labels, beforeAlt, afterAlt }: Props) {
-  const [pos, setPos] = useState(50);
+  const [pos, setPos] = useState(30);
   return (
     <figure className="aipp-ba">
       <div className="aipp-ba-frame" style={{ ["--ba-pos" as string]: `${pos}%` }}>

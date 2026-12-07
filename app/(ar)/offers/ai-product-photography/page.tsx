@@ -29,13 +29,21 @@ const steps = [
 const portraitScenes = [
   { src: "dewank-demo-coffee-editorial-portrait", alt: "كيس قهوة مفترض على ورق رملي مع ثلاث حبات بن في خط مائل", caption: "هدوء تحريري" },
   { src: "dewank-demo-coffee-lifestyle-portrait", alt: "كيس قهوة مفترض على كاونتر حجري مع مُقطّرة قهوة وضوء صباحي", caption: "صباحك" },
-  { src: "dewank-demo-coffee-seasonal-winter", alt: "كيس قهوة مفترض على زجاج مثلج مع حبهان وشعاع شتوي", caption: "موسم الشتاء" },
+  { src: "dewank-demo-fragrance-seasonal-winter", alt: "زجاجة عطر مفترضة على خشب قديم بجانب فانوس مضاء تحت سماء صحراء ليلية", caption: "عطر في ليل الشتاء" },
+  { src: "dewank-demo-skincare-lifestyle-portrait", alt: "سيروم عناية بالبشرة مفترض مع علبته وكوب ماء على رخام بضوء نافذة ناعم", caption: "عناية بالبشرة" },
+];
+
+const packageMeta = [
+  { best: "الأنسب: منتج واحد مميز" },
+  { best: "الأنسب: الإطلاقات والحملات الموسمية" },
+  { best: "الأنسب: الكتالوج الكامل" },
 ];
 
 const faqs = [
   ["هل المنتج نفسه يظهر في الصور؟", "نعمل على الحفاظ على شكل المنتج وملصقاته وألوانه كما تظهر في صورك، ولا نضيف تفاصيل لم تظهر فيها. إذا احتجنا زاوية إضافية نطلبها منك. ويُختبر ذلك على منتج حقيقي قبل إطلاق الخدمة."],
   ["هل أحتاج شحن المنتج؟", "لا. كل شيء يتم عن بُعد بصور الهاتف ومعلومات المنتج."],
-  ["هل هذه صور حقيقية من عملاء؟", "الأمثلة الحالية مشاريع توضيحية لعلامات مفترضة، وليست أعمال عملاء. اختبار الدقة على منتجك الحقيقي يتم قبل إطلاق الخدمة."],
+  ["هل هذه صور حقيقية من عملاء؟", "ما تحصل عليه أولًا: فحص دقة على منتجك الفعلي، من الشكل والملصق والشعار والألوان، قبل أي تسليم. أما الأمثلة المعروضة هنا فهي مشاريع تجريبية لعلامات مفترضة، وليست أعمال عملاء."],
+  ["ماذا أستلم وهل يمكن طلب تعديلات؟", "تشمل الباقة عدد الصور النهائية المذكور في تفاصيلها، بالصيغ المناسبة للمتجر والسوشال، وعدد جولات المراجعة المذكور في كل باقة."],
   ["كم يستغرق التسليم؟", "تقديرًا: بين 2 و7 أيام عمل حسب الباقة، بعد استلام المواد واعتماد الاتجاه."],
 ];
 
@@ -117,18 +125,22 @@ export default function AiProductPhotographyPreview() {
         <div className="aipp-packages">
           <article className="aipp-package">
             <h3>Essential Studio</h3>
+            <p className="aipp-package-best">{packageMeta[0].best}</p>
             <p>منتج واحد، 5 صور نهائية، اتجاه إبداعي واحد، مراجعة واحدة.</p>
             <PromotionalPrice offerKey="ai-photo-essential" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-essential" name="Essential Studio" />
           </article>
           <article className="aipp-package aipp-package-featured">
+            <span className="aipp-package-tag">الأكثر طلبًا</span>
             <h3>Signature Studio</h3>
+            <p className="aipp-package-best">{packageMeta[1].best}</p>
             <p>حتى منتجين، 12 صورة نهائية، 3 اتجاهات، مراجعتان.</p>
             <PromotionalPrice offerKey="ai-photo-signature" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" />
           </article>
           <article className="aipp-package">
             <h3>Campaign Studio</h3>
+            <p className="aipp-package-best">{packageMeta[2].best}</p>
             <p>حتى 4 منتجات، 25 صورة نهائية، 5 اتجاهات، مراجعتان.</p>
             <PromotionalPrice offerKey="ai-photo-campaign" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-campaign" name="Campaign Studio" />
@@ -139,11 +151,14 @@ export default function AiProductPhotographyPreview() {
 
       <section className="aipp-section" aria-labelledby="aipp-faq">
         <h2 id="aipp-faq">أسئلة شائعة</h2>
-        <dl className="aipp-faq">
-          {faqs.map(([q, a]) => (
-            <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+        <div className="aipp-faq">
+          {faqs.map(([q, a], i) => (
+            <details key={q} open={i === 0}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
 
       <section className="aipp-section aipp-final" aria-labelledby="aipp-final-title">

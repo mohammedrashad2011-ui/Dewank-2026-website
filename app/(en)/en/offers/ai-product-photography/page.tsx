@@ -30,13 +30,21 @@ const steps = [
 const portraitScenes = [
   { src: "dewank-demo-coffee-editorial-portrait", alt: "Concept coffee pouch on handmade sand paper with three beans on a diagonal", caption: "Quiet editorial" },
   { src: "dewank-demo-coffee-lifestyle-portrait", alt: "Concept coffee pouch on a stone counter with a pour-over dripper and morning light", caption: "Your morning" },
-  { src: "dewank-demo-coffee-seasonal-winter", alt: "Concept coffee pouch on frosted glass with cardamom pods and a winter sunbeam", caption: "Winter seasonal" },
+  { src: "dewank-demo-fragrance-seasonal-winter", alt: "Concept perfume bottle on weathered wood beside a lit lantern under a night desert sky", caption: "Winter night fragrance" },
+  { src: "dewank-demo-skincare-lifestyle-portrait", alt: "Concept skincare serum with its box and a glass of water on stone in soft window light", caption: "Skincare lifestyle" },
+];
+
+const packageMeta = [
+  { best: "Best for: a single hero product" },
+  { best: "Best for: launches and seasonal campaigns" },
+  { best: "Best for: a full catalogue" },
 ];
 
 const faqs = [
   ["Does the product in the images stay accurate?", "Yes. We aim to keep the shape, label and colours of your product as they appear in your photos. The approach is tested on a real product before launch. We do not add details that are not in your photos; if we need another angle, we ask for it."],
   ["Do I need to ship my product?", "No. The whole process runs remotely from your smartphone photos and product details."],
-  ["Are the examples real client work?", "No. The current examples are concept projects for fictional brands. Fidelity testing on real products is completed before launch."],
+  ["Are the examples real client work?", "What you get first: a fidelity check on your actual product, covering shape, label, logo and colour, before anything is delivered. The examples shown here are concept projects for fictional brands, not client work."],
+  ["What do I receive and can I request changes?", "The package includes the finished images listed in its details, in formats suited to your store and social channels, and the number of revision rounds stated for that package."],
   ["How long does delivery take?", "Estimated two to seven business days, depending on the package, once materials are received and the direction is approved."],
 ];
 
@@ -51,7 +59,7 @@ export default function AiProductPhotographyEnPreview() {
       <section className="aipp-hero" aria-labelledby="aipp-title-en">
         <div className="aipp-hero-copy">
           <p className="aipp-eyebrow">Remote product photography</p>
-          <h1 id="aipp-title-en">Your product. Reimagined.</h1>
+          <h1 id="aipp-title-en">Your product deserves to be seen differently.</h1>
           <p className="aipp-lede">
             Send your smartphone photos and we turn your product into a commercial scene with the light, depth and atmosphere your brand deserves, without shipping or a studio.
           </p>
@@ -118,18 +126,22 @@ export default function AiProductPhotographyEnPreview() {
         <div className="aipp-packages">
           <article className="aipp-package">
             <h3>Essential Studio</h3>
+            <p className="aipp-package-best">{packageMeta[0].best}</p>
             <p>One product, 5 finished images, one creative direction, one revision round.</p>
             <PromotionalPrice offerKey="ai-photo-essential" locale="en" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-essential" name="Essential Studio" locale="en" />
           </article>
           <article className="aipp-package aipp-package-featured">
+            <span className="aipp-package-tag">Recommended</span>
             <h3>Signature Studio</h3>
+            <p className="aipp-package-best">{packageMeta[1].best}</p>
             <p>Up to two products, 12 finished images, three directions, two revision rounds.</p>
             <PromotionalPrice offerKey="ai-photo-signature" locale="en" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" locale="en" />
           </article>
           <article className="aipp-package">
             <h3>Campaign Studio</h3>
+            <p className="aipp-package-best">{packageMeta[2].best}</p>
             <p>Up to four products, 25 finished images, five directions, two revision rounds.</p>
             <PromotionalPrice offerKey="ai-photo-campaign" locale="en" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-campaign" name="Campaign Studio" locale="en" />
@@ -140,11 +152,14 @@ export default function AiProductPhotographyEnPreview() {
 
       <section className="aipp-section" aria-labelledby="aipp-faq-en">
         <h2 id="aipp-faq-en">Questions</h2>
-        <dl className="aipp-faq">
-          {faqs.map(([q, a]) => (
-            <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+        <div className="aipp-faq">
+          {faqs.map(([q, a], i) => (
+            <details key={q} open={i === 0}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
 
       <section className="aipp-section aipp-final" aria-labelledby="aipp-final-en">

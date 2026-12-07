@@ -3,24 +3,28 @@
    placeholders are CSS only (0 KB); when real images arrive, hero WebP <= 350 KB, portrait WebP <= 300 KB, lazy-loaded below the fold,
    and a low-end Android check (Chromium throttled 4x CPU) before any launch. Reduced motion disables all animation below. */
 .aipp-page { color-scheme: dark; }
-.aipp-preview-banner { margin: 0 0 16px; padding: 10px 14px; border: 1px dashed currentColor; border-radius: 8px; font-size: 14px; opacity: .85; }
-.aipp-hero { display: grid; gap: 24px; align-items: center; padding: 32px 0 48px; }
+.aipp-preview-banner { margin: 0 16px 16px; padding: 10px 14px; border: 1px dashed currentColor; border-radius: 8px; font-size: 14px; opacity: .85; }
+.aipp-hero { display: grid; gap: 24px; align-items: center; padding-block: 32px 48px; padding-inline: 16px; }
 .aipp-eyebrow { margin: 0 0 8px; font-size: 14px; letter-spacing: .02em; opacity: .75; }
 .aipp-hero h1 { margin: 0 0 16px; font-size: clamp(28px, 6vw, 56px); line-height: 1.2; font-weight: 700; }
+[dir="rtl"].aipp-page .aipp-hero h1 { line-height: 1.4; }
 .aipp-lede { margin: 0 0 24px; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.7; max-width: 36em; opacity: .9; }
 .aipp-cta { display: inline-block; padding: 14px 24px; border-radius: 999px; background: #1a1216; color: #f3ede2; font-weight: 700; text-decoration: none; min-height: 44px; }
 .aipp-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.aipp-stage { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; }
+.aipp-stage { position: relative; margin: 0; overflow: hidden; border-radius: 16px; background: radial-gradient(circle at 70% 20%, #2e2a25, #0c0c0c 70%); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
 .aipp-frame { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(160deg, #1d1d1f, #2b2a27); display: grid; place-items: center; padding: 16px; text-align: center; font-size: 13px; opacity: .95; }
 .aipp-frame::after { content: attr(data-placeholder); padding: 8px 12px; border: 1px dashed rgba(255,255,255,.35); border-radius: 8px; }
 .aipp-frame-mid { inset: 10% 8% 18% 12%; background: linear-gradient(160deg, #3a332c, #1b1a18); }
 .aipp-frame-front { inset: 26% 22% 8% 30%; background: linear-gradient(170deg, #5b4a36, #241d15); }
 .aipp-frame-back { background: radial-gradient(circle at 70% 20%, #2e2a25, #0c0c0c 70%); }
-.aipp-section { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.1); }
-.aipp-section h2 { margin: 0 0 16px; font-size: clamp(22px, 4vw, 32px); }
-.aipp-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.aipp-section { padding-block: 40px; padding-inline: 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.aipp-section h2 { margin: 0 0 16px; font-size: clamp(26px, 4.4vw, 40px); font-weight: 700; line-height: 1.25; }
+[dir="rtl"].aipp-page .aipp-section h2 { line-height: 1.5; }
+.aipp-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: aipp-step; }
 .aipp-steps li { display: grid; gap: 4px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; }
+.aipp-steps li::before { counter-increment: aipp-step; content: counter(aipp-step, decimal-leading-zero); font-size: clamp(36px, 5vw, 52px); font-weight: 700; line-height: 1; letter-spacing: .02em; opacity: .5; font-variant-numeric: lining-nums; }
 .aipp-steps li span { opacity: .8; line-height: 1.6; }
+[dir="rtl"].aipp-page .aipp-steps li span { line-height: 1.8; }
 .aipp-compare { position: relative; display: grid; gap: 12px; aspect-ratio: 4 / 5; max-width: 560px; }
 .aipp-compare .aipp-frame { position: static; aspect-ratio: 4 / 5; }
 .aipp-note { font-size: 14px; opacity: .75; line-height: 1.7; }
@@ -28,6 +32,10 @@
 .aipp-package { padding: 20px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; }
 .aipp-package-featured { border-color: currentColor; }
 .aipp-package h3 { margin: 0 0 8px; font-size: 20px; }
+.aipp-package-tag { display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px; background: #1a1216; color: #f3ede2; font-size: 12px; font-weight: 700; opacity: 1 !important; }
+.aipp-package p.aipp-package-best { margin: 0 0 12px; font-size: 14px; font-weight: 600; opacity: .75; }
+/* Our markup shows the saving once; hide the second saving line PromotionalPrice renders in its details block. */
+.aipp-package .dp-promotion-details .dp-promotion-saving { display: none; }
 .aipp-package p { margin: 0 0 12px; line-height: 1.7; opacity: .85; }
 /* Light cards: override the dark-panel price colours from offers-page.css (contrast fix, Lighthouse color-contrast). */
 .aipp-package .offer-price strong { color: #1a1216; }
@@ -35,14 +43,23 @@
 .aipp-package .dp-promotion-label { color: #8c3b2a; font-weight: 700; }
 .aipp-package .dp-promotion-saving, .aipp-package .dp-promotion-next { color: #3d2f24; }
 .aipp-story { display: grid; gap: 12px; max-width: 40em; }
-.aipp-story p { margin: 0; font-size: 17px; line-height: 1.9; opacity: .9; }
+.aipp-story p { margin: 0; font-size: 17px; line-height: 1.8; opacity: .9; }
 .aipp-package-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; padding: 10px 18px; border: 1px solid currentColor; border-radius: 999px; font-weight: 700; text-decoration: none; color: inherit; }
 .aipp-package-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.aipp-faq { margin: 0; display: grid; gap: 12px; }
-.aipp-faq dt { font-weight: 700; margin-bottom: 4px; }
-.aipp-faq dd { margin: 0; line-height: 1.7; opacity: .85; }
+.aipp-package-featured .aipp-package-cta { background: #1a1216; color: #f3ede2; border-color: #1a1216; }
+.aipp-faq { display: grid; gap: 12px; }
+.aipp-faq details { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 0 16px; }
+.aipp-faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; padding-block: 12px; line-height: 1.5; }
+.aipp-faq summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
+.aipp-faq details p { margin: 0 0 16px; line-height: 1.7; opacity: .85; }
+[dir="rtl"].aipp-page .aipp-faq details p { line-height: 1.8; }
 @media (min-width: 768px) {
-  .aipp-hero { grid-template-columns: 1fr 1fr; padding: 56px 0 72px; }
+  .aipp-preview-banner { margin-inline: 32px; }
+  .aipp-hero { grid-template-columns: 1fr 1fr; padding-block: 56px 72px; padding-inline: 32px; }
+  .aipp-section { padding-inline: 32px; }
+  .aipp-stage { align-self: stretch; min-height: 420px; }
+  .aipp-stage picture, .aipp-stage img { height: 100%; }
+  .aipp-stage img { object-fit: cover; }
   .aipp-steps { grid-template-columns: repeat(4, 1fr); }
   .aipp-packages { grid-template-columns: repeat(3, 1fr); }
 }
@@ -62,7 +79,8 @@
 .aipp-interlude { margin: 0; position: relative; overflow: hidden; }
 .aipp-interlude img { border-radius: 0; }
 .aipp-gallery { display: grid; gap: 16px; margin-top: 24px; grid-template-columns: 1fr; }
-@media (min-width: 900px) { .aipp-gallery { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 600px) { .aipp-gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .aipp-gallery { grid-template-columns: repeat(4, 1fr); } }
 .aipp-gallery-card { margin: 0; }
 .aipp-gallery-card figcaption { font-size: 14px; margin-top: 8px; }
 .aipp-concept-tag { display: inline-block; font-size: 12px; letter-spacing: .02em; padding: 4px 10px; border-radius: 999px; background: rgba(8, 12, 20, .72); color: #f4eee3; margin-top: 8px; }
@@ -73,7 +91,7 @@
 
 /* Before/after comparison (simulated before frame). Native range input drives --ba-pos. */
 .aipp-ba { margin: 24px 0 0; }
-.aipp-ba-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #0c0c0c; }
+.aipp-ba-frame { direction: ltr; position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #0c0c0c; }
 @media (min-width: 900px) { .aipp-ba-frame { aspect-ratio: 16 / 10; } }
 .aipp-ba-layer { position: absolute; inset: 0; margin: 0; }
 .aipp-ba-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -82,7 +100,7 @@
 .aipp-ba-tag { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(8,12,20,.72); color: #f4eee3; font-size: 12px; }
 .aipp-ba-tag-before { inset-inline-start: 12px; }
 .aipp-ba-tag-after { inset-inline-end: 12px; }
-.aipp-ba-range { display: block; width: 100%; margin: 12px 0 0; accent-color: #1a1216; min-height: 44px; }
+.aipp-ba-range { display: block; width: 100%; margin: 8px 0 0; accent-color: #d5a843; min-height: 44px; cursor: ew-resize; }
 .aipp-ba-range:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .aipp-ba-caption { margin-top: 8px; }
 
@@ -97,5 +115,9 @@
     @keyframes aipp-drift { from { transform: translateY(-4%) scale(1.06); } to { transform: translateY(4%) scale(1.06); } }
   }
 }
-.aipp-final { display: grid; gap: 12px; }
-.aipp-final .aipp-package-cta { justify-self: start; }
+.aipp-final { display: grid; gap: 12px; background: #1a1216; color: #f3ede2; padding: 48px 16px; border-top: 0; }
+.aipp-final h2 { color: #f3ede2; margin: 0; }
+.aipp-final .aipp-note { color: #f3ede2; opacity: .85; margin: 0; }
+.aipp-final .aipp-package-cta { justify-self: start; background: #f3ede2; color: #1a1216; border-color: #f3ede2; }
+.aipp-final .aipp-package-cta:focus-visible { outline-color: #f3ede2; }
+@media (min-width: 768px) { .aipp-final { padding: 48px 32px; } }
