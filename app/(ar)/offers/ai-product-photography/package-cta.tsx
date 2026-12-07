@@ -19,8 +19,8 @@ export function PackageWhatsAppCta({ offerKey, name, locale = "ar" }: Props) {
   const amount = new Intl.NumberFormat(locale, { numberingSystem: "latn", maximumFractionDigits: 0 }).format(quote.amount);
   const currency = ar ? quote.currencyLabel : quote.currency;
   const text = ar
-    ? `مرحبًا ديوانك، أرغب في باقة ${name} للتصوير بالذكاء الاصطناعي بسعر ${amount} ${currency}. نشاطي: `
-    : `Hello Dewank, I would like the ${name} AI product photography package at ${amount} ${currency}. My business: `;
+    ? `مرحبًا ديوانك، أرغب في باقة ${name} للتصوير التجاري للمنتجات بسعر ${amount} ${currency}. نشاطي: `
+    : `Hello Dewank, I would like the ${name} product photography package at ${amount} ${currency}. My business: `;
   const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
   return (
     <a className="aipp-package-cta" href={href} target="_blank" rel="noreferrer">
