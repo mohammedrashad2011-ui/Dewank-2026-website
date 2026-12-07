@@ -108,11 +108,14 @@
 .aipp-package-featured::before { content: ""; position: absolute; inset-inline: 0; top: -1px; height: 3px; background: #8c3b2a; }
 @media (min-width: 900px) {
   .aipp-packages { grid-template-columns: repeat(3, 1fr); }
-  .aipp-package { padding: 40px 28px; }
+  .aipp-package { padding: 40px 24px; }
   .aipp-package:first-child { padding-inline-start: 0; }
   .aipp-package:last-child { padding-inline-end: 0; }
+  .aipp-package h3 { font-size: 21px; gap: 8px; }
+  .aipp-package h3 { white-space: nowrap; }
+  .aipp-package-cta { padding-inline: 10px; font-size: 15px; }
   .aipp-package + .aipp-package { border-top: 0; border-inline-start: 1px solid var(--aipp-rule); }
-  .aipp-package-featured::before { inset-inline: 28px; }
+  .aipp-package-featured::before { inset-inline: 24px; }
 }
 
 /* FAQ */
