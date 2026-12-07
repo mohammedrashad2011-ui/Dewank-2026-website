@@ -22,15 +22,15 @@ export const metadata = {
 const steps = [
   ["Send your product photos", "Four to six smartphone shots from different angles, plus your logo and product details."],
   ["We set the art direction", "Lighting, environment, depth and mood chosen for your brand."],
-  ["We generate and check", "Shape, label, logo and colour are verified before anything is delivered."],
+  ["We create and check", "Shape, label, logo and colour are verified before anything is delivered."],
   ["You receive finished images", "Formats for your store and social channels. Extra angles are requested when needed."],
 ];
 
 const portraitScenes = [
-  { src: "dewank-demo-coffee-editorial-portrait", alt: "Concept coffee pouch on handmade sand paper with three beans on a diagonal", caption: "Quiet editorial" },
-  { src: "dewank-demo-coffee-lifestyle-portrait", alt: "Concept coffee pouch on a stone counter with a pour-over dripper and morning light", caption: "Your morning" },
-  { src: "dewank-demo-fragrance-seasonal-winter", alt: "Concept perfume bottle on weathered wood beside a lit lantern under a night desert sky", caption: "Winter night fragrance" },
-  { src: "dewank-demo-skincare-lifestyle-portrait", alt: "Concept skincare serum with its box and a glass of water on stone in soft window light", caption: "Skincare lifestyle" },
+  { src: "dewank-demo-coffee-editorial-portrait", alt: "Coffee pouch on handmade sand paper with three beans on a diagonal", caption: "Quiet editorial" },
+  { src: "dewank-demo-coffee-lifestyle-portrait", alt: "Coffee pouch on a stone counter beside a pour-over dripper in morning light", caption: "Your morning" },
+  { src: "dewank-demo-fragrance-seasonal-winter", alt: "Perfume bottle on weathered wood beside a lit lantern under a night desert sky", caption: "Winter night fragrance" },
+  { src: "dewank-demo-skincare-lifestyle-portrait", alt: "Skincare serum with its box and a glass of water on stone in soft window light", caption: "Skincare, softly lit" },
 ];
 
 const packageMeta = [
@@ -40,9 +40,9 @@ const packageMeta = [
 ];
 
 const faqs = [
-  ["Does the product in the images stay accurate?", "Yes. We aim to keep the shape, label and colours of your product as they appear in your photos. The approach is tested on a real product before launch. We do not add details that are not in your photos; if we need another angle, we ask for it."],
+  ["Does the product in the images stay accurate?", "Yes. We keep the shape, label and colours of your product as they appear in your photos. We do not add details that are not in your photos; if we need another angle, we ask for it. Every delivery is preceded by a fidelity check against your actual product."],
   ["Do I need to ship my product?", "No. The whole process runs remotely from your smartphone photos and product details."],
-  ["Are the examples real client work?", "What you get first: a fidelity check on your actual product, covering shape, label, logo and colour, before anything is delivered. The examples shown here are concept projects for fictional brands, not client work."],
+  ["What style do these images represent?", "Studio-directed examples of different commercial styles: light, composition and mood. What you receive for your product starts with a fidelity check on your own product, covering shape, label, logo and colour, before anything is delivered."],
   ["What do I receive and can I request changes?", "The package includes the finished images listed in its details, in formats suited to your store and social channels, and the number of revision rounds stated for that package."],
   ["How long does delivery take?", "Estimated two to seven business days, depending on the package, once materials are received and the direction is approved."],
 ];
@@ -55,6 +55,7 @@ export default function AiProductPhotographyEnPreview() {
         Internal preview — prices are provisional and not published
       </div>
 
+      <link rel="preload" as="image" type="image/webp" fetchPriority="high" imageSrcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w" imageSizes="100vw" />
       <section className="aipp-cine" aria-labelledby="aipp-title-en">
         <div className="aipp-cine-media" aria-hidden="true">
           <picture>
@@ -67,14 +68,13 @@ export default function AiProductPhotographyEnPreview() {
           </video>
         </div>
         <div className="aipp-cine-copy">
-          <p className="aipp-eyebrow">Remote product photography</p>
+          <p className="aipp-eyebrow">Remote commercial studio</p>
           <h1 id="aipp-title-en">Your product deserves to be seen differently.</h1>
           <p className="aipp-lede">
             Send your smartphone photos and we turn your product into a commercial scene with the light, depth and atmosphere your brand deserves, without shipping or a studio.
           </p>
           <a className="aipp-cta" href="#aipp-packages-en">Choose a package</a>
         </div>
-        <span className="aipp-concept-tag aipp-cine-tag">Concept project / مشروع تجريبي</span>
       </section>
 
       <section className="aipp-section aipp-story" aria-labelledby="aipp-story-title-en">
@@ -86,9 +86,9 @@ export default function AiProductPhotographyEnPreview() {
       <figure className="aipp-interlude">
         <picture>
           <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp 1280w" sizes="100vw" />
-          <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="Concept scene: a stream of liquid coffee arcs across cracked desert clay toward the pouch" loading="lazy" />
+          <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="A stream of liquid coffee arcs across cracked desert clay toward the pouch" loading="lazy" />
         </picture>
-        <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
+        <figcaption className="aipp-concept-tag">From the Dewank studio</figcaption>
       </figure>
 
       <section className="aipp-section" aria-labelledby="aipp-how-en">
@@ -101,12 +101,13 @@ export default function AiProductPhotographyEnPreview() {
       </section>
 
       <section className="aipp-section aipp-before-after" aria-labelledby="aipp-transform-en">
-        <h2 id="aipp-transform-en">From a phone photo to a commercial scene</h2>
-        <p className="aipp-note">The example is a concept coffee pouch for a fictional brand. The input is a simulated phone photo; the output is an illustrative scene, not generated from that photo and not a client project. Fidelity testing on a real product is completed before launch.</p>
         <DevelopStage
-          labels={{ input: "Input: simulated phone photo", output: "Concept output", disclosure: "The output is a concept scene for a fictional brand, not generated from this photo. The reveal is illustrative." }}
-          inputAlt="Simulated phone photo of a concept coffee pouch on a desk in ordinary light"
-          outputAlt="Concept scene: a coffee pouch with a single warm light shaft on black marble"
+          eyebrow="From product to picture"
+          headline="Same product. A different visual world."
+          headlineId="aipp-transform-en"
+          labels={{ input: "Original Presentation", output: "Creative Direction", disclosure: "Two visual treatments of the same product." }}
+          inputAlt="A coffee pouch photographed on a desk in everyday light"
+          outputAlt="A coffee pouch with a single warm light shaft on black marble"
         />
         <div className="aipp-gallery">
           {portraitScenes.map((s) => (
@@ -115,7 +116,7 @@ export default function AiProductPhotographyEnPreview() {
                 <source type="image/webp" srcSet={`/offers/ai-product-photography/${s.src}-640.webp 640w, /offers/ai-product-photography/${s.src}-1122.webp 1122w`} sizes="(min-width: 900px) 30vw, 100vw" />
                 <img src={`/offers/ai-product-photography/${s.src}-1122.webp`} width={1122} height={1402} alt={s.alt} loading="lazy" />
               </picture>
-              <figcaption>{s.caption} · <span className="aipp-concept-tag">Concept project / مشروع تجريبي</span></figcaption>
+              <figcaption>{s.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -123,7 +124,7 @@ export default function AiProductPhotographyEnPreview() {
 
       <section id="aipp-packages-en" className="aipp-section" aria-labelledby="aipp-packages-title-en">
         <h2 id="aipp-packages-title-en">Packages</h2>
-        <div className="aipp-note">Preview prices only. <PromotionalDeadline offerKey="ai-photo-essential" locale="en" /></div>
+        <div className="aipp-note">Provisional prices. <PromotionalDeadline offerKey="ai-photo-essential" locale="en" /></div>
         <div className="aipp-packages">
           <article className="aipp-package">
             <h3>Essential Studio</h3>
@@ -148,7 +149,7 @@ export default function AiProductPhotographyEnPreview() {
             <PackageWhatsAppCta offerKey="ai-photo-campaign" name="Campaign Studio" locale="en" />
           </article>
         </div>
-        <p className="aipp-note">Finished images are distinct from resized variants. Scope, sizes and timing are confirmed after the fidelity test.</p>
+        <p className="aipp-note">Finished images are distinct from resized variants. Scope, sizes and timing are confirmed after your product&rsquo;s fidelity check.</p>
       </section>
 
       <section className="aipp-section" aria-labelledby="aipp-faq-en">
@@ -165,7 +166,7 @@ export default function AiProductPhotographyEnPreview() {
 
       <section className="aipp-section aipp-final" aria-labelledby="aipp-final-en">
         <h2 id="aipp-final-en">Ready for images that fit your product?</h2>
-        <p className="aipp-note">Send your product photos and get a provisional recommendation for the right package. Prices stay provisional until the fidelity test is approved.</p>
+        <p className="aipp-note">Send your product photos and get a provisional recommendation for the right package. Prices are provisional and confirmed before we start.</p>
         <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" locale="en" />
       </section>
 

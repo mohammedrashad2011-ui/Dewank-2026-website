@@ -145,17 +145,23 @@
 .aipp-develop-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0b0a09; }
 .aipp-develop-layer { position: absolute; inset: 0; }
 .aipp-develop-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; display: block; }
-.aipp-develop-out { -webkit-mask-image: radial-gradient(circle at 50% 55%, #000 calc(var(--r, 150%) - 10%), transparent var(--r, 150%)); mask-image: radial-gradient(circle at 50% 55%, #000 calc(var(--r, 150%) - 10%), transparent var(--r, 150%)); }
+.aipp-develop-out { -webkit-mask-image: radial-gradient(circle at 50% 55%, #000 calc(var(--r, 150%) - 22%), transparent var(--r, 150%)); mask-image: radial-gradient(circle at 50% 55%, #000 calc(var(--r, 150%) - 22%), transparent var(--r, 150%)); }
 .aipp-develop-tag { position: absolute; top: 16px; inset-inline-start: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(8,12,20,.7); color: #f4eee3; font-size: 12px; }
 .aipp-develop-tag-output { inset-inline-start: auto; inset-inline-end: 16px; }
 .aipp-develop-disclosure { position: absolute; bottom: 16px; inset-inline: 16px; margin: 0; font-size: 13px; line-height: 1.6; color: #e9e1d2; background: rgba(8,7,6,.6); padding: 10px 12px; border-radius: 10px; }
-@media (min-width: 900px) { .aipp-develop { height: 280svh; } }
+.aipp-develop-head { position: absolute; inset-inline: 0; bottom: max(96px, 12svh); z-index: 2; padding: 72px 16px 16px; background: linear-gradient(to top, rgba(8,7,6,.9), rgba(8,7,6,0)); color: #f4eee3; }
+.aipp-develop-head .aipp-eyebrow { color: #d9b77a; opacity: 1; margin: 0 0 6px; }
+.aipp-develop-head h2 { margin: 0; color: #f4eee3; font-size: clamp(26px, 5vw, 56px); line-height: 1.1; }
+@media (min-width: 900px) { .aipp-develop { height: 280svh; } .aipp-develop-head { padding-inline: max(32px, calc(50vw - 560px)); bottom: max(96px, 12svh); } }
 @media (prefers-reduced-motion: reduce) {
   .aipp-develop { height: auto; margin-inline: 0; }
   .aipp-develop-stage { position: relative; height: auto; display: grid; grid-template-columns: 1fr; gap: 12px; overflow: visible; background: none; }
   .aipp-develop-layer { position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; }
   .aipp-develop-out { -webkit-mask-image: none; mask-image: none; }
   .aipp-develop-disclosure { position: static; }
+  .aipp-develop-head { position: static; padding: 0; background: none; color: inherit; order: -1; }
+  .aipp-develop-head h2 { color: inherit; }
+  .aipp-develop-head .aipp-eyebrow { color: inherit; opacity: .75; }
 }
 
 /* Full-bleed sections use 100vw; clip horizontal overflow from the scrollbar gutter. */
@@ -163,3 +169,28 @@
 
 /* Keep develop-stage tags clear of the fixed site header. */
 .aipp-develop-tag { top: 104px; }
+
+/* Develop reveal: warm edge ring that follows the feathered mask (hidden under reduced motion). */
+.aipp-develop-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(circle at 50% 55%, transparent calc(var(--r, 150%) - 4%), rgba(217,183,122,.28) var(--r, 150%), transparent calc(var(--r, 150%) + 6%)); }
+@media (prefers-reduced-motion: reduce) { .aipp-develop-stage::after { display: none; } }
+
+/* Headline weight system shared by hero h1 and develop h2. */
+.aipp-page[lang="en"] .aipp-cine h1, .aipp-page[lang="en"] .aipp-develop-head h2 { font-weight: 600; letter-spacing: -.02em; }
+.aipp-page[lang="ar"] .aipp-cine h1, .aipp-page[lang="ar"] .aipp-develop-head h2 { font-weight: 700; line-height: 1.25; letter-spacing: 0; }
+
+/* EN desktop hero: copy on the right half so it clears the product label; AR keeps its RTL start side. */
+@media (min-width: 900px) {
+  .aipp-page[lang="en"] .aipp-cine-copy { justify-self: end; width: min(50%, 36rem); text-align: left; }
+  .aipp-page[lang="en"] .aipp-cine h1 { max-width: 12ch; }
+}
+
+/* Phones: single-line preview banner, stronger scrim behind hero copy, compact develop headline. */
+@media (max-width: 767px) {
+  .aipp-preview-banner { margin-inline: 12px; padding: 6px 10px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) {
+  .aipp-cine::after { background: linear-gradient(to top, rgba(8,7,6,.98) 0%, rgba(8,7,6,.92) 40%, rgba(8,7,6,.55) 68%, rgba(8,7,6,.1) 100%); }
+}
+@media (max-width: 480px) {
+  .aipp-develop-head h2 { font-size: 24px; }
+}
