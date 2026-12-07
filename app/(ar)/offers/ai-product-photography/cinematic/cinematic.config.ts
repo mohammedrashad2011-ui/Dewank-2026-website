@@ -1,0 +1,67 @@
+/**
+ * Cinematic sequence configuration. To ship a new version: replace the asset folder under
+ * public/offers/ai-product-photography/, then change `version`, `assetBase` and the numbers below.
+ * The component and the timing code read everything from here.
+ */
+export type CinematicVariant = "desktop" | "mobile";
+
+export type CinematicTiming = {
+  /** Frames (1-based, counted from f001) that play during the active share of scroll. */
+  activeFrames: number;
+  /** Share of scroll progress mapped to the active frames. */
+  activeShare: number;
+  /** Final share of scroll progress that holds the last frame. */
+  holdShare: number;
+  /** Push-in scale at progress 0 and at progress 1. */
+  zoomFrom: number;
+  zoomTo: number;
+};
+
+export type CinematicConfig = {
+  version: string;
+  assetBase: string;
+  frameCount: Record<CinematicVariant, number>;
+  /** Viewports narrower than this use the mobile frame set. */
+  mobileMaxWidth: number;
+  /** Frame shown before the sequence loads (1-based). */
+  posterFrame: number;
+  /** Frame shown when reduced motion is requested (1-based). */
+  reducedMotionFrame: number;
+  /** Height of the scroll track in svh units. */
+  scrollLengthSvh: number;
+  timing: CinematicTiming;
+  /** Push-in anchor (pouch centre) as a fraction of the frame. */
+  anchor: Record<CinematicVariant, { x: number; y: number }>;
+  lighting: {
+    /** Black overlay strength on the blurred mobile fill. */
+    fillDim: number;
+    /** Fraction of the mobile image height feathered into the fill at top and bottom. */
+    featherEdge: number;
+    /** Share of the mobile viewport width the pouch should span. */
+    pouchViewportShare: number;
+    /** Pouch width as a share of the mobile frame width. */
+    pouchFrameShare: number;
+    /** Vertical shift of the mobile image, as a fraction of stage height (negative = up). */
+    mobileBiasY: number;
+  };
+};
+
+export const cinematicConfig: CinematicConfig = {
+  version: "v2",
+  assetBase: "/offers/ai-product-photography/cinematic-v2",
+  frameCount: { desktop: 190, mobile: 190 },
+  mobileMaxWidth: 767,
+  posterFrame: 1,
+  reducedMotionFrame: 190,
+  scrollLengthSvh: 400,
+  timing: { activeFrames: 108, activeShare: 0.7, holdShare: 0.02, zoomFrom: 1.0, zoomTo: 1.08 },
+  anchor: {
+    desktop: { x: 522 / 1280, y: 373 / 720 },
+    mobile: { x: 0.5, y: 373 / 720 },
+  },
+  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.84, pouchFrameShare: 0.61, mobileBiasY: -0.06 },
+};
+
+export function frameUrl(cfg: CinematicConfig, variant: CinematicVariant, frame: number): string {
+  return `${cfg.assetBase}/${variant}/f${String(frame).padStart(3, "0")}.webp`;
+}
