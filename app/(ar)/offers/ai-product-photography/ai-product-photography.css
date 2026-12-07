@@ -83,6 +83,7 @@
 /* Packages: one grouped decision. The featured package is the only filled column. */
 .aipp-pack-section h2 { margin-bottom: 12px; }
 .aipp-pack-section .aipp-note { margin-bottom: 20px; }
+.aipp-pack-section .dp-pilot-deadline { color: var(--aipp-ink); text-align: start; opacity: .85; }
 .aipp-packages { display: grid; border: 1px solid var(--aipp-rule); border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
 .aipp-package { display: flex; flex-direction: column; padding: 28px 22px; }
 .aipp-package + .aipp-package { border-top: 1px solid var(--aipp-rule); }

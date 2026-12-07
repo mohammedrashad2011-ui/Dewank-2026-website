@@ -54,7 +54,7 @@ const faqs = [
 
 export default function AiProductPhotographyEnPreview() {
   return (
-    <main className="inner-page offers-page aipp-page" dir="ltr" lang="en">
+    <main id="main-content" className="inner-page offers-page aipp-page" dir="ltr" lang="en">
       <Header />
 
       <link rel="preload" as="image" type="image/webp" fetchPriority="high" media="(max-width: 899px)" imageSrcSet="/offers/ai-product-photography/dewank-hero-portrait-640.webp 640w, /offers/ai-product-photography/dewank-hero-portrait-941.webp 941w" imageSizes="100vw" />
