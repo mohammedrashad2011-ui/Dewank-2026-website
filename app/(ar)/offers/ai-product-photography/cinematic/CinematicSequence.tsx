@@ -29,9 +29,6 @@ declare global {
 }
 
 const LOAD_CONCURRENCY = 6;
-/** Decoded-bitmap window around the current frame: frames outside it are released. */
-const DECODE_WINDOW = 10;
-const DECODE_CAP = 28;
 /** Frames are requested after the poster has loaded and the visitor shows intent (or after this delay). */
 const IDLE_START_MS = 6000;
 
@@ -40,8 +37,7 @@ const IDLE_START_MS = 6000;
  * The frame index and zoom are pure functions of scroll progress (cinematic-timing.ts), so scrubbing back
  * and forth is identical. Frames load only after the page has loaded and the visitor scrolls or interacts
  * (or after a short idle delay), only for the current viewport's set, and never under reduced motion
- * (the static final frame is shown instead, unpinned). A small window of frames around the current one is
- * kept as decoded bitmaps; the rest are released.
+ * (the static final frame is shown instead, unpinned).
  * The canvas is decorative; the section heading and copy carry the meaning.
  */
 export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta, config = cinematicConfig }: Props) {
@@ -69,8 +65,6 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
       const mobile = variant === "mobile";
       const N = config.frameCount[variant];
       const frames: (HTMLImageElement | undefined)[] = new Array(N);
-      const bitmaps = new Map<number, ImageBitmap>();
-      const pendingBitmaps = new Set<number>();
       let loaded = 0;
       let current = -1;
       let lastKey = "";
@@ -118,7 +112,7 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
       const draw = (i: number, p: number) => {
         const el = frames[i];
         if (!el) return;
-        const img: ImageBitmap | HTMLImageElement = bitmaps.get(i) ?? el;
+        const img = el;
         const s = zoomAt(p);
         const cw = canvas.width;
         const ch = canvas.height;
@@ -190,36 +184,12 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
         }
       };
 
-      // Keep decoded bitmaps only for a window around the wanted frame; the image elements stay as the fallback source.
-      const warm = (center: number) => {
-        if (typeof createImageBitmap !== "function") return;
-        for (let k = Math.max(0, center - DECODE_WINDOW); k <= Math.min(N - 1, center + DECODE_WINDOW); k++) {
-          const el = frames[k];
-          if (!el || bitmaps.has(k) || pendingBitmaps.has(k)) continue;
-          pendingBitmaps.add(k);
-          createImageBitmap(el).then(
-            (b) => {
-              pendingBitmaps.delete(k);
-              if (dead) { b.close(); return; }
-              bitmaps.set(k, b);
-            },
-            () => { pendingBitmaps.delete(k); },
-          );
-        }
-        if (bitmaps.size > DECODE_CAP) {
-          for (const [k, b] of bitmaps) {
-            if (Math.abs(k - center) > DECODE_WINDOW) { b.close(); bitmaps.delete(k); }
-          }
-        }
-      };
-
       const tick = () => {
         raf = 0;
         if (dead) return;
         const p = progress();
         syncCopy(p);
         const want = Math.round(frameAt(p));
-        warm(want);
         const idx = nearest(want);
         if (idx < 0) return;
         const key = `${idx}:${zoomAt(p).toFixed(4)}:${canvas.width}x${canvas.height}`;
@@ -339,8 +309,6 @@ export function CinematicSequence({ eyebrow, headline, headlineId, captions, cta
         delete window.__lite;
         // Drop the decoded frames and stop in-flight requests.
         for (let i = 0; i < N; i++) frames[i] = undefined;
-        for (const b of bitmaps.values()) b.close();
-        bitmaps.clear();
       };
     };
 
