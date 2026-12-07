@@ -121,3 +121,45 @@
 .aipp-final .aipp-package-cta { justify-self: start; background: #f3ede2; color: #1a1216; border-color: #f3ede2; }
 .aipp-final .aipp-package-cta:focus-visible { outline-color: #f3ede2; }
 @media (min-width: 768px) { .aipp-final { padding: 48px 32px; } }
+
+/* Cinematic hero: full-viewport, dark. Own motion loop on desktop only; mobile keeps the poster frame. */
+.aipp-cine { position: relative; isolation: isolate; min-height: 92vh; min-height: 92svh; display: grid; align-items: end; overflow: hidden; margin-inline: calc(50% - 50vw); padding: 0 16px 56px; background: #0b0a09; color: #f4eee3; }
+.aipp-cine-media { position: absolute; inset: 0; z-index: -2; }
+.aipp-cine-media picture, .aipp-cine-img, .aipp-cine-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aipp-cine-img, .aipp-cine-video { object-fit: cover; object-position: 35% 60%; }
+.aipp-cine-video { display: none; }
+.aipp-cine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,7,6,.94) 0%, rgba(8,7,6,.55) 42%, rgba(8,7,6,.15) 100%); }
+.aipp-cine-copy { max-width: 40rem; }
+.aipp-cine h1 { color: #f4eee3; font-size: clamp(34px, 7.4vw, 88px); line-height: 1.04; letter-spacing: -.01em; margin: 0 0 18px; }
+.aipp-cine .aipp-lede { color: #e9e1d2; opacity: .92; }
+.aipp-cine .aipp-eyebrow { color: #d9b77a; opacity: 1; }
+.aipp-cine .aipp-cta { background: #f4eee3; color: #14100c; }
+.aipp-cine-tag { position: absolute; top: 16px; inset-inline-end: 16px; margin: 0; background: rgba(8,12,20,.6); }
+@media (min-width: 900px) {
+  .aipp-cine { padding: 0 max(32px, calc(50vw - 560px)) 96px; }
+  .aipp-cine-video { display: block; }
+}
+
+/* Develop stage: sticky, scroll-driven concept reveal. --r and --p are written by develop-stage.tsx. */
+.aipp-develop { position: relative; height: 230svh; margin-inline: calc(50% - 50vw); }
+.aipp-develop-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0b0a09; }
+.aipp-develop-layer { position: absolute; inset: 0; }
+.aipp-develop-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; display: block; }
+.aipp-develop-out { -webkit-mask-image: radial-gradient(circle at 50% 55%, #000 calc(var(--r, 150%) - 10%), transparent var(--r, 150%)); mask-image: radial-gradient(circle at 50% 55%, #000 calc(var(--r, 150%) - 10%), transparent var(--r, 150%)); }
+.aipp-develop-tag { position: absolute; top: 16px; inset-inline-start: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(8,12,20,.7); color: #f4eee3; font-size: 12px; }
+.aipp-develop-tag-output { inset-inline-start: auto; inset-inline-end: 16px; }
+.aipp-develop-disclosure { position: absolute; bottom: 16px; inset-inline: 16px; margin: 0; font-size: 13px; line-height: 1.6; color: #e9e1d2; background: rgba(8,7,6,.6); padding: 10px 12px; border-radius: 10px; }
+@media (min-width: 900px) { .aipp-develop { height: 280svh; } }
+@media (prefers-reduced-motion: reduce) {
+  .aipp-develop { height: auto; margin-inline: 0; }
+  .aipp-develop-stage { position: relative; height: auto; display: grid; grid-template-columns: 1fr; gap: 12px; overflow: visible; background: none; }
+  .aipp-develop-layer { position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; }
+  .aipp-develop-out { -webkit-mask-image: none; mask-image: none; }
+  .aipp-develop-disclosure { position: static; }
+}
+
+/* Full-bleed sections use 100vw; clip horizontal overflow from the scrollbar gutter. */
+.aipp-page { overflow-x: clip; }
+
+/* Keep develop-stage tags clear of the fixed site header. */
+.aipp-develop-tag { top: 104px; }

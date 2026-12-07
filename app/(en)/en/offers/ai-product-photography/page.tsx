@@ -1,7 +1,6 @@
 import { PromotionalPrice, PromotionalDeadline } from "../../../../(ar)/offers/promotional-price";
 import { PackageWhatsAppCta } from "../../../../(ar)/offers/ai-product-photography/package-cta";
-import { BeforeAfterSlider } from "../../../../(ar)/offers/ai-product-photography/before-after-slider";
-import { Reveal } from "../../../../(ar)/offers/ai-product-photography/reveal";
+import { DevelopStage } from "../../../../(ar)/offers/ai-product-photography/develop-stage";
 import { enMetadata } from "../../_en/metadata";
 import { Footer } from "../../_en/parity/footer";
 import { Header } from "../../_en/parity/header";
@@ -56,8 +55,18 @@ export default function AiProductPhotographyEnPreview() {
         Internal preview — prices are provisional and not published
       </div>
 
-      <section className="aipp-hero" aria-labelledby="aipp-title-en">
-        <div className="aipp-hero-copy">
+      <section className="aipp-cine" aria-labelledby="aipp-title-en">
+        <div className="aipp-cine-media" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="100vw" />
+            <img className="aipp-cine-img" src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="" fetchPriority="high" />
+          </picture>
+          <video className="aipp-cine-video" autoPlay muted loop playsInline preload="none" poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp">
+            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.webm" type="video/webm" />
+            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="aipp-cine-copy">
           <p className="aipp-eyebrow">Remote product photography</p>
           <h1 id="aipp-title-en">Your product deserves to be seen differently.</h1>
           <p className="aipp-lede">
@@ -65,13 +74,7 @@ export default function AiProductPhotographyEnPreview() {
           </p>
           <a className="aipp-cta" href="#aipp-packages-en">Choose a package</a>
         </div>
-        <figure className="aipp-stage">
-          <picture>
-            <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="(min-width: 900px) 56vw, 100vw" />
-            <img src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="Concept coffee pouch on black marble with a single warm light shaft and rising steam" fetchPriority="high" />
-          </picture>
-          <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
-        </figure>
+        <span className="aipp-concept-tag aipp-cine-tag">Concept project / مشروع تجريبي</span>
       </section>
 
       <section className="aipp-section aipp-story" aria-labelledby="aipp-story-title-en">
@@ -99,14 +102,12 @@ export default function AiProductPhotographyEnPreview() {
 
       <section className="aipp-section aipp-before-after" aria-labelledby="aipp-transform-en">
         <h2 id="aipp-transform-en">From a phone photo to a commercial scene</h2>
-        <p className="aipp-note">The example is a concept coffee pouch for a fictional brand. The result shown is an illustrative scene, not a client project. The matching &ldquo;before&rdquo; frame will be added after the fidelity test on a real product.</p>
-        <Reveal>
-          <BeforeAfterSlider
-            labels={{ before: "Before", after: "After", range: "Before and after comparison: drag to move the divider", simulated: "Before: simulated phone-photo stand-in — illustrative, not a client photo / مشروع تجريبي" }}
-            beforeAlt="Simulated phone photo of a concept coffee pouch on a plain surface in ordinary light"
-            afterAlt="Illustrative commercial scene of a concept coffee pouch with a single light shaft"
-          />
-        </Reveal>
+        <p className="aipp-note">The example is a concept coffee pouch for a fictional brand. The input is a simulated phone photo; the output is an illustrative scene, not generated from that photo and not a client project. Fidelity testing on a real product is completed before launch.</p>
+        <DevelopStage
+          labels={{ input: "Input: simulated phone photo", output: "Concept output", disclosure: "The output is a concept scene for a fictional brand, not generated from this photo. The reveal is illustrative." }}
+          inputAlt="Simulated phone photo of a concept coffee pouch on a desk in ordinary light"
+          outputAlt="Concept scene: a coffee pouch with a single warm light shaft on black marble"
+        />
         <div className="aipp-gallery">
           {portraitScenes.map((s) => (
             <figure key={s.src} className="aipp-gallery-card">

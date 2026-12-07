@@ -3,8 +3,7 @@ import { createMetadata } from "../../../lib/seo";
 import type { Metadata } from "next";
 import { Footer, Header } from "../../../components/site-shell";
 import { PackageWhatsAppCta } from "./package-cta";
-import { BeforeAfterSlider } from "./before-after-slider";
-import { Reveal } from "./reveal";
+import { DevelopStage } from "./develop-stage";
 import "../offers-page.css";
 import "./ai-product-photography.css";
 
@@ -55,8 +54,18 @@ export default function AiProductPhotographyPreview() {
         نسخة معاينة داخلية — الأسعار مبدئية ولم تُنشر بعد
       </div>
 
-      <section className="aipp-hero" aria-labelledby="aipp-title">
-        <div className="aipp-hero-copy">
+      <section className="aipp-cine" aria-labelledby="aipp-title">
+        <div className="aipp-cine-media" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="100vw" />
+            <img className="aipp-cine-img" src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="" fetchPriority="high" />
+          </picture>
+          <video className="aipp-cine-video" autoPlay muted loop playsInline preload="none" poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp">
+            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.webm" type="video/webm" />
+            <source src="/offers/ai-product-photography/dewank-hero-motion-coffee-1280.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="aipp-cine-copy">
           <p className="aipp-eyebrow">تصوير منتجات عن بُعد</p>
           <h1 id="aipp-title">منتجك يستحق أن يُرى بشكل مختلف.</h1>
           <p className="aipp-lede">
@@ -64,13 +73,7 @@ export default function AiProductPhotographyPreview() {
           </p>
           <a className="aipp-cta" href="#aipp-packages">اختر باقتك</a>
         </div>
-        <figure className="aipp-stage">
-          <picture>
-            <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" sizes="(min-width: 900px) 56vw, 100vw" />
-            <img src="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" width={1672} height={941} alt="كيس قهوة مفترض على رخام أسود مع شعاع ضوء دافئ وبخار خفيف" fetchPriority="high" />
-          </picture>
-          <figcaption className="aipp-concept-tag">Concept project / مشروع تجريبي</figcaption>
-        </figure>
+        <span className="aipp-concept-tag aipp-cine-tag">Concept project / مشروع تجريبي</span>
       </section>
 
       <section className="aipp-section aipp-story" aria-labelledby="aipp-story-title">
@@ -98,14 +101,12 @@ export default function AiProductPhotographyPreview() {
 
       <section className="aipp-section aipp-before-after" aria-labelledby="aipp-transform">
         <h2 id="aipp-transform">من صورة الهاتف إلى مشهد تجاري</h2>
-        <p className="aipp-note">المثال هنا كيس قهوة مفترض. النتيجة المعروضة مشهد توضيحي وليست مشروع عميل. صورة «قبل» المقابلة ستُضاف بعد اختبار الدقة على منتج فعلي.</p>
-        <Reveal>
-          <BeforeAfterSlider
-            labels={{ before: "قبل", after: "بعد", range: "مقارنة قبل وبعد: اسحب لتغيير الموضع", simulated: "قبل: محاكاة لصورة هاتف — توضيحي وليس صورة عميل" }}
-            beforeAlt="محاكاة لصورة هاتف لكيس قهوة مفترض على سطح بسيط بإضاءة عادية"
-            afterAlt="مشهد تجاري توضيحي لكيس قهوة مع شعاع ضوء واحد"
-          />
-        </Reveal>
+        <p className="aipp-note">المثال هنا كيس قهوة مفترض. صورة الإدخال محاكاة لصورة هاتف، والمخرج مشهد توضيحي لعلامة مفترضة وليس ناتجًا عن تلك الصورة. اختبار الدقة على منتج فعلي يتم قبل الإطلاق.</p>
+        <DevelopStage
+          labels={{ input: "مدخل: صورة هاتف محاكاة", output: "مخرج تجريبي", disclosure: "المخرج مشهد تجريبي لعلامة مفترضة، وليس ناتجًا عن صورة الهاتف هذه. الكشف توضيحي." }}
+          inputAlt="محاكاة لصورة هاتف لكيس قهوة مفترض على مكتب بإضاءة عادية"
+          outputAlt="مشهد تجريبي لكيس قهوة مع شعاع ضوء دافئ على رخام أسود"
+        />
         <div className="aipp-gallery">
           {portraitScenes.map((s) => (
             <figure key={s.src} className="aipp-gallery-card">
