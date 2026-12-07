@@ -141,7 +141,7 @@ export default function AiProductPhotographyPreview() {
             <PackageWhatsAppCta offerKey="ai-photo-essential" name="Essential Studio" />
           </article>
           <article className="aipp-package aipp-package-featured">
-            <h3>Signature Studio <span className="aipp-package-tag">الأكثر طلبًا</span></h3>
+            <h3>Signature Studio <span className="aipp-package-tag">الموصى بها</span></h3>
             <p className="aipp-package-best">{packageBest[1]}</p>
             <p className="aipp-package-scope">حتى منتجين، 12 صورة نهائية، 3 اتجاهات، مراجعتان.</p>
             <PromotionalPrice offerKey="ai-photo-signature" decisionLayout />
