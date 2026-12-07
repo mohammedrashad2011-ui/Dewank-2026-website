@@ -84,15 +84,17 @@ export default function AiProductPhotographyPreview() {
 
       <CinematicSequence
         eyebrow="من الصورة العادية إلى المشهد"
-        headline="لكل منتج مشهد يليق به."
+        headline="من ضوء الهاتف إلى مشهد يخصّ علامتك"
         headlineId="aipp-cinematic-title"
-        body="نُبعد الفوضى عن منتجك، ونُبقي الشكل والملصق كما هما، ثم نبني حوله الضوء والعمق."
+        captions={["الضجيج الذي يحيط بمنتجك", "نُزيل ما لا يخصّ المنتج", "ما يبقى هو المنتج"]}
+        cta={{ label: "اختر باقتك", href: "#aipp-packages" }}
       />
 
       <section className="aipp-section aipp-story"aria-labelledby="aipp-story-title">
         <h2 id="aipp-story-title">من ضوء الهاتف إلى ضوء العلامة</h2>
         <p>صورة الهاتف تقول ما هو المنتج. المشهد يقول لماذا يهمّ.</p>
-        <p>نبدأ مما تملكه: صور هاتفك. ثم نفتح الضوء تدريجيًا، ونضيف العمق والبيئة، حتى يظهر المنتج في المكان الذي يتخيله عملاؤك: حاضرًا وواضحًا.</p>
+        <p>ما رأيته للتو هو الفكرة: يتراجع الضجيج حول المنتج، ويبقى المنتج وحده في ضوء صُنع له.</p>
+        <p>نبدأ من صور هاتفك، ثم نبني حولها الضوء والعمق والبيئة. نطابق الشكل والملصق مع منتجك الفعلي، مع فحص دقة قبل التسليم.</p>
       </section>
 
       <figure className="aipp-interlude">
@@ -100,7 +102,7 @@ export default function AiProductPhotographyPreview() {
           <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp 1280w" sizes="100vw" />
           <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="تيار من القهوة السائلة ينحني نحو الكيس فوق طين صحراوي متشقق" loading="lazy" />
         </picture>
-        <figcaption className="aipp-concept-tag">من أعمال استوديو ديوانك</figcaption>
+        <figcaption className="aipp-concept-tag">مفهوم بصري (عمل توضيحي)</figcaption>
       </figure>
 
       <section className="aipp-section" aria-labelledby="aipp-how">
@@ -136,7 +138,7 @@ export default function AiProductPhotographyPreview() {
 
       <section id="aipp-packages" className="aipp-section" aria-labelledby="aipp-packages-title">
         <h2 id="aipp-packages-title">الباقات</h2>
-        <div className="aipp-note">الأسعار مبدئية. <PromotionalDeadline offerKey="ai-photo-essential" /></div>
+        <div className="aipp-note"><PromotionalDeadline offerKey="ai-photo-essential" /></div>
         <div className="aipp-packages">
           <article className="aipp-package">
             <h3>Essential Studio</h3>
@@ -178,7 +180,7 @@ export default function AiProductPhotographyPreview() {
 
       <section className="aipp-section aipp-final" aria-labelledby="aipp-final-title">
         <h2 id="aipp-final-title">جاهز لصورة تليق بمنتجك؟</h2>
-        <p className="aipp-note">أرسل صور منتجك واحصل على تقدير مبدئي للباقة المناسبة. الأسعار تقديرية وتُؤكد قبل البدء.</p>
+        <p className="aipp-note">أرسل صور منتجك واحصل على تقدير مبدئي للباقة المناسبة. تُؤكَّد الأسعار قبل البدء.</p>
         <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" />
       </section>
 

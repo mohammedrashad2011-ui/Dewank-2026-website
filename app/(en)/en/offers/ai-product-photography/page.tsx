@@ -85,15 +85,17 @@ export default function AiProductPhotographyEnPreview() {
 
       <CinematicSequence
         eyebrow="From everyday shot to scene"
-        headline="Every product deserves a scene of its own."
+        headline="From a phone photo to a scene that is yours"
         headlineId="aipp-cinematic-title-en"
-        body="We clear the clutter around your product, keep its shape and label exactly as they are, then build the light and depth around it."
+        captions={["The noise around your product", "We burn away what doesn’t belong", "What remains is the product"]}
+        cta={{ label: "Choose your package", href: "#aipp-packages-en" }}
       />
 
       <section className="aipp-section aipp-story"aria-labelledby="aipp-story-title-en">
         <h2 id="aipp-story-title-en">From the light of a phone to the light of your brand</h2>
         <p>Your phone photo tells people what the product is. The scene tells them why it matters.</p>
-        <p>We start with what you already have: simple smartphone shots. Then we bring the light in slowly, add depth and place the product in an environment your customers can picture.</p>
+        <p>What you just saw is the idea: the noise around the product falls away, and what is left is the product in a light built for it.</p>
+        <p>We start with your smartphone photos, then build the light, depth and setting around them. We match the shape and label to your actual product, with a fidelity check before delivery.</p>
       </section>
 
       <figure className="aipp-interlude">
@@ -101,7 +103,7 @@ export default function AiProductPhotographyEnPreview() {
           <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp 1280w" sizes="100vw" />
           <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="A stream of liquid coffee arcs across cracked desert clay toward the pouch" loading="lazy" />
         </picture>
-        <figcaption className="aipp-concept-tag">From the Dewank studio</figcaption>
+        <figcaption className="aipp-concept-tag">Concept visual (illustrative)</figcaption>
       </figure>
 
       <section className="aipp-section" aria-labelledby="aipp-how-en">
@@ -137,7 +139,7 @@ export default function AiProductPhotographyEnPreview() {
 
       <section id="aipp-packages-en" className="aipp-section" aria-labelledby="aipp-packages-title-en">
         <h2 id="aipp-packages-title-en">Packages</h2>
-        <div className="aipp-note">Provisional prices. <PromotionalDeadline offerKey="ai-photo-essential" locale="en" /></div>
+        <div className="aipp-note"><PromotionalDeadline offerKey="ai-photo-essential" locale="en" /></div>
         <div className="aipp-packages">
           <article className="aipp-package">
             <h3>Essential Studio</h3>
@@ -179,7 +181,7 @@ export default function AiProductPhotographyEnPreview() {
 
       <section className="aipp-section aipp-final" aria-labelledby="aipp-final-en">
         <h2 id="aipp-final-en">Ready for images that fit your product?</h2>
-        <p className="aipp-note">Send your product photos and get a provisional recommendation for the right package. Prices are provisional and confirmed before we start.</p>
+        <p className="aipp-note">Send your product photos and get a provisional recommendation for the right package. Prices are confirmed before we start.</p>
         <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" locale="en" />
       </section>
 
