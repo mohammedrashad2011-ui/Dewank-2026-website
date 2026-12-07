@@ -150,7 +150,7 @@
 .aipp-page[lang="ar"] .aipp-cin-copy h2 { font-weight: 700; line-height: 1.3; letter-spacing: 0; }
 .aipp-cin-captions { display: grid; }
 .aipp-cin-caption { grid-area: 1 / 1; }
-.aipp-cin-link { display: inline-block; margin-top: 12px; color: #d9b77a; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.aipp-cin-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: #d9b77a; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .aipp-cin-link:focus-visible { outline: 2px solid #d9b77a; outline-offset: 3px; }
 .aipp-cin-body { margin: 0; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.7; color: #e9e1d2; }
 @media (max-width: 767px) {
