@@ -2,6 +2,7 @@ import { PromotionalPrice, PromotionalDeadline } from "../../../../(ar)/offers/p
 import { PackageWhatsAppCta } from "../../../../(ar)/offers/ai-product-photography/package-cta";
 import { DevelopStage } from "../../../../(ar)/offers/ai-product-photography/develop-stage";
 import { HeroVideo } from "../../../../(ar)/offers/ai-product-photography/hero-video";
+import { CinematicSequence } from "../../../../(ar)/offers/ai-product-photography/cinematic/CinematicSequence";
 import { enMetadata } from "../../_en/metadata";
 import { Footer } from "../../_en/parity/footer";
 import { Header } from "../../_en/parity/header";
@@ -78,7 +79,18 @@ export default function AiProductPhotographyEnPreview() {
         </div>
       </section>
 
-      <section className="aipp-section aipp-story" aria-labelledby="aipp-story-title-en">
+      <p className="aipp-sr-only">
+        AI product photography from the Dewank Virtual Studio: you send four to six smartphone photos, and we build a commercial scene that keeps your product&rsquo;s shape, label and colours accurate, with a fidelity check before delivery. Three packages are offered, Essential Studio, Signature Studio and Campaign Studio, with delivery estimated at two to seven business days.
+      </p>
+
+      <CinematicSequence
+        eyebrow="From everyday shot to scene"
+        headline="Every product deserves a scene of its own."
+        headlineId="aipp-cinematic-title-en"
+        body="We clear the clutter around your product, keep its shape and label exactly as they are, then build the light and depth around it."
+      />
+
+      <section className="aipp-section aipp-story"aria-labelledby="aipp-story-title-en">
         <h2 id="aipp-story-title-en">From the light of a phone to the light of your brand</h2>
         <p>Your phone photo tells people what the product is. The scene tells them why it matters.</p>
         <p>We start with what you already have: simple smartphone shots. Then we bring the light in slowly, add depth and place the product in an environment your customers can picture.</p>

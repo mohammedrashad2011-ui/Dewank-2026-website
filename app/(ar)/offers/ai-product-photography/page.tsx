@@ -5,6 +5,7 @@ import { Footer, Header } from "../../../components/site-shell";
 import { PackageWhatsAppCta } from "./package-cta";
 import { DevelopStage } from "./develop-stage";
 import { HeroVideo } from "./hero-video";
+import { CinematicSequence } from "./cinematic/CinematicSequence";
 import "../offers-page.css";
 import "./ai-product-photography.css";
 
@@ -77,7 +78,18 @@ export default function AiProductPhotographyPreview() {
         </div>
       </section>
 
-      <section className="aipp-section aipp-story" aria-labelledby="aipp-story-title">
+      <p className="aipp-sr-only">
+        تصوير منتجات بالذكاء الاصطناعي من استوديو ديوانك الافتراضي: ترسل 4 إلى 6 صور من هاتفك، ونبني مشهدًا تجاريًا يحافظ على شكل المنتج وملصقه وألوانه، ونفحص الدقة قبل التسليم. تتوفر ثلاث باقات هي Essential Studio وSignature Studio وCampaign Studio، والتسليم تقديرًا بين 2 و7 أيام عمل.
+      </p>
+
+      <CinematicSequence
+        eyebrow="من الصورة العادية إلى المشهد"
+        headline="لكل منتج مشهد يليق به."
+        headlineId="aipp-cinematic-title"
+        body="نُبعد الفوضى عن منتجك، ونُبقي الشكل والملصق كما هما، ثم نبني حوله الضوء والعمق."
+      />
+
+      <section className="aipp-section aipp-story"aria-labelledby="aipp-story-title">
         <h2 id="aipp-story-title">من ضوء الهاتف إلى ضوء العلامة</h2>
         <p>صورة الهاتف تقول ما هو المنتج. المشهد يقول لماذا يهمّ.</p>
         <p>نبدأ مما تملكه: صور هاتفك. ثم نفتح الضوء تدريجيًا، ونضيف العمق والبيئة، حتى يظهر المنتج في المكان الذي يتخيله عملاؤك: حاضرًا وواضحًا.</p>
