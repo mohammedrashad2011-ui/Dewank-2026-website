@@ -3,7 +3,6 @@ import { createMetadata } from "../../../lib/seo";
 import type { Metadata } from "next";
 import { Footer, Header } from "../../../components/site-shell";
 import { PackageWhatsAppCta } from "./package-cta";
-import { DevelopStage } from "./develop-stage";
 import { HeroVideo } from "./hero-video";
 import { CinematicSequence } from "./cinematic/CinematicSequence";
 import "../offers-page.css";
@@ -13,8 +12,8 @@ import "./ai-product-photography.css";
 // prices, scope and the real-product fidelity test. Prices here are provisional (see docs/projects/ai-product-photography).
 export const metadata: Metadata = {
   ...createMetadata({
-    title: "تصوير منتجات بالذكاء الاصطناعي | استوديو ديوانك الافتراضي",
-    description: "تصوير منتجاتك تجاريًا دون شحن ودون زيارة استوديو: أرسل صور هاتفك، ونبني لك مشهدًا تجاريًا يحافظ على شكل المنتج وملصقه وألوانه.",
+    title: "تصوير المنتجات التجاري عن بُعد | ديوانك",
+    description: "أرسل صور هاتفك ونبني لك مشهدًا تجاريًا يحافظ على شكل المنتج وملصقه وألوانه، دون شحن ودون زيارة استوديو.",
     path: "/offers/ai-product-photography",
   }),
   robots: { index: false, follow: false },
@@ -26,31 +25,30 @@ const heroVideoSources = [
 ];
 
 const steps = [
-  ["أرسل صور منتجك", "من هاتفك، من 4 إلى 6 زوايا، مع شعارك ومعلومات المنتج."],
-  ["نبني الاتجاه الفني", "نحدد الإضاءة والبيئة والعمق والجو الذي يناسب علامتك."],
-  ["نصنع المشاهد ونفحصها", "نتحقق من الشكل والملصق والشعار والألوان قبل أي تسليم."],
-  ["تستلم الصور الجاهزة", "صيغ مناسبة للمتجر والسوشال، مع طلب صور إضافية عند الحاجة."],
+  ["أرسل صور منتجك", "من 4 إلى 6 زوايا بهاتفك، مع شعارك ومعلومات المنتج."],
+  ["نحدد الاتجاه الفني", "الإضاءة والبيئة والعمق والجو الذي يناسب علامتك."],
+  ["نبني المشاهد ونفحصها", "نطابق الشكل والملصق والشعار والألوان مع منتجك قبل أي تسليم."],
+  ["تستلم الصور", "بصيغ جاهزة للمتجر والسوشال، وزاوية إضافية عند الحاجة."],
 ];
 
 const portraitScenes = [
   { src: "dewank-demo-coffee-editorial-portrait", alt: "كيس قهوة على ورق رملي مع ثلاث حبات بن في خط مائل", caption: "هدوء تحريري" },
-  { src: "dewank-demo-coffee-lifestyle-portrait", alt: "كيس قهوة على كاونتر حجري بجانب مُقطّرة قهوة في ضوء الصباح", caption: "صباحك" },
-  { src: "dewank-demo-fragrance-seasonal-winter", alt: "زجاجة عطر على خشب قديم بجانب فانوس مضاء تحت سماء صحراء ليلية", caption: "عطر ليالي الشتاء" },
-  { src: "dewank-demo-skincare-lifestyle-portrait", alt: "سيروم للعناية بالبشرة مع علبته وكوب ماء على رخام بضوء نافذة ناعم", caption: "عناية بالبشرة" },
+  { src: "dewank-demo-coffee-lifestyle-portrait", alt: "كيس قهوة على كاونتر حجري بجانب مُقطّرة قهوة في ضوء الصباح", caption: "ضوء الصباح" },
+  { src: "dewank-demo-fragrance-seasonal-winter", alt: "زجاجة عطر على خشب قديم بجانب فانوس مضاء تحت سماء صحراء ليلية", caption: "ليالي الشتاء" },
+  { src: "dewank-demo-skincare-lifestyle-portrait", alt: "سيروم للعناية بالبشرة مع علبته وكوب ماء على رخام بضوء نافذة ناعم", caption: "نعومة الضوء" },
 ];
 
-const packageMeta = [
-  { best: "الأنسب: منتج واحد مميز" },
-  { best: "الأنسب: الإطلاقات والحملات الموسمية" },
-  { best: "الأنسب: الكتالوج الكامل" },
+const packageBest = [
+  "الأنسب: منتج واحد مميز",
+  "الأنسب: الإطلاقات والحملات الموسمية",
+  "الأنسب: الكتالوج الكامل",
 ];
 
 const faqs = [
   ["هل المنتج نفسه يظهر في الصور؟", "نحافظ على شكل المنتج وملصقه وألوانه كما تظهر في صورك، ولا نضيف تفاصيل لم تظهر فيها. وإذا احتجنا زاوية إضافية طلبناها منك. ويسبق كل تسليم فحص دقة نطابق فيه النتيجة مع منتجك الفعلي."],
   ["هل أحتاج شحن المنتج؟", "لا. كل شيء يتم عن بُعد بصور الهاتف ومعلومات المنتج."],
-  ["ما أسلوب الصور المعروضة هنا؟", "نماذج من إخراج الاستوديو لأساليب تصوير تجاري متنوعة: الإضاءة والتكوين والأجواء. ما تحصل عليه لمنتجك يبدأ بفحص دقة على منتجك نفسه، من الشكل والملصق والشعار والألوان، قبل أي تسليم."],
-  ["ماذا أستلم وهل يمكن طلب تعديلات؟", "تشمل الباقة عدد الصور النهائية المذكور في تفاصيلها، بالصيغ المناسبة للمتجر والسوشال، وعدد جولات المراجعة المذكور في كل باقة."],
-  ["كم يستغرق التسليم؟", "تقديرًا: بين 2 و7 أيام عمل حسب الباقة، بعد استلام المواد واعتماد الاتجاه."],
+  ["ما الصور المعروضة في هذه الصفحة؟", "صور استعراضية لأساليب إخراج مختلفة: الإضاءة والتكوين والأجواء. وهي ليست نتائج عميل بعينه. أما صور منتجك فتبدأ بفحص دقة على منتجك نفسه، من الشكل والملصق والشعار والألوان."],
+  ["ماذا أستلم، ومتى؟", "صور نهائية لمنتجك في مشاهد تجارية تُنشأ رقميًا انطلاقًا من صور هاتفك، بعدد الصور والصيغ وجولات المراجعة المذكورة في كل باقة. التسليم تقديرًا بين 2 و7 أيام عمل بعد استلام المواد واعتماد الاتجاه."],
 ];
 
 export default function AiProductPhotographyPreview() {
@@ -58,7 +56,8 @@ export default function AiProductPhotographyPreview() {
     <main className="inner-page offers-page aipp-page" dir="rtl" lang="ar">
       <Header />
 
-      <link rel="preload" as="image" type="image/webp" fetchPriority="high" imageSrcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w" imageSizes="100vw" />
+      <link rel="preload" as="image" type="image/webp" fetchPriority="high" media="(max-width: 899px)" imageSrcSet="/offers/ai-product-photography/dewank-hero-portrait-640.webp 640w, /offers/ai-product-photography/dewank-hero-portrait-941.webp 941w" imageSizes="100vw" />
+      <link rel="preload" as="image" type="image/webp" fetchPriority="high" media="(min-width: 900px)" imageSrcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" imageSizes="100vw" />
       <section className="aipp-cine" aria-labelledby="aipp-title">
         <div className="aipp-cine-media" aria-hidden="true">
           <picture>
@@ -69,44 +68,29 @@ export default function AiProductPhotographyPreview() {
           <HeroVideo poster="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp" sources={heroVideoSources} />
         </div>
         <div className="aipp-cine-copy">
-          <p className="aipp-eyebrow">استوديو تصوير تجاري عن بُعد</p>
           <h1 id="aipp-title">منتجك يستحق أن يُرى بشكل مختلف.</h1>
           <p className="aipp-lede">
-            أرسل صور هاتفك، ونحوّل منتجك إلى مشهد تجاري بإضاءة وعمق وأجواء تليق بعلامتك — دون شحن ودون استوديو.
+            أرسل صور هاتفك، ونبني منها مشهدًا تجاريًا بإضاءة وعمق يليقان بعلامتك. دون شحن ودون استوديو.
           </p>
           <a className="aipp-cta" href="#aipp-packages">اختر باقتك</a>
         </div>
       </section>
 
       <p className="aipp-sr-only">
-        تصوير منتجات بالذكاء الاصطناعي من استوديو ديوانك الافتراضي: ترسل 4 إلى 6 صور من هاتفك، ونبني مشهدًا تجاريًا يحافظ على شكل المنتج وملصقه وألوانه، ونفحص الدقة قبل التسليم. تتوفر ثلاث باقات هي Essential Studio وSignature Studio وCampaign Studio، والتسليم تقديرًا بين 2 و7 أيام عمل.
+        تصوير تجاري لمنتجاتك عن بُعد من استوديو ديوانك: ترسل من 4 إلى 6 صور من هاتفك، ونبني مشهدًا يحافظ على شكل المنتج وملصقه وألوانه، مع فحص دقة قبل التسليم. تتوفر ثلاث باقات هي Essential Studio وSignature Studio وCampaign Studio، والتسليم تقديرًا بين 2 و7 أيام عمل.
       </p>
 
       <CinematicSequence
-        eyebrow="من الصورة العادية إلى المشهد"
         headline="من ضوء الهاتف إلى مشهد يخصّ علامتك"
         headlineId="aipp-cinematic-title"
         captions={["الضجيج الذي يحيط بمنتجك", "نُزيل ما لا يخصّ المنتج", "ما يبقى هو المنتج"]}
         cta={{ label: "اختر باقتك", href: "#aipp-packages" }}
       />
 
-      <section className="aipp-section aipp-story"aria-labelledby="aipp-story-title">
-        <h2 id="aipp-story-title">من ضوء الهاتف إلى ضوء العلامة</h2>
-        <p>صورة الهاتف تقول ما هو المنتج. المشهد يقول لماذا يهمّ.</p>
-        <p>ما رأيته للتو هو الفكرة: يتراجع الضجيج حول المنتج، ويبقى المنتج وحده في ضوء صُنع له.</p>
-        <p>نبدأ من صور هاتفك، ثم نبني حولها الضوء والعمق والبيئة. نطابق الشكل والملصق مع منتجك الفعلي، مع فحص دقة قبل التسليم.</p>
-      </section>
-
-      <figure className="aipp-interlude">
-        <picture>
-          <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp 1280w" sizes="100vw" />
-          <img src="/offers/ai-product-photography/dewank-demo-coffee-concept-liquid-earth-1280.webp" width={1672} height={941} alt="تيار من القهوة السائلة ينحني نحو الكيس فوق طين صحراوي متشقق" loading="lazy" />
-        </picture>
-        <figcaption className="aipp-concept-tag">مفهوم بصري (عمل توضيحي)</figcaption>
-      </figure>
-
-      <section className="aipp-section" aria-labelledby="aipp-how">
-        <h2 id="aipp-how">كيف يعمل</h2>
+      <section className="aipp-section aipp-how" aria-labelledby="aipp-how">
+        <div className="aipp-how-intro">
+          <h2 id="aipp-how">صورة الهاتف تقول ما هو المنتج. المشهد يقول لماذا يهمّ.</h2>
+        </div>
         <ol className="aipp-steps">
           {steps.map(([title, body]) => (
             <li key={title}><strong>{title}</strong><span>{body}</span></li>
@@ -114,21 +98,30 @@ export default function AiProductPhotographyPreview() {
         </ol>
       </section>
 
-      <section className="aipp-section aipp-before-after" aria-labelledby="aipp-transform">
-        <DevelopStage
-          eyebrow="من الفكرة إلى الصورة"
-          headline="نفس المنتج. عالم بصري مختلف."
-          headlineId="aipp-transform"
-          labels={{ input: "الصورة الأولية", output: "الرؤية الإبداعية", disclosure: "معالجتان بصريتان لمنتج واحد." }}
-          inputAlt="كيس قهوة على مكتب بإضاءة يومية عادية"
-          outputAlt="كيس قهوة مع شعاع ضوء دافئ على رخام أسود"
-        />
+      <section className="aipp-section aipp-showcase" aria-labelledby="aipp-showcase-title">
+        <h2 id="aipp-showcase-title">نفس المنتج، أجواء مختلفة</h2>
+        <div className="aipp-pair">
+          <figure>
+            <picture>
+              <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-demo-coffee-before-simulated-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-before-simulated-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw" />
+              <img src="/offers/ai-product-photography/dewank-demo-coffee-before-simulated-1280.webp" width={1672} height={941} alt="كيس قهوة على مكتب بإضاءة يومية عادية" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>قبل</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcSet="/offers/ai-product-photography/dewank-develop-after-640.webp 640w, /offers/ai-product-photography/dewank-develop-after-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw" />
+              <img src="/offers/ai-product-photography/dewank-develop-after-1280.webp" width={1672} height={941} alt="كيس قهوة مع شعاع ضوء دافئ على رخام أسود" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>بعد</figcaption>
+          </figure>
+        </div>
         <div className="aipp-gallery">
           {portraitScenes.map((s) => (
             <figure key={s.src} className="aipp-gallery-card">
               <picture>
-                <source type="image/webp" srcSet={`/offers/ai-product-photography/${s.src}-640.webp 640w, /offers/ai-product-photography/${s.src}-1122.webp 1122w`} sizes="(min-width: 900px) 30vw, 100vw" />
-                <img src={`/offers/ai-product-photography/${s.src}-1122.webp`} width={1122} height={1402} alt={s.alt} loading="lazy" />
+                <source type="image/webp" srcSet={`/offers/ai-product-photography/${s.src}-640.webp 640w, /offers/ai-product-photography/${s.src}-1122.webp 1122w`} sizes="(min-width: 900px) 22vw, 46vw" />
+                <img src={`/offers/ai-product-photography/${s.src}-640.webp`} width={640} height={800} alt={s.alt} loading="lazy" decoding="async" />
               </picture>
               <figcaption>{s.caption}</figcaption>
             </figure>
@@ -136,29 +129,28 @@ export default function AiProductPhotographyPreview() {
         </div>
       </section>
 
-      <section id="aipp-packages" className="aipp-section" aria-labelledby="aipp-packages-title">
+      <section id="aipp-packages" className="aipp-section aipp-pack-section" aria-labelledby="aipp-packages-title">
         <h2 id="aipp-packages-title">الباقات</h2>
         <div className="aipp-note"><PromotionalDeadline offerKey="ai-photo-essential" /></div>
         <div className="aipp-packages">
           <article className="aipp-package">
             <h3>Essential Studio</h3>
-            <p className="aipp-package-best">{packageMeta[0].best}</p>
-            <p>منتج واحد، 5 صور نهائية، اتجاه إبداعي واحد، مراجعة واحدة.</p>
+            <p className="aipp-package-best">{packageBest[0]}</p>
+            <p className="aipp-package-scope">منتج واحد، 5 صور نهائية، اتجاه إبداعي واحد، مراجعة واحدة.</p>
             <PromotionalPrice offerKey="ai-photo-essential" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-essential" name="Essential Studio" />
           </article>
           <article className="aipp-package aipp-package-featured">
-            <span className="aipp-package-tag">الأكثر طلبًا</span>
-            <h3>Signature Studio</h3>
-            <p className="aipp-package-best">{packageMeta[1].best}</p>
-            <p>حتى منتجين، 12 صورة نهائية، 3 اتجاهات، مراجعتان.</p>
+            <h3>Signature Studio <span className="aipp-package-tag">الأكثر طلبًا</span></h3>
+            <p className="aipp-package-best">{packageBest[1]}</p>
+            <p className="aipp-package-scope">حتى منتجين، 12 صورة نهائية، 3 اتجاهات، مراجعتان.</p>
             <PromotionalPrice offerKey="ai-photo-signature" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" />
           </article>
           <article className="aipp-package">
             <h3>Campaign Studio</h3>
-            <p className="aipp-package-best">{packageMeta[2].best}</p>
-            <p>حتى 4 منتجات، 25 صورة نهائية، 5 اتجاهات، مراجعتان.</p>
+            <p className="aipp-package-best">{packageBest[2]}</p>
+            <p className="aipp-package-scope">حتى 4 منتجات، 25 صورة نهائية، 5 اتجاهات، مراجعتان.</p>
             <PromotionalPrice offerKey="ai-photo-campaign" decisionLayout />
             <PackageWhatsAppCta offerKey="ai-photo-campaign" name="Campaign Studio" />
           </article>
@@ -166,7 +158,7 @@ export default function AiProductPhotographyPreview() {
         <p className="aipp-note">الصور النهائية تختلف عن النسخ المُعاد تحجيمها. الباقات والمقاسات والمدد تُحدد بعد فحص الدقة على منتجك.</p>
       </section>
 
-      <section className="aipp-section" aria-labelledby="aipp-faq">
+      <section className="aipp-section aipp-faq-section" aria-labelledby="aipp-faq">
         <h2 id="aipp-faq">أسئلة شائعة</h2>
         <div className="aipp-faq">
           {faqs.map(([q, a], i) => (
@@ -178,10 +170,12 @@ export default function AiProductPhotographyPreview() {
         </div>
       </section>
 
-      <section className="aipp-section aipp-final" aria-labelledby="aipp-final-title">
-        <h2 id="aipp-final-title">جاهز لصورة تليق بمنتجك؟</h2>
-        <p className="aipp-note">أرسل صور منتجك واحصل على تقدير مبدئي للباقة المناسبة. تُؤكَّد الأسعار قبل البدء.</p>
-        <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" />
+      <section className="aipp-final" aria-labelledby="aipp-final-title">
+        <div className="aipp-final-inner">
+          <h2 id="aipp-final-title">جاهز لصورة تليق بمنتجك؟</h2>
+          <p className="aipp-note">أرسل صور منتجك واحصل على توصية بالباقة المناسبة. تُؤكَّد الأسعار قبل البدء.</p>
+          <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" />
+        </div>
       </section>
 
       <Footer />
