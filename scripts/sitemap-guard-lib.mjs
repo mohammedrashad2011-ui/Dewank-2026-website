@@ -56,9 +56,17 @@ const IDENTIFIER_RE = /^[a-z0-9]+([-_./][a-z0-9]+)+$/;
 const KEYWORD_RE = /^(null|true|false|undefined|rtl|ltr|ar|en|button|link|string|number|object|none|block|flex|grid)$/i;
 
 /** Lines that never carry visible copy or SEO meaning: comments, imports, directives, tracking, code, styling. */
+// A route-map entry: one quoted root-relative path mapped to another, e.g. `"/en/offers/x": "/offers/x",`, or a bare
+// quoted path in a list. These are URL wiring (hreflang, sitemap and language maps), not reader-facing copy. Both
+// sides must be paths with no whitespace, so a sentence that happens to contain a path is still copy.
+// At least two segments (`/en/offers/x`): a single token such as `"/month"` is still copy.
+const ROUTE_PATH = String.raw`["'\`]\/[^"'\`\s/]+(?:\/[^"'\`\s]*)+["'\`]`;
+const ROUTE_MAP_ENTRY_RE = new RegExp(String.raw`^(${ROUTE_PATH}\s*:\s*${ROUTE_PATH}|${ROUTE_PATH})\s*,?$`);
+
 function isIgnorable(line) {
   const t = line.trim();
   if (!t) return true;
+  if (ROUTE_MAP_ENTRY_RE.test(t)) return true;
   if (/^(\/\/|\/\*|\*)/.test(t)) return true;
   if (/^import\s/.test(t)) return true;
   if (/^["']use (client|server)["'];?$/.test(t)) return true;
