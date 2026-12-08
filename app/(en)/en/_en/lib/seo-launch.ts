@@ -37,6 +37,7 @@ export const englishToArabic: Record<string, string> = {
   "/en/offers/google-ads-launch": "/offers/google-ads-launch",
   "/en/offers/instagram-14-day-upgrade": "/offers/instagram-14-day-upgrade",
   "/en/offers/small-business-website": "/offers/small-business-website",
+  "/en/offers/ai-product-photography": "/offers/ai-product-photography",
   "/en/guides": "/guides",
   "/en/guides/marketing-plan-template": "/guides/marketing-plan-template",
   "/en/guides/marketing-kpis": "/guides/marketing-kpis",

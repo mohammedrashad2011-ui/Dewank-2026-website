@@ -150,6 +150,7 @@ export default function ContentOfferPage() {
         <div className="offer-faq-head"><span className="section-label">Questions before you decide</span><h2 id="offer-faq-title">Scope and price before we start</h2></div>
         <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
         <p><Link href="/en/social-media-content#pricing">Compare the package with monthly social media management</Link></p>
+        <p><Link href="/en/offers/ai-product-photography">Need commercial photos of your products? See remote product photography</Link></p>
       </section>
 
       <section id="order-final" className="shell offer-final-cta sales-final-cta">

@@ -10,14 +10,13 @@ import "../../../../(ar)/offers/ai-product-photography/ai-product-photography.cs
 import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
-// PREVIEW ONLY. Indexing follows enMetadata (noindex until the English launch is approved). Prices are provisional.
+// Public offer page. Indexing follows enMetadata (indexable on the approved English launch, never on a preview build).
 export const metadata = {
   ...enMetadata(
   "Remote Product Photography",
-  "Send smartphone photos and we build an art-directed commercial scene that keeps your product, packaging and label accurate. No shipping, no studio visit.",
+  "Send smartphone photos and we build an art-directed commercial scene that works to preserve your product's identity: shape, packaging, label and colours. No shipping, no studio visit.",
   "/en/offers/ai-product-photography",
   ),
-  robots: { index: false, follow: false },
 };
 
 const heroVideoSources = [
@@ -28,7 +27,7 @@ const heroVideoSources = [
 const steps = [
   ["Send your product photos", "Four to six smartphone angles, plus your logo and product details."],
   ["We set the art direction", "The light, setting, depth and mood that suit your brand."],
-  ["We build and check", "Shape, label, logo and colour are matched to your product before delivery."],
+  ["We build and check", "Shape, label, logo and colour are reviewed against your original photos before delivery."],
   ["You receive the images", "In formats ready for your store and social channels, with an extra angle when needed."],
 ];
 
@@ -46,7 +45,7 @@ const packageBest = [
 ];
 
 const faqs = [
-  ["Does the product in the images stay accurate?", "Yes. We keep the shape, label and colours of your product as they appear in your photos. We do not add details that are not in your photos; if we need another angle, we ask for it. Every delivery is preceded by a fidelity check against your actual product."],
+  ["Does the product in the images stay accurate?", "We work to preserve your product's identity: its shape, packaging, label, logo and colours as they appear in your photos. We do not add details that are not in your photos. Accuracy depends on the quality of the photos you send, and every delivery goes through a production review before approval. If we need another angle, we ask you for it."],
   ["Do I need to ship my product?", "No. The whole process runs remotely from your smartphone photos and product details."],
   ["What are the images on this page?", "Showcase images produced by the Dewank creative studio with digital, AI-assisted workflows, showing different art-direction styles: light, composition and mood. They are not the results of a specific client. Your own images start with a fidelity check on your product, covering shape, label, logo and colour."],
   ["What do I receive, and when?", "Finished images of your product in commercial scenes created digitally from your smartphone photos, with the number of images, formats and revision rounds stated in each package. Delivery is estimated at two to seven business days once materials are received and the direction is approved."],
@@ -78,7 +77,7 @@ export default function AiProductPhotographyEnPreview() {
       </section>
 
       <p className="aipp-sr-only">
-        Remote commercial product photography from Dewank: you send four to six smartphone photos, and we build a commercial scene that keeps your product&rsquo;s shape, label and colours accurate, with a fidelity check before delivery. Three packages are offered, Essential Studio, Signature Studio and Campaign Studio, with delivery estimated at two to seven business days.
+        Remote commercial product photography from Dewank: you send four to six smartphone photos, and we build a commercial scene that works to preserve your product&rsquo;s identity, shape, label and colours, with a production review before delivery. Three packages are offered, Essential Studio, Signature Studio and Campaign Studio, with delivery estimated at two to seven business days.
       </p>
 
       <CinematicSequence
@@ -156,7 +155,7 @@ export default function AiProductPhotographyEnPreview() {
             <PackageWhatsAppCta offerKey="ai-photo-campaign" name="Campaign Studio" locale="en" />
           </article>
         </div>
-        <p className="aipp-note">Finished images are distinct from resized variants. Scope, sizes and timing are confirmed after your product&rsquo;s fidelity check.</p>
+        <p className="aipp-note">Finished images are distinct from resized variants. Scope, sizes and timing are confirmed after we review your photos and the creative direction.</p>
       </section>
 
       <section className="aipp-section aipp-faq-section" aria-labelledby="aipp-faq-en">
