@@ -30,6 +30,7 @@ export const englishToArabic: Record<string, string> = {
   "/en/offers/ai-video-production": "/offers/ai-video-production",
   "/en/offers/landing-page-package": "/offers/landing-page-package",
   "/en/offers/seo-audit": "/offers/seo-audit",
+  "/en/offers/ai-product-photography": "/offers/ai-product-photography",
   "/en/offers/brand-naming": "/offers/brand-naming",
   "/en/offers/whatsapp-automation-starter": "/offers/whatsapp-automation-starter",
   "/en/offers/visual-identity": "/offers/visual-identity",
