@@ -33,7 +33,7 @@ export type CinematicConfig = {
   /** Push-in anchor (pouch centre) as a fraction of the frame. */
   anchor: Record<CinematicVariant, { x: number; y: number }>;
   /**
-   * Upper bound for the mobile canvas device pixel ratio. The mobile frames are 646x675 and are drawn at the viewport width,
+   * Upper bound for the mobile canvas device pixel ratio. The mobile frames are 656x675 and are drawn at the viewport width,
    * so a canvas denser than this adds pixels to raster and upload without adding detail.
    */
   mobileDprCap: number;
@@ -64,11 +64,11 @@ export const cinematicConfig: CinematicConfig = {
   timing: { activeFrames: 176, activeShare: 0.85, holdShare: 0.02, zoomFrom: 1.0, zoomTo: 1.08 },
   anchor: {
     desktop: { x: 522 / 1280, y: 373 / 720 },
-    mobile: { x: 222 / 690, y: 373 / 720 },
+    mobile: { x: 202 / 700, y: 373 / 720 },
   },
   mobileDprCap: 1.5,
   canvasSize: { desktop: { w: 960, h: 540 } },
-  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.49, pouchFrameShare: 0.49, mobileBiasY: -0.1 },
+  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.485, pouchFrameShare: 0.485, mobileBiasY: -0.1 },
 };
 
 export function frameUrl(cfg: CinematicConfig, variant: CinematicVariant, frame: number): string {

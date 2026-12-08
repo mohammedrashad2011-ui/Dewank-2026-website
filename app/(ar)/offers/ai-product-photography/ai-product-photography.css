@@ -169,7 +169,7 @@
 @media (max-width: 767px) {
   .aipp-cin { height: calc(var(--cin-len-m, 250) * 1svh); }
   .aipp-cin-poster, .aipp-cin-canvas { inset: 0; left: 0; top: 0; transform: none; width: 100%; height: 100%; aspect-ratio: auto; }
-  .aipp-cin-glow { background: radial-gradient(ellipse 60% 34% at 32% 46%, rgba(255,176,92,.95) 0%, rgba(255,140,52,.45) 40%, rgba(255,120,40,0) 75%); }
+  .aipp-cin-glow { background: radial-gradient(ellipse 60% 34% at 29% 46%, rgba(255,176,92,.95) 0%, rgba(255,140,52,.45) 40%, rgba(255,120,40,0) 75%); }
   .aipp-cin-poster img { object-fit: contain; }
   .aipp-cin-scrim { background: linear-gradient(to top, rgba(8,7,6,.97) 0%, rgba(8,7,6,.9) 22%, rgba(8,7,6,0) 40%); }
   .aipp-cin-copy { top: auto; bottom: 0; right: 0; left: 0; width: auto; transform: none; padding: 0 20px max(24px, env(safe-area-inset-bottom)); }
