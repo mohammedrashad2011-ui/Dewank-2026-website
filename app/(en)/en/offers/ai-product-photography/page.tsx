@@ -175,7 +175,7 @@ export default function AiProductPhotographyEnPreview() {
         <div className="aipp-final-inner">
           <h2 id="aipp-final-en">Ready for images that fit your product?</h2>
           <p className="aipp-note">Send your product photos and get a recommendation for the right package. Prices are confirmed before we start.</p>
-          <PackageWhatsAppCta offerKey="ai-photo-signature" name="Signature Studio" locale="en" />
+          <PackageWhatsAppCta placement="closing_band" offerKey="ai-photo-signature" name="Signature Studio" locale="en" />
         </div>
       </section>
 
