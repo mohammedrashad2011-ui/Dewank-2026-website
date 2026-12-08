@@ -32,7 +32,11 @@ Status: documented. The switch is **manual**. Nothing in this repository changes
 ## Operational responsibility
 
 - Delegated to the project workflow by the owner (9 December 2026). Named owner for the switch: the project operator who has production deploy rights.
-- Reminder: a durable reminder is set for 31 December 2026 (see the activation report). A reminder is not automation; the switch still needs a deploy.
+- Reminders (one-time scheduled tasks, desktop app, created 9 December 2026):
+  - `dewank-campaign-expiry-reminder-eve`: 31 December 2026, 09:00 Asia/Riyadh. Reminds the owner that the campaign ends at midnight.
+  - `dewank-campaign-expiry-reminder-after`: 1 January 2027, 09:00 Asia/Riyadh. Checks the live prices and reports if the switch is still pending.
+- The reminders are not automation: they only notify. Each runs when the desktop app is open and the computer is awake, so if the app is closed they run on next launch. The switch itself still needs a production env change and a deploy, which the named operator performs.
+- Operator responsible for the switch: the project owner until a named operator is recorded here: __________ (to be filled in by the owner).
 
 ## Do not
 
