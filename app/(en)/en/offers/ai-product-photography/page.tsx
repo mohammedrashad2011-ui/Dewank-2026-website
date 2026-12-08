@@ -13,7 +13,7 @@ import "../../_en/styles/hide-arabic-widgets.css";
 // PREVIEW ONLY. Indexing follows enMetadata (noindex until the English launch is approved). Prices are provisional.
 export const metadata = {
   ...enMetadata(
-  "Remote Product Photography | Dewank",
+  "Remote Product Photography",
   "Send smartphone photos and we build an art-directed commercial scene that keeps your product, packaging and label accurate. No shipping, no studio visit.",
   "/en/offers/ai-product-photography",
   ),
