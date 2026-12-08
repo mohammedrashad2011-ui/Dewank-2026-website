@@ -59,9 +59,12 @@ const KEYWORD_RE = /^(null|true|false|undefined|rtl|ltr|ar|en|button|link|string
 // A route-map entry: one quoted root-relative path mapped to another, e.g. `"/en/offers/x": "/offers/x",`, or a bare
 // quoted path in a list. These are URL wiring (hreflang, sitemap and language maps), not reader-facing copy. Both
 // sides must be paths with no whitespace, so a sentence that happens to contain a path is still copy.
-// At least two segments (`/en/offers/x`): a single token such as `"/month"` is still copy.
-const ROUTE_PATH = String.raw`["'\`]\/[^"'\`\s/]+(?:\/[^"'\`\s]*)+["'\`]`;
-const ROUTE_MAP_ENTRY_RE = new RegExp(String.raw`^(${ROUTE_PATH}\s*:\s*${ROUTE_PATH}|${ROUTE_PATH})\s*,?$`);
+// Route slugs are lower-case ASCII (`/en/offers/x`). A pair may map single-segment routes (`"/en": "/"`); a bare list
+// item needs at least two segments, so a single token such as `"/month"` is still copy.
+const SLUG = String.raw`[a-z0-9._~-]`;
+const PAIR_PATH = String.raw`["'\`]\/(?:${SLUG}+(?:\/${SLUG}*)*)?["'\`]`;
+const BARE_PATH = String.raw`["'\`]\/${SLUG}+(?:\/${SLUG}*)+["'\`]`;
+const ROUTE_MAP_ENTRY_RE = new RegExp(String.raw`^(${PAIR_PATH}\s*:\s*${PAIR_PATH}|${BARE_PATH})\s*,?$`);
 
 function isIgnorable(line) {
   const t = line.trim();
