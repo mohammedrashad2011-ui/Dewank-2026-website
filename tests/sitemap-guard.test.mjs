@@ -350,3 +350,106 @@ test("an exemption does not hide a different page's change", () => {
   }));
   assert.ok(r.errors.some(e => e.startsWith("/whatsapp-automation: substantive change is not recorded")));
 });
+
+// ---- route-map additions: URL wiring is not copy (regression for the seo-launch false positive) -----
+
+test("route map: adding a route pair is not substantive, but a bare path token or a sentence containing a path still is", () => {
+  assert.equal(substantiveChange(['  "/en/offers/ai-product-photography": "/offers/ai-product-photography",'], []), false);
+  assert.equal(substantiveChange(['  "/en/offers/ai-product-photography",'], []), false, "bare route in a list");
+  assert.equal(substantiveChange(['  "/month",'], []), true, "single-segment unit token stays copy");
+  assert.equal(substantiveChange(['  "Book a call at /en/offers/seo-audit now",'], []), true, "copy with a path stays copy");
+  assert.equal(substantiveChange(['  "Book a call at /en/offers/seo-audit now",'], ['  "Book a call at /en/offers/seo-audit today",']), true, "copy change beside a path stays copy");
+});
+
+test("route map: a shared route map that only gains a pair does not mark the pages that import it", () => {
+  const files = {
+    "app/(en)/en/_en/lib/seo-launch.ts": "export const englishToArabic = {};",
+    "app/(en)/en/a/page.tsx": 'import { englishToArabic } from "../_en/lib/seo-launch";\nexport default function A() { return null; }',
+    "app/(ar)/b/page.tsx": 'import { englishToArabic } from "../../(en)/en/_en/lib/seo-launch";\nexport default function B() { return null; }',
+  };
+  const mapChange = change("app/(en)/en/_en/lib/seo-launch.ts", {
+    added: ['  "/en/offers/ai-product-photography": "/offers/ai-product-photography",'],
+    status: "M",
+  });
+  const r = evaluateGuard(input({
+    changes: [mapChange],
+    files,
+    fileLatest: { "app/(en)/en/_en/lib/seo-launch.ts": "2026-12-04" },
+    lastmodHead: {},
+    ...built(["/en/a", "/b"], { date: "2026-11-01" }),
+  }));
+  assert.deepEqual(r.affectedRoutes, []);
+  assert.deepEqual(r.errors, []);
+});
+
+test("route map: a genuine title change in a shared module is still detected and still needs a record", () => {
+  const files = {
+    "app/components/meta.tsx": "export const meta = {};",
+    "app/(ar)/a/page.tsx": 'import { meta } from "../../components/meta";\nexport default function A() { return null; }',
+  };
+  const titleChange = change("app/components/meta.tsx", {
+    removed: ['  title: "Remote product photography"'],
+    added: ['  title: "Remote product photography studio"'],
+  });
+  const r = evaluateGuard(input({
+    changes: [titleChange],
+    files,
+    fileLatest: { "app/components/meta.tsx": "2026-12-04" },
+    ...built(["/a"], { date: "2026-11-01" }),
+  }));
+  assert.deepEqual(r.affectedRoutes, ["/a"]);
+  assert.ok(r.errors.some(e => e.startsWith("/a: substantive change is not recorded in reviewedUpdates")));
+});
+
+test("route map: a shared module with a route pair and a real copy change still marks every importing page", () => {
+  const files = {
+    "app/(en)/en/_en/lib/seo-launch.ts": "export const englishToArabic = {};",
+    "app/(en)/en/a/page.tsx": 'import { englishToArabic } from "../_en/lib/seo-launch";\nexport default function A() { return null; }',
+    "app/(ar)/b/page.tsx": 'import { englishToArabic } from "../../(en)/en/_en/lib/seo-launch";\nexport default function B() { return null; }',
+  };
+  const mixed = change("app/(en)/en/_en/lib/seo-launch.ts", {
+    added: ['  "/en/offers/ai-product-photography": "/offers/ai-product-photography",', '  description: "Remote product photography studio",'],
+    status: "M",
+  });
+  const r = evaluateGuard(input({
+    changes: [mixed],
+    files,
+    fileLatest: { "app/(en)/en/_en/lib/seo-launch.ts": "2026-12-04" },
+    ...built(["/en/a", "/b"], { date: "2026-11-01" }),
+  }));
+  assert.deepEqual(r.affectedRoutes, ["/b", "/en/a"]);
+  assert.ok(r.errors.some(e => e.startsWith("/en/a: substantive change is not recorded")));
+  assert.ok(r.errors.some(e => e.startsWith("/b: substantive change is not recorded")));
+});
+
+test("route map: a route pair with a copy value is still substantive; a top-level pair is not", () => {
+  assert.equal(substantiveChange(['  "/en/work": "Some title",'], []), true, "copy value");
+  assert.equal(substantiveChange(['  "/en": "/",'], []), false, "top-level pair");
+  assert.equal(substantiveChange(['  "/en/work": "/work",'], []), false, "single-segment pair");
+});
+
+test("route map: non-slug paths are copy, not wiring", () => {
+  assert.equal(substantiveChange(['  "/offers/خصم_50",'], []), true, "Arabic path");
+  assert.equal(substantiveChange(['  "/a/Limited!",'], []), true, "upper case and punctuation");
+});
+
+test("route map: a route-map-only change plus a lastmod bump on an importing page still fails", () => {
+  const files = {
+    "app/(en)/en/_en/lib/seo-launch.ts": "export const englishToArabic = {};",
+    "app/(en)/en/a/page.tsx": 'import { englishToArabic } from "../_en/lib/seo-launch";\nexport default function A() { return null; }',
+  };
+  const mapOnly = change("app/(en)/en/_en/lib/seo-launch.ts", {
+    added: ['  "/en/offers/ai-product-photography": "/offers/ai-product-photography",'],
+    status: "M",
+  });
+  const r = evaluateGuard(input({
+    changes: [mapOnly],
+    files,
+    fileLatest: { "app/(en)/en/_en/lib/seo-launch.ts": "2026-12-04" },
+    lastmodBase: { "/en/a": "2026-11-01T00:00:00.000Z" },
+    lastmodHead: { "/en/a": "2026-12-04T10:00:00.000Z" },
+    ...built(["/en/a"], { date: "2026-12-04" }),
+  }));
+  assert.deepEqual(r.affectedRoutes, []);
+  assert.ok(r.errors.includes("/en/a: lastmod changed for an unaffected page"));
+});
