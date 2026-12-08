@@ -7,9 +7,9 @@ const t = cinematicConfig.timing;
 const N = cinematicConfig.frameCount.desktop;
 const f = (p) => progressToFrame(p, t, N);
 
-test("frame map anchors: 70% of scroll reaches frame 108, last 2% holds frame 190", () => {
+test("frame map anchors: 85% of scroll reaches frame 176, last 2% holds frame 190", () => {
   assert.equal(f(0), 0);
-  assert.equal(f(0.7), 107);
+  assert.equal(f(0.85), 175);
   assert.equal(Math.round(f(0.98)), 189);
   assert.equal(f(0.98), 189);
   assert.equal(f(0.99), 189);
@@ -40,34 +40,28 @@ test("load order covers every frame once and starts at frame 1", () => {
 });
 
 test("frame urls come from config", () => {
-  assert.equal(frameUrl(cinematicConfig, "mobile", 7), "/offers/ai-product-photography/cinematic-v2/mobile/f007.webp");
+  assert.equal(frameUrl(cinematicConfig, "mobile", 7), "/offers/ai-product-photography/cinematic-v3/mobile/f007.webp");
 });
 
-test("caption beats: 0-35% first, 35-70% second, 70-100% third", () => {
-  assert.equal(captionIndexForProgress(0), 0);
-  assert.equal(captionIndexForProgress(0.2), 0);
-  assert.equal(captionIndexForProgress(0.3499), 0);
-  assert.equal(captionIndexForProgress(0.35), 1);
-  assert.equal(captionIndexForProgress(0.5), 1);
-  assert.equal(captionIndexForProgress(0.6999), 1);
-  assert.equal(captionIndexForProgress(0.7), 2);
-  assert.equal(captionIndexForProgress(0.85), 2);
-  assert.equal(captionIndexForProgress(1), 2);
+test("caption beats: 0-18% first, 18-60% second, 60-100% third", () => {
+  for (const [p, i] of [[0, 0], [0.1, 0], [0.1799, 0], [0.18, 1], [0.4, 1], [0.5999, 1], [0.6, 2], [0.85, 2], [1, 2]]) {
+    assert.equal(captionIndexForProgress(p), i);
+  }
 });
 
 test("caption cross-fade: one caption fully visible away from the breaks, an even swap at a break", () => {
-  for (const [p, i] of [[0, 0], [0.2, 0], [0.5, 1], [0.85, 2], [1, 2]]) {
+  for (const [p, i] of [[0, 0], [0.1, 0], [0.4, 1], [0.85, 2], [1, 2]]) {
     for (let k = 0; k < 3; k++) assert.equal(captionOpacity(p, k), k === i ? 1 : 0);
   }
-  assert.ok(Math.abs(captionOpacity(0.35, 0) - 0.5) < 1e-12);
-  assert.ok(Math.abs(captionOpacity(0.35, 1) - 0.5) < 1e-12);
-  assert.ok(Math.abs(captionOpacity(0.7, 1) - 0.5) < 1e-12);
-  assert.ok(Math.abs(captionOpacity(0.7, 2) - 0.5) < 1e-12);
+  assert.ok(Math.abs(captionOpacity(0.18, 0) - 0.5) < 1e-12);
+  assert.ok(Math.abs(captionOpacity(0.18, 1) - 0.5) < 1e-12);
+  assert.ok(Math.abs(captionOpacity(0.6, 1) - 0.5) < 1e-12);
+  assert.ok(Math.abs(captionOpacity(0.6, 2) - 0.5) < 1e-12);
 });
 
-test("warm glow is zero until 70% and reaches 1 at the end", () => {
+test("warm glow is zero until 80% and reaches 1 at the end", () => {
   assert.equal(warmGlow(0), 0);
-  assert.equal(warmGlow(0.7), 0);
-  assert.ok(Math.abs(warmGlow(0.85) - 0.5) < 1e-12);
+  assert.equal(warmGlow(0.8), 0);
+  assert.ok(Math.abs(warmGlow(0.9) - 0.5) < 1e-12);
   assert.equal(warmGlow(1), 1);
 });

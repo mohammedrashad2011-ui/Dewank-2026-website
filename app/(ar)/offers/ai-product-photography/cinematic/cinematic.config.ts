@@ -33,8 +33,8 @@ export type CinematicConfig = {
   /** Push-in anchor (pouch centre) as a fraction of the frame. */
   anchor: Record<CinematicVariant, { x: number; y: number }>;
   /**
-   * Upper bound for the mobile canvas device pixel ratio. The mobile frames are 540x675 and are drawn about 1.4x wider
-   * than the viewport's CSS width, so a canvas denser than this adds pixels to raster and upload without adding detail.
+   * Upper bound for the mobile canvas device pixel ratio. The mobile frames are 646x675 and are drawn at the viewport width,
+   * so a canvas denser than this adds pixels to raster and upload without adding detail.
    */
   mobileDprCap: number;
   /** Internal canvas resolution of the desktop stage (the mobile canvas follows the viewport). */
@@ -54,21 +54,21 @@ export type CinematicConfig = {
 };
 
 export const cinematicConfig: CinematicConfig = {
-  version: "v2",
-  assetBase: "/offers/ai-product-photography/cinematic-v2",
+  version: "v3",
+  assetBase: "/offers/ai-product-photography/cinematic-v3",
   frameCount: { desktop: 190, mobile: 190 },
   mobileMaxWidth: 767,
   posterFrame: 1,
   reducedMotionFrame: 190,
   scrollLengthSvh: { desktop: 320, mobile: 250 },
-  timing: { activeFrames: 108, activeShare: 0.7, holdShare: 0.02, zoomFrom: 1.0, zoomTo: 1.08 },
+  timing: { activeFrames: 176, activeShare: 0.85, holdShare: 0.02, zoomFrom: 1.0, zoomTo: 1.08 },
   anchor: {
     desktop: { x: 522 / 1280, y: 373 / 720 },
-    mobile: { x: 0.5, y: 373 / 720 },
+    mobile: { x: 222 / 690, y: 373 / 720 },
   },
   mobileDprCap: 1.5,
   canvasSize: { desktop: { w: 960, h: 540 } },
-  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.6, pouchFrameShare: 0.61, mobileBiasY: -0.1 },
+  lighting: { fillDim: 0.45, featherEdge: 0.12, pouchViewportShare: 0.49, pouchFrameShare: 0.49, mobileBiasY: -0.1 },
 };
 
 export function frameUrl(cfg: CinematicConfig, variant: CinematicVariant, frame: number): string {

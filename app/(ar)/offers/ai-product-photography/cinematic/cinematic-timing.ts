@@ -29,8 +29,8 @@ export function loadOrder(frameCount: number, strides: number[] = [8, 4, 2, 1]):
   return out;
 }
 
-/** Scroll progress at which the copy beat changes: 0-35% first, 35-70% second, 70-100% third. */
-export const CAPTION_BREAKS: readonly [number, number] = [0.35, 0.7];
+/** Scroll progress at which the copy beat changes: 0-18% first, 18-60% second, 60-100% third. */
+export const CAPTION_BREAKS: readonly [number, number] = [0.18, 0.6];
 
 /** Which of the three captions owns scroll progress p (0, 1 or 2). A pure function of p. */
 export function captionIndexForProgress(p: number, breaks: readonly [number, number] = CAPTION_BREAKS): number {
@@ -47,7 +47,7 @@ export function captionOpacity(p: number, index: number, fade = 0.06, breaks: re
   return Math.min(fadeIn, fadeOut);
 }
 
-/** Warm glow strength (0..1) over the final share of progress (default: the last 30%). */
-export function warmGlow(p: number, from = 0.7): number {
+/** Warm glow strength (0..1) over the final share of progress (default: the last 20%). */
+export function warmGlow(p: number, from = 0.8): number {
   return Math.min(1, Math.max(0, (p - from) / (1 - from)));
 }

@@ -8,7 +8,7 @@ type Props = {
   eyebrow?: string;
   headline: string;
   headlineId: string;
-  /** Three captions shown in order by scroll progress (0-35%, 35-70%, 70-100%). */
+  /** Three captions shown in order by scroll progress (0-18%, 18-60%, 60-100%). */
   captions: [string, string, string];
   /** Small link shown with the last caption. */
   cta: { label: string; href: string };
