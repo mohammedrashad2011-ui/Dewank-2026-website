@@ -19,6 +19,7 @@ export default function GoogleVsMetaGuide() {
   return (
     <GuideArticle
       slug="google-ads-vs-meta-ads"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Paid advertising"

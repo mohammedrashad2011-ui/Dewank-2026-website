@@ -95,7 +95,7 @@ export default function OfferVisualProof() {
     });
     setActive(next);
     requestAnimationFrame(() => {
-      slideRefs.current[next]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      slideRefs.current[next]?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", inline: "center", block: "nearest" });
     });
   };
 

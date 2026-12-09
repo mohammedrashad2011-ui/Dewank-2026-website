@@ -28,6 +28,7 @@ export default function AdToWhatsappBookingJourneyGuide() {
   return (
     <GuideArticle
       slug="ad-to-whatsapp-booking-journey"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Advert to booking"

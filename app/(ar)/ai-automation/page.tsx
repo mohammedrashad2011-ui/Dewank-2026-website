@@ -111,7 +111,7 @@ export default function AiAutomationPage() {
         <div className="ai-hero-copy">
           <span className="ai-label">AI AUTOMATION / BUSINESS WORKFLOWS</span>
           <h1>أتمتة العمليات والأعمال بالذكاء الاصطناعي<br/><em>دون أن تضيف AI إلى الفوضى</em></h1>
-          <p>نحلل العملية أولًا، ثم نربط واتساب وCRM والمبيعات وخدمة العملاء والعمليات داخل سير عمل واضح يقلل التكرار وضياع العملاء ويجعل المتابعة أسرع وأسهل في القياس.</p>
+          <p>نحلل العملية أولًا، ثم نربط واتساب وCRM والمبيعات وخدمة العملاء والعمليات داخل سير عمل واضح. ونبدأ غالبًا من أتمتة عملية الحجز والمتابعة، لأنها النقطة التي يضيع فيها العميل، فتقل المهام المتكررة وتصبح المتابعة أسرع وأسهل في القياس.</p>
           <div className="ai-actions">
             <a className="button primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">ناقش عملية تريد أتمتتها <span>↗</span></a>
             <Link className="button secondary" href="/whatsapp-automation">شاهد أتمتة واتساب وCRM</Link>

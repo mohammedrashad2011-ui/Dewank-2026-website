@@ -29,6 +29,7 @@ export default function SocialMediaNotGeneratingLeadsGuide() {
   return (
     <GuideArticle
       slug="social-media-not-generating-leads"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Social media"
