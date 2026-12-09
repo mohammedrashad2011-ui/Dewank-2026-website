@@ -30,7 +30,7 @@ export default function WebsiteLeadsGuide() {
   return (
     <GuideArticle
       slug="why-website-does-not-generate-leads"
-      datePublished="2026-10-11"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Website conversion"

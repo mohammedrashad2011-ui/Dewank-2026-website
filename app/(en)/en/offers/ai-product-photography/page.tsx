@@ -14,7 +14,7 @@ import "../../_en/styles/hide-arabic-widgets.css";
 export const metadata = {
   ...enMetadata(
   "Remote Product Photography",
-  "Send smartphone photos. We build an art-directed scene that works to preserve your product's shape, packaging, label and colours. No shipping or studio visit.",
+  "Send phone photos. We build an art-directed commercial scene that works to preserve product identity: shape, packaging, label, colours. No shipping or studio visit.",
   "/en/offers/ai-product-photography",
   ),
 };

@@ -65,7 +65,7 @@ const faqSchema = {
 
 export const metadata = enMetadata(
   "Small Business Digital Marketing Packages and Pricing",
-  `Digital marketing packages with starting prices for small businesses: AI video, Reels, Google Ads, landing pages, websites, SEO and WhatsApp automation.`,
+  `Digital marketing packages with fixed scope and starting prices for small businesses: AI video, Reels, Google Ads, landing pages, websites, SEO, WhatsApp automation.`,
   "/en/offers",
 );
 

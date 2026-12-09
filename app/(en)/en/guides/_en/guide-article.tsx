@@ -45,7 +45,7 @@ export function guideSchema({ slug, title, description, faqs, datePublished }: P
         description,
         inLanguage: "en",
         ...(datePublished ? { datePublished } : {}),
-        dateModified: "2026-10-11",
+        dateModified: "2026-10-12",
         mainEntityOfPage: url,
         author: { "@id": "https://dewank.com/#organization" },
         publisher: { "@id": "https://dewank.com/#organization" },

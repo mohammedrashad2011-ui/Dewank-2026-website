@@ -33,7 +33,7 @@ export default function WhatsappCrmAutomationGuide() {
   return (
     <GuideArticle
       slug="whatsapp-crm-automation"
-      datePublished="2026-10-11"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="WhatsApp and CRM"

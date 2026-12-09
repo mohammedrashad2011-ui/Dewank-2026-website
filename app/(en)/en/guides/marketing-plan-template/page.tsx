@@ -22,7 +22,7 @@ export default function MarketingPlanTemplateGuide() {
   return (
     <GuideArticle
       slug="marketing-plan-template"
-      datePublished="2026-10-11"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Marketing plan"
