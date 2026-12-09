@@ -154,6 +154,7 @@ export default function ContentOfferPage() {
         <div className="offer-faq-head"><span className="section-label">أسئلة قبل القرار</span><h2 id="offer-faq-title">السعر والنطاق قبل أن تبدأ</h2></div>
         <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
         <p><Link href="/guides/social-media-management-cost-saudi-arabia">قارن أسعار إدارة السوشيال ميديا والإدارة الشهرية</Link></p>
+        <p><Link href="/offers/ai-product-photography">تحتاج صورًا تجارية لمنتجاتك؟ تعرف على تصوير المنتجات عن بُعد</Link></p>
       </section>
 
       <section id="order-final" className="shell offer-final-cta sales-final-cta">

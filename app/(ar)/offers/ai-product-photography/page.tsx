@@ -8,15 +8,14 @@ import { CinematicSequence } from "./cinematic/CinematicSequence";
 import "../offers-page.css";
 import "./ai-product-photography.css";
 
-// PREVIEW ONLY. Not linked from navigation, hub or sitemap, and excluded from indexing until the owner approves
-// prices, scope and the real-product fidelity test. Prices here are provisional (see docs/projects/ai-product-photography).
+// Public offer page. Indexable, listed in the offers hub and in the sitemap (activation approved 2026-12-09).
+// Fidelity wording: we work to preserve product identity, subject to source-image quality and production review.
 export const metadata: Metadata = {
   ...createMetadata({
     title: "تصوير المنتجات التجاري عن بُعد | ديوانك",
-    description: "أرسل صور هاتفك ونبني لك مشهدًا تجاريًا يحافظ على شكل المنتج وملصقه وألوانه، دون شحن ودون زيارة استوديو.",
+    description: "أرسل صور هاتفك ونبني لك مشهدًا تجاريًا يحرص على الحفاظ على هوية منتجك: شكله وملصقه وألوانه، دون شحن ودون زيارة استوديو.",
     path: "/offers/ai-product-photography",
   }),
-  robots: { index: false, follow: false },
 };
 
 const heroVideoSources = [
@@ -27,7 +26,7 @@ const heroVideoSources = [
 const steps = [
   ["أرسل صور منتجك", "من 4 إلى 6 زوايا بهاتفك، مع شعارك ومعلومات المنتج."],
   ["نحدد الاتجاه الفني", "الإضاءة والبيئة والعمق والجو الذي يناسب علامتك."],
-  ["نبني المشاهد ونفحصها", "نطابق الشكل والملصق والشعار والألوان مع منتجك قبل أي تسليم."],
+  ["نبني المشاهد ونفحصها", "نراجع الشكل والملصق والشعار والألوان على صورك الأصلية قبل أي تسليم."],
   ["تستلم الصور", "بصيغ جاهزة للمتجر والسوشال، وزاوية إضافية عند الحاجة."],
 ];
 
@@ -45,7 +44,7 @@ const packageBest = [
 ];
 
 const faqs = [
-  ["هل المنتج نفسه يظهر في الصور؟", "نحافظ على شكل المنتج وملصقه وألوانه كما تظهر في صورك، ولا نضيف تفاصيل لم تظهر فيها. وإذا احتجنا زاوية إضافية طلبناها منك. ويسبق كل تسليم فحص دقة نطابق فيه النتيجة مع منتجك الفعلي."],
+  ["هل المنتج نفسه يظهر في الصور؟", "نعمل على الحفاظ على هوية منتجك: شكله وملصقه وشعاره وألوانه كما تظهر في صورك، ولا نضيف تفاصيل منتج لم تظهر في صورك، وأي فرق نجده في المراجعة نصححه قبل التسليم. ودقة النتيجة تعتمد على جودة الصور التي ترسلها، ويخضع كل تسليم لمراجعة إنتاج قبل اعتماده. وإذا احتجنا زاوية إضافية طلبناها منك."],
   ["هل أحتاج شحن المنتج؟", "لا. كل شيء يتم عن بُعد بصور الهاتف ومعلومات المنتج."],
   ["ما الصور المعروضة في هذه الصفحة؟", "صور استعراضية من إنتاج استوديو ديوانك الإبداعي، أُنجزت بأساليب رقمية بدعم من أدوات الذكاء الاصطناعي، تعرض أساليب إخراج مختلفة: الإضاءة والتكوين والأجواء. وهي ليست نتائج عميل بعينه. أما صور منتجك فتبدأ بفحص دقة على منتجك نفسه، من الشكل والملصق والشعار والألوان."],
   ["ماذا أستلم، ومتى؟", "صور نهائية لمنتجك في مشاهد تجارية تُنشأ رقميًا انطلاقًا من صور هاتفك، بعدد الصور والصيغ وجولات المراجعة المذكورة في كل باقة. التسليم تقديرًا بين 2 و7 أيام عمل بعد استلام المواد واعتماد الاتجاه."],
@@ -77,7 +76,7 @@ export default function AiProductPhotographyPreview() {
       </section>
 
       <p className="aipp-sr-only">
-        تصوير تجاري لمنتجاتك عن بُعد من استوديو ديوانك: ترسل من 4 إلى 6 صور من هاتفك، ونبني مشهدًا يحافظ على شكل المنتج وملصقه وألوانه، مع فحص دقة قبل التسليم. تتوفر ثلاث باقات هي Essential Studio وSignature Studio وCampaign Studio، والتسليم تقديرًا بين 2 و7 أيام عمل.
+        تصوير تجاري لمنتجاتك عن بُعد من استوديو ديوانك: ترسل من 4 إلى 6 صور من هاتفك، ونبني مشهدًا يحرص على الحفاظ على هوية المنتج وشكله وملصقه وألوانه، مع مراجعة إنتاج قبل التسليم. تتوفر ثلاث باقات هي Essential Studio وSignature Studio وCampaign Studio، والتسليم تقديرًا بين 2 و7 أيام عمل.
       </p>
 
       <CinematicSequence
@@ -155,7 +154,7 @@ export default function AiProductPhotographyPreview() {
             <PackageWhatsAppCta offerKey="ai-photo-campaign" name="Campaign Studio" />
           </article>
         </div>
-        <p className="aipp-note">الصور النهائية تختلف عن النسخ المُعاد تحجيمها. الباقات والمقاسات والمدد تُحدد بعد فحص الدقة على منتجك.</p>
+        <p className="aipp-note">الصور النهائية تختلف عن النسخ المُعاد تحجيمها. الباقات والمقاسات والمدد تُحدد بعد مراجعة صورك وفحص اتجاه العمل.</p>
       </section>
 
       <section className="aipp-section aipp-faq-section" aria-labelledby="aipp-faq">

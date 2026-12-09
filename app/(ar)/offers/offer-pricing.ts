@@ -42,8 +42,8 @@ export const offerPricing = {
   "cro-snapshot": gcc(290, 29, 23, 79),
   "cro-audit": gcc(590, 59, 49, 159),
   "cro-growth-diagnostic": gcc(1190, 119, 99, 319),
-  // AI product photography (preview only, not published). SAR figures are the approved provisional promotional prices.
-  // Non-SAR amounts are PROPOSED, derived from existing ratios (see docs/projects/ai-product-photography); owner approval required.
+  // AI product photography. SAR figures are owner-approved. Non-SAR amounts follow the existing market ratios and were
+  // finalised under the owner's delegation on 2026-12-09 (see docs/projects/ai-product-photography/campaign-expiry.md).
   "ai-photo-essential": gcc(490, 49, 39, 130),
   "ai-photo-signature": gcc(990, 99, 82, 265),
   "ai-photo-campaign": gcc(1990, 199, 165, 530),
@@ -83,7 +83,7 @@ export const offerFuturePricing = {
   "cro-snapshot": gcc(390, 39, 31, 105),
   "cro-audit": gcc(770, 77, 64, 210),
   "cro-growth-diagnostic": gcc(1470, 147, 122, 395),
-  // Regular prices from the master specification (SAR 690 / 1,390 / 2,790). Non-SAR values are proposals.
+  // Regular prices from the master specification (SAR 690 / 1,390 / 2,790). Non-SAR values finalised 2026-12-09 (same ratios).
   "ai-photo-essential": gcc(690, 69, 55, 185),
   "ai-photo-signature": gcc(1390, 139, 115, 370),
   "ai-photo-campaign": gcc(2790, 279, 231, 745),
