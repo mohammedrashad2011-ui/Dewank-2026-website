@@ -138,7 +138,7 @@ export default function BrandNamingPage() {
         <div className="brand-fit-list">
           <p>It does not replace a full trademark search or legal advice, and it does not guarantee registration. Official registration is decided by the competent authority.</p>
           <p>Domain and handle availability can change at any time, so we check it again at the moment you decide.</p>
-          <p><strong>Not included:</strong> trademark registration and its official fees, full legal clearance, and the visual identity system.</p>
+          <p><strong>Not included:</strong> trademark registration and its official fees, full legal clearance, and the <Link href="/en/offers/visual-identity" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>visual identity system</Link>.</p>
         </div>
       </section>
 
