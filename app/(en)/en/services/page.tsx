@@ -188,7 +188,7 @@ export default function ServicesPage() {
         <small>Quick answer</small>
         <h2 id="services-aeo-title">A full-service agency, or separate services?</h2>
         <p>
-          Dewank is a brand, marketing and automation agency for businesses that want a clear route from attention to enquiry
+          Dewank is a brand, <Link href="/en/riyadh-marketing-agency" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>marketing and automation agency</Link> for businesses that want a clear route from attention to enquiry
           to follow-up. We start with the bottleneck that limits growth, then recommend the service closest to the result,
           rather than selling a larger package than the business needs.
         </p>

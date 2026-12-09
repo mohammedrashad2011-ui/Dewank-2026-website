@@ -84,7 +84,7 @@ export default function MarketingKpisGuide() {
             <li><strong>الإسناد:</strong> منصات الإعلان تنسب لنفسها نتائج متداخلة، وGA4 وCRM قد يعطيان أرقامًا مختلفة. اختر مصدرًا واحدًا لكل قرار، واشرح الفرق بين المصادر.</li>
           </ul>
           <h2>لا تقرأ الإعلان بمعزل عن باقي الرحلة</h2>
-          <p>إذا كان CTR جيدًا لكن المبيعات ضعيفة، فالمشكلة قد تكون في الصفحة أو العرض أو المتابعة. راجع <Link className="article-link" href="/paid-ads">خدمة إدارة الإعلانات</Link>، و<Link className="article-link" href="/seo-aeo">SEO وAEO</Link>، و<Link className="article-link" href="/whatsapp-automation">أتمتة واتساب وCRM</Link> كأجزاء مترابطة من نفس مسار القياس.</p>
+          <p>إذا كان CTR جيدًا لكن المبيعات ضعيفة، فالمشكلة قد تكون في الصفحة أو العرض أو المتابعة. راجع <Link className="article-link" href="/paid-ads">خدمة إدارة الإعلانات</Link>، و<Link className="article-link" href="/seo-aeo">SEO وAEO</Link>، و<Link className="article-link" href="/whatsapp-automation">أتمتة واتساب وCRM</Link> كأجزاء مترابطة من نفس <Link className="article-link" href="/services/analytics-conversion-tracking">مسار القياس</Link>.</p>
           <h2>أسئلة شائعة</h2>
           <h3>ما الفرق بين KPI والمقياس؟</h3>
           <p>كل KPI مقياس، لكن ليس كل مقياس KPI. المؤشر الرئيسي مرتبط بهدف وقرار ومالك وفترة زمنية، أما المقياس فقد يكون رقمًا مساعدًا للمراقبة أو التشخيص فقط.</p>

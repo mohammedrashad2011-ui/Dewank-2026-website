@@ -138,7 +138,7 @@ export default function Instagram14DayUpgradeOffer() {
         <div className="instagram-upgrade-fit-head"><span className="section-label">Is it right for you?</span><h2>Suited to an existing account<br/>Not a project starting from zero</h2></div>
         <div className="offer-fit-grid">
           <article className="offer-fit-card good"><h3>It suits you if</h3><ul><li>The account exists but its look is disorganised</li><li>The bio and the message are unclear</li><li>You do not know what to post or how to structure the content</li><li>You need a practical direction before a monthly management service</li></ul></article>
-          <article className="offer-fit-card limits"><h3>Choose another service if</h3><ul><li>You need management and posting all month</li><li>The account is brand new and has not launched yet</li><li>You need photography or reels in large volumes</li><li>Your main goal is running paid advertising</li></ul></article>
+          <article className="offer-fit-card limits"><h3>Choose another service if</h3><ul><li>You need management and posting all month</li><li>The account is brand new and has not launched yet</li><li>You need <Link href="/en/offers/ai-product-photography" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>photography</Link> or <Link href="/en/offers/ai-video-production" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>reels</Link> in large volumes</li><li>Your main goal is running paid advertising</li></ul></article>
         </div>
       </section>
 
