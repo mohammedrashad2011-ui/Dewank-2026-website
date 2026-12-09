@@ -30,6 +30,7 @@ export default function GoogleAdsNoLeadsGuide() {
   return (
     <GuideArticle
       slug="google-ads-clicks-no-leads"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Google Ads"
