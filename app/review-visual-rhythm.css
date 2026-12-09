@@ -96,3 +96,75 @@ html body .offers-overview-page .offers-overview-grid {padding-bottom:var(--revi
     font-size:clamp(40px,9.8vw,58px);
   }
 }
+
+/* UX polish 2026-12 (feat/visual-polish): legible home hero, CTA inside the first viewport.
+   CSS only. The ribbon and strokes sit behind the headline, the third line is solid with a paper halo. */
+@media(min-width:761px){
+  html body .growth-home-experiment .dw-editorial-hero .dw-ed-composition{min-height:clamp(380px,36vw,500px);padding-top:clamp(18px,2.4vw,36px);padding-bottom:clamp(24px,2.6vw,40px)}
+  html body .growth-home-experiment .dw-editorial-hero .dw-ed-topline{padding-top:clamp(16px,1.8vw,26px)}
+  html body .growth-home-experiment .dw-editorial-hero .dw-ed-headline{font-size:clamp(46px,5.6vw,92px)}
+  html body .growth-home-experiment .dw-editorial-hero[dir="rtl"] .dw-ed-headline{font-size:clamp(52px,6vw,100px);line-height:1.32}
+  html body .growth-home-experiment .dw-editorial-hero[dir="rtl"] .dw-ed-headline-mask{line-height:1.32}
+  html body .growth-home-experiment .dw-editorial-hero[dir="rtl"] .dw-ed-headline-word{line-height:1.3}
+}
+@media(max-width:760px){
+  html body .growth-home-experiment .dw-editorial-hero .dw-ed-topline{padding-top:16px}
+  html body .growth-home-experiment .dw-editorial-hero .dw-ed-composition{min-height:0;padding-top:16px;padding-bottom:30px}
+}
+html body .growth-home-experiment .dw-editorial-hero .dw-ed-cross-marquee{z-index:1;opacity:.5}
+html body .growth-home-experiment .dw-editorial-hero .dw-ed-headline-mask-2 .dw-ed-headline-word{color:#1a1716;-webkit-text-fill-color:#1a1716;-webkit-text-stroke:max(3px,.05em) #f2efe7;paint-order:stroke fill}
+
+/* Mobile offers rail (fixed, bottom 66px incl. 52px height) must not cover section CTAs: extra scroll room. */
+@media(max-width:720px){
+  html body .growth-home-experiment.home-conversion-page .home-core-paths,html body .home-core-paths{padding-bottom:72px!important}
+}
+
+/* WhatsApp bar minimize/expand: 44x44 hit area, the visible 24px/20px circle is drawn by the background. Classes and handlers untouched. */
+html body .sitewide-whatsapp-wrap .sitewide-whatsapp-minimize{top:-18px;left:-18px;width:44px;height:44px;border:0;background:radial-gradient(circle at center,#0a2039 0 11px,rgba(255,255,255,.18) 11px 12px,transparent 12.5px);box-shadow:none}
+html body .sitewide-whatsapp-collapsed .sitewide-whatsapp-expand{top:-19px;left:-19px;width:44px;height:44px;border:0;background:radial-gradient(circle at center,#0a2039 0 9px,rgba(255,255,255,.18) 9px 10px,transparent 10.5px);box-shadow:none}
+
+/* Horizontal overflow on phones. */
+@media(max-width:979px){
+  html body .bn3-review-grid{margin-inline:0;padding-inline:0;scroll-padding-inline:0;max-width:100%;min-width:0}
+  html body .bn2 .bn3-reviews{padding-bottom:88px}
+}
+@media(max-width:760px){
+  html body .real-case-grid{grid-template-columns:minmax(0,1fr)}
+  html body .real-case-grid>*{min-width:0;max-width:100%}
+  html body .wk-cinema{overflow:clip;max-width:100%}
+}
+
+/* Tap targets of at least 44px on phones, layout otherwise unchanged. */
+@media(max-width:760px){
+  html body .language-switch{min-width:44px!important;min-height:44px!important;justify-content:center;align-items:center}
+  html body .dw-ed-focus-button{min-width:44px!important;min-height:44px!important;padding-block:8px}
+  html body .dw-ed-focus-link{min-height:44px!important}
+  html body :is(.text-link,.hm-services-stage-link,.home-proof-actions a,.home-selected-offers-all a,.home-work-head a){display:inline-flex;align-items:center;min-height:44px!important}
+  html body .hm-services-mobile-switch button{min-height:44px!important}
+  html body footer a:not(.brand-logo){display:inline-flex;align-items:center;min-height:44px!important;min-width:44px}
+  html body :is(.brand-naming-case-link,.bn3-link,.brand-naming-links a){display:inline-flex;align-items:center;min-height:44px!important}
+  html body .wk-cinema-choice{min-height:44px!important}
+  html body :is(.case-service-links a,a[href="#case-studies"]){display:inline-flex;align-items:center;min-height:44px!important}
+  html body :is(a.detail-link,a[href$="-services"]){display:inline-flex;align-items:center;min-height:44px!important}
+  html body :is(.ai-ticket,.ai-run){min-height:44px!important}
+  html body main summary{box-sizing:border-box;min-height:44px;padding-block:10px}
+  html body .article-breadcrumbs a{display:inline-flex;align-items:center;min-height:44px}
+  html body a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
+  html body .language-switch-footer{display:inline-flex;align-items:center;min-height:44px!important}
+  html body .cookie-settings-button{min-height:44px!important;padding-block:10px}
+}
+
+/* Contrast (>= 4.5:1), only the selectors measured below the threshold. */
+html body .decision-guides .primary-paths-head>p{color:#52545b}
+html body .services-motion-premium .sm-art-caption{opacity:.85}
+html body .services-motion-premium .services-grid-refined .service-detail .detail-top small,html body .services-motion-premium .services-grid-refined .service-detail .tag-row span{opacity:.8!important}
+html body .home-offer-card.is-recommended .home-offer-top small{color:#d9d3ec!important;opacity:1!important}
+
+/* Brand naming H1: no one-word widow on phones. */
+html body .bn2 h1{text-wrap:balance}
+
+/* Header pill: stronger surface so page text does not show through while scrolling. */
+html body header.site-header .nav-wrap{background-color:rgba(250,249,246,.94)}
+@media(max-width:760px){
+  html body :is(.guide-card>a,.guide-card p>a){display:inline-flex;align-items:center;min-height:44px!important}
+}
