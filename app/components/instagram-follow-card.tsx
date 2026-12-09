@@ -86,9 +86,9 @@ export default function InstagramFollowCard() {
     };
     const instagramScroll = () => {
       const available = document.documentElement.scrollHeight - window.innerHeight;
-      if (available > 0 && window.scrollY / available >= 0.52) reveal();
+      if (available > 0 && window.scrollY / available >= 0.5) reveal();
     };
-    const timer = window.setTimeout(reveal, 16000);
+    const timer = window.setTimeout(reveal, 30000);
     window.addEventListener("scroll", instagramScroll, { passive: true });
     instagramScroll();
 
