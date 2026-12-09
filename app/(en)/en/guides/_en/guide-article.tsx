@@ -33,7 +33,7 @@ type GuideArticleProps = {
 };
 
 // Structured data: Article, FAQPage and BreadcrumbList for each guide. Preview pages are noindex via enMetadata.
-export function guideSchema({ slug, title, description, faqs, datePublished }: Pick<GuideArticleProps, "slug" | "title" | "description" | "faqs" | "datePublished">) {
+export function guideSchema({ slug, title, description, faqs, datePublished }: Pick<GuideArticleProps, "slug" | "title" | "description" | "faqs"> & { datePublished?: string }) {
   const url = `https://dewank.com/en/guides/${slug}`;
   return {
     "@context": "https://schema.org",
