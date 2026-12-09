@@ -32,6 +32,7 @@ const copy = {
     sectorsTitle: "أفكار فيديو حسب نشاطك",
     sectors: [["متجر إلكتروني", "طريقة استخدام المنتج، ومقارنة قبل الشراء، وعرض محدود بشروط واضحة."], ["مطعم أو كافيه", "لقطات المنتج، والعرض، والطلب من أقرب فرع."], ["عيادة أو مركز تجميل", "شرح الخدمة والاستعداد للموعد، مع الالتزام بضوابط القطاع."], ["عقار أو مقاولات", "جولة قصيرة في المشروع، ومراحل العمل."], ["تطبيق أو شركة تقنية", "شرح الفكرة في أقل من دقيقة بموشن جرافيك."], ["مدرب أو مستشار", "إجابة عن سؤال متكرر بافتتاحية قوية ودعوة للتواصل."]],
     heroFacts: ["نطاق محدد لكل باقة", "جولة تعديل ضمن الباقة", "تأكيد السعر قبل التنفيذ"],
+    faqJump: "الأسئلة الشائعة عن السعر والمراجعات",
     pricingEyebrow: "الباقات",
     pricingTitle: "اختر طريقة الإنتاج",
     pricingAccent: "التي تناسب ما لديك",
@@ -68,6 +69,7 @@ const copy = {
     sectorsTitle: "Video ideas by business type",
     sectors: [["Online store", "How to use the product, a comparison before buying, and a limited offer with clear terms."], ["Restaurant or café", "Product shots, the offer, and ordering from the nearest branch."], ["Clinic or beauty centre", "Explaining the service and preparing for the appointment, within the rules of the sector."], ["Real estate or contracting", "A short tour of the project and the stages of work."], ["App or tech company", "The idea explained in under a minute with motion graphics."], ["Coach or consultant", "An answer to a common question with a strong hook and a call to get in touch."]],
     heroFacts: ["A defined scope per package", "A revision round included", "Price confirmed before production"],
+    faqJump: "FAQ on pricing and revisions",
     pricingEyebrow: "PACKAGES",
     pricingTitle: "Choose the production route",
     pricingAccent: "that fits what you have",
@@ -184,6 +186,7 @@ export default function VideoOfferPage({ locale }: { locale: Locale }) {
               <a id="vs-order" className="vs-button vs-button-ghost" href={orderHref} target="_blank" rel="noopener noreferrer">{t.orderCta}<span aria-hidden="true">↗</span></a>
             </div>
             <ul className="vs-hero-facts">{t.heroFacts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+            <a className="vs-faq-jump" href="#video-faq">{t.faqJump}</a>
           </div>
           <VideoHeroPlayer locale={locale} />
         </div>

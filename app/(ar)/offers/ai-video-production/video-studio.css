@@ -48,6 +48,8 @@
 .vs-hero-from .offer-price strong { color: var(--vs-gold); font-size: 44px; font-weight: 900; line-height: 1; }
 .vs-hero-from .offer-price span { color: var(--vs-cream); font-size: 16px; font-weight: 700; }
 .vs-hero-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+a.vs-faq-jump { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: rgba(252, 246, 234, .95); font-size: 15px; font-weight: 700; text-decoration: underline !important; text-underline-offset: 4px; }
+.vs-faq { scroll-margin-top: 90px; }
 .vs-hero-facts li { padding: 7px 14px; border: 1px solid rgba(252, 246, 234, .22); border-radius: 999px; color: rgba(252, 246, 234, .88); font-size: 13px; font-weight: 600; line-height: 1.5; }
 
 /* Showreel */
