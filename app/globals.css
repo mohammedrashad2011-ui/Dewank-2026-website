@@ -336,7 +336,11 @@ body{
 .service-card.brand:hover .service-symbol.brand{animation-duration:2.8s}.service-card.brand:hover .service-symbol.brand i:nth-child(1){border-color:var(--blue)}
 @keyframes brandFloat{50%{transform:translate(10px,-12px) rotate(3deg)}}
 @keyframes brandRing{50%{transform:scale(.94);opacity:.55}}
-@keyframes brandPulse{50%{transform:scale(1.08);background:#ff806d}}
+@keyframes brandPulse{50%{transform:scale(1.08)}}
+/* The colour shift (--coral to #ff806d) is a same-shape overlay fading in and out, so only opacity animates. */
+.service-symbol.brand i:nth-child(2)::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#ff806d;opacity:0;animation:brandPulseTint 4s ease-in-out infinite}
+@keyframes brandPulseTint{50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.service-symbol.brand i:nth-child(2)::after{animation:none}}
 @keyframes brandCore{50%{transform:scale(.84);border-radius:32%}}
 .service-card .service-symbol.growth{width:158px;height:122px;left:7%;top:30%}
 .service-symbol.growth i{position:absolute;bottom:0;width:23%;background:var(--ink);border-radius:6px 6px 0 0}
@@ -742,11 +746,14 @@ body{
 
 .site-header nav .offers-nav-link:hover::before { width: 0; }
 
+/* Opacity only. offers-nav-premium-preview.css pins this ::after with right:0!important and width:100%!important, so the old
+   `left` keyframes were over-constrained and moved nothing on screen (RTL ignores `left`), yet forced layout on every frame.
+   Same pixels, no per-frame layout. */
 @keyframes offer-nav-sheen {
-  0%, 58% { left: -75%; opacity: 0; }
+  0%, 58% { opacity: 0; }
   62% { opacity: 1; }
-  80% { left: 135%; opacity: 1; }
-  100% { left: 135%; opacity: 0; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
