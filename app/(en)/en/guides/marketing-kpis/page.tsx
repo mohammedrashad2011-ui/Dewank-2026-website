@@ -22,6 +22,7 @@ export default function MarketingKpisGuide() {
   return (
     <GuideArticle
       slug="marketing-kpis"
+      datePublished="2026-10-11"
       title={title}
       description={description}
       crumb="Marketing KPIs"

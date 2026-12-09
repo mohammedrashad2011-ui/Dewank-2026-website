@@ -28,6 +28,7 @@ export default function SeoVsAeoGuide() {
   return (
     <GuideArticle
       slug="seo-vs-aeo"
+      datePublished="2026-10-11"
       title={title}
       description={description}
       crumb="SEO and AEO"

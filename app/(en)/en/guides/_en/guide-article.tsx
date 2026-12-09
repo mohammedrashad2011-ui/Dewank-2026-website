@@ -15,6 +15,7 @@ export const GUIDE_UPDATED = "11 October 2026";
 
 type GuideArticleProps = {
   slug: string;
+  datePublished?: string;
   title: string;
   description: string;
   crumb: string;
@@ -32,7 +33,7 @@ type GuideArticleProps = {
 };
 
 // Structured data: Article, FAQPage and BreadcrumbList for each guide. Preview pages are noindex via enMetadata.
-export function guideSchema({ slug, title, description, faqs }: Pick<GuideArticleProps, "slug" | "title" | "description" | "faqs">) {
+export function guideSchema({ slug, title, description, faqs, datePublished }: Pick<GuideArticleProps, "slug" | "title" | "description" | "faqs" | "datePublished">) {
   const url = `https://dewank.com/en/guides/${slug}`;
   return {
     "@context": "https://schema.org",
@@ -43,6 +44,7 @@ export function guideSchema({ slug, title, description, faqs }: Pick<GuideArticl
         headline: title,
         description,
         inLanguage: "en",
+        ...(datePublished ? { datePublished } : {}),
         dateModified: "2026-10-11",
         mainEntityOfPage: url,
         author: { "@id": "https://dewank.com/#organization" },
@@ -65,8 +67,8 @@ export function guideSchema({ slug, title, description, faqs }: Pick<GuideArticl
   };
 }
 
-export function GuideArticle({ slug, title, description, crumb, intro, readTime, focus, answer, toc, faqs, ctaHeading, ctaText, ctaHref, ctaLabel, children }: GuideArticleProps) {
-  const schema = guideSchema({ slug, title, description, faqs });
+export function GuideArticle({ slug, datePublished, title, description, crumb, intro, readTime, focus, answer, toc, faqs, ctaHeading, ctaText, ctaHref, ctaLabel, children }: GuideArticleProps) {
+  const schema = guideSchema({ slug, title, description, faqs, datePublished });
   return (
     <main id="main-content" className="guides-page en-service" lang="en" dir="ltr">
       <Header />
