@@ -20,6 +20,7 @@ export default function AiAgentVsWorkflowGuide() {
   return (
     <GuideArticle
       slug="ai-agent-vs-workflow-automation"
+      datePublished="2026-10-12"
       title={title}
       description={description}
       crumb="Automation and AI"
