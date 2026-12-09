@@ -49,6 +49,8 @@ export default function WhatsAppHeroDemo() {
   const journey = journeys[active];
 
   useEffect(() => {
+    // Reduced motion: keep the first journey static instead of auto-rotating.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % journeys.length);
     }, 6000);
