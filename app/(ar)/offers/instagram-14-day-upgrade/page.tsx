@@ -140,7 +140,7 @@ export default function Instagram14DayUpgradeOffer() {
         <div className="instagram-upgrade-fit-head"><span className="section-label">هل تناسبك؟</span><h2>مناسبة لحساب قائم<br/>وليس مشروعًا يبدأ من الصفر</h2></div>
         <div className="offer-fit-grid">
           <article className="offer-fit-card good"><h3>مناسبة لك إذا</h3><ul><li>الحساب موجود لكن شكله غير منظم</li><li>البايو والرسالة غير واضحين</li><li>لا تعرف ماذا تنشر أو كيف ترتب المحتوى</li><li>تحتاج اتجاهًا عمليًا قبل الإدارة الشهرية</li></ul></article>
-          <article className="offer-fit-card limits"><h3>اختر خدمة أخرى إذا</h3><ul><li>تحتاج إدارة ونشرًا طوال الشهر</li><li>الحساب جديد تمامًا ولم يتم إطلاقه بعد</li><li>تحتاج تصويرًا أو ريلز بكميات كبيرة</li><li>هدفك الأساسي تشغيل إعلانات مدفوعة</li></ul></article>
+          <article className="offer-fit-card limits"><h3>اختر خدمة أخرى إذا</h3><ul><li>تحتاج إدارة ونشرًا طوال الشهر</li><li>الحساب جديد تمامًا ولم يتم إطلاقه بعد</li><li>تحتاج <Link href="/offers/ai-product-photography" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>تصويرًا</Link> أو <Link href="/offers/ai-video-production" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>ريلز</Link> بكميات كبيرة</li><li>هدفك الأساسي تشغيل إعلانات مدفوعة</li></ul></article>
         </div>
       </section>
 
