@@ -149,6 +149,7 @@ html body .sitewide-whatsapp-collapsed .sitewide-whatsapp-expand{top:-19px;left:
   html body :is(.ai-ticket,.ai-run){min-height:44px!important}
   html body main summary{box-sizing:border-box;min-height:44px;padding-block:10px}
   html body .article-breadcrumbs a{display:inline-flex;align-items:center;min-height:44px}
+  html body .article-breadcrumbs{align-items:center}
   html body a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
   html body .language-switch-footer{display:inline-flex;align-items:center;min-height:44px!important}
   html body .cookie-settings-button{min-height:44px!important;padding-block:10px}
