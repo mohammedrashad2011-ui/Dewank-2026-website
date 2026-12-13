@@ -94,8 +94,8 @@ export default function ContentOfferPage() {
       <section className="shell offer-detail-hero sales-hero">
         <div className="sales-hero-copy">
           <span className="sales-eyebrow">Social media content package</span>
-          <h1>A month of social media content<br/><em>With a clear price and scope</em></h1>
-          <p className="sales-hero-lead">You receive 16 ready-to-publish pieces with the ideas, captions and a 30-day plan, in a single delivery. Your team publishes and replies. The complete package is <span className="cp-inline-price"><OfferPrice offerKey="30-day-content-package" className="cp-price-value" /></span>.</p>
+          <h1>A month of ready-to-publish content<br/><em>Delivered in one batch</em></h1>
+          <p className="sales-hero-lead">We prepare the ideas, captions, designs and a 30-day plan. Your team publishes and replies. The complete package is <span className="cp-inline-price"><OfferPrice offerKey="30-day-content-package" className="cp-price-value" /></span>.</p>
           <div className="cp-hero-actions">
             <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a>
             <p className="cp-microcopy">No commitment. Send your business type, and we confirm first that the package fits.</p>
@@ -155,7 +155,7 @@ export default function ContentOfferPage() {
       </section>
 
       <section id="order-final" className="shell offer-final-cta sales-final-cta">
-        <span className="offer-kicker">16 content pieces · <OfferPrice offerKey="30-day-content-package" className="offer-kicker-price" /></span>
+        <span className="offer-kicker">One-time delivery · <OfferPrice offerKey="30-day-content-package" className="offer-kicker-price" /></span>
         <h2>Start next month with content ready</h2>
         <p>Send us your business type. We will check whether the 30-day package is the right fit, or whether you need a wider monthly service, then explain the next step.</p>
         <CrmOfferActions enabled={crmVisible} locale="en" offer="30-day-content-package"><a className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a></CrmOfferActions>

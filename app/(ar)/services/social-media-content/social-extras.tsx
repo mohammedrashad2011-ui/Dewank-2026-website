@@ -271,11 +271,11 @@ export function SocialSectors({ locale }: { locale: Locale }) {
 // Extra questions, appended to each page's FAQ list and so to its FAQPage schema.
 export const socialExtraFaqs = {
   ar: [
-    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث باقات شهرية لإدارة إنستغرام وفيسبوك: حضور منتظم، وحضور وتفاعل، وحملة للاستفسارات. تختلف في حجم المحتوى ومراجعة الأداء وإدارة الحملات. وباقة تجهيز المحتوى منفصلة لمن يتولّى فريقه النشر."],
+    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث باقات شهرية لإدارة إنستغرام وفيسبوك: حضور منتظم للنشر، ومتابعة وتفاعل للنشر والردود، وحملة للاستفسارات لإضافة إدارة حملة إعلانية. وباقة تجهيز المحتوى منفصلة لمن يتولّى فريقه النشر."],
     ["هل يكفي الذكاء الاصطناعي لإدارة محتوى السوشيال ميديا؟", "يساعد في الأفكار والمسودات، لكنه لا يعرف عرضك وجمهورك وأسئلة عملائك ما لم يحددها أحد. نبدأ بالهدف والرسالة، ثم نراجع كل نص وتصميم قبل النشر حتى لا يبدو حسابك مثل غيره."],
   ],
   en: [
-    ["Which social media packages do you offer?", "All three monthly plans cover Instagram and Facebook: Consistent Presence, Presence & Engagement, and Enquiry Campaign. They differ by content volume, optimisation and paid campaign scope. One-time content delivery is separate."],
+    ["Which social media packages do you offer?", "All three monthly plans cover Instagram and Facebook: Consistent Presence covers publishing; Publishing & Replies adds replies; Enquiry Campaign adds management of a paid campaign. One-time content delivery is separate."],
     ["Is AI enough to manage social media content?", "It helps with ideas and drafts, but it does not know your offer, your audience or your customers' questions unless someone defines them. We start with the goal and the message, then review every caption and design before publishing, so your account does not look like everyone else's."],
   ],
 } as const;
