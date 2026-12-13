@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import "./home-testimonials-editorial.css";
 
 type Locale = "ar" | "en";
-const feedback = {
+export const feedback = {
   ar: {
     label: "تجارب العملاء",
     headline: "الكلمة الأخيرة لعملائنا",

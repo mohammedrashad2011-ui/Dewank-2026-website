@@ -1,3 +1,4 @@
+import SculptedHome from "@/app/components/sculpted/home";
 import Link from "next/link";
 import { enMetadata } from "./_en/metadata";
 import { CONTACT_EMAIL, briefMailto } from "@/app/(en)/en/_en/lib/site";
@@ -94,6 +95,10 @@ export const metadata = enMetadata(
 );
 
 export default function Home() {
+  if (process.env.VERCEL_ENV === "preview" || process.env.DEWANK_HOME_PREVIEW === "1") {
+    return <SculptedHome locale="en" />;
+  }
+
   return (
     <main id="main-content" className="studio-home home-conversion-page en-parity growth-home-experiment" lang="en" dir="ltr">
       <Header />
