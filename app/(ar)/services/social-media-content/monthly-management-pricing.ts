@@ -1,18 +1,18 @@
-import { resolveMonthlySocialManagementPrice } from "../../offers/offer-pricing";
+import { resolveMonthlySocialManagementPrice, type SocialManagementTier } from "../../offers/offer-pricing";
 
-export function monthlyManagementQuote(country: string | null, locale: "ar" | "en") {
-  const price = resolveMonthlySocialManagementPrice(country);
+export function monthlyManagementQuote(country: string | null, locale: "ar" | "en", tier: SocialManagementTier, planName: string) {
+  const price = resolveMonthlySocialManagementPrice(country, tier);
   if (locale === "ar") {
     const priceText = `تبدأ من ${new Intl.NumberFormat("ar", { numberingSystem: "latn" }).format(price.amount)} ${price.currencyLabel} شهريًا`;
     return {
       priceText,
       cta: "اطلب عرض إدارة لحساباتك",
       message: [
-        "مرحبًا ديوانك، أودّ عرضًا لإدارة إنستغرام وفيسبوك شهريًا.",
+        `مرحبًا ديوانك، أودّ عرضًا لإدارة إنستغرام وفيسبوك شهريًا: باقة «${planName}».`,
         priceText + ".",
         "نشاطي والسوق المستهدف:",
         "هل الحسابان قائمان؟ (أدرج الروابط إن وجدت):",
-        "هل أحتاج إدارة حملات إعلانية أيضًا؟",
+        tier === "acquisition" ? "هدف الحملة والميزانية الشهرية للإعلانات:" : "الهدف من إدارة الحسابين:",
       ].join("\n"),
     };
   }
@@ -21,11 +21,11 @@ export function monthlyManagementQuote(country: string | null, locale: "ar" | "e
     priceText,
     cta: "Request a management quote",
     message: [
-      "Hi Dewank, I’d like a quote for monthly Instagram and Facebook management.",
+      `Hi Dewank, I’d like a quote for monthly Instagram and Facebook management: ${planName}.`,
       priceText + ".",
       "Business and target market:",
       "Are both accounts already set up? (Include links if available):",
-      "Do I also need paid campaign management?",
+      tier === "acquisition" ? "Campaign objective and monthly ad budget:" : "Main goal for both accounts:",
     ].join("\n"),
   };
 }

@@ -11,6 +11,16 @@ test("Monthly management uses the site's fixed local market and USD fallback rul
     [null, 3450, "SAR", "ريال سعودي"], [" qa ", 3450, "QAR", "ريال قطري"],
   ];
   for (const [country, amount, currency, currencyLabel] of rows) {
-    assert.deepEqual(resolveMonthlySocialManagementPrice(country), { amount, currency, currencyLabel }, country);
+    assert.deepEqual(resolveMonthlySocialManagementPrice(country, "growth"), { amount, currency, currencyLabel }, country);
   }
+});
+
+test("All tiers use the selected market", () => {
+  const prices = (country) => ["presence", "growth", "acquisition"].map((tier) => {
+    const p = resolveMonthlySocialManagementPrice(country, tier);
+    return [p.amount, p.currency];
+  });
+  assert.deepEqual(prices("SA"), [[2450, "SAR"], [3450, "SAR"], [5450, "SAR"]]);
+  assert.deepEqual(prices("QA"), [[2450, "QAR"], [3450, "QAR"], [5450, "QAR"]]);
+  assert.deepEqual(prices("EG"), [[655, "USD"], [920, "USD"], [1455, "USD"]]);
 });

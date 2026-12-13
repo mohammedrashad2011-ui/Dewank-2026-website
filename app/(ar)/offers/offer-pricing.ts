@@ -52,11 +52,17 @@ export const offerPricing = {
 export type OfferPriceKey = keyof typeof offerPricing;
 
 // Monthly service follows the same fixed market table as other prices, but has no promotional deadline.
-const monthlySocialManagementPricing = gcc(3450, 345, 285, 920);
+export const socialManagementTiers = ["presence", "growth", "acquisition"] as const;
+export type SocialManagementTier = typeof socialManagementTiers[number];
+const monthlySocialManagementPricing = {
+  presence: gcc(2450, 245, 200, 655),
+  growth: gcc(3450, 345, 285, 920),
+  acquisition: gcc(5450, 545, 450, 1455),
+} satisfies Record<SocialManagementTier, OfferPriceConfig>;
 
-export function resolveMonthlySocialManagementPrice(country: string | null) {
+export function resolveMonthlySocialManagementPrice(country: string | null, tier: SocialManagementTier) {
   const market = normalizeOfferCountry(country);
-  return { ...marketPrice(monthlySocialManagementPricing, market), currency: marketCurrency(market) };
+  return { ...marketPrice(monthlySocialManagementPricing[tier], market), currency: marketCurrency(market) };
 }
 
 export function getOfferPriceConfig(key: OfferPriceKey): OfferPriceConfig {
