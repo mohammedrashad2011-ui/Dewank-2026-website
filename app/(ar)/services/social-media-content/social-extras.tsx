@@ -33,15 +33,15 @@ const copy = {
     },
     paths: {
       "label": "الإدارة الشهرية",
-      "title": "من يتولّى النشر والمتابعة؟",
-      "lead": "16 قطعة محتوى شهريًا على إنستغرام وفيسبوك في كل باقة. اختر ما تريد أن نتولّاه: النشر، أو النشر والردود، أو إدارة حملة أيضًا.",
+      "title": "اجعل حضورك يواكب جودة عملك",
+      "lead": "قد تكون زيارة حسابك أول ما يفعله العميل قبل أن يراسلك. على إنستغرام وفيسبوك، اختر ما تريد أن نتولّاه: انتظام النشر، متابعة الأسئلة، أو الترويج لعرضك وقياس الاستفسارات.",
       "cards": {
         "presence": {
           "name": "حضور منتظم",
           "tag": "لنشر مستمر",
-          "fit": "عندما ينقطع النشر لأن فريقك مشغول.",
+          "fit": "حين ينشغل فريقك بالعمل، تظل حساباتك نشطة. نجهّز محتوى الشهر وننشره بعد اعتمادك.",
           "items": [
-            "16 قطعة شهريًا: 10 منشورات، و5 قصص، وريل واحد من موادك",
+            "16 قطعة شهريًا: 8 منشورات، و7 قصص (منها قصتان مقتبستان من المحتوى)، وريل واحد من موادك",
             "خطة شهرية وكتابة وتصميم ونشر بعد اعتمادك",
             "ملخّص أداء شهري. يتولّى فريقك الرد على التعليقات والرسائل."
           ]
@@ -49,7 +49,7 @@ const copy = {
         "growth": {
           "name": "متابعة وتفاعل",
           "tag": "موصى بها للنشر والردود",
-          "fit": "نتولّى النشر والردّ على الأسئلة المتكررة، ونستخدم نتائج الأداء لتحسين المحتوى القادم.",
+          "fit": "حين يسأل عميل عن منتج أو خدمة، يجد إجابة واضحة. نتولّى الأسئلة المعتادة ونحيل ما يحتاج قرارًا إلى فريقك.",
           "items": [
             "16 قطعة شهريًا: 9 منشورات، و5 قصص، و2 ريل من موادك",
             "خطة شهرية وكتابة وتصميم ونشر بعد اعتمادك",
@@ -60,17 +60,17 @@ const copy = {
         "acquisition": {
           "name": "حملة للاستفسارات",
           "tag": "لعرض جاهز للترويج",
-          "fit": "عندما يكون عندك عرض واضح وفريق جاهز للرد على الاستفسارات.",
+          "fit": "لديك عرض يستحق أن يراه عملاء جدد. نروّج له بحملة محدّدة الهدف، ونوضّح لك ما أنفقته وما سجّلته الحملة من استفسارات.",
           "items": [
-            "كل ما في باقة متابعة وتفاعل: 16 قطعة، والردود بالسقف نفسه",
-            "إدارة حملة واحدة على Meta لهدف واحد، مثل رسائل واتساب",
-            "نسختان إعلانيتان من موادك، مع متابعة الحملة وتحسينها وقياس النتائج المتاحة",
+            "16 قطعة شهرية + حتى 4 قصص لدعم الحملة، مثل شرح العرض والإجابة عن الأسئلة والدعوة إلى الاستفسار",
+            "النشر والردود كما في باقة متابعة وتفاعل، وإدارة حملة Meta واحدة بهدف واحد مثل رسائل واتساب",
+            "نسختان إعلانيتان من موادك، مستقلّتان عن قصص الحملة، مع المتابعة والتحسين وقياس النتائج المتاحة",
             "ميزانية الإعلان تُدفع إلى Meta منفصلة. إذا كانت الحملة على واتساب، يتولّى فريقك الرد هناك."
           ]
         }
       },
       "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. تُحسب كل قصة إطارًا واحدًا، وكل كاروسيل منشورًا واحدًا (حتى 5 شرائح). توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. تأسيس الحسابات وتيك توك يُسعّران بشكل منفصل عند الطلب. يوضّح عرض السعر النهائي أي ضريبة واجبة التطبيق قبل الموافقة.",
-      "selfLead": "فريقك يتولّى النشر؟",
+      "selfLead": "فريقك ينشر ويردّ بالفعل؟",
       "selfLink": "اطّلع على باقة تجهيز المحتوى (تسليم مرة واحدة)",
       "setupLink": "أو اطّلع على باقة تطوير الحساب القائم",
       "compare": "دليل أسعار الإدارة الشهرية في السعودية",
@@ -105,15 +105,15 @@ const copy = {
     },
     paths: {
       "label": "Monthly management",
-      "title": "Who handles publishing and follow-up?",
-      "lead": "Every plan includes 16 content pieces a month across Instagram and Facebook. Choose what you want us to handle: publishing, publishing and replies, or a paid campaign as well.",
+      "title": "Give customers a reason to take the next step",
+      "lead": "Before someone gets in touch, they may check your social accounts. Choose how much you want us to handle on Instagram and Facebook: keeping your pages active, answering everyday questions or promoting an offer and measuring enquiries.",
       "cards": {
         "presence": {
           "name": "Consistent Presence",
           "tag": "For regular publishing",
-          "fit": "For teams that are too busy to publish consistently.",
+          "fit": "Keep your accounts active on the weeks when your team is busiest. We prepare the month’s content and publish it once you approve it.",
           "items": [
-            "16 pieces monthly: 10 posts, 5 Stories and 1 Reel made from your material",
+            "16 pieces monthly: 8 posts, 7 Stories (2 adapted from existing content) and 1 Reel made from your material",
             "Monthly plan, copy, design and publishing after approval",
             "Monthly performance summary. Your team handles comments and private messages."
           ]
@@ -121,7 +121,7 @@ const copy = {
         "growth": {
           "name": "Publishing & Replies",
           "tag": "Recommended for publishing and replies",
-          "fit": "We publish, answer common questions and use performance to improve upcoming content.",
+          "fit": "When someone asks about a product or service, they should know what to do next. We handle routine replies and pass questions that need a decision to your team.",
           "items": [
             "16 pieces monthly: 9 posts, 5 Stories and 2 Reels made from your material",
             "Monthly plan, copy, design and publishing after approval",
@@ -132,17 +132,17 @@ const copy = {
         "acquisition": {
           "name": "Enquiry Campaign",
           "tag": "For an offer ready to promote",
-          "fit": "For businesses with a clear offer and someone ready to respond to enquiries.",
+          "fit": "Have an offer ready to promote? We run a focused campaign and show you how much you spent and how many enquiries the campaign recorded.",
           "items": [
-            "Everything in Publishing & Replies: 16 content pieces and the same reply limit",
-            "Management for one Meta campaign with one objective, such as WhatsApp messages",
-            "Two ad variations from your material, campaign optimisation and reporting on available results",
+            "16 monthly pieces plus up to 4 Stories to support the campaign, such as explaining the offer, answering questions and inviting enquiries",
+            "Publishing and replies as in the middle plan, plus one managed Meta campaign with one objective, such as WhatsApp enquiries",
+            "Two ad variations made from your material, separate from the campaign Stories, with optimisation and reporting on available results",
             "Ad spend is paid separately to Meta. If the campaign sends people to WhatsApp, your team replies there."
           ]
         }
       },
       "note": "Content totals are shared across both accounts and adapted to each platform. Each Story is one frame; each carousel counts as one post and can have up to five slides. You provide photos and footage; on-site shoots are not offered. Account setup and TikTok are quoted separately on request. We confirm any applicable tax in your quote before you approve.",
-      "selfLead": "Does your team handle publishing?",
+      "selfLead": "Does your team already publish and reply?",
       "selfLink": "See the one-time content delivery package",
       "setupLink": "Or see the existing account upgrade package",
       "compare": "",

@@ -42,7 +42,7 @@ const guideLinks = [
 ];
 
 const faqItems = [
-  ["How much does social media management cost?", "See the starting price on each plan above. Every plan includes 16 pieces a month across Instagram and Facebook. Pricing depends on what we handle: publishing, publishing and replies, or a paid campaign as well. If your team publishes and replies, choose one-time 30-day content delivery."],
+  ["How much does social media management cost?", "See the starting price on each plan above. Every plan includes 16 pieces a month across Instagram and Facebook. The campaign plan adds up to 4 campaign Stories. Pricing depends on what we handle: publishing, publishing and replies, or a paid campaign as well. If your team publishes and replies, choose one-time 30-day content delivery."],
   ["Is the service just designing posts?", "No. Design is part of a system that starts with strategy and ideas, and includes captions, a publishing plan and continuous improvement."],
   ["Can I start with a one-month package?", "Yes. There is a ready 30-day content package for those who want a fast start, with a defined scope and deliverables, and without a long monthly management contract."],
   ["What is the difference between account management and the 30-day package?", "Monthly management can include continuous publishing, monitoring, reporting and community management, depending on the scope. The 30-day package focuses on producing ideas, designs, captions and a publishing plan within a defined scope."],
