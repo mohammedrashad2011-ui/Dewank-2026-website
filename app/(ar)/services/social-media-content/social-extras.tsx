@@ -38,43 +38,41 @@ const copy = {
       "title": "اجعل حضورك يواكب جودة عملك",
       "lead": "على إنستغرام وفيسبوك: اختر من يتولّى النشر، والردود، وحملتك التالية.",
       "unit": "قطعة محتوى شهريًا",
-      "details": "تفاصيل الباقة",
       "sharedDetails": "طريقة العمل والمواد المطلوبة",
       "cards": {
         "presence": {
           "name": "حضور منتظم",
           "tag": "النشر",
-          "fit": "تبقى حساباتك نشطة حتى في أيام العمل المزدحمة. نجهّز المحتوى وننشره بعد اعتمادك.",
-          "items": [
-            "5 منشورات، وقصتان، وريل واحد من موادك.",
-            "خطة شهرية وكتابة وتصميم وملخّص أداء شهري.",
-            "يتولّى فريقك الرد على التعليقات والرسائل."
+          "fit": "حافظ على حضورك حتى في أكثر أسابيعك انشغالًا.",
+          "rows": [
+            ["المحتوى","5 منشورات، قصتان، وريل واحد"],
+            ["النشر","خطة وكتابة وتصميم، وننشر بعد اعتمادك"],
+            ["المتابعة","ملخّص شهري. فريقك يتولّى الردود"]
           ]
         },
         "growth": {
           "name": "متابعة وتفاعل",
           "tag": "موصى بها",
-          "fit": "ننشر ونردّ عنك، ونراجع الأداء في منتصف الشهر لتحسين ما سيُنشر بعده.",
-          "items": [
-            "9 منشورات، و5 قصص، وريلَان من موادك.",
-            "خطة شهرية وكتابة وتصميم ونشر بعد الاعتماد، مع تقرير شهري.",
-            "ردّ مرة في يوم العمل، حتى 60 تعليقًا أو محادثة جديدة إجمالًا في الشهر. نحيل الطلبات والشكاوى إلى فريقك."
+          "fit": "كل سؤال واضح يستحق ردًا واضحًا.",
+          "rows": [
+            ["المحتوى","9 منشورات، 5 قصص، وريلَان"],
+            ["الردود","أيام العمل، حتى 60 تعليقًا أو محادثة شهريًا"],
+            ["التحسين","نشر بعد اعتمادك، ومراجعة منتصف الشهر وتقرير أداء"]
           ]
         },
         "acquisition": {
           "name": "حملة للاستفسارات",
           "tag": "النشر والردود والإعلانات",
-          "fit": "نروّج لعرضك بحملة Meta واحدة، مع 4 قصص تدعمها وقياس الاستفسارات المتاحة.",
+          "fit": "روّج لعرض محدّد وتابع الاستفسارات التي سجّلتها الحملة.",
           "spend": "ميزانية الإعلان منفصلة.",
-          "items": [
-            "9 منشورات، و5 قصص، وريلَان من موادك، بالإضافة إلى 4 قصص مخصّصة لدعم الحملة.",
-            "النشر والردود ضمن نطاق باقة متابعة وتفاعل.",
-            "حملة واحدة لهدف واحد ونسختان إعلانيتان مستقلّتان عن القصص، مع متابعة وتحسين وقياس النتائج المتاحة.",
-            "تدفع ميزانية الإعلان مباشرةً إلى Meta. إذا كانت الحملة توجّه إلى واتساب، يتولّى فريقك الرد هناك."
+          "rows": [
+            ["المحتوى","9 منشورات، 5 قصص، وريلَان + 4 قصص للحملة"],
+            ["المتابعة","نشر وردود ومراجعة الأداء كما في الباقة الوسطى"],
+            ["الحملة","حملة Meta واحدة، ونسختان إعلانيتان، وتقرير نتائج"]
           ]
         }
       },
-      "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. تُحسب كل قصة إطارًا واحدًا، وكل كاروسيل منشورًا واحدًا (حتى 5 شرائح). توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. تأسيس الحسابات وتيك توك يُسعّران بشكل منفصل عند الطلب. يوضّح عرض السعر النهائي أي ضريبة واجبة التطبيق قبل الموافقة.",
+      "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. تُحسب كل قصة إطارًا واحدًا، وكل كاروسيل منشورًا واحدًا (حتى 5 شرائح). توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. نراجع التعليقات والرسائل مرة في يوم العمل في باقتي الردود، ونحيل الطلبات والشكاوى إلى فريقك. لباقة الحملة هدف واحد، ويتولّى فريقك الردّ على واتساب إذا كانت وجهة الإعلان. تأسيس الحسابات وتيك توك يُسعّران بشكل منفصل عند الطلب. يوضّح عرض السعر النهائي أي ضريبة واجبة التطبيق قبل الموافقة.",
       "selfLead": "فريقك ينشر ويردّ بالفعل؟",
       "selfLink": "اطّلع على باقة تجهيز المحتوى (تسليم مرة واحدة)",
       "setupLink": "أو اطّلع على باقة تطوير الحساب القائم",
@@ -113,43 +111,41 @@ const copy = {
       "title": "Give customers a reason to take the next step",
       "lead": "For Instagram and Facebook. Choose how much you want us to handle, from publishing to replies and campaigns.",
       "unit": "content pieces per month",
-      "details": "Plan details",
       "sharedDetails": "How we work and what you provide",
       "cards": {
         "presence": {
           "name": "Consistent Presence",
           "tag": "Publishing",
-          "fit": "Keep your accounts active without finding time to post. We prepare and publish the content you approve.",
-          "items": [
-            "5 posts, 2 Stories and 1 Reel made from your material.",
-            "Monthly plan, copy, design and a short performance report.",
-            "Your team handles comments and private messages."
+          "fit": "Stay visible through your busiest weeks.",
+          "rows": [
+            ["Content","5 posts, 2 Stories and 1 Reel"],
+            ["Publishing","Planning, copy and design. We publish after approval"],
+            ["Follow-up","A monthly summary. Your team handles replies"]
           ]
         },
         "growth": {
           "name": "Publishing & Replies",
           "tag": "Recommended",
-          "fit": "We publish and answer everyday questions, then review performance mid-month to improve what goes out next.",
-          "items": [
-            "9 posts, 5 Stories and 2 Reels made from your material.",
-            "Monthly plan, copy, design, publishing after approval and a monthly report.",
-            "Replies once each business day, up to 60 new comments or conversations combined per month. Orders and complaints go to your team."
+          "fit": "Give everyday enquiries a clear answer.",
+          "rows": [
+            ["Content","9 posts, 5 Stories and 2 Reels"],
+            ["Replies","On business days, up to 60 comments or conversations per month"],
+            ["Improvement","Publishing after approval, a mid-month review and a performance report"]
           ]
         },
         "acquisition": {
           "name": "Enquiry Campaign",
           "tag": "Publishing, replies & ads",
-          "fit": "Put your offer in front of new customers with one managed Meta campaign, 4 supporting Stories and enquiry reporting where available.",
+          "fit": "Promote a specific offer and see which enquiries the campaign records.",
           "spend": "Ad spend is separate.",
-          "items": [
-            "9 posts, 5 Stories and 2 Reels made from your material, plus 4 Stories to support your campaign.",
-            "Publishing and replies under the same terms as Publishing & Replies.",
-            "One campaign with one objective and two ad variations separate from the Stories, with optimisation and reporting on available results.",
-            "You pay ad spend directly to Meta. When a campaign sends people to WhatsApp, your team handles the replies."
+          "rows": [
+            ["Content","9 posts, 5 Stories and 2 Reels + 4 campaign Stories"],
+            ["Follow-up","Publishing, replies and review as in the middle plan"],
+            ["Campaign","One Meta campaign, two ad variations and a results report"]
           ]
         }
       },
-      "note": "Content totals are shared across both accounts and adapted to each platform. Each Story is one frame; each carousel counts as one post and can have up to five slides. You provide photos and footage; on-site shoots are not offered. Account setup and TikTok are quoted separately on request. We confirm any applicable tax in your quote before you approve.",
+      "note": "Content totals are shared across both accounts and adapted to each platform. Each Story is one frame; each carousel counts as one post and can have up to five slides. You provide photos and footage; on-site shoots are not offered. Where included, we review comments and messages once each business day and pass orders and complaints to your team. The campaign has one objective. If ads lead to WhatsApp, your team handles replies there. Account setup and TikTok are quoted separately on request. We confirm any applicable tax in your quote before you approve.",
       "selfLead": "Does your team already publish and reply?",
       "selfLink": "See the one-time content delivery package",
       "setupLink": "Or see the existing account upgrade package",
@@ -221,12 +217,16 @@ export function SocialPaths({ locale }: { locale: Locale }) {
               <p className="sm-path-count"><strong>{monthlyContentTotals[tier]}</strong>{" "}{t.unit}</p>
               <MonthlyManagementQuote locale={locale} tier={tier} planName={plan.name}>
                 <p className="sm-path-benefit">{plan.fit}</p>
+                <dl className="sm-path-scope">
+                  {plan.rows.map(([label, text]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
                 {"spend" in plan && <p className="sm-path-spend">{plan.spend}</p>}
               </MonthlyManagementQuote>
-              <details className="sm-path-details">
-                <summary>{t.details}</summary>
-                <ul>{plan.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </details>
             </article>
           );
         })}
