@@ -110,7 +110,8 @@ export default function ContentOfferPage() {
 
         <aside className="offer-price-panel dp-pilot-panel sales-price-panel">
           <small>سعر الباقة الكامل</small><PromotionalPrice offerKey="30-day-content-package" decisionLayout />
-          <p className="sales-price-promise">نراجع نشاطك أولًا ونوضح لك مدى مناسبة الباقة والخطوات التالية.</p>
+          <p className="sales-price-promise">تسليم محتوى شهر دفعة واحدة. تتولّى أنت النشر وإدارة الحساب؛ لا تشمل الباقة الإعلانات.</p>
+          <p className="cp-assure"><Link href="/services/social-media-content#monthly-management">هل تريد أن نتولّى النشر والمتابعة؟ استعرض الإدارة الشهرية</Link></p>
           <ul className="dp-pilot-benefits" aria-label="مزايا الأمان والثقة"><li>لا عقد شهري</li><li>اتجاه معتمد أولًا</li><li>جولتا تعديل</li></ul>
           <p className="cp-assure">تعتمد الاتجاه قبل التنفيذ، وجولتا تعديل على التصميمات ضمن السعر.</p>
           <LocalizedWhatsAppLink id="order-panel" className="button primary sales-primary-cta offer-consultation-cta" label="ابدأ محتوى شهرك" />
@@ -139,7 +140,7 @@ export default function ContentOfferPage() {
         <span className="section-label">قبل الحجز</span><h2>هل تحتاج محتوى فقط، أم إدارة كاملة؟</h2>
         <div className="offer-fit-grid">
           <article className="offer-fit-card good"><h3>هذه الباقة مناسبة لك إذا</h3><ul><li>لديك مشروع أو خدمة واضحة وتحتاج حضورًا أكثر احترافية.</li><li>احتياجك الأساسي هو الأفكار والتصميم والكابشنات واستمرارية المحتوى.</li><li>تريد شهرًا من المحتوى قبل الالتزام بإدارة شهرية كاملة.</li><li>يمكنك تزويدنا بصور أو فيديوهات مناسبة للريل عند الحاجة.</li></ul></article>
-          <article className="offer-fit-card limits"><h3>اختر الإدارة الشهرية إذا</h3><ul><li>تحتاج نشرًا وجدولة مستمرة على الحساب.</li><li>تحتاج متابعة وتعليقات ورسائل أو إدارة مجتمع.</li><li>تحتاج تقارير وتحسينًا شهريًا مستمرًا.</li><li>تحتاج نطاقًا متعدد المنصات أو فريقًا أكبر.</li></ul><p><Link href="/services/social-media-content">استعرض خدمة الإدارة الكاملة</Link></p></article>
+          <article className="offer-fit-card limits"><h3>اختر الإدارة الشهرية إذا</h3><ul><li>تحتاج نشرًا وجدولة مستمرة على الحساب.</li><li>تحتاج متابعة وتعليقات ورسائل أو إدارة مجتمع.</li><li>تحتاج تقارير وتحسينًا شهريًا مستمرًا.</li><li>تحتاج نطاقًا متعدد المنصات أو فريقًا أكبر.</li></ul><p><Link href="/services/social-media-content#monthly-management">استعرض الإدارة الشهرية</Link></p></article>
         </div>
       </section>
 

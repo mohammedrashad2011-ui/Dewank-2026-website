@@ -115,7 +115,7 @@ export default function SocialMediaContentPage() {
 
       <SocialSamples locale="ar" />
 
-      <SocialPaths locale="ar" cta={<a className="button primary offer-consultation-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">ابدأ إدارة حسابك <span>←</span></a>} />
+      <SocialPaths locale="ar" />
 
       <section className="content-steps shell">
         <div className="content-section-head"><span className="section-label">ماذا تشمل الخدمة؟</span><h2>من الاستراتيجية إلى النشر<br/><em>كل خطوة لها وظيفة</em></h2></div>

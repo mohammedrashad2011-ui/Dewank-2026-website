@@ -106,7 +106,8 @@ export default function ContentOfferPage() {
         <aside className="offer-price-panel dp-pilot-panel sales-price-panel">
           <small>Full package price</small>
           <PromotionalPrice offerKey="30-day-content-package" locale="en" decisionLayout />
-          <p className="sales-price-promise">We review your business first and explain whether this package is the right fit.</p>
+          <p className="sales-price-promise">One delivery for a month of content. You publish and manage the account; ads are not included.</p>
+          <p className="cp-assure"><Link href="/en/social-media-content#monthly-management">Want us to publish and monitor your accounts? See monthly management</Link></p>
           <ul className="dp-pilot-benefits" aria-label="Trust and reassurance"><li>No monthly contract</li><li>Direction approved first</li><li>Two revision rounds</li></ul>
           <p className="cp-assure">You approve the direction before production, and two rounds of design revisions are included in the price.</p>
           <a id="order-panel" className="button primary sales-primary-cta offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a>
@@ -135,7 +136,7 @@ export default function ContentOfferPage() {
         <span className="section-label">Before you book</span><h2>Do you need content only, or full management?</h2>
         <div className="offer-fit-grid">
           <article className="offer-fit-card good"><h3>This package suits you if</h3><ul><li>You have a clear business or service and need a more professional presence.</li><li>Your main need is ideas, design, captions and consistency.</li><li>You want a month of content before committing to full monthly management.</li><li>You can send us photos or videos for the reel when needed.</li></ul></article>
-          <article className="offer-fit-card limits"><h3>Choose monthly management if</h3><ul><li>You need continuous posting and scheduling on the account.</li><li>You need follow-up, comments, messages or community management.</li><li>You need ongoing monthly reports and optimisation.</li><li>You need several platforms or a larger team.</li></ul><p><Link href="/en/social-media-content">Explore the full management service</Link></p></article>
+          <article className="offer-fit-card limits"><h3>Choose monthly management if</h3><ul><li>You need continuous posting and scheduling on the account.</li><li>You need follow-up, comments, messages or community management.</li><li>You need ongoing monthly reports and optimisation.</li><li>You need several platforms or a larger team.</li></ul><p><Link href="/en/social-media-content#monthly-management">See monthly management</Link></p></article>
         </div>
       </section>
 
@@ -149,7 +150,7 @@ export default function ContentOfferPage() {
       <section className="shell offer-faq sales-faq" aria-labelledby="offer-faq-title">
         <div className="offer-faq-head"><span className="section-label">Questions before you decide</span><h2 id="offer-faq-title">Scope and price before we start</h2></div>
         <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
-        <p><Link href="/en/social-media-content#pricing">Compare the package with monthly social media management</Link></p>
+        <p><Link href="/en/social-media-content#monthly-management">Compare the package with monthly social media management</Link></p>
         <p><Link href="/en/offers/ai-product-photography">Need commercial photos of your products? See remote product photography</Link></p>
       </section>
 

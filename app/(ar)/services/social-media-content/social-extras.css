@@ -39,6 +39,8 @@
 .content-service-page .sm-path-main > p:not(.sm-path-time) { color: rgba(245, 240, 231, .82); }
 .content-service-page .sm-path-main .sm-path-time { background: rgba(244, 217, 145, .18); color: #f4d991; }
 .content-service-page .sm-path-main > .sm-path-price:not(.sm-path-time) { color: #f4d991; }
+.content-service-page .sm-path-main .sm-monthly-exclusions { margin: 0 0 14px; font-size: 0.875rem; }
+.content-service-page #monthly-management { scroll-margin-top: 100px; }
 .content-service-page .sm-path-main li::before { color: #f4d991; }
 .content-service-page .sm-note { margin: 16px 0 0; color: #4b4e55; font-size: 14px; line-height: 1.8; }
 

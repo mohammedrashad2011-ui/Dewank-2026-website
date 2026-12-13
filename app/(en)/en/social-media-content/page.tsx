@@ -107,7 +107,7 @@ export default function SocialMediaContentPage() {
 
       <SocialSamples locale="en" />
 
-      <SocialPaths locale="en" cta={<a className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start managing your account <span>→</span></a>} />
+      <SocialPaths locale="en" />
 
       <section className="content-steps shell">
         <div className="content-section-head"><span className="section-label">What the service includes</span><h2>From strategy to publishing<br /><em>Every step has a purpose</em></h2></div>
