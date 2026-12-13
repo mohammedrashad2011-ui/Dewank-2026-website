@@ -32,7 +32,7 @@ const scopeItems = [
   ["Platforms and scope", "We choose the platforms that serve your goal, rather than managing every platform. The number is set in the scope, based on your business and audience."],
   ["Volume of content and publishing", "There is no fixed number for every business. We agree the number of posts, stories and videos you can sustain at a consistent quality."],
   ["Writing, design and video", "We state who writes, who designs and who publishes, how many review rounds are included, and when a video needs material from you."],
-  ["What is priced separately", "Professional photography, paid advertising budgets and campaign management are separate items, agreed in writing before work starts."],
+  ["What is priced separately", "The top plan includes management of one campaign. Ad spend is separate, and you provide photos and footage; we do not offer on-site shoots."],
 ];
 
 const guideLinks = [
@@ -42,11 +42,11 @@ const guideLinks = [
 ];
 
 const faqItems = [
-  ["How much does social media management cost?", "It depends on the number of platforms, the type of content, whether video and photography are included, the publishing rhythm and community management. If you need content production only, the 30-day content package is a simpler starting point than full monthly management."],
+  ["How much does social media management cost?", "See the starting price on each plan above. Plans include 8, 16 or 20 monthly pieces across Instagram and Facebook. The campaign plan’s 20 pieces include 4 Stories to support the campaign. Pricing depends on what we handle: publishing, publishing and replies, or a paid campaign as well. If your team publishes and replies, choose one-time 30-day content delivery."],
   ["Is the service just designing posts?", "No. Design is part of a system that starts with strategy and ideas, and includes captions, a publishing plan and continuous improvement."],
   ["Can I start with a one-month package?", "Yes. There is a ready 30-day content package for those who want a fast start, with a defined scope and deliverables, and without a long monthly management contract."],
   ["What is the difference between account management and the 30-day package?", "Monthly management can include continuous publishing, monitoring, reporting and community management, depending on the scope. The 30-day package focuses on producing ideas, designs, captions and a publishing plan within a defined scope."],
-  ["Does the service include advertising management?", "Advertising is a separate service. It can be linked to the content plan when the goal is to attract customers and improve conversion."],
+  ["Does the service include advertising management?", "The Enquiry Campaign plan includes management of one Meta campaign. You can also request campaign management separately. Ad spend is not included."],
   ["How many posts do I need each month?", "There is no number that fits every business. We set it according to your goal, your platforms and your ability to supply material and keep quality consistent, then adjust after reviewing results."],
   ["Will social media management bring sales?", "It can support sales but cannot guarantee them. Results depend on the clarity of the offer, trust, response speed and how easy it is to order. That is why we measure enquiries and qualified leads, not likes alone."],
   ["My account exists but needs tidying up. Do I need full management?", "Not necessarily. If the account needs a bio, a call to action, highlights and a clear visual direction, the 14-day account upgrade may suit you better than monthly management."],
@@ -107,7 +107,7 @@ export default function SocialMediaContentPage() {
 
       <SocialSamples locale="en" />
 
-      <SocialPaths locale="en" cta={<a className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start managing your account <span>→</span></a>} />
+      <SocialPaths locale="en" />
 
       <section className="content-steps shell">
         <div className="content-section-head"><span className="section-label">What the service includes</span><h2>From strategy to publishing<br /><em>Every step has a purpose</em></h2></div>

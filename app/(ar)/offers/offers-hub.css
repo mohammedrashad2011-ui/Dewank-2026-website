@@ -44,6 +44,7 @@
 
 /* Every card is one link target. */
 .oh .offer-card { position: relative; }
+.oh .oh-card-alternate { position: relative; z-index: 3; align-self: flex-start; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
 .oh .offer-card-hit { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 
 /* Featured video offer */

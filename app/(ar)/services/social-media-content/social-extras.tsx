@@ -1,15 +1,16 @@
-import type { ReactNode } from "react";
+import { MonthlyManagementQuote } from "./monthly-management-quote";
 import Image from "next/image";
 import Link from "next/link";
 import { InlineOfferPrice } from "../../offers/inline-offer-price";
-import type { OfferPriceKey } from "../../offers/offer-pricing";
+import { socialManagementTiers, type OfferPriceKey } from "../../offers/offer-pricing";
 import { OfferPrice } from "../../../(en)/en/_en/lib/localized-price";
 
 // Blocks shared by the Arabic and English social media management pages: design samples, the three ways to start, the
-// problems we start from, and collapsed business types. Package prices come from the localization engine only, and
-// monthly management has no published price.
+// problems we start from, and collapsed business types.
 
 type Locale = "ar" | "en";
+
+const monthlyContentTotals = { presence: 8, growth: 16, acquisition: 20 } as const;
 
 export function SocialPrice({ locale, offerKey }: { locale: Locale; offerKey: OfferPriceKey }) {
   return locale === "ar" ? <InlineOfferPrice offerKey={offerKey} /> : <OfferPrice offerKey={offerKey} className="sm-price-value" />;
@@ -33,16 +34,50 @@ const copy = {
       alt: (sector: string) => `نموذج تصميم محتوى سوشيال ميديا: ${sector}`,
     },
     paths: {
-      label: "باقات إدارة السوشيال ميديا",
-      title: "اختر البداية المناسبة لحسابك",
-      cards: [
-        { name: "تطوير الحساب", time: "14 يومًا", from: "تبدأ من", fit: "لحساب قائم يحتاج ترتيبًا.", key: "instagram-14-day-upgrade", items: ["مراجعة الحساب والبايو والهايلايتس", "3–5 محاور محتوى", "6 تصميمات تطبيقية وخطة 14 يومًا"], href: "/offers/instagram-14-day-upgrade", cta: "تفاصيل باقة 14 يومًا" },
-        { name: "باقة المحتوى", time: "30 يومًا", from: "", fit: "لمن يحتاج محتوى جاهزًا وينشره بنفسه.", key: "30-day-content-package", items: ["12 بوستًا و3 ستوري وريل واحد", "أفكار وكابشنات لكل قطعة", "خطة نشر 30 يومًا"], href: "/offers/30-day-content-package", cta: "تفاصيل باقة 30 يومًا" },
-      ],
-      monthly: { name: "الإدارة الشهرية", time: "مستمرة", fit: "لمن يحتاج تخطيطًا ونشرًا ومتابعة كل شهر.", price: "السعر بعد مراجعة حسابك", items: ["استراتيجية وتقويم محتوى", "تصميم وكابشنات ونشر", "مراجعة النتائج وتطوير الاتجاه"] },
-      note: "الإعلانات المدفوعة والتصوير الاحترافي يُسعَّران منفصلين، ونكتب لك النطاق قبل الدفع.",
-      compare: "قارن الأسعار والنطاقات في السعودية",
-      compareHref: "/guides/social-media-management-cost-saudi-arabia",
+      "label": "الإدارة الشهرية",
+      "title": "اجعل حضورك يواكب جودة عملك",
+      "lead": "على إنستغرام وفيسبوك: اختر من يتولّى النشر، والردود، وحملتك التالية.",
+      "unit": "قطعة محتوى شهريًا",
+      "sharedDetails": "طريقة العمل والمواد المطلوبة",
+      "cards": {
+        "presence": {
+          "name": "حضور منتظم",
+          "tag": "النشر",
+          "fit": "حافظ على حضورك حتى في أكثر أسابيعك انشغالًا.",
+          "rows": [
+            ["المحتوى","5 منشورات، قصتان، وريل واحد"],
+            ["النشر","خطة وكتابة وتصميم، وننشر بعد اعتمادك"],
+            ["المتابعة","ملخّص شهري. فريقك يتولّى الردود"]
+          ]
+        },
+        "growth": {
+          "name": "متابعة وتفاعل",
+          "tag": "موصى بها",
+          "fit": "كل سؤال واضح يستحق ردًا واضحًا.",
+          "rows": [
+            ["المحتوى","9 منشورات، 5 قصص، وريلَان"],
+            ["الردود","أيام العمل، حتى 60 تعليقًا أو محادثة شهريًا"],
+            ["التحسين","نشر بعد اعتمادك، ومراجعة منتصف الشهر وتقرير أداء"]
+          ]
+        },
+        "acquisition": {
+          "name": "حملة للاستفسارات",
+          "tag": "النشر والردود والإعلانات",
+          "fit": "روّج لعرض محدّد وتابع الاستفسارات التي سجّلتها الحملة.",
+          "spend": "ميزانية الإعلان منفصلة.",
+          "rows": [
+            ["المحتوى","9 منشورات، 5 قصص، وريلَان + 4 قصص للحملة"],
+            ["المتابعة","نشر وردود ومراجعة الأداء كما في الباقة الوسطى"],
+            ["الحملة","حملة Meta واحدة، ونسختان إعلانيتان، وتقرير نتائج"]
+          ]
+        }
+      },
+      "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. تُحسب كل قصة إطارًا واحدًا، وكل كاروسيل منشورًا واحدًا (حتى 5 شرائح). توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. نراجع التعليقات والرسائل مرة في يوم العمل في باقتي الردود، ونحيل الطلبات والشكاوى إلى فريقك. لباقة الحملة هدف واحد، ويتولّى فريقك الردّ على واتساب إذا كانت وجهة الإعلان. تأسيس الحسابات وتيك توك يُسعّران بشكل منفصل عند الطلب. يوضّح عرض السعر النهائي أي ضريبة واجبة التطبيق قبل الموافقة.",
+      "selfLead": "فريقك ينشر ويردّ بالفعل؟",
+      "selfLink": "اطّلع على باقة تجهيز المحتوى (تسليم مرة واحدة)",
+      "setupLink": "أو اطّلع على باقة تطوير الحساب القائم",
+      "compare": "دليل أسعار الإدارة الشهرية في السعودية",
+      "compareHref": "/guides/social-media-management-cost-saudi-arabia"
     },
     problems: {
       title: "نبدأ من المشكلة التي تعطل حسابك",
@@ -72,15 +107,50 @@ const copy = {
       alt: (sector: string) => `Sample social media content design: ${sector}`,
     },
     paths: {
-      label: "Choose the right way to start",
-      title: "Social media management packages and pricing",
-      cards: [
-        { name: "Account upgrade", time: "14 days", from: "From", fit: "For an existing account that needs tidying up.", key: "instagram-14-day-upgrade", items: ["Account, bio and highlights review", "Three to five content themes", "Six applied designs and a 14-day plan"], href: "/en/offers/instagram-14-day-upgrade", cta: "See the 14-day package" },
-        { name: "Content package", time: "30 days", from: "", fit: "If you need ready content and publish it yourself.", key: "30-day-content-package", items: ["12 posts, 3 stories and one reel", "Ideas and captions for every piece", "A 30-day publishing plan"], href: "/en/offers/30-day-content-package", cta: "See the 30-day package" },
-      ],
-      monthly: { name: "Monthly management", time: "Ongoing", fit: "If you need planning, publishing and follow-up every month.", price: "Priced after reviewing your account", items: ["Strategy and a content calendar", "Design, captions and publishing", "Review of results and direction changes"] },
-      note: "Paid advertising and professional photography are priced separately. You receive a written scope before you pay.",
-      compare: "", compareHref: "",
+      "label": "Monthly management",
+      "title": "Give customers a reason to take the next step",
+      "lead": "For Instagram and Facebook. Choose how much you want us to handle, from publishing to replies and campaigns.",
+      "unit": "content pieces per month",
+      "sharedDetails": "How we work and what you provide",
+      "cards": {
+        "presence": {
+          "name": "Consistent Presence",
+          "tag": "Publishing",
+          "fit": "Stay visible through your busiest weeks.",
+          "rows": [
+            ["Content","5 posts, 2 Stories and 1 Reel"],
+            ["Publishing","Planning, copy and design. We publish after approval"],
+            ["Follow-up","A monthly summary. Your team handles replies"]
+          ]
+        },
+        "growth": {
+          "name": "Publishing & Replies",
+          "tag": "Recommended",
+          "fit": "Give everyday enquiries a clear answer.",
+          "rows": [
+            ["Content","9 posts, 5 Stories and 2 Reels"],
+            ["Replies","On business days, up to 60 comments or conversations per month"],
+            ["Improvement","Publishing after approval, a mid-month review and a performance report"]
+          ]
+        },
+        "acquisition": {
+          "name": "Enquiry Campaign",
+          "tag": "Publishing, replies & ads",
+          "fit": "Promote a specific offer and see which enquiries the campaign records.",
+          "spend": "Ad spend is separate.",
+          "rows": [
+            ["Content","9 posts, 5 Stories and 2 Reels + 4 campaign Stories"],
+            ["Follow-up","Publishing, replies and review as in the middle plan"],
+            ["Campaign","One Meta campaign, two ad variations and a results report"]
+          ]
+        }
+      },
+      "note": "Content totals are shared across both accounts and adapted to each platform. Each Story is one frame; each carousel counts as one post and can have up to five slides. You provide photos and footage; on-site shoots are not offered. Where included, we review comments and messages once each business day and pass orders and complaints to your team. The campaign has one objective. If ads lead to WhatsApp, your team handles replies there. Account setup and TikTok are quoted separately on request. We confirm any applicable tax in your quote before you approve.",
+      "selfLead": "Does your team already publish and reply?",
+      "selfLink": "See the one-time content delivery package",
+      "setupLink": "Or see the existing account upgrade package",
+      "compare": "",
+      "compareHref": ""
     },
     problems: {
       title: "We start from the problem holding your account back",
@@ -126,34 +196,51 @@ export function SocialSamples({ locale }: { locale: Locale }) {
   );
 }
 
-export function SocialPaths({ locale, cta }: { locale: Locale; cta: ReactNode }) {
+export function SocialPaths({ locale }: { locale: Locale }) {
   const t = copy[locale].paths;
-  const arrow = locale === "ar" ? "←" : "→";
+  const prefix = locale === "en" ? "/en" : "";
   return (
     <section className="content-paths shell" id="pricing" aria-labelledby="content-paths-title">
-      <span className="section-label">{t.label}</span>
-      <h2 id="content-paths-title">{t.title}</h2>
-      <div className="sm-paths">
-        <article className="sm-path sm-path-main">
-          <p className="sm-path-time">{t.monthly.time}</p>
-          <h3>{t.monthly.name}</h3>
-          <p>{t.monthly.fit}</p>
-          <p className="sm-path-price">{t.monthly.price}</p>
-          <ul>{t.monthly.items.map((item) => <li key={item}>{item}</li>)}</ul>
-          {cta}
-        </article>
-        {t.cards.map((card) => (
-          <article className="sm-path" key={card.key}>
-            <p className="sm-path-time">{card.time}</p>
-            <h3>{card.name}</h3>
-            <p>{card.fit}</p>
-            <p className="sm-path-price">{card.from ? <small>{card.from} </small> : null}<SocialPrice locale={locale} offerKey={card.key} /></p>
-            <ul>{card.items.map((item) => <li key={item}>{item}</li>)}</ul>
-            <Link className="button secondary" href={card.href}>{card.cta} <span aria-hidden="true">{arrow}</span></Link>
-          </article>
-        ))}
+      <div id="monthly-management">
+        <span className="section-label">{t.label}</span>
+        <h2 id="content-paths-title">{t.title}</h2>
+        <p className="sm-lead">{t.lead}</p>
+        <Link className="sm-self-link" href={prefix + "/offers/30-day-content-package"}>{t.selfLink}</Link>
       </div>
-      <p className="sm-note">{t.note}{t.compareHref ? <> <Link href={t.compareHref}>{t.compare}</Link></> : null}</p>
+      <div className="sm-paths">
+        {socialManagementTiers.map((tier) => {
+          const plan = t.cards[tier];
+          return (
+            <article key={tier} data-social-plan={tier} className={tier === "growth" ? "sm-path sm-path-main" : "sm-path"}>
+              <p className="sm-path-time">{plan.tag}</p>
+              <h3>{plan.name}</h3>
+              <p className="sm-path-count"><strong>{monthlyContentTotals[tier]}</strong>{" "}{t.unit}</p>
+              <MonthlyManagementQuote locale={locale} tier={tier} planName={plan.name}>
+                <p className="sm-path-benefit">{plan.fit}</p>
+                <dl className="sm-path-scope">
+                  {plan.rows.map(([label, text]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {"spend" in plan && <p className="sm-path-spend">{plan.spend}</p>}
+              </MonthlyManagementQuote>
+            </article>
+          );
+        })}
+      </div>
+      <details className="sm-note sm-plan-terms">
+        <summary>{t.sharedDetails}</summary>
+        <p>{t.note}</p>
+      </details>
+      <aside className="sm-other-path">
+        <strong>{t.selfLead}</strong>{" "}
+        <Link href={prefix + "/offers/30-day-content-package"}>{t.selfLink}</Link>
+        <Link href={prefix + "/offers/instagram-14-day-upgrade"}>{t.setupLink}</Link>
+      </aside>
+      {t.compareHref ? <p className="sm-note"><Link href={t.compareHref}>{t.compare}</Link></p> : null}
     </section>
   );
 }
@@ -184,11 +271,11 @@ export function SocialSectors({ locale }: { locale: Locale }) {
 // Extra questions, appended to each page's FAQ list and so to its FAQPage schema.
 export const socialExtraFaqs = {
   ar: [
-    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث بدايات: تطوير حساب قائم خلال 14 يومًا، وباقة محتوى 30 يومًا تنشرها بنفسك، وإدارة شهرية تشمل التخطيط والتصميم والنشر والمتابعة حسب النطاق. سعر الباقتين المحددتين معروض في الصفحة بعملة بلدك، وسعر الإدارة الشهرية يُحدد بعد مراجعة حسابك."],
+    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث باقات شهرية لإدارة إنستغرام وفيسبوك: حضور منتظم، وحضور وتفاعل، وحملة للاستفسارات. تختلف في حجم المحتوى ومراجعة الأداء وإدارة الحملات. وباقة تجهيز المحتوى منفصلة لمن يتولّى فريقه النشر."],
     ["هل يكفي الذكاء الاصطناعي لإدارة محتوى السوشيال ميديا؟", "يساعد في الأفكار والمسودات، لكنه لا يعرف عرضك وجمهورك وأسئلة عملائك ما لم يحددها أحد. نبدأ بالهدف والرسالة، ثم نراجع كل نص وتصميم قبل النشر حتى لا يبدو حسابك مثل غيره."],
   ],
   en: [
-    ["Which social media packages do you offer?", "Three ways to start: an upgrade of an existing account in 14 days, a 30-day content package you publish yourself, and monthly management that covers planning, design, publishing and follow-up depending on the scope. The two defined packages show their price on this page in your currency where an approved price exists. Monthly management is priced after we review your account."],
+    ["Which social media packages do you offer?", "All three monthly plans cover Instagram and Facebook: Consistent Presence, Presence & Engagement, and Enquiry Campaign. They differ by content volume, optimisation and paid campaign scope. One-time content delivery is separate."],
     ["Is AI enough to manage social media content?", "It helps with ideas and drafts, but it does not know your offer, your audience or your customers' questions unless someone defines them. We start with the goal and the message, then review every caption and design before publishing, so your account does not look like everyone else's."],
   ],
 } as const;

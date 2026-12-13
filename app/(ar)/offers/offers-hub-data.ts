@@ -26,8 +26,8 @@ export const hubOffers: HubOffer[] = [
   },
   {
     slug: "30-day-content-package", path: "/offers/30-day-content-package", filter: "content", priceKey: "30-day-content-package", icon: "calendar",
-    ar: { category: "محتوى", time: "10–14 يوم عمل", title: "صناعة محتوى سوشيال ميديا لشهر", hook: "تصميم 12 بوست و3 ستوري وريل", text: "نجهز أفكار ونصوص وتصميمات الشهر كله مع خطة نشر، لتنشر بانتظام دون أن تبدأ من الصفر كل يوم.", label: "السعر التأسيسي", aria: "شاهد تفاصيل باقة محتوى شهر كامل", cta: "التفاصيل" },
-    en: { category: "Content", time: "10–14 working days", title: "Social media post design for a month", hook: "12 posts, 3 stories and a reel, ready to post", text: "Ideas, captions, designs and a posting plan for the whole month, so you post on schedule without starting from scratch each day.", label: "Foundation price", aria: "View the 30-day content package", cta: "Details" },
+    ar: { category: "محتوى", time: "10–14 يوم عمل", title: "صناعة محتوى سوشيال ميديا لشهر", hook: "تصميم 10 بوست و5 ستوري وريل", text: "تسليم دفعة واحدة تشمل الأفكار والنصوص والتصميمات وخطة الشهر. تتولّى أنت النشر وإدارة الحساب.", label: "سعر تسليم المحتوى مرة واحدة", aria: "شاهد تفاصيل باقة محتوى شهر كامل", cta: "التفاصيل" },
+    en: { category: "Content", time: "10–14 working days", title: "Social media post design for a month", hook: "10 posts, 5 stories and a reel, ready to post", text: "One delivery with a month of ideas, captions, designs and a posting plan. You publish and manage the account.", label: "One-time content price", aria: "View the 30-day content package", cta: "Details" },
   },
   {
     slug: "mini-visual-identity", path: "/offers/visual-identity", filter: "brand", priceKey: "mini-visual-identity", icon: "shapes",
