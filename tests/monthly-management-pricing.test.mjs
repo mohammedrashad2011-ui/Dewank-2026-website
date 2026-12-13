@@ -1,21 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { monthlyManagementQuote } from "../app/(ar)/services/social-media-content/monthly-management-pricing.ts";
+import { resolveMonthlySocialManagementPrice } from "../app/(ar)/offers/offer-pricing.ts";
 
-test("Saudi quote uses the same approved starting price in both languages and WhatsApp", () => {
-  for (const locale of ["ar", "en"]) {
-    const quote = monthlyManagementQuote("SA", locale);
-    assert.match(quote.priceText, /3[,٬]450/);
-    assert.ok(quote.message.includes(quote.priceText));
-    assert.match(quote.priceText, locale === "ar" ? /ريال سعودي شهريًا/ : /SAR .* per month/);
-  }
-});
-
-test("Unpriced and unresolved markets do not inherit the Saudi price", () => {
-  for (const country of [null, "QA", "AE", "EG", "US"]) {
-    for (const locale of ["ar", "en"]) {
-      const quote = monthlyManagementQuote(country, locale);
-      assert.doesNotMatch(quote.priceText + quote.message, /3[,٬]450|SAR|ريال سعودي/);
-    }
+test("Monthly management uses the site's fixed local market and USD fallback rules", () => {
+  const rows = [
+    ["SA", 3450, "SAR", "ريال سعودي"], ["QA", 3450, "QAR", "ريال قطري"],
+    ["AE", 3450, "AED", "درهم إماراتي"], ["BH", 345, "BHD", "دينار بحريني"],
+    ["KW", 285, "KWD", "دينار كويتي"], ["OM", 345, "OMR", "ريال عُماني"],
+    ["EG", 920, "USD", "دولار أمريكي"], ["US", 920, "USD", "دولار أمريكي"],
+    [null, 3450, "SAR", "ريال سعودي"], [" qa ", 3450, "QAR", "ريال قطري"],
+  ];
+  for (const [country, amount, currency, currencyLabel] of rows) {
+    assert.deepEqual(resolveMonthlySocialManagementPrice(country), { amount, currency, currencyLabel }, country);
   }
 });

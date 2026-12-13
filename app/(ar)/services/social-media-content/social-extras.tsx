@@ -184,11 +184,11 @@ export function SocialSectors({ locale }: { locale: Locale }) {
 // Extra questions, appended to each page's FAQ list and so to its FAQPage schema.
 export const socialExtraFaqs = {
   ar: [
-    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث بدايات: تطوير حساب قائم خلال 14 يومًا، وباقة محتوى 30 يومًا تنشرها بنفسك، وإدارة شهرية تشمل التخطيط والتصميم والنشر والمتابعة حسب النطاق. سعر الباقتين المحددتين معروض في الصفحة بعملة بلدك، وتجد السعر الابتدائي المعتمد أو خيار طلب عرض سعر في بطاقة الإدارة الشهرية."],
+    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث بدايات: تطوير حساب قائم خلال 14 يومًا، وباقة محتوى 30 يومًا تنشرها بنفسك، وإدارة شهرية تشمل التخطيط والتصميم والنشر والمتابعة حسب النطاق. سعر الباقتين المحددتين معروض في الصفحة بعملة بلدك، وتجد السعر الابتدائي للإدارة الشهرية حسب بلدك في بطاقتها."],
     ["هل يكفي الذكاء الاصطناعي لإدارة محتوى السوشيال ميديا؟", "يساعد في الأفكار والمسودات، لكنه لا يعرف عرضك وجمهورك وأسئلة عملائك ما لم يحددها أحد. نبدأ بالهدف والرسالة، ثم نراجع كل نص وتصميم قبل النشر حتى لا يبدو حسابك مثل غيره."],
   ],
   en: [
-    ["Which social media packages do you offer?", "Three ways to start: an upgrade of an existing account in 14 days, a 30-day content package you publish yourself, and monthly management that covers planning, design, publishing and follow-up depending on the scope. The two defined packages show their price on this page in your currency where an approved price exists. See the monthly management card for your market’s starting price or to request a quote."],
+    ["Which social media packages do you offer?", "Three ways to start: an upgrade of an existing account in 14 days, a 30-day content package you publish yourself, and monthly management that covers planning, design, publishing and follow-up depending on the scope. The two defined packages show their price on this page in your currency where an approved price exists. See the monthly management card for the starting price in your market."],
     ["Is AI enough to manage social media content?", "It helps with ideas and drafts, but it does not know your offer, your audience or your customers' questions unless someone defines them. We start with the goal and the message, then review every caption and design before publishing, so your account does not look like everyone else's."],
   ],
 } as const;
