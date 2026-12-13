@@ -174,8 +174,10 @@
   .bar > nav { gap: 1.8vw; margin: 0; }
   .bar > div a { padding-inline: 1.1em; height: 40px; }
   .hero { padding-block: 26px; }
+  .actions { gap: 18px; font-size: 15px; }
+  .actions .chat { padding-inline: 1.15em; }
   .hero > div:first-child { padding-bottom: 0; }
-  .hero p,.actions,.study p,.stat p,.study .link,.faq summary { font-size: 16px; }
+  .hero p,.study p,.stat p,.study .link,.faq summary { font-size: 16px; }
   .home .label,.pack p,.footer > div,.legal,.review figcaption { font-size: 13px; }
   .pack .row { font-size: 15px; }
   .plan { gap: 24px; }
@@ -267,6 +269,10 @@
   .legal a:last-child { justify-self: end; }
 }
 @media (max-width: 370px) {
+  .bar > div { gap: 6px; }
+  .bar > div a { min-width: 66px; padding-inline: 10px; }
+  .bar .logo,.home[dir=rtl] .bar .logo { font-size: 21px; }
+  .bar .logo img { width: 33px; }
   .actions .chat { padding-inline: .85em; }
   .options { gap: 4px; }
   .hero h1 { font-size: 8.5vw; }
