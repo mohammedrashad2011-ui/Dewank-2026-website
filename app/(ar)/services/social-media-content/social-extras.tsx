@@ -33,8 +33,8 @@ const copy = {
     },
     paths: {
       "label": "الإدارة الشهرية",
-      "title": "اختر ما تحتاجه حساباتك",
-      "lead": "ندير إنستغرام وفيسبوك في كل باقة. اختر بين نشر منتظم، أو تحسين المحتوى بناءً على الأداء، أو إطلاق حملة للاستفسارات.",
+      "title": "من يتولّى النشر والمتابعة؟",
+      "lead": "إذا كان فريقك يتولّى النشر والردود، اختر باقة تجهيز المحتوى. وإذا أردت أن نتولّى النشر على إنستغرام وفيسبوك، اختر إحدى الباقات الشهرية أدناه.",
       "cards": {
         "presence": {
           "name": "حضور منتظم",
@@ -43,17 +43,18 @@ const copy = {
           "items": [
             "8 منشورات إجمالًا: 5 تصاميم ثابتة، كاروسيلان، وريل واحد من موادك",
             "خطة شهرية وكتابة وتصميم ونشر بعد اعتمادك",
-            "متابعة التعليقات العامة في أيام العمل وملخّص أداء شهري"
+            "ملخّص أداء شهري. يتولّى فريقك الرد على التعليقات والرسائل."
           ]
         },
         "growth": {
-          "name": "محتوى يتحسّن",
-          "tag": "خيارنا للمحتوى المستمر",
-          "fit": "عندما تنشر بانتظام، لكن لا تعرف ما الذي يستحق التكرار.",
+          "name": "حضور وتفاعل",
+          "tag": "للنشر والردود",
+          "fit": "نتولّى النشر والردّ على الأسئلة المتكررة، ونستخدم نتائج الأداء لتحسين المحتوى القادم.",
           "items": [
             "12 منشورًا إجمالًا: 6 تصاميم ثابتة، 3 كاروسيل، و3 ريلز من موادك",
-            "6 إطارات قصص مقتبسة من المحتوى نفسه، مع النشر ومتابعة التعليقات العامة في أيام العمل",
-            "مراجعة منتصف الشهر لتعديل المحتوى القادم عند الحاجة، وتقرير شهري"
+            "6 إطارات قصص مقتبسة من المحتوى نفسه، والنشر بعد اعتمادك",
+            "الرد على التعليقات العامة والرسائل الخاصة مرة في يوم العمل، حتى 100 تعليق أو محادثة جديدة إجمالًا في الشهر. نحيل الطلبات والشكاوى لفريقك.",
+            "مراجعة منتصف الشهر لتعديل المحتوى القادم عند الحاجة، وتقرير شهري: ماذا جرّبنا؟ ماذا لاحظنا؟ ماذا سنغيّر؟"
           ]
         },
         "acquisition": {
@@ -61,14 +62,14 @@ const copy = {
           "tag": "لعرض جاهز للترويج",
           "fit": "عندما يكون عندك عرض واضح وفريق جاهز للرد على الاستفسارات.",
           "items": [
-            "كل ما في باقة محتوى يتحسّن",
+            "كل ما في باقة حضور وتفاعل، بما فيه الردود بنفس الحدود",
             "إدارة حملة واحدة على Meta لهدف واحد، مثل رسائل واتساب",
             "نسختان إعلانيتان من موادك، مع متابعة الحملة وتحسينها وقياس النتائج المتاحة",
-            "ميزانية الإعلان منفصلة وتدفعها مباشرة إلى Meta"
+            "ميزانية الإعلان تُدفع إلى Meta منفصلة. إذا كانت الحملة على واتساب، يتولّى فريقك الرد هناك."
           ]
         }
       },
-      "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. حتى 5 شرائح لكل كاروسيل. توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. تأسيس الحسابات والرد على الرسائل الخاصة يُسعّران حسب الحاجة.",
+      "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. حتى 5 شرائح لكل كاروسيل. توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. تأسيس الحسابات يُسعّر حسب الحاجة.",
       "selfLead": "فريقك يتولّى النشر؟",
       "selfLink": "اطّلع على باقة تجهيز المحتوى (تسليم مرة واحدة)",
       "setupLink": "أو اطّلع على باقة تطوير الحساب القائم",
@@ -104,8 +105,8 @@ const copy = {
     },
     paths: {
       "label": "Monthly management",
-      "title": "Choose what your accounts need",
-      "lead": "Every plan covers Instagram and Facebook. Choose regular publishing, content improvements based on performance, or a campaign to generate enquiries.",
+      "title": "Who handles publishing and follow-up?",
+      "lead": "If your team publishes and replies, choose one-time content delivery. If you want us to publish on Instagram and Facebook, choose a monthly plan below.",
       "cards": {
         "presence": {
           "name": "Consistent Presence",
@@ -114,17 +115,18 @@ const copy = {
           "items": [
             "8 posts in total: 5 static designs, 2 carousels and 1 Reel made from your material",
             "Monthly plan, copy, design and publishing after approval",
-            "Public comment monitoring on business days and a monthly performance summary"
+            "Monthly performance summary. Your team handles comments and private messages."
           ]
         },
         "growth": {
-          "name": "Content Growth",
-          "tag": "Our pick for ongoing content",
-          "fit": "For businesses that post regularly but want to know what to do more of.",
+          "name": "Presence & Engagement",
+          "tag": "For publishing and replies",
+          "fit": "We publish, answer common questions and use performance to improve upcoming content.",
           "items": [
             "12 posts in total: 6 static designs, 3 carousels and 3 Reels made from your material",
-            "6 Story frames adapted from that content, plus publishing and public comment monitoring on business days",
-            "Mid-month review to adjust upcoming content when useful, plus a monthly report"
+            "6 Story frames adapted from the same content, with publishing after approval",
+            "Replies to public comments and DMs once each business day, up to 100 new comments or conversations combined per month. Orders and complaints go to your team.",
+            "Mid-month review to adjust upcoming content when useful. Monthly report: what we tried, what we learned and what we will change."
           ]
         },
         "acquisition": {
@@ -132,14 +134,14 @@ const copy = {
           "tag": "For an offer ready to promote",
           "fit": "For businesses with a clear offer and someone ready to respond to enquiries.",
           "items": [
-            "Everything in Content Growth",
+            "Everything in Presence & Engagement, including replies under the same limits",
             "Management for one Meta campaign with one objective, such as WhatsApp messages",
             "Two ad variations from your material, campaign optimisation and reporting on available results",
-            "Ad spend is separate and paid directly to Meta"
+            "Ad spend is paid separately to Meta. If the campaign sends people to WhatsApp, your team replies there."
           ]
         }
       },
-      "note": "Content totals are shared across both accounts and adapted to each platform. Up to 5 slides per carousel. You provide photos and footage; on-site shoots are not offered. Account setup and private message replies are quoted separately.",
+      "note": "Content totals are shared across both accounts and adapted to each platform. Up to 5 slides per carousel. You provide photos and footage; on-site shoots are not offered. Account setup is quoted separately.",
       "selfLead": "Does your team handle publishing?",
       "selfLink": "See the one-time content delivery package",
       "setupLink": "Or see the existing account upgrade package",
@@ -199,6 +201,7 @@ export function SocialPaths({ locale }: { locale: Locale }) {
         <span className="section-label">{t.label}</span>
         <h2 id="content-paths-title">{t.title}</h2>
         <p className="sm-lead">{t.lead}</p>
+        <Link className="sm-self-link" href={prefix + "/offers/30-day-content-package"}>{t.selfLink}</Link>
       </div>
       <div className="sm-paths">
         {socialManagementTiers.map((tier) => {
@@ -252,11 +255,11 @@ export function SocialSectors({ locale }: { locale: Locale }) {
 // Extra questions, appended to each page's FAQ list and so to its FAQPage schema.
 export const socialExtraFaqs = {
   ar: [
-    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث باقات شهرية لإدارة إنستغرام وفيسبوك: حضور منتظم، ومحتوى يتحسّن، وحملة للاستفسارات. تختلف في حجم المحتوى ومراجعة الأداء وإدارة الحملات. وباقة تجهيز المحتوى منفصلة لمن يتولّى فريقه النشر."],
+    ["ما باقات إدارة السوشيال ميديا لديكم؟", "ثلاث باقات شهرية لإدارة إنستغرام وفيسبوك: حضور منتظم، وحضور وتفاعل، وحملة للاستفسارات. تختلف في حجم المحتوى ومراجعة الأداء وإدارة الحملات. وباقة تجهيز المحتوى منفصلة لمن يتولّى فريقه النشر."],
     ["هل يكفي الذكاء الاصطناعي لإدارة محتوى السوشيال ميديا؟", "يساعد في الأفكار والمسودات، لكنه لا يعرف عرضك وجمهورك وأسئلة عملائك ما لم يحددها أحد. نبدأ بالهدف والرسالة، ثم نراجع كل نص وتصميم قبل النشر حتى لا يبدو حسابك مثل غيره."],
   ],
   en: [
-    ["Which social media packages do you offer?", "All three monthly plans cover Instagram and Facebook: Consistent Presence, Content Growth, and Enquiry Campaign. They differ by content volume, optimisation and paid campaign scope. One-time content delivery is separate."],
+    ["Which social media packages do you offer?", "All three monthly plans cover Instagram and Facebook: Consistent Presence, Presence & Engagement, and Enquiry Campaign. They differ by content volume, optimisation and paid campaign scope. One-time content delivery is separate."],
     ["Is AI enough to manage social media content?", "It helps with ideas and drafts, but it does not know your offer, your audience or your customers' questions unless someone defines them. We start with the goal and the message, then review every caption and design before publishing, so your account does not look like everyone else's."],
   ],
 } as const;

@@ -81,6 +81,11 @@ export default function OffersHub({ locale, faq }: { locale: HubLocale; faq: Rea
                   <div><small>{text.label}</small><HubPrice offerKey={offer.priceKey} locale={locale} /><LocalizedPromotionalSaving offerKey={offer.priceKey} locale={locale} /></div>
                   <span className="oh-card-cta">{text.cta}<span aria-hidden="true">{arrow}</span></span>
                 </div>
+                {offer.slug === "30-day-content-package" ? (
+                  <Link className="oh-card-alternate" href={(ar ? "/services/social-media-content" : "/en/social-media-content") + "#monthly-management"}>
+                    {ar ? "هل تريد أن نتولّى النشر؟ قارن باقات الإدارة" : "Want us to publish? Compare management plans"}
+                  </Link>
+                ) : null}
               </article>
             );
           })}

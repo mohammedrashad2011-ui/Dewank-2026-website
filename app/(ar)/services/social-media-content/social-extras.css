@@ -39,6 +39,7 @@
 .content-service-page .sm-path-main > p:not(.sm-path-time) { color: rgba(245, 240, 231, .82); }
 .content-service-page .sm-path-main .sm-path-time { background: rgba(244, 217, 145, .18); color: #f4d991; }
 .content-service-page .sm-path-main > .sm-path-price:not(.sm-path-time) { color: #f4d991; }
+.content-service-page .sm-self-link { display: inline-block; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
 .content-service-page .sm-other-path { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; font-size: 14px; line-height: 1.85; }
 .content-service-page .sm-other-path a { text-decoration: underline; text-underline-offset: 3px; }
 .content-service-page .sm-other-path a + a { display: block; }

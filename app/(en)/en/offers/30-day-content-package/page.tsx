@@ -26,13 +26,13 @@ import "../../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
   "Social Media Post Design and Content Package",
-  "A 30-day social media content package: 12 custom posts, 3 stories, one reel, captions, a publishing plan and a bio review. Not a monthly account contract.",
+  "A 30-day social media content package: 10 custom posts, 5 stories, one reel, captions, a publishing plan and a bio review. Not a monthly account contract.",
   "/en/offers/30-day-content-package",
 );
 
 const deliverables = [
-  ["12 social media post designs", "Custom designs consistent with your business, not repeated ready-made templates."],
-  ["3 story designs", "Stories built to drive interaction, present your service or move people to act."],
+  ["10 social media post designs", "Custom designs consistent with your business, not repeated ready-made templates."],
+  ["5 story designs", "Stories built to drive interaction, present your service or move people to act."],
   ["One reel", "A short reel edited from the images or videos you send us."],
   ["Ideas and captions", "A clear idea and ready-to-publish copy for each piece of content."],
   ["30-day publishing plan", "A suggested publishing order, so you know what to post and when."],
@@ -49,7 +49,7 @@ const faqItems = [
   ["Is this full management of a social media account?", "No. This is a 30-day content production package: ideas, design, captions, a publishing plan and a bio review. It does not include daily posting, message handling or paid campaigns."],
   ["What is the difference between this package and monthly management?", "This package suits you if your main need is producing content with a clear scope and price. Monthly management can include continuous posting, follow-up and reporting as agreed, so its scope and price are different."],
   ["How can I check if this package suits my business?", "Get a free initial consultation on WhatsApp. We review your needs and explain whether the package fits or whether you need monthly management or a different scope."],
-  ["How much does monthly content management cost?", "The price on this page is the full package price for your country: 12 posts, 3 stories, one reel, ideas, captions and a publishing plan. For the wider monthly management service, see the pricing section of our social media management page."],
+  ["How much does one month of content delivery cost?", "The price on this page is the full package price for your country: 10 posts, 5 stories, one reel, ideas, captions and a publishing plan. For the wider monthly management service, see the pricing section of our social media management page."],
   ["How long does delivery take?", "Usually 10 to 14 working days after we receive the information and materials we need and the direction is approved."],
   ["What if the direction does not suit me?", "We agree a clear direction before expanding production, and the package includes two rounds of design revisions within the agreed scope."],
 ];
@@ -70,7 +70,7 @@ export default function ContentOfferPage() {
     "@type": "Service",
     "@id": "https://dewank.com/en/offers/30-day-content-package#service",
     name: "30-day social media content package",
-    description: "A content package for 30 days with 12 custom posts, 3 story designs and one reel, plus ideas, captions, a publishing plan and a bio and call-to-action review. It is not a full monthly account management contract.",
+    description: "A content package for 30 days with 10 custom posts, 5 story designs and one reel, plus ideas, captions, a publishing plan and a bio and call-to-action review. It is not a full monthly account management contract.",
     serviceType: ["Social media content creation", "Social media design"],
     provider: { "@id": "https://dewank.com/#organization" },
     areaServed: "Worldwide",
@@ -100,14 +100,14 @@ export default function ContentOfferPage() {
             <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a>
             <p className="cp-microcopy">No commitment. Send your business type, and we confirm first that the package fits.</p>
           </div>
-          <div className="sales-proof-strip" aria-label="Package summary"><span>12 posts</span><span>3 stories</span><span>1 reel</span><span>30-day plan</span></div>
+          <div className="sales-proof-strip" aria-label="Package summary"><span>10 posts</span><span>5 stories</span><span>1 reel</span><span>30-day plan</span></div>
         </div>
 
         <aside className="offer-price-panel dp-pilot-panel sales-price-panel">
           <small>Full package price</small>
           <PromotionalPrice offerKey="30-day-content-package" locale="en" decisionLayout />
-          <p className="sales-price-promise">One delivery for a month of content. You publish and manage the account; ads are not included.</p>
-          <p className="cp-assure"><Link href="/en/social-media-content#monthly-management">Want us to publish and monitor your accounts? See monthly management</Link></p>
+          <p className="sales-price-promise">One delivery for a month of content. Your team publishes and replies; account management and ads are not included.</p>
+          <p className="cp-assure"><Link href="/en/social-media-content#monthly-management">Want us to handle publishing and follow-up? Compare monthly plans</Link></p>
           <ul className="dp-pilot-benefits" aria-label="Trust and reassurance"><li>No monthly contract</li><li>Direction approved first</li><li>Two revision rounds</li></ul>
           <p className="cp-assure">You approve the direction before production, and two rounds of design revisions are included in the price.</p>
           <a id="order-panel" className="button primary sales-primary-cta offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a>
@@ -136,7 +136,7 @@ export default function ContentOfferPage() {
         <span className="section-label">Before you book</span><h2>Do you need content only, or full management?</h2>
         <div className="offer-fit-grid">
           <article className="offer-fit-card good"><h3>This package suits you if</h3><ul><li>You have a clear business or service and need a more professional presence.</li><li>Your main need is ideas, design, captions and consistency.</li><li>You want a month of content before committing to full monthly management.</li><li>You can send us photos or videos for the reel when needed.</li></ul></article>
-          <article className="offer-fit-card limits"><h3>Choose monthly management if</h3><ul><li>You need continuous posting and scheduling on the account.</li><li>You need follow-up, comments, messages or community management.</li><li>You need ongoing monthly reports and optimisation.</li><li>You need several platforms or a larger team.</li></ul><p><Link href="/en/social-media-content#monthly-management">See monthly management</Link></p></article>
+          <article className="offer-fit-card limits"><h3>Choose monthly management if</h3><ul><li>You need continuous posting and scheduling on the account.</li><li>You need help answering comments and messages. Replies are included only in the second and third plans.</li><li>You need ongoing monthly reports and optimisation.</li><li>You need several platforms or a larger team.</li></ul><p><Link href="/en/social-media-content#monthly-management">See monthly management</Link></p></article>
         </div>
       </section>
 

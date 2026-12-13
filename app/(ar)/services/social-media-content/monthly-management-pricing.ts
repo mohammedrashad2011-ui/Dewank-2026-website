@@ -6,7 +6,7 @@ export function monthlyManagementQuote(country: string | null, locale: "ar" | "e
     const priceText = `تبدأ من ${new Intl.NumberFormat("ar", { numberingSystem: "latn" }).format(price.amount)} ${price.currencyLabel} شهريًا`;
     return {
       priceText,
-      cta: "اطلب عرض إدارة لحساباتك",
+      cta: { presence: "نظّم النشر على حساباتك", growth: "اطلب إدارة النشر والردود", acquisition: "ناقش حملتك الأولى" }[tier],
       message: [
         `مرحبًا ديوانك، أودّ عرضًا لإدارة إنستغرام وفيسبوك شهريًا: باقة «${planName}».`,
         priceText + ".",
@@ -19,7 +19,7 @@ export function monthlyManagementQuote(country: string | null, locale: "ar" | "e
   const priceText = `From ${price.currency} ${new Intl.NumberFormat("en").format(price.amount)} per month`;
   return {
     priceText,
-    cta: "Request a management quote",
+    cta: { presence: "Plan your account publishing", growth: "Request publishing and replies", acquisition: "Discuss your first campaign" }[tier],
     message: [
       `Hi Dewank, I’d like a quote for monthly Instagram and Facebook management: ${planName}.`,
       priceText + ".",
