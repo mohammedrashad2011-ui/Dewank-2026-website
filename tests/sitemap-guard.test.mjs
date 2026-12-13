@@ -453,3 +453,16 @@ test("route map: a route-map-only change plus a lastmod bump on an importing pag
   assert.deepEqual(r.affectedRoutes, []);
   assert.ok(r.errors.includes("/en/a: lastmod changed for an unaffected page"));
 });
+
+// ---- visible last-updated labels --------------------------------------------------------------
+
+test("a last-updated date label changed alone is not substantive", () => {
+  assert.equal(substantiveChange(['<span>آخر تحديث: 4 ديسمبر 2026</span>'], ['<span>آخر تحديث: 24 نوفمبر 2026</span>']), false);
+});
+
+test("a date label on the same line as other copy still counts as substantive", () => {
+  assert.equal(
+    substantiveChange(['<p>آخر تحديث: 4 ديسمبر 2026 سعر جديد للباقة الأساسية</p>'], ['<p>آخر تحديث: 24 نوفمبر 2026</p>']),
+    true,
+  );
+});

@@ -150,6 +150,22 @@ function priceValueTriggers(added, removed) {
 
 // ---- copy ----------------------------------------------------------------------------------------
 
+/**
+ * A visible "last updated" label with its date. Changing only this label is not a content change: the date
+ * must follow the last substantive change, which the guard checks through the registry instead.
+ */
+const DATE_LABEL_RE = /آخر تحديث|Last updated|Updated on/i;
+const DATE_TOKEN_RE = /\d|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|January|February|March|April|May|June|July|August|September|October|November|December/i;
+/** One text fragment that is only a last-updated label with its date (no other words of three letters or more). */
+export function isDateFragment(fragment) {
+  if (!DATE_LABEL_RE.test(fragment)) return false;
+  const rest = fragment
+    .replace(/آخر تحديث|Last updated|Updated on/gi, " ")
+    .replace(new RegExp(DATE_TOKEN_RE.source, "gi"), " ")
+    .replace(/[^\p{L}]+/gu, " ");
+  return rest.trim().split(/\s+/).every(w => w.length < 3);
+}
+
 /** Text a reader or search engine can see in one line: quoted strings, JSX text, and code-free text. */
 export function textFragments(line) {
   let stripped = line.replace(NON_COPY_ATTR, " ");
@@ -203,8 +219,8 @@ export function triggeringLines(added, removed, file = null) {
     entry.count += 1;
     map.set(key, entry);
   };
-  for (const line of added) if (!isIgnorable(line)) for (const f of textFragments(line)) tally(plus, f, line);
-  for (const line of removed) if (!isIgnorable(line)) for (const f of textFragments(line)) tally(minus, f, line);
+  for (const line of added) if (!isIgnorable(line)) for (const f of textFragments(line)) if (!isDateFragment(f)) tally(plus, f, line);
+  for (const line of removed) if (!isIgnorable(line)) for (const f of textFragments(line)) if (!isDateFragment(f)) tally(minus, f, line);
   const out = [];
   for (const key of new Set([...plus.keys(), ...minus.keys()])) {
     const diff = (plus.get(key)?.count ?? 0) - (minus.get(key)?.count ?? 0);
