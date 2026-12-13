@@ -55,7 +55,7 @@ export type OfferPriceKey = keyof typeof offerPricing;
 export const socialManagementTiers = ["presence", "growth", "acquisition"] as const;
 export type SocialManagementTier = typeof socialManagementTiers[number];
 const monthlySocialManagementPricing = {
-  presence: gcc(2450, 245, 200, 655),
+  presence: gcc(1950, 195, 160, 520),
   growth: gcc(3450, 345, 285, 920),
   acquisition: gcc(5450, 545, 450, 1455),
 } satisfies Record<SocialManagementTier, OfferPriceConfig>;

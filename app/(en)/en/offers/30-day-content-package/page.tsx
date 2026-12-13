@@ -95,7 +95,7 @@ export default function ContentOfferPage() {
         <div className="sales-hero-copy">
           <span className="sales-eyebrow">Social media content package</span>
           <h1>A month of social media content<br/><em>With a clear price and scope</em></h1>
-          <p className="sales-hero-lead">You receive 16 ready-to-publish pieces with the ideas, captions and a 30-day plan, without a monthly management contract. The complete package is <span className="cp-inline-price"><OfferPrice offerKey="30-day-content-package" className="cp-price-value" /></span>.</p>
+          <p className="sales-hero-lead">You receive 16 ready-to-publish pieces with the ideas, captions and a 30-day plan, in a single delivery. Your team publishes and replies. The complete package is <span className="cp-inline-price"><OfferPrice offerKey="30-day-content-package" className="cp-price-value" /></span>.</p>
           <div className="cp-hero-actions">
             <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your content month <span>→</span></a>
             <p className="cp-microcopy">No commitment. Send your business type, and we confirm first that the package fits.</p>

@@ -131,14 +131,14 @@ export default function SocialMediaManagementCostGuide() {
           </tbody></table></div>
           <p>هذه نطاقات سوقية إرشادية وليست تسعيرة ثابتة من ديوانك. المقارنة الصحيحة تبدأ بتوحيد نطاق العمل أولًا.</p>
 
-          <h2 id="dewank-options">خيارات محددة بسعر معلن قبل الإدارة الشهرية</h2>
-          <p>لا تحتاج كل الأنشطة إلى إدارة شهرية من اليوم الأول. هذه هي الخيارات المحددة النطاق لدينا، وبعدها تأتي الإدارة الشهرية بعرض مخصص:</p>
+          <h2 id="dewank-options">خيارات ديوانك: تسليم مرة واحدة أو إدارة شهرية</h2>
+          <p>اختر تسليم المحتوى مرة واحدة إذا كان فريقك يتولّى النشر والردود، أو إحدى باقات الإدارة الشهرية إذا أردت أن نتولّى النشر والمتابعة.</p>
           <div className="cost-provider-grid">
             <article className="cost-provider-card"><small>حساب قائم يحتاج ترتيبًا ووضوحًا</small><h3><Link className="article-link" href="/offers/instagram-14-day-upgrade">تطوير حساب إنستجرام خلال 14 يومًا</Link></h3><p>مراجعة الحساب، البايو والـCTA، الهايلايتس، محاور المحتوى، 6 تصميمات وخطة 14 يومًا. لا يشمل النشر أو التصوير أو الإعلانات.</p><ul><li><strong><InlineOfferPrice offerKey="instagram-14-day-upgrade" /></strong></li></ul></article>
             <article className="cost-provider-card"><small>محتوى شهر دون إدارة كاملة</small><h3><Link className="article-link" href="/offers/30-day-content-package">باقة محتوى 30 يومًا</Link></h3><p>10 بوستًا و5 ستوري وريل واحد مع الأفكار والكابشنات وخطة النشر وتحسين البايو. يتولّى فريقك النشر والردود؛ إدارة الحملات غير مشمولة.</p><ul><li><strong><InlineOfferPrice offerKey="30-day-content-package" /></strong></li></ul></article>
-            <article className="cost-provider-card"><small>نشر ومتابعة وتقارير</small><h3><Link className="article-link" href="/services/social-media-content">إدارة شهرية بنطاق مخصص</Link></h3><p>يُحدَّد النطاق حسب المنصات وحجم المحتوى ومستوى المتابعة.</p><ul><li><strong>عرض بعد مراجعة الحساب</strong></li></ul></article>
+            <article className="cost-provider-card"><small>نشر ومتابعة وتقارير</small><h3><Link className="article-link" href="/services/social-media-content#monthly-management">باقات الإدارة الشهرية</Link></h3><p>16 قطعة شهريًا لإنستغرام وفيسبوك. نتولّى النشر في كل باقة؛ الردود في الباقتين الأعلى، وحملة Meta واحدة في الباقة الثالثة.</p><ul><li><Link href="/services/social-media-content#monthly-management"><strong>قارن النطاق والأسعار الشهرية</strong></Link></li></ul></article>
           </div>
-          <p>يظهر سعر الباقتين بعملة بلدك تلقائيًا، والتفاصيل والشروط في صفحة كل خيار.</p>
+          <p>تظهر الأسعار بالعملة المعتمدة لسوقك. راجع صفحة كل خيار لمعرفة التفاصيل والشروط.</p>
 
           <section className="cost-mid-cta" aria-label="اختيار النطاق المناسب">
             <span>قبل أن تختار الباقة</span>

@@ -100,7 +100,7 @@ export default function ContentOfferPage() {
         <div className="sales-hero-copy">
           <span className="sales-eyebrow">باقة صناعة محتوى السوشيال ميديا</span>
           <h1>صناعة محتوى سوشيال ميديا لشهر كامل<br/><em>بسعر ونطاق واضحين</em></h1>
-          <p className="sales-hero-lead">تستلم 16 قطعة محتوى جاهزة للنشر مع الأفكار والكابشنات وخطة 30 يومًا، بدون عقد إدارة شهري. الباقة كاملة بـ <span className="cp-inline-price"><LocalizedInlinePrice /></span>.</p>
+          <p className="sales-hero-lead">تستلم 16 قطعة محتوى جاهزة للنشر مع الأفكار والكابشنات وخطة 30 يومًا، بتسليم دفعة واحدة؛ يتولّى فريقك النشر والردود. الباقة كاملة بـ <span className="cp-inline-price"><LocalizedInlinePrice /></span>.</p>
           <div className="cp-hero-actions">
             <LocalizedWhatsAppLink id="order-cta" className="button primary offer-consultation-cta" label="ابدأ محتوى شهرك" />
             <p className="cp-microcopy">بدون أي التزام. أرسل نوع نشاطك، ونؤكد لك أولًا أن الباقة مناسبة.</p>
