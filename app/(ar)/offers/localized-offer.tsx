@@ -15,7 +15,7 @@ export function LocalizedOfferPrice() {
 
 export function LocalizedOfferKicker() {
   const price = useLocalizedPrice();
-  return <span className="offer-kicker">16 قطعة محتوى · {price.formattedAmount} {price.currencyLabel}</span>;
+  return <span className="offer-kicker">تسليم لمرة واحدة · {price.formattedAmount} {price.currencyLabel}</span>;
 }
 
 function contentOfferHref(amount: string, currency: string) {

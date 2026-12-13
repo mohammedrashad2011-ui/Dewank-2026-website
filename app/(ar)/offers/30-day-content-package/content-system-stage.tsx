@@ -10,14 +10,14 @@ type Locale = "ar" | "en";
 // images, so here they are decorative and the stage carries one accessible label.
 const copy = {
   ar: {
-    label: "تصور: أفكار متفرقة تتحول إلى نظام محتوى من 16 قطعة على خطة 30 يومًا",
+    label: "تصوّر: أفكار متفرقة تتحوّل إلى محتوى جاهز ضمن خطة نشر لشهر",
     steps: ["أفكار", "تصميم", "كابشنات", "خطة 30 يومًا"],
-    plan: "16 قطعة محتوى خلال 30 يومًا",
+    plan: "تقويم نشر لمدة 30 يومًا",
   },
   en: {
-    label: "Illustration: scattered ideas becoming a 16-piece content system on a 30-day plan",
+    label: "Illustration: separate ideas become a month of content with a publishing plan",
     steps: ["Ideas", "Design", "Captions", "30-day plan"],
-    plan: "16 pieces across 30 days",
+    plan: "30-day publishing calendar",
   },
 } as const;
 
