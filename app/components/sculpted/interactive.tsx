@@ -64,19 +64,19 @@ export function Hero({ locale }: Props) {
   const ar = locale === "ar";
   const { index, select, swipe } = useSlides(3, ar, 1);
   const slides = ar ? [
-    ["نطلق حملتك.", "نصل لجمهورك.", "ونفتح بابًا", "لعملاء جدد.", "إعلان موجّه وصفحة هبوط تدعو العميل للتواصل.", "الإعلانات", "مرحبًا ديوانك، أود إطلاق حملة إعلانية مع صفحة هبوط. ما المطلوب للبدء؟"],
-    ["نبني علامتك.", "نجذب عملاءك.", "ونحوّل الاهتمام", "إلى مبيعات.", "الهوية والإعلانات والمواقع والأتمتة في مكان واحد.", "ديوانك"],
-    ["نربط رسائلك.", "ننظّم متابعتك.", "ونسهّل الحجز", "على عملائك.", "ردود واتساب وتذكيرات تلقائية لكل موعد.", "الأتمتة", "مرحبًا ديوانك، أود أتمتة الردود والحجوزات على واتساب. كيف نبدأ؟"],
+    ["نطلق حملتك", "نصل لجمهورك", "ونفتح بابًا", "لعملاء جدد", "إعلان موجّه وصفحة هبوط تدعو العميل للتواصل.", "الإعلانات", "مرحبًا ديوانك، أود إطلاق حملة إعلانية مع صفحة هبوط. ما المطلوب للبدء؟"],
+    ["نبني علامتك", "نجذب عملاءك", "ونحوّل الاهتمام", "إلى مبيعات", "الهوية والإعلانات والمواقع والأتمتة في مكان واحد.", "ديوانك"],
+    ["نربط رسائلك", "ننظّم متابعتك", "ونسهّل الحجز", "على عملائك", "ردود واتساب وتذكيرات تلقائية لكل موعد.", "الأتمتة", "مرحبًا ديوانك، أود أتمتة الردود والحجوزات على واتساب. كيف نبدأ؟"],
   ] : [
-    ["Launch your ads.", "Find your audience.", "Give them a", "reason to call.", "Pair a targeted ad with a page built for enquiries.", "Advertising", "Hello Dewank, I’d like to launch an ad campaign with a landing page. What do you need to get started?"],
-    ["Build your brand.", "Attract customers.", "Turn interest", "into sales.", "Branding, ads, websites and automation in one place.", "Dewank"],
-    ["Connect chats.", "Track enquiries.", "Make booking", "feel effortless.", "Automated WhatsApp replies and appointment reminders.", "Automation", "Hello Dewank, I’d like to automate WhatsApp replies and bookings. How can we get started?"],
+    ["Launch your ads", "Find your audience", "Give them a", "reason to call", "Pair a targeted ad with a page built for enquiries.", "Advertising", "Hello Dewank, I’d like to launch an ad campaign with a landing page. What do you need to get started?"],
+    ["Build your brand", "Attract customers", "Turn interest", "into sales", "Branding, ads, websites and automation in one place.", "Dewank"],
+    ["Connect chats", "Track enquiries", "Make booking", "feel effortless", "Automated WhatsApp replies and appointment reminders.", "Automation", "Hello Dewank, I’d like to automate WhatsApp replies and bookings. How can we get started?"],
   ];
   const slide = slides[index];
   return <section className={s.hero} {...swipe}>
     <div>
       <div aria-live="polite" aria-atomic="true">
-        <div className={s.enter} key={index}>
+        <div className={s.headline} key={index}>
           <h1>{slide.slice(0, 4).map(line => <span key={line}>{line}</span>)}</h1>
           <p>{slide[4]}</p>
         </div>
@@ -147,7 +147,16 @@ export function Projects({ locale }: Props) {
       }}>
       <div {...swipe}>
         <button className={s.close} aria-label={ar ? "إغلاق" : "Close"} onClick={() => dialog.current?.close()}><Icon name="X" /></button>
-        <Image key={slug} className={s.enter} src={"/work/" + slug + "-remastered.webp"} alt={name} width={1400} height={1050} unoptimized />
+        <div key={slug} className={s.exhibit}>
+          <Image src={"/work/" + slug + "-remastered-800.webp"} alt="" width={800} height={600} unoptimized />
+          <Image src={"/work/" + slug + "-remastered.webp"} alt={name} width={1400} height={1050} unoptimized />
+        </div>
+        <div className={s.thumbs} role="group" aria-label={ar ? "اختيار المشروع" : "Choose project"}>
+          {projects.map(([title, file], i) =>
+            <button key={file} aria-label={title} aria-pressed={i === index} onClick={() => select(i)}>
+              <Image src={"/work/" + file + "-remastered-800.webp"} alt="" width={80} height={60} unoptimized />
+            </button>)}
+        </div>
         <div className={s.row}><strong id="project-name" aria-live="polite">{name}</strong><Controls locale={locale} gallery step={step} /></div>
       </div>
     </dialog>
@@ -158,13 +167,13 @@ export function Finder({ locale }: Props) {
   const ar = locale === "ar";
   const [goal, choose] = useState(1);
   const options = ar ? [
-    ["هوية أوضح", "نقترح البدء بهوية بصرية.", "نحدّد ما يميّز علامتك ونترجمه إلى شعار وألوان وخطوط تناسب جمهورك.", "مرحبًا ديوانك، أريد تطوير الهوية البصرية لعلامتي. ما خطوات العمل؟"],
-    ["عملاء أكثر", "نقترح حملة وصفحة هبوط.", "نجذب المهتمين بإعلان موجّه، ثم نعرض عليهم خدمتك ونفتح لهم محادثة على واتساب.", "مرحبًا ديوانك، أريد جذب عملاء جدد. هل تناسب نشاطي حملة إعلانية مع صفحة هبوط؟"],
-    ["متابعة أسرع", "نقترح أتمتة واتساب.", "نرتّب الردود ونربط المحادثات ببيانات العملاء ليعرف فريقك متى يتابع كل طلب.", "مرحبًا ديوانك، أريد تسريع الرد على واتساب ومتابعة طلبات العملاء. كيف نبدأ؟"],
+    ["هوية أوضح", "نقترح البدء بهوية بصرية", "نحدّد ما يميّز علامتك ونترجمه إلى شعار وألوان وخطوط تناسب جمهورك.", "مرحبًا ديوانك، أريد تطوير الهوية البصرية لعلامتي. ما خطوات العمل؟"],
+    ["عملاء أكثر", "نقترح حملة وصفحة هبوط", "نجذب المهتمين بإعلان موجّه، ثم نعرض عليهم خدمتك ونفتح لهم محادثة على واتساب.", "مرحبًا ديوانك، أريد جذب عملاء جدد. هل تناسب نشاطي حملة إعلانية مع صفحة هبوط؟"],
+    ["متابعة أسرع", "نقترح أتمتة واتساب", "نرتّب الردود ونربط المحادثات ببيانات العملاء ليعرف فريقك متى يتابع كل طلب.", "مرحبًا ديوانك، أريد تسريع الرد على واتساب ومتابعة طلبات العملاء. كيف نبدأ؟"],
   ] : [
-    ["Branding", "Start with a visual identity.", "Turn what makes your brand different into a logo, colours and typography your audience will recognise.", "Hello Dewank, I’d like to develop my visual identity. What does the process involve?"],
-    ["More leads", "Start with ads and a landing page.", "Reach the right people with an ad and give them a direct way to start a WhatsApp chat.", "Hello Dewank, I’d like more enquiries. Would ads and a landing page suit my business?"],
-    ["Faster replies", "Start with WhatsApp automation.", "Connect replies to your customer records so the team knows when to follow up on each enquiry.", "Hello Dewank, I’d like to speed up WhatsApp replies and follow up on enquiries. How can we get started?"],
+    ["Branding", "Start with a visual identity", "Turn what makes your brand different into a logo, colours and typography your audience will recognise.", "Hello Dewank, I’d like to develop my visual identity. What does the process involve?"],
+    ["More leads", "Start with ads and a landing page", "Reach the right people with an ad and give them a direct way to start a WhatsApp chat.", "Hello Dewank, I’d like more enquiries. Would ads and a landing page suit my business?"],
+    ["Faster replies", "Start with WhatsApp automation", "Connect replies to your customer records so the team knows when to follow up on each enquiry.", "Hello Dewank, I’d like to speed up WhatsApp replies and follow up on enquiries. How can we get started?"],
   ];
   return <section className={s.soft}><div className={s.block} data-reveal>
     <div className={s.label}>{ar ? "اختر نقطة البداية" : "WHERE TO START"}</div>

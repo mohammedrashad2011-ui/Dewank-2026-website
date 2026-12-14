@@ -78,7 +78,7 @@ function Questions({ locale }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <div>
       <div className={s.label}>{ar ? "أسئلة شائعة" : "FAQ"}</div>
-      <h2>{ar ? "قبل أن نبدأ." : "Before we start."}</h2>
+      <h2>{ar ? "قبل أن نبدأ" : "Before we start"}</h2>
     </div>
     <div>{questions.map(([question, answer], i) =>
       <details key={question} name="home-faq" open={i === 0}>
@@ -100,6 +100,11 @@ function useEntrance() {
         if (!isIntersecting) continue;
         observer.unobserve(target);
         if (reduced.matches) continue;
+        if (target.classList.contains(s.contactArt)) {
+          target.animate([{ opacity: 0, transform: "scale(.84) rotate(-12deg)" }, { opacity: 1, transform: "scale(1) rotate(0deg)" }],
+            { duration: 1100, easing: "cubic-bezier(.2,.7,.2,1)" });
+          continue;
+        }
         target.animate([{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
           { duration: 560, easing: "cubic-bezier(.2,.7,.2,1)", delay, fill: "backwards" });
         delay += 65;
@@ -123,6 +128,20 @@ function useEntrance() {
 
 export default function SculptedHome({ locale }: Props) {
   const root = useEntrance();
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = bar.current;
+    if (!header) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y > header.offsetHeight && Math.abs(y - last) < 10) return;
+      header.toggleAttribute("data-hidden", y > header.offsetHeight && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const menu = useRef<HTMLDialogElement>(null);
   const ar = locale === "ar";
   const path = (slug: string) => (ar ? "" : "/en") + "/" + slug;
@@ -151,9 +170,10 @@ export default function SculptedHome({ locale }: Props) {
   const links = nav.map(([href, label]) => <Link href={href} key={href} onClick={() => menu.current?.close()}>{label}</Link>);
   const contact = <Link href={path("contact")}>{ar ? "تواصل معنا" : "Contact us"}</Link>;
   return <div className={s.home} id="top" ref={root} dir={ar ? "rtl" : "ltr"}>
-    <header className={s.bar}>
+    <header className={s.bar} ref={bar}>
       {logo}
       <nav>{links}</nav>
+      <Link className={s.mobileOffer} href={path("offers")}>{ar ? "العروض" : "Offers"}</Link>
       <div>
         <Link href={language} lang={ar ? "en" : "ar"}>{ar ? "EN" : "العربية"}</Link>
         {contact}
@@ -171,7 +191,7 @@ export default function SculptedHome({ locale }: Props) {
       <Hero locale={locale} />
       <section className={s.work} id="work">
         <div className={s.label}>{ar ? "من أعمالنا" : "SELECTED WORK"}</div>
-        <h2>{ar ? "هويات من توقيع ديوانك." : "Brands we’ve shaped."}</h2>
+        <h2>{ar ? "هويات من توقيع ديوانك" : "Brands we’ve shaped"}</h2>
         <Projects locale={locale} />
         <Link className={s.link} href={path("work")}>{ar ? "كل المشاريع" : "All projects"}{arrow}</Link>
       </section>
@@ -179,7 +199,7 @@ export default function SculptedHome({ locale }: Props) {
         <div className={s.study} data-reveal>
           <div>
             <div className={s.label}>{ar ? "دراسة حالة   /   عيادة تجميل في البحرين" : "CASE STUDY   /   BAHRAIN CLINIC"}</div>
-            <h2>{ar ? "من رسائل متفرقة" : "From scattered chats"}<br />{ar ? "إلى مواعيد مؤكدة." : "to confirmed visits."}</h2>
+            <h2>{ar ? "من رسائل متفرقة" : "From scattered chats"}<br />{ar ? "إلى مواعيد مؤكدة" : "to confirmed visits"}</h2>
             <p>{ar ? <>ربطنا محادثات واتساب بالحجز والتذكير،<br />ليتابع فريق العيادة كل استفسار في مكان واحد.</> : "We connected WhatsApp to bookings and reminders so the team could follow up on every enquiry in one place."}</p>
           </div>
           <div className={s.stat}>
@@ -192,7 +212,7 @@ export default function SculptedHome({ locale }: Props) {
       <Finder locale={locale} />
       <section className={s.block} id="services">
         <div className={s.label}>{ar ? "خدمات ديوانك" : "OUR SERVICES"}</div>
-        <h2>{ar ? "كيف نساعدك؟" : "How we can help."}</h2>
+        <h2>{ar ? "كيف نساعدك؟" : "How we can help"}</h2>
         {services.map(([slug, title, text]) =>
           <Link key={slug} className={s.service} href={path(slug)} data-reveal>
             <h3>{title}</h3><p>{text}</p><Icon name={ar ? "ArrowUpLeft" : "ArrowUpRight"} />
@@ -201,7 +221,7 @@ export default function SculptedHome({ locale }: Props) {
       <section className={s.soft} id="offers">
         <div className={s.block}>
           <div className={s.label}>{ar ? "باقات مختارة" : "FEATURED PACKAGES"}</div>
-          <h2>{ar ? "اختر باقتك." : "Pick a package."}</h2>
+          <h2>{ar ? "اختر باقتك" : "Pick a package"}</h2>
           <Packages locale={locale} />
           <Link href={path("offers")} className={s.link}>{ar ? "كل العروض" : "All offers"}{arrow}</Link>
         </div>
@@ -210,8 +230,8 @@ export default function SculptedHome({ locale }: Props) {
       <Questions locale={locale} />
       <section className={s.dark}>
         <div className={s.contact}>
-          <Image src="/sculpted/ribbon.webp" width={1254} height={1254} alt="" unoptimized />
-          <h2 data-reveal>{ar ? "حدّثنا عن" : "Tell us about"}<br /><span>{ar ? "مشروعك." : "your project."}</span></h2>
+          <div className={s.contactArt} data-reveal><Image src="/sculpted/ribbon.webp" width={1254} height={1254} alt="" unoptimized /></div>
+          <h2 data-reveal>{ar ? "حدّثنا عن" : "Tell us about"}<br /><span>{ar ? "مشروعك" : "your project"}</span></h2>
           <div className={s.actions}>
             <WhatsApp locale={locale} />
             <Link className={s.link} href={path("contact")}>{ar ? "أرسل موجزًا" : "Send a brief"}{arrow}</Link>
