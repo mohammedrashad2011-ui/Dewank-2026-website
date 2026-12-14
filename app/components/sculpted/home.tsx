@@ -193,9 +193,9 @@ export default function SculptedHome({ locale }: Props) {
       <section className={s.block} id="services">
         <div className={s.label}>{ar ? "خدمات ديوانك" : "OUR SERVICES"}</div>
         <h2>{ar ? "كيف نساعدك؟" : "How we can help."}</h2>
-        {services.map(([slug, title, text], i) =>
+        {services.map(([slug, title, text]) =>
           <Link key={slug} className={s.service} href={path(slug)} data-reveal>
-            <span>0{i + 1}</span><h3>{title}</h3><p>{text}</p><Icon name={ar ? "ArrowUpLeft" : "ArrowUpRight"} />
+            <h3>{title}</h3><p>{text}</p><Icon name={ar ? "ArrowUpLeft" : "ArrowUpRight"} />
           </Link>)}
       </section>
       <section className={s.soft} id="offers">
