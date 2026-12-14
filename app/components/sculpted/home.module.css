@@ -61,14 +61,14 @@
 .bar[data-hidden]:not(:has(:focus-visible)):not(:has(dialog[open])) { transform: translateY(-105%); }
 .bar .mobileOffer { display: none; }
 .bar > nav { gap: min(3vw,44px); margin-inline-start: 3vw; }
-.bar a[href$="/offers"] {
+.bar a[href$="/offers"]:not([lang]) {
   position: relative;
   padding-inline-start: 1.05em;
   color: #be310c;
   font-weight: 700;
 }
-.bar a[href$="/offers"]::before,
-.bar a[href$="/offers"]::after {
+.bar a[href$="/offers"]:not([lang])::before,
+.bar a[href$="/offers"]:not([lang])::after {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -79,7 +79,7 @@
   border-radius: 50%;
   pointer-events: none;
 }
-.bar a[href$="/offers"]::after { opacity: 0; }
+.bar a[href$="/offers"]:not([lang])::after { opacity: 0; }
 .bar > div { gap: 12px; }
 .bar > div > a,.options button { border: 1.4px solid; justify-content: center; border-radius: 99px; height: min(3.2vw,46px); padding-inline: 1.6em; }
 .bar > div > a + a { min-width: min(11.1vw,160px); }
@@ -214,7 +214,7 @@
   75%,100% { transform: scale(3.1); opacity: 0; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .bar a[href$="/offers"]::after { animation: offerPulse 1.55s ease-out 3; }
+  .bar a[href$="/offers"]:not([lang])::after { animation: offerPulse 1.55s ease-out 3; }
   .enter,.home dialog[open] { animation: rise .48s cubic-bezier(.2,.7,.2,1) both; }
   .bar { transition: transform .3s ease; }
   .exhibit { animation: exhibitIn .55s ease-out both; }

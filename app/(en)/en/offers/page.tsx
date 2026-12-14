@@ -1,3 +1,4 @@
+import OffersCatalog from "@/app/components/sculpted/catalog";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
 import { Header } from "../_en/parity/header";
@@ -73,6 +74,14 @@ export const metadata = enMetadata(
 export default function OffersPage() {
   // Same order as the price table: the featured video offer first, then the grid.
   const schema = hubItemListSchema("en");
+
+  if (process.env.VERCEL_ENV === "preview" || process.env.DEWANK_HOME_PREVIEW === "1") {
+    return <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <OffersCatalog locale="en" questions={faqSchema.mainEntity} />
+    </>;
+  }
 
   return (
     <main id="main-content" className="inner-page oh-page en-service" lang="en" dir="ltr">

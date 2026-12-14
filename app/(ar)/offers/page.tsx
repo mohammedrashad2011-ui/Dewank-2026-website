@@ -1,3 +1,4 @@
+import OffersCatalog from "@/app/components/sculpted/catalog";
 import type { Metadata } from "next";
 import { Footer, Header } from "../../components/site-shell";
 import OffersHub from "./offers-hub";
@@ -72,6 +73,14 @@ export const metadata: Metadata = createMetadata({
 
 export default function OffersPage() {
   const schema = hubItemListSchema("ar");
+
+  if (process.env.VERCEL_ENV === "preview" || process.env.DEWANK_HOME_PREVIEW === "1") {
+    return <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <OffersCatalog locale="ar" questions={faqSchema.mainEntity} />
+    </>;
+  }
 
   return (
     <main className="inner-page oh-page">

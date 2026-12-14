@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { resolveCurrentOfferPrice } from "../../(ar)/offers/offer-pricing";
 import { useLocalizedOfferCountry } from "../../(ar)/offers/use-offer-price";
 import { feedback } from "../home-testimonials";
@@ -168,7 +168,7 @@ function useEntrance() {
   return root;
 }
 
-export default function SculptedHome({ locale }: Props) {
+export default function SculptedHome({ locale, children }: Props & { children?: ReactNode }) {
   const root = useEntrance();
   const bar = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -187,9 +187,9 @@ export default function SculptedHome({ locale }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
   const ar = locale === "ar";
   const path = (slug: string) => (ar ? "" : "/en") + "/" + slug;
-  const language = ar ? "/en" : "/";
+  const language = children ? (ar ? "/en/offers" : "/offers") : (ar ? "/en" : "/");
   const arrow = <Icon name={ar ? "ArrowLeft" : "ArrowRight"} />;
-  const logo = <a href="#top" className={s.logo} aria-label={ar ? "ديوانك" : "Dewank"}>
+  const logo = <a href={children ? (ar ? "/" : "/en") : "#top"} className={s.logo} aria-label={ar ? "ديوانك" : "Dewank"}>
     <Image alt="" src="/brand/mark/dewank-mark-240.webp" width={51} height={51} unoptimized />
     {ar ? <span className={s.wordmark} aria-hidden="true" /> : "Dewank"}
   </a>;
@@ -229,7 +229,8 @@ export default function SculptedHome({ locale }: Props) {
         </nav>
       </dialog>
     </header>
-    <main>
+    <main id={children ? "main-content" : undefined}>
+      {children ?? <>
       <Hero locale={locale} />
       <BrandStrip locale={locale} />
       <section className={s.work} id="work">
@@ -298,6 +299,7 @@ export default function SculptedHome({ locale }: Props) {
           </div>
         </div>
       </section>
+      </>}
     </main>
     <footer className={s.dark}>
       <div className={s.footer}>
