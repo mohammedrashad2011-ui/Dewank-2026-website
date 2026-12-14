@@ -7,7 +7,7 @@ import { resolveCurrentOfferPrice } from "../../(ar)/offers/offer-pricing";
 import { useLocalizedOfferCountry } from "../../(ar)/offers/use-offer-price";
 import { feedback } from "../home-testimonials";
 import { Icon } from "./symbols";
-import { Hero, Projects, Finder, WhatsApp, Sculpture, Controls, useSlides, type Props } from "./interactive";
+import { Hero, BrandStrip, ServiceStroke, Projects, Finder, WhatsApp, Sculpture, Controls, useSlides, type Props } from "./interactive";
 import s from "./home.module.css";
 
 function Packages({ locale }: Props) {
@@ -92,7 +92,12 @@ function useEntrance() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!root.current || !("IntersectionObserver" in window)) return;
+    const host = root.current;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const light = !!device.connection?.saveData || (device.deviceMemory ?? 8) <= 2 || (device.hardwareConcurrency || 8) <= 2;
+    host.toggleAttribute("data-light", light);
+    if (light) return;
     let frame = 0;
     const observer = new IntersectionObserver(entries => {
       let delay = 0;
@@ -100,11 +105,8 @@ function useEntrance() {
         if (!isIntersecting) continue;
         observer.unobserve(target);
         if (reduced.matches) continue;
-        if (target.classList.contains(s.contactArt)) {
-          target.animate([{ opacity: 0, transform: "scale(.84) rotate(-12deg)" }, { opacity: 1, transform: "scale(1) rotate(0deg)" }],
-            { duration: 1100, easing: "cubic-bezier(.2,.7,.2,1)" });
-          continue;
-        }
+        target.setAttribute("data-shown", "");
+        if (target.classList.contains(s.contactArt)) continue;
         target.animate([{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
           { duration: 560, easing: "cubic-bezier(.2,.7,.2,1)", delay, fill: "backwards" });
         delay += 65;
@@ -121,7 +123,47 @@ function useEntrance() {
       }
     });
     root.current.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    const cleanups: Array<() => void> = [];
+    host.querySelectorAll<HTMLElement>("." + s.chat + ", ." + s.circle).forEach(button => {
+      const reset = () => button.style.removeProperty("translate");
+      const attract = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse" || reduced.matches) return;
+        const box = button.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - .5;
+        const y = (event.clientY - box.top) / box.height - .5;
+        button.style.translate = (x * 12) + "px " + (y * 8) + "px";
+      };
+      button.addEventListener("pointermove", attract);
+      button.addEventListener("pointerleave", reset);
+      cleanups.push(() => {
+        button.removeEventListener("pointermove", attract);
+        button.removeEventListener("pointerleave", reset);
+        reset();
+      });
+    });
+    const navigate = (event: MouseEvent) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reduced.matches) return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link || !link.href || link.target || link.origin !== location.origin || link.pathname === location.pathname) return;
+      const sweep = document.createElement("div");
+      sweep.className = s.sweep;
+      sweep.setAttribute("aria-hidden", "true");
+      document.body.append(sweep);
+      const direction = host.dir === "rtl" ? -1 : 1;
+      const effect = sweep.animate([
+        { transform: "translateX(" + -100 * direction + "%)" },
+        { transform: "translateX(0)", offset: .45 },
+        { transform: "translateX(" + 100 * direction + "%)" },
+      ], { duration: 540, easing: "ease-in-out" });
+      effect.onfinish = effect.oncancel = () => sweep.remove();
+    };
+    host.addEventListener("click", navigate, true);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      host.removeEventListener("click", navigate, true);
+      cleanups.forEach(dispose => dispose());
+    };
   }, []);
   return root;
 }
@@ -189,9 +231,19 @@ export default function SculptedHome({ locale }: Props) {
     </header>
     <main>
       <Hero locale={locale} />
+      <BrandStrip locale={locale} />
       <section className={s.work} id="work">
         <div className={s.label}>{ar ? "من أعمالنا" : "SELECTED WORK"}</div>
         <h2>{ar ? "هويات من توقيع ديوانك" : "Brands we’ve shaped"}</h2>
+        <Link className={s.feature} href={path("work/bithan")} data-reveal>
+          <div>
+            <span>{ar ? "قطر · مجوهرات راقية" : "Qatar · Fine jewellery"}</span>
+            <h3 dir="ltr">BITHAN</h3>
+            <p>{ar ? "من اختيار الاسم إلى رسم الشعار وبناء الهوية" : "From choosing a name to sketching the mark and shaping the identity"}</p>
+            <span className={s.link}>{ar ? "اكتشف القصة" : "Explore the story"}{arrow}</span>
+          </div>
+          <Image src={path("work/bithan/hero.svg")} width={1126} height={1591} alt="" unoptimized />
+        </Link>
         <Projects locale={locale} />
         <Link className={s.link} href={path("work")}>{ar ? "كل المشاريع" : "All projects"}{arrow}</Link>
       </section>
@@ -200,11 +252,12 @@ export default function SculptedHome({ locale }: Props) {
           <div>
             <div className={s.label}>{ar ? "دراسة حالة   /   عيادة تجميل في البحرين" : "CASE STUDY   /   BAHRAIN CLINIC"}</div>
             <h2>{ar ? "من رسائل متفرقة" : "From scattered chats"}<br />{ar ? "إلى مواعيد مؤكدة" : "to confirmed visits"}</h2>
-            <p>{ar ? <>ربطنا محادثات واتساب بالحجز والتذكير،<br />ليتابع فريق العيادة كل استفسار في مكان واحد.</> : "We connected WhatsApp to bookings and reminders so the team could follow up on every enquiry in one place."}</p>
+            <p>{ar ? <>كانت متابعة الاستفسارات تتم يدويًا. ربطنا واتساب بنظام العملاء، ونظّمنا الحجز والتذكير وإعادة التواصل.</> : "The team followed up manually. We connected WhatsApp to the clinic’s CRM and automated booking reminders and follow-ups."}</p>
           </div>
           <div className={s.stat}>
             <strong dir="ltr">+<span data-count>30</span>%</strong>
             <p>{ar ? "تحسّن تقريبي في تحويل الاستفسارات إلى حجوزات في هذا المشروع." : "Approximate increase in enquiry-to-booking conversion for this project."}</p>
+            <small>{ar ? "وانخفض ضغط العمل على الاستقبال بنحو ٤٠٪" : "Reception workload also dropped by about 40%"}</small>
           </div>
           <Link href={path("work#case-studies")} className={s.link}>{ar ? "اقرأ دراسة الحالة" : "Read the case study"}{arrow}</Link>
         </div>
@@ -213,8 +266,9 @@ export default function SculptedHome({ locale }: Props) {
       <section className={s.block} id="services">
         <div className={s.label}>{ar ? "خدمات ديوانك" : "OUR SERVICES"}</div>
         <h2>{ar ? "كيف نساعدك؟" : "How we can help"}</h2>
-        {services.map(([slug, title, text]) =>
+        {services.map(([slug, title, text], index) =>
           <Link key={slug} className={s.service} href={path(slug)} data-reveal>
+            <ServiceStroke index={index} />
             <h3>{title}</h3><p>{text}</p><Icon name={ar ? "ArrowUpLeft" : "ArrowUpRight"} />
           </Link>)}
       </section>
@@ -230,7 +284,13 @@ export default function SculptedHome({ locale }: Props) {
       <Questions locale={locale} />
       <section className={s.dark}>
         <div className={s.contact}>
-          <div className={s.contactArt} data-reveal><Image src="/sculpted/ribbon.webp" width={1254} height={1254} alt="" unoptimized /></div>
+          <div className={s.contactArt} data-reveal aria-hidden="true">
+            <Image src="/sculpted/ribbon.webp" width={1254} height={1254} alt="" unoptimized />
+            <svg viewBox="0 0 240 240" fill="none">
+              <path d="M58 188V52H114A68 68 0 1 1 114 188H58" pathLength={1} stroke="currentColor" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <Image src="/brand/mark/dewank-mark-240.webp" width={240} height={240} alt="" unoptimized />
+          </div>
           <h2 data-reveal>{ar ? "حدّثنا عن" : "Tell us about"}<br /><span>{ar ? "مشروعك" : "your project"}</span></h2>
           <div className={s.actions}>
             <WhatsApp locale={locale} />

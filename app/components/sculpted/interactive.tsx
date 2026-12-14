@@ -2,12 +2,42 @@
 
 import Image from "next/image";
 import { useRef, useState, type TouchEvent } from "react";
+import { identityPortfolio } from "../../lib/identity-portfolio";
 import { feedback } from "../home-testimonials";
 import { Icon } from "./symbols";
 import s from "./home.module.css";
 
 export type Props = { locale: "ar" | "en" };
-const projects = [["Reachway Ad","reachwayad"],["Clinika","clinika"],["Arab Sun","arab-sun"]];
+const featuredKeys = ["reachwayad", "clinika", "arab-sun", "dar-al-safa"];
+function featured(locale: Props["locale"]) {
+  return identityPortfolio(locale).filter(item => featuredKeys.includes(item.key));
+}
+
+export function BrandStrip({ locale }: Props) {
+  const ar = locale === "ar";
+  return <div className={s.strip} data-reveal>
+    <p>{ar ? "هويات صمّمناها" : "Identities we designed"}</p>
+    <div className={s.marks}>
+      {featured(locale).map(item =>
+        <a key={item.key} href={"#project-" + item.key} data-brand={item.key} aria-label={item.name}>
+          <Image src={item.imageSmall} width={800} height={600} alt="" unoptimized />
+        </a>)}
+    </div>
+  </div>;
+}
+
+const strokes = [
+  "M7 29C3 18 21 3 29 9S32 36 21 32S9 11 18 7",
+  "M6 25L11 17Q15 12 19 18T27 18L35 7M25 8L35 7L35 17",
+  "M8 32Q4 32 4 28V12Q4 8 8 8H32Q36 8 36 12V28Q36 32 32 32H8V16H35",
+  "M20 21C8 3 2 14 5 22S14 31 20 21S31 9 35 17S30 37 20 21",
+];
+
+export function ServiceStroke({ index }: { index: number }) {
+  return <svg className={s.stroke} viewBox="0 0 40 40" aria-hidden="true">
+    <path d={strokes[index]} pathLength={1} fill="none" stroke="currentColor" strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>;
+}
 
 export function useSlides(count: number, rtl: boolean, initial = 0) {
   const [index, select] = useState(initial);
@@ -88,7 +118,7 @@ export function Hero({ locale }: Props) {
     </div>
     <div className={s.stage}>
       <div className={s.art} onPointerMove={event => {
-        if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (event.pointerType !== "mouse" || event.currentTarget.closest("[data-light]") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const el = event.currentTarget;
         const rect = el.getBoundingClientRect();
         el.style.setProperty("--x", ((event.clientX - rect.left) / rect.width - 0.5) * 22 + "deg");
@@ -122,18 +152,20 @@ export function Hero({ locale }: Props) {
 
 export function Projects({ locale }: Props) {
   const ar = locale === "ar";
+  const projects = featured(locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const { index, select, step, swipe } = useSlides(projects.length, ar);
-  const [name, slug] = projects[index];
+  const active = projects[index];
   return <>
     <div className={s.cards}>
-      {projects.map(([title, file], i) =>
-        <button className={s.project} data-reveal key={file} aria-haspopup="dialog" onClick={() => {
+      {projects.map(({ name: title, key: file, imageSmall, sector }, i) =>
+        <button className={s.project} id={"project-" + file} data-reveal key={file} aria-haspopup="dialog" onClick={() => {
           select(i);
           dialog.current?.showModal();
         }}>
-          <span><Image src={"/work/" + file + "-remastered-800.webp"} width={800} height={600} unoptimized alt="" /></span>
+          <span className={s.frame}><Image src={imageSmall} width={800} height={600} unoptimized alt="" /></span>
           <strong><bdi>{title}</bdi><Icon name={ar ? "ArrowUpLeft" : "ArrowUpRight"} /></strong>
+          <small>{sector} · {ar ? "هوية بصرية" : "Visual identity"}</small>
         </button>)}
     </div>
     <dialog className={s.gallery} ref={dialog} aria-labelledby="project-name"
@@ -147,17 +179,18 @@ export function Projects({ locale }: Props) {
       }}>
       <div {...swipe}>
         <button className={s.close} aria-label={ar ? "إغلاق" : "Close"} onClick={() => dialog.current?.close()}><Icon name="X" /></button>
-        <div key={slug} className={s.exhibit}>
-          <Image src={"/work/" + slug + "-remastered-800.webp"} alt="" width={800} height={600} unoptimized />
-          <Image src={"/work/" + slug + "-remastered.webp"} alt={name} width={1400} height={1050} unoptimized />
+        <div key={active.key} className={s.exhibit}>
+          <Image src={active.imageSmall} alt="" width={800} height={600} unoptimized />
+          <Image src={active.image} alt={active.name} width={1400} height={1050} unoptimized />
         </div>
         <div className={s.thumbs} role="group" aria-label={ar ? "اختيار المشروع" : "Choose project"}>
-          {projects.map(([title, file], i) =>
-            <button key={file} aria-label={title} aria-pressed={i === index} onClick={() => select(i)}>
-              <Image src={"/work/" + file + "-remastered-800.webp"} alt="" width={80} height={60} unoptimized />
+          {projects.map(({ name: title, key: file, imageSmall, sector }, i) =>
+            <button key={file} aria-label={title + " · " + sector} aria-pressed={i === index} onClick={() => select(i)}>
+              <Image src={imageSmall} alt="" width={80} height={60} unoptimized />
             </button>)}
         </div>
-        <div className={s.row}><strong id="project-name" aria-live="polite">{name}</strong><Controls locale={locale} gallery step={step} /></div>
+        <div className={s.row}><strong id="project-name" aria-live="polite">{active.name}</strong><Controls locale={locale} gallery step={step} /></div>
+        <p className={s.story} aria-live="polite">{active.summary}</p>
       </div>
     </dialog>
   </>;
