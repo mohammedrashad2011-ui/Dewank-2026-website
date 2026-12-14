@@ -18,8 +18,12 @@ export function useSlides(count: number, rtl: boolean, initial = 0) {
       const finger = e.touches[0];
       start.current = e.touches.length === 1 ? [finger.clientX, finger.clientY] : null;
     },
+    onTouchCancel() { start.current = null; },
     onTouchEnd(e: TouchEvent) {
-      if (!start.current) return;
+      if (!start.current || e.touches.length || e.changedTouches.length !== 1) {
+        start.current = null;
+        return;
+      }
       const finger = e.changedTouches[0];
       const dx = finger.clientX - start.current[0];
       const dy = finger.clientY - start.current[1];
@@ -40,14 +44,12 @@ export function Controls({ locale, step, gallery }: Props & { step: (n: number) 
   </div>;
 }
 
-export function WhatsApp({ locale, goal }: Props & { goal?: string }) {
+export function WhatsApp({ locale, message, plan }: Props & { message?: string; plan?: boolean }) {
   const ar = locale === "ar";
-  const message = goal
-    ? (ar ? "مرحبًا ديوانك، أود مناقشة خطة لتحقيق هدفي وهو " : "Hello Dewank, I’d like to discuss a plan for ") + goal
-    : (ar ? "مرحبًا ديوانك، أود الحديث معكم عن مشروعي." : "Hello Dewank, I’d like to discuss my project.");
-  return <a className={s.chat} href={"https://wa.me/97339066649?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">
+  const draft = message ?? (ar ? "مرحبًا ديوانك، أود الحديث معكم عن مشروعي." : "Hello Dewank, I’d like to discuss my project.");
+  return <a className={s.chat} href={"https://wa.me/97339066649?text=" + encodeURIComponent(draft)} target="_blank" rel="noopener noreferrer">
     <Icon name="WhatsApp" />
-    {goal ? (ar ? "ناقش الخطة على واتساب" : "Discuss on WhatsApp") : (ar ? "تحدث معنا على واتساب" : "Chat on WhatsApp")}
+    {plan ? (ar ? "ناقش الخطة على واتساب" : "Discuss on WhatsApp") : (ar ? "تحدث معنا على واتساب" : "Chat on WhatsApp")}
   </a>;
 }
 
@@ -62,16 +64,16 @@ export function Hero({ locale }: Props) {
   const ar = locale === "ar";
   const { index, select, swipe } = useSlides(3, ar, 1);
   const slides = ar ? [
-    ["نطلق حملتك.", "نصل لجمهورك.", "ونفتح بابًا", "لعملاء جدد.", "إعلان موجّه وصفحة هبوط تدعو العميل للتواصل.", "الإعلانات"],
+    ["نطلق حملتك.", "نصل لجمهورك.", "ونفتح بابًا", "لعملاء جدد.", "إعلان موجّه وصفحة هبوط تدعو العميل للتواصل.", "الإعلانات", "مرحبًا ديوانك، أود إطلاق حملة إعلانية مع صفحة هبوط. ما المطلوب للبدء؟"],
     ["نبني علامتك.", "نجذب عملاءك.", "ونحوّل الاهتمام", "إلى مبيعات.", "الهوية والإعلانات والمواقع والأتمتة في مكان واحد.", "ديوانك"],
-    ["نربط رسائلك.", "ننظّم متابعتك.", "ونسهّل الحجز", "على عملائك.", "ردود واتساب وتذكيرات تلقائية لكل موعد.", "الأتمتة"],
+    ["نربط رسائلك.", "ننظّم متابعتك.", "ونسهّل الحجز", "على عملائك.", "ردود واتساب وتذكيرات تلقائية لكل موعد.", "الأتمتة", "مرحبًا ديوانك، أود أتمتة الردود والحجوزات على واتساب. كيف نبدأ؟"],
   ] : [
-    ["Launch your ads.", "Find your audience.", "Give them a", "reason to call.", "Pair a targeted ad with a page built for enquiries.", "Advertising"],
+    ["Launch your ads.", "Find your audience.", "Give them a", "reason to call.", "Pair a targeted ad with a page built for enquiries.", "Advertising", "Hello Dewank, I’d like to launch an ad campaign with a landing page. What do you need to get started?"],
     ["Build your brand.", "Attract customers.", "Turn interest", "into sales.", "Branding, ads, websites and automation in one place.", "Dewank"],
-    ["Connect chats.", "Track enquiries.", "Make booking", "feel effortless.", "Automated WhatsApp replies and appointment reminders.", "Automation"],
+    ["Connect chats.", "Track enquiries.", "Make booking", "feel effortless.", "Automated WhatsApp replies and appointment reminders.", "Automation", "Hello Dewank, I’d like to automate WhatsApp replies and bookings. How can we get started?"],
   ];
   const slide = slides[index];
-  return <section className={s.hero}>
+  return <section className={s.hero} {...swipe}>
     <div>
       <div aria-live="polite" aria-atomic="true">
         <div className={s.enter} key={index}>
@@ -80,12 +82,12 @@ export function Hero({ locale }: Props) {
         </div>
       </div>
       <div className={s.actions}>
-        <WhatsApp locale={locale} />
+        <WhatsApp locale={locale} message={slide[6]} />
         <a className={s.link} href="#work">{ar ? "شاهد أعمالنا" : "View our work"}<Icon name={ar ? "ArrowLeft" : "ArrowRight"} /></a>
       </div>
     </div>
     <div className={s.stage}>
-      <div className={s.art} {...swipe} onPointerMove={event => {
+      <div className={s.art} onPointerMove={event => {
         if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const el = event.currentTarget;
         const rect = el.getBoundingClientRect();
@@ -99,7 +101,20 @@ export function Hero({ locale }: Props) {
           ? <Image src="/sculpted/ribbon.webp" width={1254} height={1254} alt="" unoptimized preload />
           : <Sculpture position={index} />}</div></div>
       </div>
-      <div className={s.dots}>{slides.map((item, i) =>
+      <div className={s.dots} role="group" aria-label={ar ? "شرائح المقدمة" : "Featured slides"}
+        onKeyDown={e => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const delta = ar ? -1 : 1;
+          const current = Array.from(e.currentTarget.children).indexOf(e.target as Element);
+          if (current < 0) return;
+          const next = e.key === "Home" ? 0 : e.key === "End" ? slides.length - 1
+            : e.key === "ArrowRight" ? current + delta : e.key === "ArrowLeft" ? current - delta : null;
+          if (next === null) return;
+          e.preventDefault();
+          const target = (next + slides.length) % slides.length;
+          select(target);
+          e.currentTarget.querySelectorAll("button")[target]?.focus();
+        }}>{slides.map((item, i) =>
         <button key={item[5]} onClick={() => select(i)} aria-label={item[5]} aria-pressed={i === index} />)}</div>
     </div>
   </section>;
@@ -124,7 +139,11 @@ export function Projects({ locale }: Props) {
     <dialog className={s.gallery} ref={dialog} aria-labelledby="project-name"
       onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
       onKeyDown={e => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") step((e.key === "ArrowLeft") === ar ? 1 : -1);
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          step((e.key === "ArrowLeft") === ar ? 1 : -1);
+        }
       }}>
       <div {...swipe}>
         <button className={s.close} aria-label={ar ? "إغلاق" : "Close"} onClick={() => dialog.current?.close()}><Icon name="X" /></button>
@@ -139,13 +158,13 @@ export function Finder({ locale }: Props) {
   const ar = locale === "ar";
   const [goal, choose] = useState(1);
   const options = ar ? [
-    ["هوية أوضح", "نقترح البدء بهوية بصرية.", "نحدّد ما يميّز علامتك ونترجمه إلى شعار وألوان وخطوط تناسب جمهورك."],
-    ["عملاء أكثر", "نقترح حملة وصفحة هبوط.", "نجذب المهتمين بإعلان موجّه، ثم نعرض عليهم خدمتك ونفتح لهم محادثة على واتساب."],
-    ["متابعة أسرع", "نقترح أتمتة واتساب.", "نرتّب الردود ونربط المحادثات ببيانات العملاء ليعرف فريقك متى يتابع كل طلب."],
+    ["هوية أوضح", "نقترح البدء بهوية بصرية.", "نحدّد ما يميّز علامتك ونترجمه إلى شعار وألوان وخطوط تناسب جمهورك.", "مرحبًا ديوانك، أريد تطوير الهوية البصرية لعلامتي. ما خطوات العمل؟"],
+    ["عملاء أكثر", "نقترح حملة وصفحة هبوط.", "نجذب المهتمين بإعلان موجّه، ثم نعرض عليهم خدمتك ونفتح لهم محادثة على واتساب.", "مرحبًا ديوانك، أريد جذب عملاء جدد. هل تناسب نشاطي حملة إعلانية مع صفحة هبوط؟"],
+    ["متابعة أسرع", "نقترح أتمتة واتساب.", "نرتّب الردود ونربط المحادثات ببيانات العملاء ليعرف فريقك متى يتابع كل طلب.", "مرحبًا ديوانك، أريد تسريع الرد على واتساب ومتابعة طلبات العملاء. كيف نبدأ؟"],
   ] : [
-    ["Branding", "Start with a visual identity.", "Turn what makes your brand different into a logo, colours and typography your audience will recognise."],
-    ["More leads", "Start with ads and a landing page.", "Reach the right people with an ad and give them a direct way to start a WhatsApp chat."],
-    ["Faster replies", "Start with WhatsApp automation.", "Connect replies to your customer records so the team knows when to follow up on each enquiry."],
+    ["Branding", "Start with a visual identity.", "Turn what makes your brand different into a logo, colours and typography your audience will recognise.", "Hello Dewank, I’d like to develop my visual identity. What does the process involve?"],
+    ["More leads", "Start with ads and a landing page.", "Reach the right people with an ad and give them a direct way to start a WhatsApp chat.", "Hello Dewank, I’d like more enquiries. Would ads and a landing page suit my business?"],
+    ["Faster replies", "Start with WhatsApp automation.", "Connect replies to your customer records so the team knows when to follow up on each enquiry.", "Hello Dewank, I’d like to speed up WhatsApp replies and follow up on enquiries. How can we get started?"],
   ];
   return <section className={s.soft}><div className={s.block} data-reveal>
     <div className={s.label}>{ar ? "اختر نقطة البداية" : "WHERE TO START"}</div>
@@ -158,7 +177,7 @@ export function Finder({ locale }: Props) {
       <div aria-live="polite"><div key={goal} className={s.enter}>
         <h3>{options[goal][1]}</h3><p>{options[goal][2]}</p>
       </div></div>
-      <WhatsApp locale={locale} goal={options[goal][0]} />
+      <WhatsApp locale={locale} plan message={options[goal][3]} />
     </div>
   </div></section>;
 }
