@@ -14,6 +14,8 @@
   overflow: clip;
 }
 .home[dir=rtl] { --tracking: 0em; }
+.home[dir=rtl] :is(h2:not(.label),h3) { line-height: 1.62; }
+.home[dir=rtl] p { line-height: 1.8; }
 .home :is(button, summary) { cursor: pointer; }
 .home :is(a,button,summary):focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 .home :is(a, button, summary, svg, .object) { transition: color .25s, background-color .25s, border-color .25s, transform .32s; }
@@ -36,6 +38,13 @@
 .logo { gap: .32em; font-size: min(2.2vw,31px); line-height: 1; font-weight: 800; letter-spacing: var(--tracking); }
 .home[dir=rtl] .logo { color: var(--orange); font-size: min(2.44vw,35px); }
 .logo img { width: min(3.55vw,51px); height: auto; border-radius: 50%; }
+.wordmark {
+  width: 2.3em;
+  aspect-ratio: 240 / 104;
+  background-color: currentColor;
+  -webkit-mask: url("/brand/dewank-logo-ar-240.webp") center / contain no-repeat;
+  mask: url("/brand/dewank-logo-ar-240.webp") center / contain no-repeat;
+}
 .bar > nav { gap: min(3vw,44px); margin-inline-start: 3vw; }
 .bar > div { gap: 12px; }
 .bar > div > a,.options button { border: 1.4px solid; justify-content: center; border-radius: 99px; height: min(3.2vw,46px); padding-inline: 1.6em; }
@@ -52,7 +61,7 @@
 .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; min-height: min(49vw,704px); }
 .hero > div:first-child { padding-bottom: min(2.2vw,32px); }
 .hero h1 { font-weight: 800; font-size: min(4.72vw,68px); line-height: 1.25; letter-spacing: var(--tracking); }
-.home[dir=rtl] .hero h1 { font-size: min(4.66vw,67px); line-height: 1.42; }
+.home[dir=rtl] .hero h1 { font-size: min(4.66vw,67px); line-height: 1.72; }
 .hero h1 span { display: block; }
 .hero h1 span:nth-child(n+3) { color: var(--orange); }
 .hero p { font-size: min(1.55vw,22px); margin-top: min(1.9vw,28px); letter-spacing: calc(var(--tracking) * .4); }
@@ -129,7 +138,7 @@
 .faq p { padding-bottom: min(2vw,29px); max-width: 92%; }
 .contact { padding-block: min(4vw,58px) min(6vw,86px); }
 .home .contact h2 { position: relative; margin: 0; font-size: min(5.8vw,84px); line-height: 1.22; }
-.home[dir=rtl] .contact h2 { font-size: min(5.4vw,78px); line-height: 1.46; }
+.home[dir=rtl] .contact h2 { font-size: min(5.4vw,78px); line-height: 1.65; }
 .contact h2 span { color: var(--coral); }
 .contact .actions { position: relative; }
 .contact .chat { background: var(--white); color: var(--ink); }
@@ -199,7 +208,6 @@
   .logo img { width: 38px; }
   .hero { padding-block: 31px 5px; display: block; }
   .hero h1,.home[dir=rtl] .hero h1 { font-size: min(8.9vw,55px); }
-  .home[dir=rtl] .hero h1 { line-height: 1.48; }
   .hero p { margin-top: 12px; font-size: min(4.25vw,20px); line-height: 1.52; text-wrap: pretty; }
   .actions { margin-top: 21px; gap: 10px; font-size: min(3.52vw,18px); justify-content: space-between; }
   .actions .chat { min-height: 51px; padding-inline: 1.08em; }

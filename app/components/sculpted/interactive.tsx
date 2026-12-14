@@ -83,7 +83,7 @@ export function Hero({ locale }: Props) {
       </div>
       <div className={s.actions}>
         <WhatsApp locale={locale} message={slide[6]} />
-        <a className={s.link} href="#work">{ar ? "شاهد أعمالنا" : "View our work"}<Icon name={ar ? "ArrowLeft" : "ArrowRight"} /></a>
+        <a className={s.link} href={ar ? "/work" : "/en/work"}>{ar ? "شاهد أعمالنا" : "View our work"}<Icon name={ar ? "ArrowLeft" : "ArrowRight"} /></a>
       </div>
     </div>
     <div className={s.stage}>

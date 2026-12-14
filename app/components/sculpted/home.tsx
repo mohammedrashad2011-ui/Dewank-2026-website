@@ -128,9 +128,9 @@ export default function SculptedHome({ locale }: Props) {
   const path = (slug: string) => (ar ? "" : "/en") + "/" + slug;
   const language = ar ? "/en" : "/";
   const arrow = <Icon name={ar ? "ArrowLeft" : "ArrowRight"} />;
-  const logo = <a href="#top" className={s.logo}>
+  const logo = <a href="#top" className={s.logo} aria-label={ar ? "ديوانك" : "Dewank"}>
     <Image alt="" src="/brand/mark/dewank-mark-240.webp" width={51} height={51} unoptimized />
-    {ar ? "ديوانك" : "Dewank"}
+    {ar ? <span className={s.wordmark} aria-hidden="true" /> : "Dewank"}
   </a>;
   const services = ar ? [
     ["branding", "العلامة والمحتوى", "التسمية والهوية البصرية وإدارة المحتوى"],
@@ -144,8 +144,8 @@ export default function SculptedHome({ locale }: Props) {
     ["whatsapp-crm-automation", "AI and automation", "WhatsApp workflows and CRM integration"],
   ];
   const nav = [
-    ["#services", ar ? "الخدمات" : "Services"], ["#work", ar ? "أعمالنا" : "Our work"],
-    ["#offers", ar ? "العروض" : "Offers"], [path("guides"), ar ? "أدلة النمو" : "Guides"],
+    [path("services"), ar ? "الخدمات" : "Services"], [path("work"), ar ? "أعمالنا" : "Our work"],
+    [path("offers"), ar ? "العروض" : "Offers"], [path("guides"), ar ? "أدلة النمو" : "Guides"],
     [path("about"), ar ? "عن ديوانك" : "About"],
   ];
   const links = nav.map(([href, label]) => <Link href={href} key={href} onClick={() => menu.current?.close()}>{label}</Link>);
