@@ -121,20 +121,10 @@ export default function ServicesPage() {
 
       <section id="services-explore" className="shell primary-service-paths" aria-labelledby="primary-paths-title">
         <div className="primary-paths-head">
-          <span className="section-label">Where to start</span>
-          <h2 id="primary-paths-title">Choose the bottleneck. Find your next step.</h2>
-          <p>Choose the challenge closest to your business. Get a relevant service route and a direct way to talk.</p>
+          <h2 id="primary-paths-title">What would you like to achieve?</h2>
+          <p>Choose a goal to see a recommended service.</p>
         </div>
-        <ServicePathSelector locale="en" />
-      </section>
-
-      <section className="shell services-mid-cta" aria-label="Choose the right service">
-        <div>
-          <small>Not sure where to start?</small>
-          <h2>Send us your business and the problem.</h2>
-          <p>We will suggest the closest practical route, rather than starting you on a larger service than you need.</p>
-        </div>
-        <a className="button primary" href={contactLink} target="_blank" rel="noopener noreferrer">Discuss on WhatsApp <span>↗</span></a>
+        <ServicePathSelector locale="en" contactHref={contactLink} />
       </section>
 
       <nav className="shell service-jump-nav" aria-label="Service groups">
