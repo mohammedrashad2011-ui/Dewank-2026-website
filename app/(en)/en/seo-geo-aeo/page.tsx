@@ -16,8 +16,8 @@ import "../_en/parity/service-pages.en.css";
 import "../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
-  "AI SEO, GEO and AEO Services for Google and AI Answers",
-  "Generative engine optimization (GEO), answer engine optimization (AEO) and technical SEO for Saudi Arabia and the Gulf: schema and measurement for Google and AI answers.",
+  "AEO, GEO and AI SEO Services in Saudi Arabia",
+  "Answer engine optimization (AEO), generative engine optimization (GEO) and technical SEO for businesses in Saudi Arabia and the Gulf: schema, content structure and measurement for Google and AI answers.",
   "/en/seo-geo-aeo",
 );
 
@@ -60,6 +60,7 @@ const fitFor = [
 ];
 
 const faqs = [
+  { question: "Do you offer answer engine optimization services in Saudi Arabia?", answer: "Yes. Dewank provides AEO, GEO and technical SEO for businesses in Saudi Arabia and the Gulf, in Arabic and English. Work starts with a review of your site, then a prioritised plan for what to fix first." },
   { question: "What is generative engine optimization (GEO)?", answer: "GEO is the work of making your content easy for generative AI systems, such as ChatGPT, Gemini and Google AI Overviews, to understand, trust and reuse in their answers. It builds on SEO: clear pages, direct answers, structured data, credible proof and consistent information about your business across the web." },
   { question: "What is answer engine optimization (AEO)?", answer: "AEO structures your pages so they answer specific questions directly, in a form that search features and AI assistants can extract: short answer blocks, clear headings that match real questions, FAQ sections and schema markup. GEO and AEO overlap, and both depend on a technically sound site." },
   { question: "Do you offer AEO and GEO services in Saudi Arabia?", answer: "Yes. Dewank is based in Riyadh and works with businesses in Saudi Arabia, the Gulf and worldwide, in Arabic and English. For Saudi audiences we build Arabic pages and answers for the local market, not only translations." },

@@ -19,7 +19,7 @@ import "./brand-naming-v2.css";
 import "./brand-naming-extras.css";
 
 const title = "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة";
-const description = `باقة اختيار اسم تجاري للعلامات الجديدة تشمل 10–15 اسمًا مدروسًا، فحصًا لغويًا وثقافيًا، توفر الدومين، أفضل 3 ترشيحات وتوجهًا أوليًا للعلامة. تبدأ من ${resolveCurrentOfferPrice("brand-naming", null).amount} ريال.`;
+const description = `اختر اسمًا تجاريًا لعلامتك الجديدة: 10–15 اسمًا مدروسًا، فحص لغوي وثقافي، فحص مبدئي للدومين، أفضل 3 ترشيحات وتوجه أولي للعلامة. تبدأ من ${resolveCurrentOfferPrice("brand-naming", null).amount} ريال.`;
 
 export const metadata: Metadata = createMetadata({
   title: `${title} | ديوانك`,
