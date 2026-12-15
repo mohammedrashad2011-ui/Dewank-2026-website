@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SculptedHome from "@/app/components/sculpted/home";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata } from "../lib/seo";
@@ -67,6 +69,10 @@ const homeFaqSchema = {
 };
 
 export default function Home() {
+  if (sharedFrameEnabled) {
+    return <SculptedHome locale="ar" />;
+  }
+
   return (
     <main className="studio-home home-conversion-page arabic-home-polish growth-home-experiment">
       <Header />

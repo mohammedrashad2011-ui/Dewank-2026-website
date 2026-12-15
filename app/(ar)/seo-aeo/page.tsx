@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { SearchSample } from "@/app/components/sculpted/web-tools";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../components/site-shell";
@@ -62,11 +66,16 @@ export default function SeoAeoPage() {
     ],
   };
 
+  const panel = (
+      <div className="sa-search-board" aria-label="تصور لظهور الموقع في البحث والإجابات"><div className="sa-board-top"><span>SEARCH VISIBILITY</span><b>LIVE MAP</b></div><div className="sa-query">كيف أختار شركة SEO في السعودية؟</div><div className="sa-answer"><small>ANSWER SIGNAL</small><strong>صفحة واضحة + خبرة + Schema + سياق موثوق</strong><p>ليست كثافة الكلمات هي الهدف؛ بل سهولة الفهم والاختيار.</p></div><div className="sa-signals"><div><small>INDEXING</small><b>Healthy</b></div><div><small>TOPICS</small><b>Connected</b></div><div><small>ANSWERS</small><b>Structured</b></div></div></div>
+  );
   return (
-    <main className="sa-page">
+    <main data-web-service={sharedFrameEnabled ? "search" : undefined} className="sa-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <section className="sa-hero shell"><div className="sa-hero-copy"><div className="sa-kicker"><span>SEO</span><span>AEO</span><span>SEARCH SYSTEMS</span></div><h1>لا نطارد ترتيبًا فقط<br/><em>نبني حضورًا يُفهم ويُختار</em></h1><p>كديوانك، شركة سيو في السعودية، نحسّن موقعك ليظهر في Google ويصبح أوضح لمحركات الإجابة والذكاء الاصطناعي، عبر Technical SEO ومحتوى منظم وSchema وربط داخلي وقياس يربط الظهور بالتحويل.</p><div className="sa-actions"><Link className="button primary" href="/contact">اطلب مراجعة موقعك <span>←</span></Link><a href="#process">استعرض المنهج</a></div></div><div className="sa-search-board" aria-label="تصور لظهور الموقع في البحث والإجابات"><div className="sa-board-top"><span>SEARCH VISIBILITY</span><b>LIVE MAP</b></div><div className="sa-query">كيف أختار شركة SEO في السعودية؟</div><div className="sa-answer"><small>ANSWER SIGNAL</small><strong>صفحة واضحة + خبرة + Schema + سياق موثوق</strong><p>ليست كثافة الكلمات هي الهدف؛ بل سهولة الفهم والاختيار.</p></div><div className="sa-signals"><div><small>INDEXING</small><b>Healthy</b></div><div><small>TOPICS</small><b>Connected</b></div><div><small>ANSWERS</small><b>Structured</b></div></div></div></section>
+      <section className="sa-hero shell"><div className="sa-hero-copy"><div className="sa-kicker"><span>SEO</span><span>AEO</span><span>SEARCH SYSTEMS</span></div><h1>لا نطارد ترتيبًا فقط<br/><em>نبني حضورًا يُفهم ويُختار</em></h1><p>كديوانك، شركة سيو في السعودية، نحسّن موقعك ليظهر في Google ويصبح أوضح لمحركات الإجابة والذكاء الاصطناعي، عبر Technical SEO ومحتوى منظم وSchema وربط داخلي وقياس يربط الظهور بالتحويل.</p><div className="sa-actions"><Link className="button primary" href="/contact">اطلب مراجعة موقعك <span>←</span></Link><a href="#process">استعرض المنهج</a></div></div>{sharedFrameEnabled ? <SearchSample ar={true}>{panel}</SearchSample> : panel}
+      </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("seo-aeo", true)} />}
       <section className="sa-truth"><div className="shell sa-truth-grid"><div><span className="sa-label">المشهد الجديد</span><h2>SEO يجلب الزيارة<br/><em>AEO يساعد على أن تكون الإجابة</em></h2></div><div><p>الظهور لم يعد محصورًا في قائمة روابط. المستخدم قد يحصل على إجابة مباشرة قبل أن يزور أي موقع.</p><p>لذلك نبني صفحات مفهومة للبشر والأنظمة معًا، ونربطها بعلامة موثوقة وتجربة تقود إلى إجراء واضح.</p><p><strong>باختصار:</strong> SEO (تحسين محركات البحث) يساعد موقعك على الظهور في نتائج Google، وAEO (Answer Engine Optimization) ينظم المحتوى ليقدم إجابات مباشرة يسهل فهمها واستخدامها. لا يستطيع أي مزود خدمة ضمان ترتيب محدد أو اقتباس من أنظمة الذكاء الاصطناعي.</p></div></div></section>
       <section className="sa-services shell"><div className="sa-section-head"><div><span className="sa-label">نطاق التحسين</span><h2>من التقنية إلى المحتوى<br/><em>من الفهم إلى التحويل</em></h2></div><p>النتيجة لا تأتي من تعديل عنوان واحد، بل من منظومة صفحات وموضوعات وإشارات تعمل معًا.</p></div><div className="sa-service-grid">{services.map((item, index) => <article key={item[0]}><span>0{index + 1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div></section>
       <section id="process" className="sa-process"><div className="shell"><div className="sa-section-head"><div><span className="sa-label">رحلة العمل</span><h2>نرتب الأولويات<br/><em>ثم ننفذ ما يصنع الأثر</em></h2></div><p>لا نوزع الجهد بالتساوي؛ نبدأ بما يمنع الظهور أو يضعف الصفحات التجارية الأساسية.</p></div><div className="sa-process-list">{process.map((item) => <article key={item[0]}><span>{item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div></div></section>

@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -49,6 +50,7 @@ export default function DigitalMarketingCostGuide() {
         <p>السؤال الصحيح ليس «كم سعر الباقة؟» فقط، بل: ما المشكلة التي ستحلها، من سينفذها، وكيف سنعرف أن الاستثمار عاد بنتيجة؟</p>
         <div className="article-meta"><span>آخر تحديث: 5 أكتوبر 2026</span><span>وقت القراءة: 9 دقائق</span><span>التركيز: الميزانية ونطاق العمل</span></div>
       </header>
+      <ArticleReader ar={true} />
       <div className="article-layout shell">
         <div className="article-body">
           <h2 id="short-answer">الإجابة المختصرة</h2>

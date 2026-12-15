@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -87,8 +90,9 @@ export default function GoogleAdsLaunchOffer() {
   };
 
   return (
-    <main id="main-content" className="inner-page offers-page oe-page google-ads-page en-service" lang="en" dir="ltr">
+    <main data-sales={sharedFrameEnabled ? "google-ads-launch" : undefined} id="main-content" className="inner-page offers-page oe-page google-ads-page en-service" lang="en" dir="ltr">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("google-ads-launch", false)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       <section className="shell offer-detail-hero google-ads-hero">

@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { About } from "@/app/components/sculpted/pages";
 import Image from "next/image";
 import Link from "next/link";
 import { canonicalServiceNames, organizationId, servedMarkets, serviceId, siteUrl } from "../../lib/seo";
@@ -76,6 +78,10 @@ export default function AboutPageContent({ startAtMohamed = false }: { startAtMo
     ],
   };
 
+  if (sharedFrameEnabled && !startAtMohamed) return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <About locale="ar" values={values} services={serviceMap} faqs={faqs}/>
+  </>;
   return (
     <main className="about-page about-entity-page" dir="rtl">
       <Header />

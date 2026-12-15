@@ -1,3 +1,8 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { BookingExample } from "@/app/components/sculpted/booking-example";
+import "@/app/components/sculpted/automation-services.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../components/site-shell";
@@ -102,8 +107,18 @@ export default function AiAutomationPage() {
     ],
   };
 
+  const map = (
+    <div className="ai-hero-map" aria-hidden="true">
+      <div className="ai-node ai-node-main">AI</div>
+      <div className="ai-node ai-node-a">واتساب</div>
+      <div className="ai-node ai-node-b">CRM</div>
+      <div className="ai-node ai-node-c">مبيعات</div>
+      <div className="ai-node ai-node-d">تقارير</div>
+      <i/><i/><i/><i/>
+    </div>
+  );
   return (
-    <main className="ai-page">
+    <main data-automation-service={sharedFrameEnabled ? "ai" : undefined} className="ai-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -120,15 +135,9 @@ export default function AiAutomationPage() {
             <span>واتساب</span><span>CRM</span><span>Lead Qualification</span><span>Follow-up</span><span>Operations</span>
           </div>
         </div>
-        <div className="ai-hero-map" aria-hidden="true">
-          <div className="ai-node ai-node-main">AI</div>
-          <div className="ai-node ai-node-a">واتساب</div>
-          <div className="ai-node ai-node-b">CRM</div>
-          <div className="ai-node ai-node-c">مبيعات</div>
-          <div className="ai-node ai-node-d">تقارير</div>
-          <i/><i/><i/><i/>
-        </div>
+        {sharedFrameEnabled ? <BookingExample ar={true}>{map}</BookingExample> : map}
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("ai-automation", true)} />}
 
       <section className="ai-answer shell" id="quick-answer">
         <span className="ai-label">QUICK ANSWER</span>

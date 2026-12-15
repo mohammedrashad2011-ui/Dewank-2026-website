@@ -1,3 +1,9 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { CroSwitch, CroJump } from "@/app/components/sculpted/cro-switch";
+import "@/app/components/sculpted/web-services.css";
+import "@/app/components/sculpted/cro-service.css";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -114,7 +120,7 @@ export default function ConversionRateOptimizationEnglishPage() {
   };
 
   return (
-    <main id="main-content" className="sa-page cro-page en-service" lang="en" dir="ltr">
+    <main data-web-service={sharedFrameEnabled ? "cro" : undefined} id="main-content" className="sa-page cro-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -128,8 +134,12 @@ export default function ConversionRateOptimizationEnglishPage() {
             <a href="#audit">See what the audit covers</a>
           </div>
         </div>
-        <CroDiagnosticPanel locale="en" />
+        {sharedFrameEnabled ? (
+          <CroSwitch ar={false}><CroDiagnosticPanel locale="en" /></CroSwitch>
+        ) : <CroDiagnosticPanel locale="en" />}
       </section>
+      {sharedFrameEnabled && <CroJump ar={false} />}
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("conversion-rate-optimization", false)} />}
 
       <section className="sa-truth">
         <div className="shell sa-truth-grid">
@@ -213,7 +223,7 @@ export default function ConversionRateOptimizationEnglishPage() {
       <section id="pricing" className="shell cro-pricing" aria-labelledby="cro-pricing-title">
         <div className="sa-section-head">
           <div><span className="sa-label">Packages</span><h2 id="cro-pricing-title">Three <span className="cro-nowrap">one-time</span> packages<br/><em>Each one sets its limits before we start</em></h2></div>
-          <p>Choose by the size of the journey you want reviewed. Prices start in Saudi riyals, appear in your country's approved currency where one exists, and in US dollars elsewhere.</p>
+          <p>Choose by the size of the journey you want reviewed. Prices start in Saudi riyals, appear in your country&apos;s approved currency where one exists, and in US dollars elsewhere.</p>
         </div>
         <div className="cro-package-grid">
           {packages.map((pkg) => (
@@ -278,7 +288,7 @@ export default function ConversionRateOptimizationEnglishPage() {
         </div>
       </section>
 
-      <section className="sa-faq shell">
+      <section id="cro-questions" className="sa-faq shell">
         <div className="sa-section-head"><div><span className="sa-label">Questions</span><h2>Before you request the audit<br/><em>These are the most useful answers</em></h2></div><p>The final details are set once the scope is agreed, not from a generic list.</p></div>
         <div className="sa-faq-grid">{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>)}</div>
       </section>

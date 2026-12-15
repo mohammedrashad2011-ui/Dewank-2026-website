@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { NameStudio } from "@/app/components/sculpted/brand-studio";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import NamingDecisionMotion from "../../../components/naming-decision-motion";
 import { NamingLocalizedPrice, NamingLocalizedOfferLink, NamingLocalizedPriceAnswer } from "./localized-naming-price";
@@ -48,14 +52,15 @@ export default function BrandNamingPage() {
   ] };
   const whatsapp = "https://wa.me/97339066649?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B3%D9%85%D9%8A%D8%A9%20%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%8A";
 
-  return <main className="inner-page branding-page naming-service-page">
+  return <main data-studio={sharedFrameEnabled ? "naming" : undefined} className="inner-page branding-page naming-service-page">
     <Header /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <section className="shell brand-hero naming-service-hero"><div className="brand-hero-copy">
       <span className="section-label naming-service-eyebrow">تسمية العلامات التجارية</span>
       <h1>اسم علامتك ليس كلمة جميلة<em>هو أصل تجاري يجب أن يتحمل النمو</em></h1>
       <p>نطوّر أسماء علامات تجارية مبنية على فهم النشاط والجمهور والسوق، ثم نفحصها لغويًا وثقافيًا ونبحث مبدئيًا عن التشابه وتوفر الدومين قبل أن تستثمر في الهوية والإطلاق.</p>
       <div className="brand-hero-actions"><NamingLocalizedOfferLink /><Link className="button primary" href="/guides/how-to-choose-brand-name-saudi-arabia">اقرأ دليل اختيار الاسم <span>←</span></Link></div>
-    </div><div className="brand-diagnosis-copy naming-service-package"><span className="section-label">الباقة الجاهزة</span><h2>تبدأ من<em><NamingLocalizedPrice /></em></h2><p>يشمل السعر الأساسي التسمية والفحص المبدئي و3 شعارات لفظية والتوجّه الأولي للعلامة. يتغير السعر النهائي إذا توسع نطاق الأسواق أو اللغات.</p></div></section>
+    </div><div className="brand-diagnosis-copy naming-service-package">{sharedFrameEnabled && <NameStudio locale="ar" />}<span className="section-label">الباقة الجاهزة</span><h2>تبدأ من<em><NamingLocalizedPrice /></em></h2><p>يشمل السعر الأساسي التسمية والفحص المبدئي و3 شعارات لفظية والتوجّه الأولي للعلامة. يتغير السعر النهائي إذا توسع نطاق الأسواق أو اللغات.</p></div></section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("brand-naming", true)} />}
 
     <section className="shell brand-diagnosis"><div><h2>الاسم الضعيف<br/><em>تكلفته تظهر لاحقًا</em></h2></div><div className="brand-diagnosis-copy"><p>اسم يصعب نطقه، أو يشبه منافسًا، أو لا يملك نطاقًا مناسبًا قد يستهلك ميزانية الهوية والتسويق ثم يجبرك على التغيير. لذلك نعامل التسمية كقرار بحث واستراتيجية، لا جلسة عصف ذهني فقط.</p><div className="brand-symptoms"><p>اسم عام يصعب امتلاكه</p><p>تشابه يربك العميل</p><p>معنى سلبي في سوق آخر</p><p>دومين وحسابات غير متاحة</p></div></div></section>
 

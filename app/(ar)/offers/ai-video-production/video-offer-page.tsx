@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -164,8 +166,9 @@ export default function VideoOfferPage({ locale }: { locale: Locale }) {
   };
 
   return (
-    <main id="main-content" className="inner-page vs" lang={locale} dir={ar ? "rtl" : "ltr"}>
+    <main data-sales={sharedFrameEnabled ? "ai-video-production" : undefined} id="main-content" className="inner-page vs" lang={locale} dir={ar ? "rtl" : "ltr"}>
       {ar ? <Header /> : <EnglishHeader />}
+      {sharedFrameEnabled && <SalesTools ar={ar} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }} />
 
       <section className="vs-hero" aria-labelledby="vs-h1">

@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -79,8 +82,9 @@ export default function NameIdentityBundle() {
   };
 
   return (
-    <main className="inner-page offers-page oe-page">
+    <main data-sales={sharedFrameEnabled ? "name-identity" : undefined} className="inner-page offers-page oe-page">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("name-identity", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       <section className="shell offer-detail-hero">

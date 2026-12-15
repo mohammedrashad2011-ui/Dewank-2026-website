@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { Contact } from "@/app/components/sculpted/pages";
 import Link from "next/link";
 import { EnShell } from "../_en/shell";
 import { enMetadata } from "../_en/metadata";
@@ -110,6 +112,7 @@ function ContactPage() {
 export const metadata = enMetadata("Contact Dewank: brand, marketing and automation","Send your project brief through the form, by email or on WhatsApp. We reply after reviewing it, with the next step and a custom quote.", "/en/contact");
 
 export default function Page() {
+  if (sharedFrameEnabled) return <Contact locale="en" crm={crmVisible}>{crmVisible ? <CrmContactPreview locale="en" preview={crmPreview} /> : <ContactForm enabled={true} />}</Contact>;
   return (
     <EnShell>
       <ContactPage />

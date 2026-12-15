@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { SiteSample } from "@/app/components/sculpted/web-tools";
 import { WebsiteBuildMotion } from "../../components/website-build-motion";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -162,8 +166,11 @@ export default function WebsiteDesignPage() {
     ],
   };
 
+  const panel = (
+      <div className="wd-browser" aria-label="تصور تفاعلي لواجهة موقع احترافي"><div className="wd-browser-top"><div><i></i><i></i><i></i></div><span>dewank.com</span></div><div className="wd-browser-nav"><b>D</b><div><span>الخدمات</span><span>الأعمال</span><span>عن ديوانك</span></div><span className="wd-browser-demo-action" aria-hidden="true">ابدأ مشروعك</span></div><div className="wd-browser-grid"><div className="wd-screen-copy"><small>01 / CLARITY</small><strong>القيمة<br/><em>قبل الزخرفة.</em></strong><p>رسالة واضحة، دليل ثقة، ومسار يقود إلى الإجراء.</p><span className="wd-demo-cta">اكتشف الحل ←</span></div><div className="wd-screen-cards"><article><b>وضوح الرسالة</b><span>ما الذي تقدمه؟</span></article><article><b>دليل الثقة</b><span>لماذا يختارك العميل؟</span></article><article><b>خطوة تالية</b><span>ماذا يفعل الآن؟</span></article></div></div><div className="wd-browser-foot"><span>UX STRATEGY</span><span>RESPONSIVE</span><span>CONVERSION</span></div></div>
+  );
   return (
-    <main className="wd-page">
+    <main data-web-service={sharedFrameEnabled ? "website" : undefined} className="wd-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -174,8 +181,9 @@ export default function WebsiteDesignPage() {
           <p>ديوانك شركة تصميم مواقع في السعودية. نصمم ونطوّر مواقع الشركات وصفحات الهبوط بمحتوى واضح وUX متجاوب وأساس SEO ومسار CRO مباشر للتواصل أو الحجز أو الشراء.</p>
           <div className="wd-actions"><a className="button primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">ناقش مشروعك على واتساب <span>↗</span></a><a className="wd-text-link" href="#choose-path">اختَر نوع الموقع</a></div>
         </div>
-        <div className="wd-browser" aria-label="تصور تفاعلي لواجهة موقع احترافي"><div className="wd-browser-top"><div><i></i><i></i><i></i></div><span>dewank.com</span></div><div className="wd-browser-nav"><b>D</b><div><span>الخدمات</span><span>الأعمال</span><span>عن ديوانك</span></div><span className="wd-browser-demo-action" aria-hidden="true">ابدأ مشروعك</span></div><div className="wd-browser-grid"><div className="wd-screen-copy"><small>01 / CLARITY</small><strong>القيمة<br/><em>قبل الزخرفة.</em></strong><p>رسالة واضحة، دليل ثقة، ومسار يقود إلى الإجراء.</p><span className="wd-demo-cta">اكتشف الحل ←</span></div><div className="wd-screen-cards"><article><b>وضوح الرسالة</b><span>ما الذي تقدمه؟</span></article><article><b>دليل الثقة</b><span>لماذا يختارك العميل؟</span></article><article><b>خطوة تالية</b><span>ماذا يفعل الآن؟</span></article></div></div><div className="wd-browser-foot"><span>UX STRATEGY</span><span>RESPONSIVE</span><span>CONVERSION</span></div></div>
+        {sharedFrameEnabled ? <SiteSample ar={true}>{panel}</SiteSample> : panel}
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("website-design", true)} />}
 
       <section className="wd-paths shell" id="choose-path">
         <div className="wd-section-head"><div><span className="wd-label">اختَر نقطة البداية</span><h2>ليس كل مشروع يحتاج الموقع نفسه<br/><em>ابدأ بالنطاق الذي يخدم الهدف</em></h2></div><p>قارن النطاق والمدة وما يشمله كل خيار قبل طلب عرض السعر.</p></div>

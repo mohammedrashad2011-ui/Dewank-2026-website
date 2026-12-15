@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { ContentJourney } from "@/app/components/sculpted/market-tools";
 import "../../../(ar)/digital-marketing/digital-marketing-visual-audit.css";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
@@ -125,7 +129,7 @@ export default function DigitalMarketingPage() {
   };
 
   return (
-    <main id="main-content" className="dm-page en-service" lang="en" dir="ltr">
+    <main data-market={sharedFrameEnabled ? "digital" : undefined} id="main-content" className="dm-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -143,12 +147,17 @@ export default function DigitalMarketingPage() {
           <div className="dm-orbit dm-orbit-one" />
           <div className="dm-orbit dm-orbit-two" />
           <div className="dm-core"><span>CONTENT</span><strong>→</strong><span>DEMAND</span></div>
+          {sharedFrameEnabled ? (
+            <ContentJourney ar={false} labels={["Message","Trust","Enquiry","Measure"]} />
+          ) : <>
           <span className="dm-signal dm-signal-a">Message</span>
           <span className="dm-signal dm-signal-b">Trust</span>
           <span className="dm-signal dm-signal-c">Enquiry</span>
           <span className="dm-signal dm-signal-d">Measure</span>
+          </>}
         </div>
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("digital-marketing", false)} />}
 
       <section className="dm-truth shell">
         <span className="dm-label">The problem we solve</span>

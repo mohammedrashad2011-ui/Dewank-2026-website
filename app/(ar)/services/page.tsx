@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import LocalServices from "@/app/components/sculpted/services";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { canonicalServiceNames, createMetadata, organizationId, serviceId, siteUrl } from "../../lib/seo";
@@ -135,6 +137,10 @@ export default function ServicesPage() {
     </article>
   );
 
+  if (sharedFrameEnabled) return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <LocalServices locale="ar" items={services} questions={faqItems} guides={decisionGuides} />
+  </>;
   return (
     <main className="inner-page services-page services-page-refined services-conversion-hub services-motion-premium">
       <Header />
@@ -143,13 +149,11 @@ export default function ServicesPage() {
       <ServicesMotionStage locale="ar" />
 
       <section id="services-explore" className="shell primary-service-paths" aria-labelledby="primary-paths-title">
-        <div className="primary-paths-head"><span className="section-label">أسرع نقطة بداية</span><h2 id="primary-paths-title">حدد المشكلة، واختر أقصر طريق للحل</h2><p>اختر التحدي الأقرب لنشاطك، لتصل إلى الخدمة المناسبة وخطوة تواصل مباشرة.</p></div>
-        <ServicePathSelector locale="ar" />
-      </section>
-
-      <section className="shell services-mid-cta" aria-label="تحديد الخدمة المناسبة">
-        <div><small>غير متأكد من نقطة البداية؟</small><h2>أرسل النشاط والمشكلة فقط</h2><p>نحدد لك أقرب مسار عملي بدل أن تبدأ بخدمة أكبر أو أعقد من احتياجك الحالي.</p></div>
-        <a className="button primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">حدد الخدمة على واتساب <span>↗</span></a>
+        <div className="primary-paths-head">
+          <h2 id="primary-paths-title">ما الذي تريد تحقيقه؟</h2>
+          <p>اختر هدفك لنقترح عليك خدمة تناسبه.</p>
+        </div>
+        <ServicePathSelector locale="ar" contactHref={whatsappHref} />
       </section>
 
       <nav className="shell service-jump-nav" aria-label="كل مسارات الخدمات"><span>كل المسارات:</span><a href="#brand-services">العلامة</a><a href="#growth-services">المحتوى والنمو</a><a href="#web-services">الويب والقياس</a><a href="#automation-services">الأتمتة والذكاء</a></nav>

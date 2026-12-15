@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -115,8 +118,9 @@ export default function SeoAuditOfferPage() {
   };
 
   return (
-    <main className="inner-page offers-page oe-page seo-audit-page">
+    <main data-sales={sharedFrameEnabled ? "seo-audit" : undefined} className="inner-page offers-page oe-page seo-audit-page">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("seo-audit", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="shell offer-detail-hero seo-audit-hero">

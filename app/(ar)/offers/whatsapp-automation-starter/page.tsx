@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -62,8 +65,9 @@ export default function WhatsAppAutomationStarterOffer() {
   };
 
   return (
-    <main className="inner-page offers-page oe-page whatsapp-starter-page wa-cinema-page">
+    <main data-sales={sharedFrameEnabled ? "whatsapp-automation-starter" : undefined} className="inner-page offers-page oe-page whatsapp-starter-page wa-cinema-page">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("whatsapp-automation-starter", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="shell offer-detail-hero whatsapp-starter-hero wa-cinema-hero">
         <div>

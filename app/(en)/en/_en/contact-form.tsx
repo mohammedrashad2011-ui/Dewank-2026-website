@@ -334,9 +334,9 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
         </div>
 
         <div className="field">
-          <label htmlFor="brief">Project brief *</label>
+          <label htmlFor="project-brief">Project brief *</label>
           <textarea
-            id="brief"
+            id="project-brief"
             name="brief"
             rows={6}
             maxLength={LIMITS.briefMax}

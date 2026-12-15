@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -50,6 +51,7 @@ export default function SeoVsAeoGuide() {
         <p>SEO يساعد الناس والأنظمة على اكتشاف صفحتك. AEO يساعدها على فهم الإجابة داخلها. المنافسة الجديدة لا تلغي البحث؛ بل ترفع معيار الوضوح والثقة.</p>
         <div className="article-meta"><span>آخر تحديث: 5 أكتوبر 2026</span><span>وقت القراءة: 10 دقائق</span><span>التركيز: SEO + AEO</span></div>
       </header>
+      <ArticleReader ar={true} />
       <div className="article-layout shell">
         <div className="article-body">
           <h2 id="short-answer">الإجابة المختصرة</h2>

@@ -1,3 +1,4 @@
+import {CaseViewer, CasePaths, Swatch} from "@/app/components/sculpted/case-viewer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -221,6 +222,7 @@ export default function BithanCaseStudyPage() {
           <figure className="bithan-hero-visual">
             <img src="/work/bithan/hero.svg" width={1126} height={1591} alt="الغلاف النهائي المعتمد لهوية BITHAN Fine Jewelry" fetchPriority="high" decoding="async" />
             <figcaption>Final Approved Direction · September 2026</figcaption>
+            <CaseViewer ar={true} />
           </figure>
         </section>
 
@@ -236,9 +238,11 @@ export default function BithanCaseStudyPage() {
           <a href="#original-sketch">الاسكتش</a>
           <a href="#logo-suite">نظام الشعار</a>
           <a href="#palette">الألوان</a>
+          <a data-demo-tools="" href="#variants">نسخ الشعار</a>
           <a href="#evolution">التطوير</a>
           <a href="#applications">التطبيقات</a>
           <a href="#delivery">التسليم</a>
+          <a data-demo-tools="" href="#questions">الأسئلة</a>
         </nav>
 
         <section className="bithan-overview shell" id="case-overview">
@@ -263,7 +267,7 @@ export default function BithanCaseStudyPage() {
 
             <div className="bithan-territories">
               {namingTerritories.map(([letter, name, text]) => (
-                <article key={letter}><span>{letter}</span><h3>{name}</h3><p>{text}</p></article>
+                <article key={letter}><span>{letter}</span><details open={letter==="A"}><summary><h3>{name}</h3></summary><p>{text}</p></details></article>
               ))}
             </div>
 
@@ -300,7 +304,7 @@ export default function BithanCaseStudyPage() {
 
         <section className="bithan-sketch shell" id="original-sketch">
           <figure className="bithan-page-visual">
-            <img src="/work/bithan/sketch.svg" width={1126} height={1591} alt="صفحة Original Sketch المعتمدة لهوية BITHAN وتطورها إلى الشعار النهائي" loading="lazy" decoding="async" />
+            <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="sketch"><img src="/work/bithan/sketch.svg" width={1126} height={1591} alt="صفحة Original Sketch المعتمدة لهوية BITHAN وتطورها إلى الشعار النهائي" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/sketch.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
           </figure>
           <div className="bithan-section-copy">
@@ -323,7 +327,7 @@ export default function BithanCaseStudyPage() {
               <p>النظام النهائي يعطي الهوية مرونة للعمل على التغليف الفاخر، الطباعة، السوشيال، المساحات الرقمية الصغيرة والخلفيات الفاتحة أو الداكنة من دون فقد التعرف على العلامة.</p>
             </div>
             <figure className="bithan-page-visual on-dark">
-              <img src="/work/bithan/logo-suite.svg" width={1126} height={1591} alt="صفحة Final Logo Suite المعتمدة وتعرض سبع نسخ من شعار BITHAN" loading="lazy" decoding="async" />
+              <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="logo-suite"><img src="/work/bithan/logo-suite.svg" width={1126} height={1591} alt="صفحة Final Logo Suite المعتمدة وتعرض سبع نسخ من شعار BITHAN" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/logo-suite.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
             </figure>
             <div className="bithan-signature-note">
@@ -343,13 +347,13 @@ export default function BithanCaseStudyPage() {
             <p>تعتمد الهوية على الأزرق الياقوتي العميق (Deep Sapphire) ودرجات أفتح من الأزرق لتكوين إحساس بارد وبلوري، مع الأسود والأبيض لتحقيق التباين والمرونة في الاستخدام.</p>
           </div>
           <figure className="bithan-page-visual palette-page">
-            <img src="/work/bithan/palette.svg" width={1126} height={1591} alt="صفحة Master Palette & Print Specs المعتمدة لهوية BITHAN" loading="lazy" decoding="async" />
+            <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="palette"><img src="/work/bithan/palette.svg" width={1126} height={1591} alt="صفحة Master Palette & Print Specs المعتمدة لهوية BITHAN" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/palette.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
           </figure>
           <div className="bithan-palette">
             {colors.map((color) => (
               <article key={color.name}>
-                <span className="bithan-swatch" style={{ background: color.hex }} data-light={color.hex === "#FFFFFF" ? "true" : undefined} />
+                <Swatch hex={color.hex} ar={true} />
                 <h3 dir="ltr">{color.name}</h3>
                 <dl dir="ltr">
                   <div><dt>HEX</dt><dd>{color.hex}</dd></div>
@@ -365,7 +369,7 @@ export default function BithanCaseStudyPage() {
           </aside>
         </section>
 
-        <section className="bithan-variants">
+        <section className="bithan-variants" id="variants">
           <div className="shell bithan-variants-grid">
             <div className="bithan-section-copy">
               <span className="bithan-eyebrow" dir="ltr">06 / FINAL FLAT COLOR VARIANTS</span>
@@ -377,7 +381,7 @@ export default function BithanCaseStudyPage() {
               </div>
             </div>
             <figure className="bithan-page-visual">
-              <img src="/work/bithan/flat-variants.svg" width={1126} height={1591} alt="صفحة Final Flat Color Variants المعتمدة لشعار BITHAN على خلفيات داكنة وفاتحة" loading="lazy" decoding="async" />
+              <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="flat-variants"><img src="/work/bithan/flat-variants.svg" width={1126} height={1591} alt="صفحة Final Flat Color Variants المعتمدة لشعار BITHAN على خلفيات داكنة وفاتحة" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/flat-variants.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
             </figure>
           </div>
@@ -385,7 +389,7 @@ export default function BithanCaseStudyPage() {
 
         <section className="bithan-evolution shell" id="evolution">
           <figure className="bithan-page-visual">
-            <img src="/work/bithan/evolution.svg" width={1126} height={1591} alt="صفحة Sketch to Final Evolution توضح تطور شعار BITHAN من الاسكتش إلى العلامة النهائية" loading="lazy" decoding="async" />
+            <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="evolution"><img src="/work/bithan/evolution.svg" width={1126} height={1591} alt="صفحة Sketch to Final Evolution توضح تطور شعار BITHAN من الاسكتش إلى العلامة النهائية" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/evolution.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
           </figure>
           <div className="bithan-section-copy">
@@ -407,7 +411,7 @@ export default function BithanCaseStudyPage() {
               <p>تم اختبار الهوية على نقاط تواصل أساسية للتأكد من أن العلامة واللون والإحساس الفاخر يظلون متماسكين في الاستخدام الواقعي.</p>
             </div>
             <figure className="bithan-page-visual on-dark">
-              <img src="/work/bithan/applications.svg" width={1126} height={1591} alt="صفحة Brand Applications المعتمدة وتعرض علبة المجوهرات وحقيبة التسوق وبطاقة الأعمال وصورة السوشيال" loading="lazy" decoding="async" />
+              <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="applications"><img src="/work/bithan/applications.svg" width={1126} height={1591} alt="صفحة Brand Applications المعتمدة وتعرض علبة المجوهرات وحقيبة التسوق وبطاقة الأعمال وصورة السوشيال" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/applications.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
             </figure>
             <div className="bithan-application-captions">
@@ -431,7 +435,7 @@ export default function BithanCaseStudyPage() {
             <p>التسليم النهائي لم يتوقف عند الشعار، بل شمل النسخ المعدنية والمسطحة والأحادية، مواصفات الطباعة، التطبيقات وملفات المصدر.</p>
           </div>
           <figure className="bithan-page-visual delivery-page">
-            <img src="/work/bithan/delivery-logos.svg" width={1126} height={1591} alt="صفحة Final Delivery المعتمدة لهوية BITHAN وتفاصيل الملفات والتطبيقات" loading="lazy" decoding="async" />
+            <button type="button" className="bithan-expand" aria-haspopup="dialog" data-board="delivery-logos"><img src="/work/bithan/delivery-logos.svg" width={1126} height={1591} alt="صفحة Final Delivery المعتمدة لهوية BITHAN وتفاصيل الملفات والتطبيقات" loading="lazy" decoding="async" /></button>
             <a className="bithan-visual-zoom" href="/work/bithan/delivery-logos.svg" target="_blank" rel="noopener noreferrer">عرض التصميم بالحجم الكامل <span>↗</span></a>
           </figure>
           <div className="bithan-delivery-grid">
@@ -439,7 +443,7 @@ export default function BithanCaseStudyPage() {
           </div>
         </section>
 
-        <section className="bithan-faq shell" aria-labelledby="bithan-faq-title">
+        <section id="questions" className="bithan-faq shell" aria-labelledby="bithan-faq-title">
           <div className="bithan-section-head">
             <div><span className="bithan-eyebrow" dir="ltr">10 / CASE STUDY FAQ</span><h2 id="bithan-faq-title">أسئلة مهمة<br/><em>قبل بدء مشروع تسمية أو هوية</em></h2></div>
             <p>إجابات مباشرة على أهم النقاط التي يحتاجها عميل يقارن بين خدمات تسمية العلامات (Naming)، استراتيجية العلامة (Brand Strategy) والهوية البصرية (Visual Identity).</p>
@@ -454,6 +458,7 @@ export default function BithanCaseStudyPage() {
           </div>
         </section>
 
+        <CasePaths ar={true} />
         <section className="bithan-outcome shell">
           <div>
             <span className="bithan-eyebrow" dir="ltr">THE RESULT</span>

@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { AdMetrics } from "@/app/components/sculpted/market-tools";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../components/site-shell";
@@ -86,7 +90,7 @@ export default function PaidAdsPage() {
   };
 
   return (
-    <main className="pa-page">
+    <main data-market={sharedFrameEnabled ? "ads" : undefined} className="pa-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -100,10 +104,15 @@ export default function PaidAdsPage() {
         <div className="pa-dashboard" aria-label="لوحة تصور عناصر قياس الحملات">
           <div className="pa-dashboard-top"><b>PAID MEDIA CONTROL</b><span>MEASUREMENT VIEW</span></div>
           <div className="pa-score"><small>PRIMARY GOAL</small><strong>Qualified Leads</strong><span>النتيجة قبل النقرات</span></div>
+          {sharedFrameEnabled ? (
+            <AdMetrics ar={true} labels={["تكلفة العميل","معدل التحويل","العائد"]} />
+          ) : <>
           <div className="pa-bars"><i style={{height:"42%"}}></i><i style={{height:"62%"}}></i><i style={{height:"54%"}}></i><i style={{height:"80%"}}></i><i style={{height:"72%"}}></i><i style={{height:"94%"}}></i></div>
           <div className="pa-metrics"><div><small>CPL</small><b>تكلفة العميل</b></div><div><small>CVR</small><b>معدل التحويل</b></div><div><small>ROAS</small><b>العائد</b></div></div>
+          </>}
         </div>
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("paid-ads", true)} />}
 
       <section className="pa-answer-block shell" aria-labelledby="pa-answer-title">
         <small>الإجابة السريعة</small>

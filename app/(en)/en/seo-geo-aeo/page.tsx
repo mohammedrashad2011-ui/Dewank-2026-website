@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { SearchSample } from "@/app/components/sculpted/web-tools";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -92,8 +96,16 @@ export default function SeoAeoPage() {
     ],
   };
 
+  const panel = (
+      <div className="sa-search-board" aria-label="Illustration of search visibility and answer signals">
+          <div className="sa-board-top"><span>SEARCH VISIBILITY</span><b>LIVE MAP</b></div>
+          <div className="sa-query">How do I choose an SEO agency for my business?</div>
+          <div className="sa-answer"><small>ANSWER SIGNAL</small><strong>Clear page + expertise + schema + trusted context</strong><p>The goal is not keyword density. It is content that is easy to understand and to choose.</p></div>
+          <div className="sa-signals"><div><small>INDEXING</small><b>Healthy</b></div><div><small>TOPICS</small><b>Connected</b></div><div><small>ANSWERS</small><b>Structured</b></div></div>
+        </div>
+  );
   return (
-    <main id="main-content" className="sa-page en-service" lang="en" dir="ltr">
+    <main data-web-service={sharedFrameEnabled ? "search" : undefined} id="main-content" className="sa-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -104,13 +116,9 @@ export default function SeoAeoPage() {
           <p>Generative engine optimization (GEO) and answer engine optimization (AEO), built on technical SEO. We improve how your website appears in Google and how clearly it answers questions for AI and answer engines, through technical SEO, structured content, schema and measurement that links visibility to enquiries.</p>
           <div className="sa-actions"><Link className="button primary" href="/en/contact">Request a website review <span>→</span></Link><a href="#process">See our approach</a></div>
         </div>
-        <div className="sa-search-board" aria-label="Illustration of search visibility and answer signals">
-          <div className="sa-board-top"><span>SEARCH VISIBILITY</span><b>LIVE MAP</b></div>
-          <div className="sa-query">How do I choose an SEO agency for my business?</div>
-          <div className="sa-answer"><small>ANSWER SIGNAL</small><strong>Clear page + expertise + schema + trusted context</strong><p>The goal is not keyword density. It is content that is easy to understand and to choose.</p></div>
-          <div className="sa-signals"><div><small>INDEXING</small><b>Healthy</b></div><div><small>TOPICS</small><b>Connected</b></div><div><small>ANSWERS</small><b>Structured</b></div></div>
-        </div>
+        {sharedFrameEnabled ? <SearchSample ar={false}>{panel}</SearchSample> : panel}
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("seo-aeo", false)} />}
 
       <section className="sa-truth">
         <div className="shell sa-truth-grid">

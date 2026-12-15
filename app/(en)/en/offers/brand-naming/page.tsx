@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
@@ -42,6 +44,12 @@ const deliverables = [
 
 // Illustrative names only. They show the format of the short list and are labelled on the page as an example, not as
 // client work. They match the Arabic page.
+const directions = [
+  "Wahaj evokes warmth. Say it at the counter and picture it on a takeaway cup.",
+  "Samar suggests evenings together. Would it suit the morning experience too?",
+  "Najd evokes a sense of place. Try it alongside branch names outside Riyadh."
+];
+
 const sampleNames = [
   { name: "Wahaj", arabic: "وَهَج", note: "A warm presence, easy to say" },
   { name: "Samar", arabic: "سَمار", note: "A calm evening mood for hospitality" },
@@ -110,8 +118,9 @@ export default function BrandNamingOfferPage() {
   };
 
   return (
-    <main id="main-content" className="inner-page offers-page brand-naming-offer-page en-service bn2" lang="en" dir="ltr">
+    <main data-sales={sharedFrameEnabled ? "brand-naming" : undefined} id="main-content" className="inner-page offers-page brand-naming-offer-page en-service bn2" lang="en" dir="ltr">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={false} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       {/* On a phone the headline, the price and the WhatsApp CTA all sit in the first screen. */}
@@ -129,18 +138,28 @@ export default function BrandNamingOfferPage() {
             <li><b>3</b><span>top picks</span></li>
             <li><b>1</b><span>revision round</span></li>
           </ul>
+          {sharedFrameEnabled && <div className="naming-paths" data-demo-tools="">
+            <a data-demo-tools="" href="#sample-shortlist">Explore the shortlist ↓</a>
+            <a data-demo-tools="" href="#naming-example">See the BITHAN project ↓</a>
+          </div>}
         </div>
 
-        <figure className="bn2-deck" aria-label="An illustrative example of the short list">
+        <figure id="sample-shortlist" className="bn2-deck" aria-label="An illustrative example of the short list">
           <figcaption className="bn2-deck-head"><span>The short list</span><small>Illustrative example</small></figcaption>
           <div className="bn2-deck-brief"><small>Project brief</small><p>Specialty coffee shop in Riyadh · young audience · planning more branches</p></div>
           <ol className="bn2-deck-list">
             {sampleNames.map((item, index) => (
-              <li key={item.name} style={{ ["--i" as string]: index }}>
-                <span className="bn2-deck-rank">0{index + 1}</span>
-                <span className="bn2-deck-name"><b>{item.name}</b><small lang="ar" dir="rtl">{item.arabic}</small></span>
-                <span className="bn2-deck-note">{item.note}</span>
-                <span className="bn2-deck-checks" aria-label="Preliminary checks"><i>Meaning</i><i>Pronunciation</i><i>Domain</i></span>
+              <li key={item.name}>
+                <details name="sample-choice">
+                  <summary>
+                    <span className="bn2-deck-rank">0{index + 1}</span>
+                    <span className="bn2-deck-name"><b>{item.name}</b><small lang="ar" dir="rtl">{item.arabic}</small></span>
+                    <span className="bn2-deck-note">{item.note}</span>
+                    <span className="bn2-deck-checks" aria-label="Preliminary checks"><i>Meaning</i><i>Pronunciation</i><i>Domain</i></span>
+                    <span data-demo-tools="" aria-hidden="true" className="choice-sign">+</span>
+                  </summary>
+                  <p data-demo-tools="">{directions[index]}</p>
+                </details>
               </li>
             ))}
           </ol>
@@ -189,7 +208,7 @@ export default function BrandNamingOfferPage() {
         </aside>
       </section>
 
-      <section className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
+      <section id="naming-example" className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
         <div>
           <span className="section-label">A real naming project</span>
           <h2 id="brand-naming-case-title">BITHAN: a fine jewellery brand in Qatar</h2>

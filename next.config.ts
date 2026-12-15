@@ -14,7 +14,7 @@ const securityHeaders = [
   },
 ];
 
-const nextConfig: NextConfig = {
+const nextConfig: NextConfig = { devIndicators: false,
   // Do not advertise the framework.
   poweredByHeader: false,
   // Hostinger publishes only the standalone server artifact. Vercel keeps its native output.

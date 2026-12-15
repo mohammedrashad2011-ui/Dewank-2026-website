@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { AdMetrics } from "@/app/components/sculpted/market-tools";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -91,7 +95,7 @@ export default function PaidAdvertisingPage() {
   };
 
   return (
-    <main id="main-content" className="pa-page en-service" lang="en" dir="ltr">
+    <main data-market={sharedFrameEnabled ? "ads" : undefined} id="main-content" className="pa-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -105,10 +109,15 @@ export default function PaidAdvertisingPage() {
         <div className="pa-dashboard" aria-label="Illustration of the measures used to judge campaigns">
           <div className="pa-dashboard-top"><b>PAID MEDIA CONTROL</b><span>MEASUREMENT VIEW</span></div>
           <div className="pa-score"><small>PRIMARY GOAL</small><strong>Qualified leads</strong><span>The result before the clicks</span></div>
+          {sharedFrameEnabled ? (
+            <AdMetrics ar={false} labels={["Cost per lead","Conversion rate","Return on spend"]} />
+          ) : <>
           <div className="pa-bars"><i style={{ height: "42%" }}></i><i style={{ height: "62%" }}></i><i style={{ height: "54%" }}></i><i style={{ height: "80%" }}></i><i style={{ height: "72%" }}></i><i style={{ height: "94%" }}></i></div>
           <div className="pa-metrics"><div><small>CPL</small><b>Cost per lead</b></div><div><small>CVR</small><b>Conversion rate</b></div><div><small>ROAS</small><b>Return on spend</b></div></div>
+          </>}
         </div>
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("paid-ads", false)} />}
 
       <section className="pa-answer-block shell" aria-labelledby="pa-answer-title">
         <small>Quick answer</small>

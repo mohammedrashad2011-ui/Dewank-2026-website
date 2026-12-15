@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -41,7 +44,7 @@ const deliverables = [
   ["7 أيام دعم بعد الإطلاق", "متابعة تقنية قصيرة لمعالجة الأخطاء الناتجة عن التنفيذ بعد نشر الموقع."],
 ];
 
-const process = [
+const processSteps = [
   ["01", "نحدد الصفحات", "نفهم النشاط والخدمات والهدف ثم نحدد الصفحات الخمس أو أقل وما يحتاجه كل جزء."],
   ["02", "نرتب المحتوى", "نحدد التسلسل والعناوين والمعلومات المطلوبة قبل دخول التصميم في التفاصيل."],
   ["03", "نصمم ونطوّر", "نبني الواجهة ثم ننفذها بصورة متجاوبة ونربط التواصل والتحليلات الأساسية."],
@@ -116,8 +119,9 @@ export default function SmallBusinessWebsiteOfferPage() {
   };
 
   return (
-    <main className="inner-page offers-page small-website-page">
+    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} className="inner-page offers-page small-website-page">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("small-business-website", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="shell offer-detail-hero small-website-hero">
@@ -154,7 +158,7 @@ export default function SmallBusinessWebsiteOfferPage() {
 
       <section className="shell small-website-process">
         <div className="small-website-process-head"><span className="section-label">طريقة التنفيذ</span><h2>من أول صفحة<br/><em>حتى الإطلاق</em></h2></div>
-        <div className="small-website-process-grid">{process.map(([number, title, text]) => <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="small-website-process-grid">{processSteps.map(([number, title, text]) => <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section className="shell offer-fit small-website-fit">

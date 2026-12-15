@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { SiteSample } from "@/app/components/sculpted/web-tools";
 import { WebsiteBuildMotion } from "../../../components/website-build-motion";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
@@ -150,8 +154,19 @@ export default function WebsiteDesignPage() {
     ],
   };
 
+  const panel = (
+      <div className="wd-browser" aria-label="Illustration of a clear, conversion-focused website">
+          <div className="wd-browser-top"><div><i></i><i></i><i></i></div><span>yourbusiness.com</span></div>
+          <div className="wd-browser-nav"><b>D</b><div><span>Services</span><span>Work</span><span>About</span></div><span className="wd-browser-demo-action" aria-hidden="true">Start a project</span></div>
+          <div className="wd-browser-grid">
+            <div className="wd-screen-copy"><small>CLARITY</small><strong>Value<br /><em>before decoration.</em></strong><p>A clear message, proof of trust, and a path that leads to action.</p><span className="wd-demo-cta">Explore the solution →</span></div>
+            <div className="wd-screen-cards"><article><b>Clear message</b><span>What do you offer?</span></article><article><b>Proof of trust</b><span>Why choose you?</span></article><article><b>Next step</b><span>What should they do now?</span></article></div>
+          </div>
+          <div className="wd-browser-foot"><span>UX STRATEGY</span><span>RESPONSIVE</span><span>CONVERSION</span></div>
+        </div>
+  );
   return (
-    <main id="main-content" className="wd-page en-service" lang="en" dir="ltr">
+    <main data-web-service={sharedFrameEnabled ? "website" : undefined} id="main-content" className="wd-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -162,16 +177,9 @@ export default function WebsiteDesignPage() {
           <p>We design and develop company websites and landing pages with clear content, responsive UX, SEO foundations and a direct path to enquire, book or buy.</p>
           <div className="wd-actions"><a className="button primary" href={contactLink} target="_blank" rel="noopener noreferrer">Discuss your project on WhatsApp <span>↗</span></a><a className="wd-text-link" href="#choose-path">Choose the type of site</a></div>
         </div>
-        <div className="wd-browser" aria-label="Illustration of a clear, conversion-focused website">
-          <div className="wd-browser-top"><div><i></i><i></i><i></i></div><span>yourbusiness.com</span></div>
-          <div className="wd-browser-nav"><b>D</b><div><span>Services</span><span>Work</span><span>About</span></div><span className="wd-browser-demo-action" aria-hidden="true">Start a project</span></div>
-          <div className="wd-browser-grid">
-            <div className="wd-screen-copy"><small>CLARITY</small><strong>Value<br /><em>before decoration.</em></strong><p>A clear message, proof of trust, and a path that leads to action.</p><span className="wd-demo-cta">Explore the solution →</span></div>
-            <div className="wd-screen-cards"><article><b>Clear message</b><span>What do you offer?</span></article><article><b>Proof of trust</b><span>Why choose you?</span></article><article><b>Next step</b><span>What should they do now?</span></article></div>
-          </div>
-          <div className="wd-browser-foot"><span>UX STRATEGY</span><span>RESPONSIVE</span><span>CONVERSION</span></div>
-        </div>
+        {sharedFrameEnabled ? <SiteSample ar={false}>{panel}</SiteSample> : panel}
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("website-design", false)} />}
 
       <section className="wd-paths shell" id="choose-path">
         <div className="wd-section-head"><div><span className="wd-label">Choose a starting point</span><h2>Not every project needs the same site<br /><em>Start with the scope that serves the goal</em></h2></div><p>Compare the scope, timeline and inclusions before requesting a quote.</p></div>

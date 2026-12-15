@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { Contact } from "@/app/components/sculpted/pages";
 import type { Metadata } from "next";
 import { createMetadata } from "../../lib/seo";
 import { Footer, Header } from "../../components/site-shell";
@@ -34,6 +36,7 @@ const whatsappHref = "https://wa.me/97339066649?text=" + encodeURIComponent("م�
 const emailHref = "mailto:hello@dewank.com?subject=" + encodeURIComponent("طلب موجز مشروع");
 
 export default function ContactPage() {
+  if (sharedFrameEnabled) return <Contact locale="ar" crm={crmVisible}>{crmVisible ? <CrmContactPreview locale="ar" preview={crmPreview} /> : <ContactForm  />}</Contact>;
   return (
     <main className="contact-polish">
       <Header />

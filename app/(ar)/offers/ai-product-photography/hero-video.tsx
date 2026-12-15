@@ -15,25 +15,47 @@ export function HeroVideo({ poster, sources }: { poster: string; sources: Source
     const video = ref.current;
     if (!video) return;
     const wantsMotion = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
-    if (!wantsMotion.matches) return;
-    // The poster is the LCP element; the motion layer starts only after the page has loaded.
-    const begin = () => {
-      for (const s of sources) {
-        const el = document.createElement("source");
-        el.src = s.src;
-        el.type = s.type;
-        video.appendChild(el);
+    const connection = (navigator as Navigator & {connection?:{saveData?:boolean}}).connection;
+    if (connection?.saveData || !("IntersectionObserver" in window)) return;
+    let visible = false;
+    let ready = false;
+    let timer = 0;
+    const sync = () => {
+      if (!ready || !visible || document.hidden || !wantsMotion.matches) {
+        video.pause();
+        return;
       }
-      video.load();
+      if (!video.querySelector("source")) {
+        for (const source of sources) {
+          const element = document.createElement("source");
+          element.src = source.src;
+          element.type = source.type;
+          video.appendChild(element);
+        }
+        video.load();
+      }
       void video.play().catch(() => undefined);
     };
-    let timer = 0;
-    const onLoad = () => { timer = window.setTimeout(begin, 1200); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    const onLoad = () => { timer = window.setTimeout(() => {ready=true; sync()}, 1200); };
     if (document.readyState === "complete") onLoad();
     else window.addEventListener("load", onLoad, { once: true });
+    document.addEventListener("visibilitychange", sync);
+    wantsMotion.addEventListener("change", sync);
     return () => {
+      ready = false;
+      observer.disconnect();
       window.clearTimeout(timer);
       window.removeEventListener("load", onLoad);
+      document.removeEventListener("visibilitychange", sync);
+      wantsMotion.removeEventListener("change", sync);
+      video.pause();
+      video.replaceChildren();
+      video.load();
     };
   }, [sources]);
 

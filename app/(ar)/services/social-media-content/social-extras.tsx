@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SocialShowcase from "@/app/components/sculpted/social-showcase";
 import { MonthlyManagementQuote } from "./monthly-management-quote";
 import Image from "next/image";
 import Link from "next/link";
@@ -175,13 +177,26 @@ const copy = {
   },
 } as const;
 
+function showcaseProps(locale: Locale) {
+  const t = copy[locale].samples;
+  const items = samples.map(([file, ar, en]) => {
+    const sector = locale === "ar" ? ar : en;
+    return { file: "/showcase/content/" + file + ".webp", sector, alt: t.alt(sector) };
+  });
+  return { items, title: t.title, ar: locale === "ar" };
+}
+
+export function SocialArt({ locale }: { locale: Locale }) {
+  return <SocialShowcase {...showcaseProps(locale)} hero />;
+}
+
 export function SocialSamples({ locale }: { locale: Locale }) {
   const t = copy[locale].samples;
   return (
     <section className="content-samples shell" aria-labelledby="content-samples-title">
       <h2 id="content-samples-title">{t.title}</h2>
       <p className="sm-lead">{t.lead}</p>
-      <div className="sm-samples" role="region" aria-label={t.title} tabIndex={0}>
+      {sharedFrameEnabled ? <SocialShowcase {...showcaseProps(locale)} /> : <div className="sm-samples" role="region" aria-label={t.title} tabIndex={0}>
         {samples.map(([file, ar, en]) => {
           const sector = locale === "ar" ? ar : en;
           return (
@@ -191,7 +206,7 @@ export function SocialSamples({ locale }: { locale: Locale }) {
             </figure>
           );
         })}
-      </div>
+      </div>}
     </section>
   );
 }

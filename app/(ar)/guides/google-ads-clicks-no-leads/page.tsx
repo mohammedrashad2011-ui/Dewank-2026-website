@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -45,7 +46,8 @@ export default function GoogleAdsNoLeadsGuide() {
 
   return <main className="guides-page"><Header /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <article><header className="article-hero shell"><nav className="article-breadcrumbs" aria-label="مسار الصفحة"><Link href="/">الرئيسية</Link><span>/</span><Link href="/guides">أدلة النمو</Link><span>/</span><span>Google Ads</span></nav><h1>{title}</h1><p>الحملة قد تنجح في شراء النقرات وتفشل في صناعة العميل. المشكلة غالبًا ليست زرًا واحدًا داخل Google Ads، بل فجوة بين البحث والإعلان والصفحة والقياس وما يحدث بعد الاستفسار.</p><div className="article-meta"><span>آخر تحديث: 5 أكتوبر 2026</span><span>وقت القراءة: 8 دقائق</span><span>التركيز: التحويل</span></div></header>
-    <div className="article-layout shell"><div className="article-body">
+    <ArticleReader ar={true} />
+      <div className="article-layout shell"><div className="article-body">
       <h2 id="short-answer">الإجابة المختصرة</h2><div className="article-answer"><p>إذا كانت لديك نقرات ولا يوجد عملاء، شخّص الرحلة بهذا الترتيب: <strong>Search Terms → الإعلان → صفحة الوصول → التحويل → جودة الاستفسار → سرعة المتابعة</strong>. لا تزود الميزانية قبل معرفة أي حلقة تتسرب منها الفرصة.</p></div>
       <h2 id="diagnosis">اقرأ الأرقام كرحلة</h2><div className="article-table"><table><thead><tr><th>ما تراه</th><th>المشكلة الأقرب</th><th>الفحص الأول</th></tr></thead><tbody><tr><td><strong>CTR جيد ولا تحويل</strong></td><td>الصفحة أو العرض</td><td>تطابق الرسالة وCTA</td></tr><tr><td><strong>نقرات من استعلامات غريبة</strong></td><td>الكلمات والمطابقة</td><td>Search Terms + Negative Keywords</td></tr><tr><td><strong>تحويلات كثيرة وجودة ضعيفة</strong></td><td>تعريف الهدف أو الرسالة</td><td>نوع التحويل + التأهيل</td></tr><tr><td><strong>استفسارات جيدة ولا مبيعات</strong></td><td>ما بعد الإعلان</td><td>زمن الرد والمتابعة</td></tr></tbody></table></div>
       <h2 id="checklist">جهّز هذه البيانات قبل أن تراجع الحملة</h2><div className="article-table"><table><thead><tr><th>ما تجمعه</th><th>السؤال الذي يجيب عنه</th></tr></thead><tbody><tr><td><strong>تقرير Search Terms</strong></td><td>هل الباحثون يريدون الخدمة فعلًا أم معلومة عامة؟</td></tr><tr><td><strong>تعريف التحويل الحالي</strong></td><td>هل يمثل استفسارًا حقيقيًا أم نقرة عادية؟</td></tr><tr><td><strong>صفحة الوصول</strong></td><td>هل تكمل وعد الإعلان وتحمل CTA واحدًا واضحًا؟</td></tr><tr><td><strong>آخر الاستفسارات</strong></td><td>هل هي مؤهلة أم بعيدة عن عرضك؟</td></tr><tr><td><strong>زمن الرد</strong></td><td>هل تضيع الفرصة بعد وصولها إلى واتساب؟</td></tr></tbody></table></div>

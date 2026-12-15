@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { IdentityGallery } from "@/app/components/sculpted/brand-studio";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata, servedMarkets, organizationId } from "../../lib/seo";
@@ -116,7 +120,7 @@ export default function BrandingPage() {
   };
 
   return (
-    <main className="inner-page branding-page">
+    <main data-studio={sharedFrameEnabled ? "branding" : undefined} className="inner-page branding-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -130,8 +134,10 @@ export default function BrandingPage() {
             <a className="button whatsapp" href="https://wa.me/97339066649?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D9%86%D8%A7%D8%A1%20%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9%20%D9%88%D9%87%D9%88%D9%8A%D8%A9%20%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%8A" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب <span>↗</span></a>
           </div>
         </div>
+        {sharedFrameEnabled && <IdentityGallery locale="ar" />}
         <BrandSignal />
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("branding", true)} />}
 
       <section className="shell brand-diagnosis">
         <div><span className="section-label">المشكلة التي نحلها</span><h2>السوق يراك<br/><em>لكن هل يفهمك؟</em></h2></div>

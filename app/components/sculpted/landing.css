@@ -1,0 +1,126 @@
+html body main.inner-page[data-sales] {--fire:#df390b;--ink:#141210;--paper:#fcf8f2;--edge:#ddd5ca;--muted:#58534e;--art:left; background:var(--paper)!important;color:var(--ink);font-family:var(--font-arabic),sans-serif}
+html body main.inner-page[data-sales][data-sales*="website"],html body main.inner-page[data-sales][data-sales*="landing"],html body main.inner-page[data-sales][data-sales*="seo"]{--art:center}
+html body main.inner-page[data-sales][data-sales*="whatsapp"],html body main.inner-page[data-sales][data-sales*="content"],html body main.inner-page[data-sales][data-sales*="instagram"]{--art:right}
+html body main.inner-page[data-sales] .nav-wrap{background:#fffdf9!important;border:1px solid var(--edge)!important;box-shadow:none!important}
+html body main.inner-page[data-sales] .nav-wrap nav>a{white-space:nowrap}
+html body main.inner-page[data-sales] [data-shopping-tools]{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,36px);padding:16px 0;position:relative;z-index:2;background:var(--paper);color:var(--ink)}
+html body main.inner-page[data-sales] [data-shopping-tools] button{border:0;background:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 clamp(.72rem,1vw,.88rem)/1.4 var(--font-arabic),sans-serif;color:inherit;padding:0 9px;cursor:pointer;border-radius:40px;transition:background .2s}
+html body main.inner-page[data-sales] [data-shopping-tools] svg{color:var(--fire)}
+html body main.inner-page[data-sales] [data-shopping-tools] button:is(:hover,:focus-visible,:last-child){background:#f6e5d9;color:#a32a07}
+html body main.inner-page[data-sales] [data-shopping-tools] button:last-child:hover{background:#ffd4bb}
+html body main.inner-page[data-sales] :is(section,aside,[id]){scroll-margin-top:108px}
+html body main.inner-page[data-sales] :is(section,aside)[tabindex="-1"]:focus{outline:none}
+html body main.inner-page[data-sales] :is(button,a,summary):focus-visible{outline:3px solid #f8784d;outline-offset:4px}
+html body main.inner-page[data-sales] .offer-detail-hero{display:grid!important;grid-template-columns:minmax(0,1.43fr) minmax(368px,1fr)!important;gap:clamp(38px,5vw,88px)!important;align-items:center!important;padding:30px 0 72px!important;margin:0 auto!important;width:min(90%,1300px)!important;min-height:0!important;background:none!important;border:0!important}
+html body main.inner-page[data-sales] .offer-detail-hero:before,html body main.inner-page[data-sales] .offer-detail-hero:after{display:none!important}
+html body main.inner-page[data-sales] :is(.offer-detail-hero,.bn2-hero) h1{font:750 clamp(40px,3.85vw,72px)/1.35 var(--font-arabic),sans-serif!important;letter-spacing:normal!important;color:var(--ink)!important;margin:22px 0!important;text-wrap:balance;max-width:none!important}
+html body main.inner-page[data-sales]:lang(en) :is(.offer-detail-hero,.bn2-hero) h1{letter-spacing:-.045em!important;line-height:1.1!important}
+html body main.inner-page[data-sales] :is(.offer-detail-hero,.bn2-hero) h1 em,html body main.inner-page[data-sales] .shell h2 em{font:inherit!important;color:var(--fire)!important}
+html body main.inner-page[data-sales] .offer-detail-hero>div:first-child>p:not(.oe-price){font-size:clamp(16px,1.3vw,20px)!important;line-height:1.85!important;color:var(--muted)!important}
+html body main.inner-page[data-sales] .offer-spots-available{background:#fffdf9!important;border:1px solid var(--edge)!important;box-shadow:none!important;color:var(--ink)!important}
+html body main.inner-page[data-sales] .offer-spots-available strong,html body main.inner-page[data-sales] .oe-price strong,html body main.inner-page[data-sales] .offer-work-link,html body main.inner-page[data-sales] .offer-detail-hero [class$="-answer"] strong{color:#b83109!important}
+html body main.inner-page[data-sales] .offer-detail-hero [class$="-answer"]{background:#f5efe6!important;border:0!important;border-inline-start:3px solid var(--fire)!important;border-radius:12px!important;padding:17px 20px!important;margin-top:24px!important;color:var(--ink)!important}
+html body main.inner-page[data-sales] .offer-price-panel.dp-pilot-panel{position:relative!important;inset:auto!important;isolation:isolate;overflow:hidden;border-radius:28px!important;border:1px solid #302a26!important;background:radial-gradient(ellipse at 50% -80%,#7b391e,transparent 65%),#181614!important;box-shadow:0 20px 38px -26px #33160266!important;color:white!important;padding:clamp(24px,2.5vw,42px)!important;width:100%!important;max-width:none!important;text-align:start!important}
+html body main.inner-page[data-sales] .offer-price-panel::before{display:none!important}
+html body main.inner-page[data-sales] .offer-price-panel.dp-pilot-panel::after{content:"";position:absolute;inset:14px auto auto 16px;display:block;width:clamp(80px,8.5vw,124px);height:auto;aspect-ratio:1;background:url('/sculpted/objects-1200.webp') var(--art) / 300% 100% no-repeat;pointer-events:none;opacity:1;transform:none;filter:none;border:0}
+html body main.inner-page[data-sales]:lang(en) .offer-price-panel.dp-pilot-panel::after{left:auto;right:16px}
+html body main.inner-page[data-sales][data-sales*="identity"] .offer-price-panel.dp-pilot-panel::after,html body main.inner-page[data-sales].bn2 .offer-price-panel.dp-pilot-panel::after{background:url('/sculpted/ribbon-320.webp') center/contain no-repeat}
+html body main.inner-page[data-sales] .offer-price-panel>small,html body main.inner-page[data-sales] .offer-price-panel .dp-promotion-label{padding-inline-end:clamp(80px,8vw,118px)!important;color:#fff9f1!important;font-size:14px!important;line-height:1.6!important}
+html body main.inner-page[data-sales] .offer-price-panel .dp-promotion-label{display:flex!important;justify-content:flex-start!important;align-items:center;flex-wrap:wrap;gap:8px}
+html body main.inner-page[data-sales] .offer-price-panel .dp-card-saving{color:#ffb399!important;background:#542919;border-radius:30px;padding:3px 10px}
+html body main.inner-page[data-sales] .offer-price-panel .offer-price{margin-block:15px 10px!important;color:white!important;display:flex;flex-wrap:wrap;align-items:baseline}
+html body main.inner-page[data-sales] .offer-price-panel .offer-price strong{font-size:clamp(44px,4.7vw,76px)!important;line-height:1.1!important;color:#fffaf2!important;font-weight:800!important;letter-spacing:-.04em!important}
+html body main.inner-page[data-sales] .offer-price-panel :is(.offer-price span,.dp-promotion-next,.dp-promotion-next span,.dp-pilot-deadline,.dp-pilot-secondary summary,.dp-pilot-secondary li){color:#e2dad3!important}
+html body main.inner-page[data-sales] .offer-price-panel .dp-promotion-saving,html body main.inner-page[data-sales] .dp-pilot-benefits li::before{color:#ff9875!important}
+html body main.inner-page[data-sales] .offer-price-panel .dp-pilot-benefits{border-color:#ffffff2b!important;margin-block:18px!important;padding-block:14px 0!important;gap:7px!important}
+html body main.inner-page[data-sales] .offer-price-panel .dp-pilot-benefits li{color:white!important;font-size:15px!important;line-height:1.65!important}
+html body main.inner-page[data-sales] :is(.button.primary,.offer-consultation-cta,.aipp-cta,.bn2-hero-actions a:first-child,.offer-sticky a:first-of-type){color:white!important;background:#d93608!important;border:0!important;box-shadow:none!important;border-radius:50px!important;font-weight:700!important;min-height:52px;transition:transform .22s,background .22s}
+html body main.inner-page[data-sales] :is(.button.primary,.offer-consultation-cta,.aipp-cta,.bn2-hero-actions a:first-child):hover{background:#b42c05!important;transform:translateY(-2px)}
+html body main.inner-page[data-sales] .offer-price-panel .button.primary{width:100%!important;display:flex!important;justify-content:center;min-height:56px!important}
+html body main.inner-page[data-sales] :is(.offer-price-panel,.offer-faq) summary{cursor:pointer;min-height:42px;align-content:center}
+html body main.inner-page[data-sales] :is(.offer-deliverables,.offer-confidence,.offer-faq,.offer-fit,.bn2-steps,.bn2-fit,.bn2-offer){background:none!important;border:0!important;border-top:1px solid var(--edge)!important;border-radius:0!important;width:min(90%,1300px)!important;padding:clamp(48px,6vw,92px) 0!important;margin:0 auto!important;box-shadow:none!important}
+html body main.inner-page[data-sales] :is(.offer-deliverables,.offer-confidence,.offer-faq,.offer-fit,.bn2-steps,.bn2-fit,.bn2-offer) h2{font-size:clamp(28px,3vw,50px)!important;font-weight:700!important;line-height:1.4!important;color:var(--ink)!important;text-wrap:balance}
+html body main.inner-page[data-sales] :is(.offer-deliverables,.offer-confidence,.offer-faq,.offer-fit,.bn2-steps,.bn2-fit,.bn2-offer) .section-label{color:#b42c05!important}
+html body main.inner-page[data-sales] :is(.deliverable-item,.offer-fit-grid article,.offer-confidence-list article,.offer-faq-list details){background:#fffdfa!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--edge)!important;border-radius:19px!important;padding:22px!important;transition:border-color .25s,background .25s}
+html body main.inner-page[data-sales] :is(.deliverable-item,.offer-faq-list details):hover,html body main.inner-page[data-sales] .offer-faq-list details[open]{border-color:#ed703e!important}
+html body main.inner-page[data-sales] .deliverable-item>b{background:none!important;color:#a32a07!important;border:0!important;font-weight:700!important}
+html body main.inner-page[data-sales] :is(.deliverable-item,.offer-faq-list details,.offer-confidence-list article,.offer-fit-grid article) :is(h3,summary,p,strong){color:var(--ink)!important}
+html body main.inner-page[data-sales] .offer-faq-list details[open]{background:#fff3e9!important}
+html body main.inner-page[data-sales] .offer-faq-list summary{font-size:clamp(16px,1.4vw,21px)!important;line-height:1.6!important}
+html body main.inner-page[data-sales] .offer-faq-list details p{line-height:1.9!important}
+html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final){background:#181614!important;border-radius:28px!important;color:white!important;padding:clamp(28px,5vw,78px)!important;width:min(90%,1300px)!important;margin:24px auto 70px!important}
+html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final) :is(h2,p,a){color:white!important}
+html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final) .section-label{color:#ff946e!important}
+@media(prefers-reduced-motion:no-preference){
+html body main.inner-page[data-sales] .offer-price-panel.dp-pilot-panel::after{animation:offer-in .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes offer-in{from{opacity:0;transform:translateY(18px) rotate(-14deg) scale(.78)}}
+}
+@media(max-width:920px){
+html body main.inner-page[data-sales] .offer-detail-hero{grid-template-columns:1fr!important;gap:30px!important;padding:20px 0 44px!important;width:min(91%,660px)!important}
+html body main.inner-page[data-sales] .offer-price-panel.dp-pilot-panel{border-radius:22px!important;padding:23px!important}
+html body main.inner-page[data-sales] :is(.offer-detail-hero,.bn2-hero) h1{font-size:clamp(31px,7.5vw,46px)!important;margin:16px 0!important}
+html body main.inner-page[data-sales] [data-shopping-tools]{padding:6px 0;gap:2px}
+html body main.inner-page[data-sales] [data-shopping-tools] button{padding:0 7px;gap:3px;font-size:clamp(10px,2.85vw,13px)}
+html body main.inner-page[data-sales] .offer-detail-hero>div:first-child>p:not(.oe-price){font-size:15px!important;line-height:1.75!important}
+html body main.inner-page[data-sales] :is(.deliverable-item,.offer-faq-list details){padding:16px!important}
+html body main.inner-page[data-sales] .offer-price-panel .offer-price{margin-top:24px!important}
+}
+@media(max-width:365px){html body main.inner-page[data-sales] [data-shopping-tools] svg{display:none}}
+
+html body main.inner-page[data-sales]>section{content-visibility:visible!important}
+html body main.inner-page[data-sales] .offer-detail-hero{box-shadow:none!important}
+html body main.inner-page[data-sales] .offer-detail-hero :is(.oe-price,.inline-offer-price,.oe-micro,[class$="-answer"] span){color:var(--ink)!important;background:none!important;text-shadow:none!important;opacity:1!important}
+html body main.inner-page[data-sales] .offer-detail-hero :is(.oe-price span,.oe-price strong,[class$="-answer"] b),html body main.inner-page[data-sales] .bn2-hero .inline-offer-price{color:#b72e07!important;background:none!important}
+html body main.inner-page[data-sales] .offer-detail-hero [class$="-answer"]{text-align:start!important}
+html body main.inner-page[data-sales] .section-label{box-shadow:none!important;border:0!important;background:none!important;padding:0!important;font-weight:700!important}
+html body main.inner-page[data-sales] .mobile-offers-pill{background:#181614!important;color:white!important}
+html body main.inner-page[data-sales] .bn2-sticky{background:#181614!important;border-color:#433831!important}
+html body main.inner-page[data-sales] .bn2-sticky .offer-sticky-price :is(strong,span){color:#fff8ed!important}
+html body main.inner-page[data-sales] .bn2-sticky .button.primary{padding-inline:12px!important;font-size:14px!important}
+html body main.inner-page[data-sales] .vs-hero,html body main.inner-page[data-sales] .vs-close,html body main.inner-page[data-sales] .aipp-final{background:radial-gradient(ellipse at 12% 0,#542917,transparent 55%),#151310!important;color:#fffcf6!important}
+html body main.inner-page[data-sales] .vs-hero :is(h1 em,.vs-eyebrow,.vs-breadcrumb span:last-child,.offer-price strong){color:#ff926a!important}
+html body main.inner-page[data-sales] :is(.vs-button-primary,.vs-package-action,.aipp-package-cta,.vs-reel-play-icon){background:#d93608!important;color:white!important;border-radius:42px!important;border:0!important;box-shadow:none!important}
+html body main.inner-page[data-sales] :is(.vs-button-primary,.vs-package-action,.aipp-package-cta):hover{background:#ad2e09!important}
+html body main.inner-page[data-sales] :is(.vs-commerce,.vs-process,.vs-faq,.aipp-pack-section,.aipp-faq-section,.aipp-how){background:var(--paper)!important;color:var(--ink)!important}
+html body main.inner-page[data-sales] :is(.vs-commerce,.vs-process,.vs-faq,.aipp-pack-section,.aipp-faq-section,.aipp-how) h2{color:var(--ink)!important;line-height:1.35!important;text-wrap:balance}
+html body main.inner-page[data-sales] :is(.vs-packages>article,.aipp-package,.vs-faq details,.aipp-faq-section details){border:1px solid var(--edge)!important;border-radius:22px!important;background:#fffdfa!important;box-shadow:none!important;color:var(--ink)!important;transition:border-color .2s}
+html body main.inner-page[data-sales] :is(.vs-packages>article,.aipp-package):is(:hover,:focus-within),html body main.inner-page[data-sales] .aipp-package-featured{border-color:var(--fire)!important;box-shadow:0 10px 30px -20px #8b300344!important}
+html body main.inner-page[data-sales] :is(.vs-package-body,.aipp-package,.vs-faq details,.aipp-faq-section details) :is(h3,p,li,summary,strong,.dp-promotion-label,.offer-price span,.dp-promotion-next,.dp-promotion-next span){color:var(--ink)!important}
+html body main.inner-page[data-sales] :is(.vs-package-body,.aipp-package) :is(.dp-promotion-saving,.dp-card-saving,.vs-package-price strong,.offer-price strong){color:#b42c05!important;background:none!important}
+html body main.inner-page[data-sales] :is(.vs-package-body,.aipp-package) .dp-card-saving{padding:4px 9px;background:#ffeadf!important;border-radius:28px}
+@media(max-width:600px){
+html body main.inner-page[data-sales] .aipp-cine .aipp-cine-copy{padding:18px 6% 30px!important}
+html body main.inner-page[data-sales] .aipp-cine .aipp-cine-media{height:clamp(250px,78vw,340px)!important;min-height:0!important}
+html body main.inner-page[data-sales] .aipp-cine .aipp-cta{display:flex;justify-content:center;align-items:center;width:100%!important}
+html body main.inner-page[data-sales] .offer-price-panel.dp-pilot-panel::after{width:72px;top:16px}
+}
+
+html body main.inner-page[data-sales] .offer-price-panel .cp-assure{margin-block:8px!important;font-size:14px!important;color:#efe4d9!important}
+html body main.inner-page[data-sales] .offer-price-panel .sales-price-promise{font-size:15px!important;margin-block:10px!important;line-height:1.7!important}
+html body main.inner-page[data-sales] .offer-price-panel .sales-cta-note{padding-inline-end:0!important}
+html body main.inner-page[data-sales] .offer-price-panel .dp-pilot-benefits{margin-block:12px!important;padding-block:10px 0!important}
+html body main.inner-page[data-sales] .offer-price-panel{gap:6px!important}
+html body main.inner-page[data-sales] .offer-detail-hero .inline-offer-price{background:none!important;color:#aa2e0e!important}
+html body main.inner-page[data-sales] .sales-eyebrow,html body main.inner-page[data-sales] .bn2-eyebrow{color:#a22c0b!important;background:#ffebdc!important;border:0!important;box-shadow:none!important}
+html body main.inner-page[data-sales] .aipp-packages{gap:18px!important;border:0!important;margin-top:24px!important}
+html body main.inner-page[data-sales] .aipp-package{padding:clamp(18px,2vw,28px)!important;min-width:0}
+html body main.inner-page[data-sales] .aipp-package-featured::before{background:var(--fire)!important;inset-inline:24px!important}
+html body main.inner-page[data-sales] .aipp-package-cta{white-space:normal!important;text-align:center!important}
+html body main.inner-page[data-sales] .aipp-packages .aipp-package-featured{border-color:var(--fire)!important}
+html body main.inner-page[data-sales] .bn2-sticky .bn2-sticky-price b{color:white!important}
+@media(min-width:921px){
+html body main.inner-page[data-sales] .sales-hero.offer-detail-hero{align-items:start!important}
+html body main.inner-page[data-sales] .sales-hero .cp-hero-actions{display:block!important;margin-top:26px}
+html body main.inner-page[data-sales] .sales-hero .cp-hero-actions .button{display:inline-flex!important;padding-inline:34px!important}
+html body main.inner-page[data-sales] .sales-hero .cp-microcopy{display:block!important;color:var(--muted)!important}
+}
+@media(prefers-reduced-motion:reduce){
+html body main.inner-page[data-sales] .button,html body main.inner-page[data-sales] .button::before,html body main.inner-page[data-sales] .button::after,html body main.inner-page[data-sales] .offer-price-panel::after{animation:none!important;transition:none!important}
+}
+
+html body main.inner-page[data-sales] .offer-faq-list{display:grid!important;gap:12px!important;border:0!important;align-content:start}
+html body main.inner-page[data-sales] .offer-faq-list details{margin:0!important}
+html body main.inner-page[data-sales] .offer-faq-list summary::after{color:#b6340a!important}
+html body main.inner-page[data-sales] .offer-faq-list details[open] summary{color:#a92e09!important}
+html body main.inner-page[data-sales] .offer-faq-list details[open] p{margin-top:10px!important}
+

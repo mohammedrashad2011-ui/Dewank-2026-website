@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import type { Metadata } from "next";
@@ -53,6 +55,12 @@ const faqs = [
 
 // Illustrative names only. They show the format of the shortlist and are labelled on the page as an example, not as
 // client work.
+const directions = [
+  "يربط وهج القهوة بالدفء. جرّب نطق الاسم عند الطلب وتخيّل شكله على الكوب.",
+  "يناسب مقهى يركّز على الجلسات المسائية. هل يناسب تجربة الصباح أيضًا؟",
+  "يستحضر هوية المكان. جرّب الاسم مع أسماء الفروع خارج الرياض."
+];
+
 const sampleNames = [
   { name: "وَهَج", latin: "Wahaj", note: "حضور دافئ وسهل النطق" },
   { name: "سَمار", latin: "Samar", note: "طابع ليلي هادئ للضيافة" },
@@ -111,8 +119,9 @@ export default function BrandNamingOfferPage() {
   };
 
   return (
-    <main className="inner-page offers-page brand-naming-offer-page bn2">
+    <main data-sales={sharedFrameEnabled ? "brand-naming" : undefined} className="inner-page offers-page brand-naming-offer-page bn2">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={true} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* On a phone the headline, the price and the WhatsApp CTA all sit in the first screen. */}
@@ -130,6 +139,10 @@ export default function BrandNamingOfferPage() {
             <li><b>3</b><span>ترشيحات نهائية</span></li>
             <li><b>1</b><span>جولة تطوير</span></li>
           </ul>
+          {sharedFrameEnabled && <div className="naming-paths" data-demo-tools="">
+            <a data-demo-tools="" href="#sample-shortlist">جرّب قائمة الأسماء ↓</a>
+            <a data-demo-tools="" href="#naming-example">شاهد مشروع BITHAN ↓</a>
+          </div>}
         </div>
 
         <div className="bn2-video">
@@ -148,16 +161,22 @@ export default function BrandNamingOfferPage() {
             </video>
           </figure>
         </div>
-        <figure className="bn2-deck" aria-label="مثال توضيحي لشكل القائمة المختصرة">
+        <figure id="sample-shortlist" className="bn2-deck" aria-label="مثال توضيحي لشكل القائمة المختصرة">
           <figcaption className="bn2-deck-head"><span>القائمة المختصرة</span><small>مثال توضيحي</small></figcaption>
           <div className="bn2-deck-brief"><small>موجز المشروع</small><p>مقهى مختص في الرياض · جمهور شاب · يخطط لفتح فروع</p></div>
           <ol className="bn2-deck-list">
             {sampleNames.map((item, index) => (
-              <li key={item.latin} style={{ ["--i" as string]: index }}>
-                <span className="bn2-deck-rank">0{index + 1}</span>
-                <span className="bn2-deck-name"><b>{item.name}</b><small>{item.latin}</small></span>
-                <span className="bn2-deck-note">{item.note}</span>
-                <span className="bn2-deck-checks" aria-label="فحوصات مبدئية"><i>المعنى</i><i>النطق</i><i>الدومين</i></span>
+              <li key={item.name}>
+                <details name="sample-choice">
+                  <summary>
+                    <span className="bn2-deck-rank">0{index + 1}</span>
+                    <span className="bn2-deck-name"><b>{item.name}</b><small>{item.latin}</small></span>
+                    <span className="bn2-deck-note">{item.note}</span>
+                    <span className="bn2-deck-checks" aria-label="فحوصات مبدئية"><i>المعنى</i><i>النطق</i><i>الدومين</i></span>
+                    <span data-demo-tools="" aria-hidden="true" className="choice-sign">+</span>
+                  </summary>
+                  <p data-demo-tools="">{directions[index]}</p>
+                </details>
               </li>
             ))}
           </ol>
@@ -196,7 +215,7 @@ export default function BrandNamingOfferPage() {
 
       <NamingReviews locale="ar" />
 
-      <section className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
+      <section id="naming-example" className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
         <div>
           <h2 id="brand-naming-case-title">BITHAN: علامة مجوهرات راقية في قطر</h2>
           <p>اختار العميل اسم BITHAN بعد موجز استراتيجي وقائمة مختصرة وجولة تطوير وفحص مبدئي للدومين والتشابه، وهو فحص ليس تصريحًا قانونيًا. والهوية البصرية التي تلت الاسم خارج نطاق هذه الباقة.</p>

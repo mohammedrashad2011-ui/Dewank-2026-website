@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { IdentityGallery } from "@/app/components/sculpted/brand-studio";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -106,7 +110,7 @@ export default function BrandingPage() {
   };
 
   return (
-    <main id="main-content" className="inner-page branding-page en-service" lang="en" dir="ltr">
+    <main data-studio={sharedFrameEnabled ? "branding" : undefined} id="main-content" className="inner-page branding-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -120,8 +124,10 @@ export default function BrandingPage() {
             <a className="button whatsapp" href={contactLink} target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span>↗</span></a>
           </div>
         </div>
+        {sharedFrameEnabled && <IdentityGallery locale="en" />}
         <BrandLab />
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("branding", false)} />}
 
       <section className="shell brand-diagnosis">
         <div><span className="section-label">The problem we solve</span><h2>The market sees you<br /><em>But does it understand you?</em></h2></div>
