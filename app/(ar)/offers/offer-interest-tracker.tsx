@@ -7,6 +7,7 @@ const allowedOfferKeys = new Set([
   "landing-page-package",
   "seo-audit",
   "brand-naming",
+  "claude-code-marketing",
   "whatsapp-automation-starter",
   "mini-visual-identity",
   "name-identity",

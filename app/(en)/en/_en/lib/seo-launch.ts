@@ -31,6 +31,7 @@ export const englishToArabic: Record<string, string> = {
   "/en/offers/landing-page-package": "/offers/landing-page-package",
   "/en/offers/seo-audit": "/offers/seo-audit",
   "/en/offers/brand-naming": "/offers/brand-naming",
+  "/en/offers/claude-code-marketing": "/offers/claude-code-marketing",
   "/en/offers/whatsapp-automation-starter": "/offers/whatsapp-automation-starter",
   "/en/offers/visual-identity": "/offers/visual-identity",
   "/en/offers/name-identity": "/offers/name-identity",

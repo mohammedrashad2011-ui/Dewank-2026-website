@@ -29,6 +29,12 @@ export const CRM_OFFERS = Object.freeze({
     "تصميم صفحة هبوط",
     "Landing page package"
   ],
+  "claude-code-marketing": [
+    "ai-automation",
+    "/offers/claude-code-marketing",
+    "ربط Claude Code بأدوات التسويق",
+    "Claude Code marketing setup"
+  ],
   "whatsapp-automation-starter": [
     "follow-up-automation",
     "/offers/whatsapp-automation-starter",
