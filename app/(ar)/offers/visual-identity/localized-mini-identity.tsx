@@ -3,6 +3,7 @@
 import { useOfferPrice } from "../use-offer-price";
 import { StickyOfferBar } from "../brand-naming/sticky-offer-bar";
 import "../offer-sticky-cta.css";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 export function MiniIdentityPrice() {
   const price = useOfferPrice("mini-visual-identity");
@@ -16,14 +17,14 @@ function miniIdentityMessage(amount: string, currency: string) {
 export function MiniIdentityWhatsApp({ className, label, id }: { className: string; label: string; id?: string }) {
   const price = useOfferPrice("mini-visual-identity");
   const text = miniIdentityMessage(price.formattedAmount, price.currencyLabel);
-  const href = `https://wa.me/97339066649?text=${encodeURIComponent(text)}`;
+  const href = whatsappUrl(text);
   return <a id={id} className={className} href={href} target="_blank" rel="noreferrer">{label} <span>←</span></a>;
 }
 
 // Mobile order bar: shows whenever the price-panel CTA, the final CTA and the footer are all off screen.
 export function MiniIdentitySticky({ watchIds }: { watchIds: string[] }) {
   const price = useOfferPrice("mini-visual-identity");
-  const href = `https://wa.me/97339066649?text=${encodeURIComponent(miniIdentityMessage(price.formattedAmount, price.currencyLabel))}`;
+  const href = whatsappUrl(miniIdentityMessage(price.formattedAmount, price.currencyLabel));
   return (
     <div className="offer-sticky">
       <StickyOfferBar

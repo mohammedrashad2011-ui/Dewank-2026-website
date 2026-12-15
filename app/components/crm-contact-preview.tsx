@@ -80,6 +80,9 @@ export function CrmContactPreview({ locale, preview=true }: { locale: "ar" | "en
       setResult("failed");
     }finally{inFlight.current=false;}
   }
+  // If sending fails, the visitor can continue on WhatsApp with the service already named. No contact details are included.
+  const serviceLabel=SERVICES.find(([id])=>id===service)?.[ar?1:2]??"";
+  const fallbackMessage=ar?`مرحبًا ديوانك، حاولت إرسال طلب عبر الموقع ولم يصل. الخدمة: ${serviceLabel}`:`Hello Dewank, my website enquiry did not go through. Service: ${serviceLabel}`;
   return (
     <div id="brief-form" className="crm-contact-preview" dir={ar?"rtl":"ltr"}>
       {result==="valid" ? <div ref={statusRef} tabIndex={-1} className="crm-preview-result" role="status">
@@ -103,7 +106,7 @@ export function CrmContactPreview({ locale, preview=true }: { locale: "ar" | "en
           </div>
         </details>
         <label className="crm-preview-consent"><input name="contactConsent" type="checkbox" required/><span>{ar?"أوافق على تواصل ديوانك معي بخصوص طلبي.":"I agree that Dewank may contact me about my enquiry."} <a href={ar?"/privacy":"/en/privacy"}>{ar?"سياسة الخصوصية":"Privacy notice"}</a></span></label>
-        {result==="failed" && <div role="alert" className="crm-preview-error">{failure} <a href="https://wa.me/97339066649" target="_blank" rel="noopener noreferrer">{ar?"واتساب":"WhatsApp"}</a></div>}
+        {result==="failed" && <div role="alert" className="crm-preview-error">{failure} <a href={whatsappUrl(fallbackMessage)} target="_blank" rel="noopener noreferrer">{ar?"واتساب":"WhatsApp"}</a></div>}
         <button className="button primary submit" type="submit" disabled={result==="sending"}>{result==="sending"?(ar?"جارٍ إرسال الطلب…":"Sending…"):preview?(ar?"معاينة إرسال الطلب":"Preview submission"):(ar?"أرسل طلبك":"Send enquiry")}</button>
         </fieldset>
       </form>}

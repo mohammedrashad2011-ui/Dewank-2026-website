@@ -3,6 +3,7 @@
 import { pushCroPackageSelect } from "../../components/cro-package-event";
 import type { OfferPriceKey } from "../offers/offer-pricing";
 import { useOfferPrice } from "../offers/use-offer-price";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 // Price and currency come from the same hook, so the amount on screen and the amount in the WhatsApp text always agree.
 export function CroPackagePrice({ offerKey }: { offerKey: OfferPriceKey }) {
@@ -15,7 +16,7 @@ export function CroPackagePrice({ offerKey }: { offerKey: OfferPriceKey }) {
 export function CroPackageWhatsApp({ offerKey, packageName, className, label }: { offerKey: OfferPriceKey; packageName: string; className: string; label: string }) {
   const price = useOfferPrice(offerKey);
   const text = `مرحبًا ديوانك، أرغب في استشارة مجانية مبدئية لتحديد مدى مناسبة باقة ${packageName} بسعر ${price.formattedAmount} ${price.currencyLabel}. موقعي أو نشاطي: . أرجو توضيح نطاق العمل والخطوات التالية.`;
-  const href = `https://wa.me/97339066649?text=${encodeURIComponent(text)}`;
+  const href = whatsappUrl(text);
   function trackSelect() {
     pushCroPackageSelect({
       package_id: offerKey as "cro-snapshot" | "cro-audit" | "cro-growth-diagnostic",
