@@ -51,8 +51,8 @@ export const offerPricing = {
 
 // One-time connector setups are outside the seasonal promotion.
 const setupPricing = {
-  "claude-insights": gcc(2250, 225, 187, 600),
-  "claude-priorities": gcc(3950, 395, 328, 1055),
+  "claude-insights": gcc(1490, 149, 125, 399),
+  "claude-priorities": gcc(2490, 249, 207, 665),
   "claude-execution": gcc(6450, 645, 535, 1720),
 } as const satisfies Record<string, OfferPriceConfig>;
 type SetupKey = keyof typeof setupPricing;

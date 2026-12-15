@@ -49,8 +49,8 @@ export function Setup({ar}:{ar:boolean}) {
     <section className={s.hero}>
       <div>
         <div className={s.kicker}>{ar?"إعداد وتسليم لمرة واحدة":"One-time setup and handover"}</div>
-        <h1>{ar?<>اربط <bdi>Claude Code</bdi><br/>بأدوات التسويق</>:<>Connect Claude Code<br/>to your marketing tools</>}</h1>
-        <p>{ar?"اسأل عن أداء موقعك بالعربي. نربط بيانات البحث والزيارات لتعرف كيف يصل الناس إليك، وأين تبدأ التحسين.":"Ask how people find your site and where enquiries drop off. Bring search and analytics into one place to decide what to improve first."}</p>
+        <h1>{ar?<>اعرف أين يضيع زوّارك<br/>وماذا تصلح أولًا</>:<>See where visitors drop off<br/>and what to fix first</>}</h1>
+        <p>{ar?<>نربط بيانات Search Console وGA4 لموقعك بـ <bdi>Claude Code</bdi>، فتسأل عن أداء موقعك بالعربي وتحصل على إجابة واضحة بدل جداول لا تفهمها.</>:<>We connect your Search Console and GA4 data to <bdi>Claude Code</bdi>, so you can ask about your site in plain language and get a clear answer instead of tables.</>}</p>
         <div className={s.start}>
           <a className={s.cta} href="#plans">{ar?"قارن الباقات":"Compare plans"} <span>↓</span></a>
           <span>{ar?"يبدأ من":"From"} <bdi>{money("claude-insights")}</bdi></span>
@@ -80,13 +80,14 @@ export function Setup({ar}:{ar:boolean}) {
         {tiers.map(({key,...copy},i)=>{
           const [name,mode,...lines]=copy[lang];
           const message=ar
-            ? "مرحبًا ديوانك، "+(i===2?"أرغب في التحقق من إمكانية التنفيذ فقط، دون تفويض بالتفعيل أو الإنفاق أو النشر.":"أرغب في طلب إعداد Claude Code.")+"\n"+name+" — "+money(key)+"\nرابط الموقع: "
-            : "Hi Dewank, "+(i===2?"I want a feasibility check only. I do not authorise activation, spending or publishing.":"I would like a Claude Code setup.")+"\n"+name+" — "+money(key)+"\nWebsite: ";
+            ? "مرحبًا ديوانك، "+(i===2?"أرغب في التحقق من إمكانية التنفيذ فقط، دون تفويض بالتفعيل أو الإنفاق أو النشر.":"أرغب في طلب إعداد Claude Code.")+"\n"+name+(i===2?"":" — "+money(key))+"\nرابط الموقع: "
+            : "Hi Dewank, "+(i===2?"I want a feasibility check only. I do not authorise activation, spending or publishing.":"I would like a Claude Code setup.")+"\n"+name+(i===2?"":" — "+money(key))+"\nWebsite: ";
           return <article key={key} id={key} className={s.card}>
             <div className={s.mode}><b dir="ltr">0{i+1}</b><span>{mode}</span></div>
             <h3>{name}</h3>
-            <small>{i===2?(ar?"تقدير مقترح من":"Proposed from"):(ar?"دفعة واحدة من":"One payment from")}</small>
-            <strong className={s.price}><bdi>{money(key)}</bdi></strong>
+            {i===1&&<span className={s.badge}>{ar?"الموصى بها":"Recommended"}</span>}
+            <small>{i===2?(ar?"بعد فحص الإمكانية":"After a feasibility check"):(ar?"دفعة واحدة من":"One payment from")}</small>
+            <strong className={s.price}>{i===2?(ar?"السعر حسب النطاق":"Priced to scope"):<bdi>{money(key)}</bdi>}</strong>
             <ul>{lines.slice(0,3).map(line=><li key={line}>{line}</li>)}</ul>
             <a className={s.cta} data-tier={key} href={"https://wa.me/97339066649?text="+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{lines[3]} <span aria-hidden="true">↗</span></a>
           </article>;

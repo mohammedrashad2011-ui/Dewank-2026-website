@@ -21,8 +21,8 @@ export type HubOffer = {
 export const hubOffers: HubOffer[] = [
   {
     slug: "claude-code-marketing", path: "/offers/claude-code-marketing", filter: "automation", priceKey: "claude-insights", icon: "funnel",
-    ar: { category: "تحليلات وأتمتة", time: "دفعة واحدة", title: "ربط Claude Code بأدوات التسويق", hook: "موقع واحد، 3 تقارير، 7 أيام دعم للإعداد", text: "اسأل عن أداء موقعك من Search Console وGA4، ثم حدّد صفحات التحسين. قارن 3 مستويات تبدأ بالقراءة فقط.", label: "الإعداد من", aria: "ربط Claude Code بأدوات التسويق", cta: "قارن الباقات" },
-    en: { category: "Analytics & automation", time: "One-time setup", title: "Connect Claude Code to your marketing tools", hook: "One site, 3 reports, 7 days of setup support", text: "Ask about search performance and GA4 activity, then see where to focus. Compare three levels starting with read-only access.", label: "Setup from", aria: "Connect Claude Code to your marketing tools", cta: "Compare plans" },
+    ar: { category: "تحليلات وأتمتة", time: "دفعة واحدة", title: "ربط Claude Code بأدوات التسويق", hook: "اعرف أين يضيع زوّارك وماذا تصلح أولًا", text: "نربط Search Console وGA4 بـ Claude Code للقراءة فقط: 3 تقارير وجلسة تسليم و7 أيام دعم.", label: "الإعداد من", aria: "ربط Claude Code بأدوات التسويق", cta: "قارن الباقات" },
+    en: { category: "Analytics & automation", time: "One-time setup", title: "Connect Claude Code to your marketing tools", hook: "See where visitors drop off and what to fix first", text: "We connect Search Console and GA4 to Claude Code, read-only: three reports, a handover session and seven days of support.", label: "Setup from", aria: "Connect Claude Code to your marketing tools", cta: "Compare plans" },
   },
   {
     slug: "brand-naming", path: "/offers/brand-naming", filter: "brand", priceKey: "brand-naming", icon: "tag",
