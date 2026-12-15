@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -34,7 +35,8 @@ export default function GoogleVsMetaGuide() {
 
   return <main className="guides-page"><Header /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <article><header className="article-hero shell"><nav className="article-breadcrumbs" aria-label="مسار الصفحة"><Link href="/">الرئيسية</Link><span>/</span><Link href="/guides">أدلة النمو</Link><span>/</span><span>الإعلانات المدفوعة</span></nav><h1>{title}</h1><p>السؤال ليس أي منصة أقوى في المطلق. السؤال: أين توجد نية العميل الآن، وهل نريد التقاط طلب موجود أم صناعة اهتمام ثم نقله إلى القرار؟</p><div className="article-meta"><span>آخر تحديث: 5 أكتوبر 2026</span><span>وقت القراءة: 7 دقائق</span><span>التركيز: اختيار القناة</span></div></header>
-    <div className="article-layout shell"><div className="article-body">
+    <ArticleReader ar={true} />
+      <div className="article-layout shell"><div className="article-body">
       <h2 id="short-answer">الإجابة المختصرة</h2><div className="article-answer"><p><strong>Google Ads</strong> تميل لأن تكون أقوى عندما يبحث العميل بالفعل عن الحل. <strong>Meta Ads</strong> تميل لأن تكون أقوى عندما تحتاج لخلق الانتباه واختبار الرسائل والوصول لجمهور لم يبدأ البحث بعد. الاختيار الصحيح يبدأ من نية العميل، لا من شهرة المنصة.</p></div>
       <h2 id="compare">مقارنة سريعة</h2><div className="article-table"><table><thead><tr><th>العنصر</th><th>Google Ads</th><th>Meta Ads</th></tr></thead><tbody><tr><td><strong>النية</strong></td><td>طلب موجود وبحث مباشر</td><td>اكتشاف واهتمام وإعادة استهداف</td></tr><tr><td><strong>أفضل مدخل</strong></td><td>كلمات بحث تجارية</td><td>زاوية إعلانية وCreative قوي</td></tr><tr><td><strong>الصفحة</strong></td><td>تطابق قوي مع الاستعلام</td><td>شرح وإقناع سريع من أول شاشة</td></tr><tr><td><strong>الاختبار</strong></td><td>كلمات وإعلانات وصفحات</td><td>جمهور ورسالة وتصميم وعرض</td></tr><tr><td><strong>الخطر الشائع</strong></td><td>دفع مقابل بحث غير مناسب</td><td>وصول كبير بلا نية كافية</td></tr></tbody></table></div>
       <h2 id="google">اختر Google عندما</h2><ul><li>العميل يكتب اسم الخدمة أو المشكلة في البحث.</li><li>لديك صفحة واضحة تستقبل نفس نية الكلمة.</li><li>تريد التقاط طلب قريب من قرار التواصل أو الشراء.</li><li>يمكنك قياس واتساب أو نموذج أو مكالمة كتحويل.</li></ul>

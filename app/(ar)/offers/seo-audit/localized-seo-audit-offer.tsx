@@ -3,6 +3,7 @@
 import { useOfferPrice } from "../use-offer-price";
 import { StickyOfferBar } from "../brand-naming/sticky-offer-bar";
 import "../offer-sticky-cta.css";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 export function SeoAuditOfferPrice() {
   const price = useOfferPrice("seo-audit");
@@ -16,13 +17,13 @@ function seoAuditMessage(amount: string, currency: string) {
 export function SeoAuditWhatsApp({ className, label, id }: { className: string; label: string; id?: string }) {
   const price = useOfferPrice("seo-audit");
   const text = seoAuditMessage(price.formattedAmount, price.currencyLabel);
-  const href = `https://wa.me/97339066649?text=${encodeURIComponent(text)}`;
+  const href = whatsappUrl(text);
   return <a id={id} className={className} href={href} target="_blank" rel="noreferrer">{label} <span>←</span></a>;
 }
 
 export function SeoAuditSticky({ watchIds }: { watchIds: string[] }) {
   const price = useOfferPrice("seo-audit");
-  const href = `https://wa.me/97339066649?text=${encodeURIComponent(seoAuditMessage(price.formattedAmount, price.currencyLabel))}`;
+  const href = whatsappUrl(seoAuditMessage(price.formattedAmount, price.currencyLabel));
   return (
     <div className="offer-sticky">
       <StickyOfferBar watchIds={watchIds} alwaysWhenHidden ctaMinVisibleRatio={0.5} href={href} label="اطلب فحص موقعك" priceLabel="فحص شامل من" price={`${price.formattedAmount} ${price.currencyLabel}`} arrow="←" />

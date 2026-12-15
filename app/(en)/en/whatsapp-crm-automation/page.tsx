@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import "@/app/components/sculpted/automation-services.css";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -56,7 +60,7 @@ export default function WhatsAppAutomationPage() {
   };
 
   return (
-    <main id="main-content" className="wa-page en-service" lang="en" dir="ltr">
+    <main data-automation-service={sharedFrameEnabled ? "crm" : undefined} id="main-content" className="wa-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -75,9 +79,10 @@ export default function WhatsAppAutomationPage() {
             </div>
             <div className="wa-proof-strip"><span>Reply and qualify</span><span>CRM</span><span>Booking</span><span>Follow-up</span><span>Handover to a person</span></div>
           </div>
-          <WhatsAppHeroDemo />
+          <WhatsAppHeroDemo interactive={sharedFrameEnabled} />
         </div>
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("whatsapp-automation", false)} />}
 
       <section className="shell wa-aeo-answer" aria-labelledby="wa-aeo-title">
         <small>Quick answer</small>

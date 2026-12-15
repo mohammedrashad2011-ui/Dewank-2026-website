@@ -1,9 +1,13 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import "@/app/components/sculpted/social.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata, servedMarkets, serviceId, organizationId } from "../../../lib/seo";
 import { Footer, Header } from "../../../components/site-shell";
 import { InlineOfferPrice } from "../../offers/inline-offer-price";
-import { SocialPaths, SocialProblems, SocialSamples, SocialSectors, socialExtraFaqs } from "./social-extras";
+import { SocialArt, SocialPaths, SocialProblems, SocialSamples, SocialSectors, socialExtraFaqs } from "./social-extras";
 import "./social-media-content.css";
 import "./content-spacing-fix.css";
 import "./content-guides.css";
@@ -93,7 +97,7 @@ export default function SocialMediaContentPage() {
   };
 
   return (
-    <main className="inner-page content-service-page">
+    <main data-social={sharedFrameEnabled ? "" : undefined} className="inner-page content-service-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -105,13 +109,15 @@ export default function SocialMediaContentPage() {
           <h1>إدارة حسابات السوشيال ميديا<br/><em>تبني حضورًا وطلبًا</em></h1>
           <p>نحوّل حسابك من منشورات متفرقة إلى منظومة محتوى واضحة: رسالة، أفكار، تصميم، كابشنات وخطة نشر تخدم هدفًا تجاريًا، لا مجرد ملء التقويم.</p>
           <div className="content-actions">
+            {sharedFrameEnabled && <a className="social-jump" data-social-jump="" href="#monthly-management">قارن باقات الإدارة <span aria-hidden="true">↓</span></a>}
             <a className="button primary offer-consultation-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">ابدأ إدارة حسابك <span>←</span></a>
             <Link className="button secondary" href="/offers/30-day-content-package"><span>باقة 30 يومًا · <InlineOfferPrice offerKey="30-day-content-package" /></span></Link>
           </div>
           <p className="sm-microcopy">بدون أي التزام. أرسل نشاطك ورابط حسابك، ونكتب لك النطاق والسعر قبل الدفع.</p>
         </div>
-        <div className="content-orbit" aria-hidden="true"><i/><i/><i/><i/></div>
+        {sharedFrameEnabled ? <SocialArt locale="ar" /> : <div className="content-orbit" aria-hidden="true"><i/><i/><i/><i/></div>}
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("social-media-content", true)} />}
 
       <SocialSamples locale="ar" />
 

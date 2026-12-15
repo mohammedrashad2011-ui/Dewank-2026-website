@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { NameStudio } from "@/app/components/sculpted/brand-studio";
 import NamingDecisionMotion from "../../../components/naming-decision-motion";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
@@ -78,7 +82,7 @@ export default function BrandNamingPage() {
   };
 
   return (
-    <main id="main-content" className="inner-page branding-page naming-service-page en-service" lang="en" dir="ltr">
+    <main data-studio={sharedFrameEnabled ? "naming" : undefined} id="main-content" className="inner-page branding-page naming-service-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -92,12 +96,13 @@ export default function BrandNamingPage() {
             <a className="button primary" href={contactLink} target="_blank" rel="noopener noreferrer">Discuss your naming project <span>↗</span></a>
           </div>
         </div>
-        <div className="brand-diagnosis-copy naming-service-package" id="starter-price">
+        <div className="brand-diagnosis-copy naming-service-package" id="starter-price">{sharedFrameEnabled && <NameStudio locale="en" />}
           <span className="section-label">The defined package</span>
           <h2>Starts at<br /><em><OfferPrice offerKey="brand-naming" className="brand-price-value" /></em></h2>
           <p>The price covers 10–15 names with their meanings, preliminary checks of meaning, similarity and domain availability, a top-three decision matrix, 3 taglines and one development round. It starts in Saudi riyals, and in your country&apos;s approved price where one exists.</p>
         </div>
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("brand-naming", false)} />}
 
       <section className="shell brand-diagnosis">
         <div><h2>A weak name<br /><em>costs more later</em></h2></div>

@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SiteFrame from "@/app/components/sculpted/site-frame";
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { RootBodyStart } from "../components/root-document";
@@ -64,15 +66,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Self-hosted variable fonts (see app/fonts.css). Preload both subsets so text renders
-  // in Alexandria on first paint; preloading only the Arabic file delayed LCP in benchmarks.
-  preload("/fonts/alexandria-arabic.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  // Prioritise English copy. The language switch loads Arabic glyphs on demand.
   preload("/fonts/alexandria-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en" dir="ltr" style={fontVariables}>
       <body>
         <RootBodyStart language="en" />
-        {children}
+        {sharedFrameEnabled
+          ? <SiteFrame locale="en">{children}</SiteFrame>
+          : children}
         <DeferredClientLayer />
       </body>
     </html>

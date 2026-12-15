@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -100,6 +101,7 @@ export default function SocialMediaManagementCostGuide() {
         <div className="cost-snapshot-note"><strong>تحتاج المحتوى فقط؟</strong><span>قد لا تحتاج إدارة شهرية كاملة. ابدأ بنطاق محدد ثم وسّع الخدمة عند الحاجة.</span><Link href="/offers/30-day-content-package">شاهد باقة محتوى 30 يومًا</Link></div>
       </section>
 
+      <ArticleReader ar={true} />
       <div className="article-layout shell">
         <div className="article-body">
           <h2 id="short-answer">الإجابة المختصرة</h2>

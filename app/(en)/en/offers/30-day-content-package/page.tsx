@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -85,8 +88,9 @@ export default function ContentOfferPage() {
   };
 
   return (
-    <main id="main-content" className="inner-page offers-page sales-machine-page en-service" lang="en" dir="ltr">
+    <main data-sales={sharedFrameEnabled ? "30-day-content-package" : undefined} id="main-content" className="inner-page offers-page sales-machine-page en-service" lang="en" dir="ltr">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("30-day-content-package", false)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://dewank.com/en" }, { "@type": "ListItem", position: 2, name: "Offers", item: "https://dewank.com/en/offers" }, { "@type": "ListItem", position: 3, name: "30-day content package", item: "https://dewank.com/en/offers/30-day-content-package" }] }) }} />
@@ -128,7 +132,7 @@ export default function ContentOfferPage() {
       <ContentSamplePlan locale="en" />
 
       <section className="shell offer-deliverables sales-deliverables">
-        <div><span className="section-label">What you receive</span><h2>Every piece has a job<br/>in the month's plan</h2><p>Delivery usually takes 10–14 working days after we receive the information and materials we need and the direction is approved.</p></div>
+        <div><span className="section-label">What you receive</span><h2>Every piece has a job<br/>in the month&apos;s plan</h2><p>Delivery usually takes 10–14 working days after we receive the information and materials we need and the direction is approved.</p></div>
         <div className="deliverable-list">{deliverables.map(([title, text]) => <article className="deliverable-item" key={title}><b>{title}</b><p>{text}</p></article>)}</div>
       </section>
 

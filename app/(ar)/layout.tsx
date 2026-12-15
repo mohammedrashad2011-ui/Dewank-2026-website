@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SiteFrame from "@/app/components/sculpted/site-frame";
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { RootBodyStart } from "../components/root-document";
@@ -72,7 +74,9 @@ export default function RootLayout({
     <html lang="ar" dir="rtl" style={fontVariables}>
       <body>
         <RootBodyStart />
-        {children}
+        {sharedFrameEnabled
+          ? <SiteFrame locale="ar">{children}</SiteFrame>
+          : children}
         <DeferredClientLayer />
       </body>
     </html>

@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -85,8 +88,9 @@ export default function Instagram14DayUpgradeOffer() {
   };
 
   return (
-    <main className="inner-page offers-page oe-page instagram-upgrade-page">
+    <main data-sales={sharedFrameEnabled ? "instagram-14-day-upgrade" : undefined} className="inner-page offers-page oe-page instagram-upgrade-page">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("instagram-14-day-upgrade", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="shell offer-detail-hero instagram-upgrade-hero">

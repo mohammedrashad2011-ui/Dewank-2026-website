@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getCrmOffer, crmOfferPath } from "@/app/lib/crm/offer-catalog.mjs";
 import { explicitConsent, permittedCampaign } from "@/app/lib/crm/browser-attribution";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 const SERVICES = [
   ["brand-naming","اختيار اسم تجاري","Brand naming"],
@@ -79,12 +80,15 @@ export function CrmContactPreview({ locale, preview=true }: { locale: "ar" | "en
       setResult("failed");
     }finally{inFlight.current=false;}
   }
+  // If sending fails, the visitor can continue on WhatsApp with the service already named. No contact details are included.
+  const serviceLabel=SERVICES.find(([id])=>id===service)?.[ar?1:2]??"";
+  const fallbackMessage=ar?`مرحبًا ديوانك، حاولت إرسال طلب عبر الموقع ولم يصل. الخدمة: ${serviceLabel}`:`Hello Dewank, my website enquiry did not go through. Service: ${serviceLabel}`;
   return (
     <div id="brief-form" className="crm-contact-preview" dir={ar?"rtl":"ltr"}>
       {result==="valid" ? <div ref={statusRef} tabIndex={-1} className="crm-preview-result" role="status">
         <h3>{preview?(ar?"نجحت معاينة النموذج":"Form preview passed"):(ar?"تم استلام طلبك بنجاح":"Your enquiry has been received")}</h3>
         <p>{preview?(ar?"لم يُرسل أي طلب حقيقي الآن.":"No real enquiry was sent."):(ar?"سيتواصل معك فريق ديوانك بخصوص طلبك.":"The Dewank team will contact you about your enquiry.")}</p>
-        {!preview && <><p>{ar?"رقم الطلب:":"Reference:"} <bdi>{reference}</bdi></p><a className="button whatsapp" href={"https://wa.me/97339066649?text="+encodeURIComponent((ar?"مرحبًا، أود متابعة طلبي رقم ":"Hello, I would like to follow up on enquiry ")+reference)} target="_blank" rel="noopener noreferrer">{ar?"تواصل عبر واتساب الآن (اختياري)":"Message us on WhatsApp (optional)"}</a></>}
+        {!preview && <><p>{ar?"رقم الطلب:":"Reference:"} <bdi>{reference}</bdi></p><a className="button whatsapp" href={whatsappUrl((ar?"مرحبًا، أود متابعة طلبي رقم ":"Hello, I would like to follow up on enquiry ")+reference)} target="_blank" rel="noopener noreferrer">{ar?"تواصل عبر واتساب الآن (اختياري)":"Message us on WhatsApp (optional)"}</a></>}
         {preview && <button className="button" type="button" onClick={()=>setResult("idle")}>{ar?"إعادة المعاينة":"Try again"}</button>}
       </div> : <form className="contact-form" onSubmit={onSubmit} aria-busy={result==="sending"}>
         <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
@@ -102,7 +106,7 @@ export function CrmContactPreview({ locale, preview=true }: { locale: "ar" | "en
           </div>
         </details>
         <label className="crm-preview-consent"><input name="contactConsent" type="checkbox" required/><span>{ar?"أوافق على تواصل ديوانك معي بخصوص طلبي.":"I agree that Dewank may contact me about my enquiry."} <a href={ar?"/privacy":"/en/privacy"}>{ar?"سياسة الخصوصية":"Privacy notice"}</a></span></label>
-        {result==="failed" && <div role="alert" className="crm-preview-error">{failure} <a href="https://wa.me/97339066649" target="_blank" rel="noopener noreferrer">{ar?"واتساب":"WhatsApp"}</a></div>}
+        {result==="failed" && <div role="alert" className="crm-preview-error">{failure} <a href={whatsappUrl(fallbackMessage)} target="_blank" rel="noopener noreferrer">{ar?"واتساب":"WhatsApp"}</a></div>}
         <button className="button primary submit" type="submit" disabled={result==="sending"}>{result==="sending"?(ar?"جارٍ إرسال الطلب…":"Sending…"):preview?(ar?"معاينة إرسال الطلب":"Preview submission"):(ar?"أرسل طلبك":"Send enquiry")}</button>
         </fieldset>
       </form>}

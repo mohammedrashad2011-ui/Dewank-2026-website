@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { About } from "@/app/components/sculpted/pages";
 import Image from "next/image";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
@@ -64,6 +66,10 @@ export default function AboutPage() {
     ],
   };
 
+  if (sharedFrameEnabled) return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    <About locale="en" values={values} services={serviceMap} faqs={faqs}/>
+  </>;
   return (
     <main id="main-content" className="about-page about-entity-page en-service" lang="en" dir="ltr">
       <Header />

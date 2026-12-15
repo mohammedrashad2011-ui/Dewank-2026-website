@@ -1,3 +1,9 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { CroSwitch, CroJump } from "@/app/components/sculpted/cro-switch";
+import "@/app/components/sculpted/web-services.css";
+import "@/app/components/sculpted/cro-service.css";
 import "@/app/components/crm-contact-preview.css";
 import { crmVisible } from "@/app/lib/crm/capture-mode";
 import { CrmOfferActions } from "@/app/components/crm-offer-actions";
@@ -110,7 +116,7 @@ export default function ConversionRateOptimizationPage() {
   };
 
   return (
-    <main className="sa-page cro-page">
+    <main data-web-service={sharedFrameEnabled ? "cro" : undefined} className="sa-page cro-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -124,8 +130,12 @@ export default function ConversionRateOptimizationPage() {
             <a href="#audit">اعرف ما يشمله التدقيق</a>
           </div>
         </div>
-        <CroDiagnosticPanel locale="ar" />
+        {sharedFrameEnabled ? (
+          <CroSwitch ar={true}><CroDiagnosticPanel locale="ar" /></CroSwitch>
+        ) : <CroDiagnosticPanel locale="ar" />}
       </section>
+      {sharedFrameEnabled && <CroJump ar={true} />}
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("conversion-rate-optimization", true)} />}
 
       <section className="sa-truth">
         <div className="shell sa-truth-grid">
@@ -274,7 +284,7 @@ export default function ConversionRateOptimizationPage() {
         </div>
       </section>
 
-      <section className="sa-faq shell">
+      <section id="cro-questions" className="sa-faq shell">
         <div className="sa-section-head"><div><span className="sa-label">الأسئلة الشائعة</span><h2>قبل أن تطلب التدقيق<br/><em>هذه أهم الإجابات</em></h2></div><p>التفاصيل النهائية تتحدد بعد تحديد النطاق، وليس بقائمة عامة.</p></div>
         <div className="sa-faq-grid">{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>)}</div>
       </section>

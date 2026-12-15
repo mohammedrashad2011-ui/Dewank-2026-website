@@ -40,6 +40,8 @@ const sharedPaths = new Set([
   "/website-design",
   "/ai-automation",
   "/offers/30-day-content-package",
+  "/privacy",
+  "/offers/ai-video-production",
   "/offers/ai-product-photography",
   "/offers/brand-naming",
   "/offers/google-ads-launch",

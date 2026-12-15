@@ -1,0 +1,71 @@
+html body main .guide, html body main dialog.modal {
+  font-family:var(--font-arabic),sans-serif;
+  background:#1c1917;
+  color:#fffaf4;
+  border-radius:24px;
+  text-align:start;
+}
+html body main .guide { width:min(89%,1280px); margin:16px auto 42px; }
+html body main .body {
+  padding:clamp(20px,3.2vw,46px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,3vw,42px);
+  border-radius:inherit;
+  background:radial-gradient(ellipse at 82% 0%,#592f20,transparent 65%);
+}
+html body main .body .top { display:flex; gap:14px; align-items:center; min-height:30px; }
+html body main .body small { color:#ffb28c; font-size:13px; font-weight:650; }
+html body main .body strong { display:block; margin:9px 0 20px; font-size:clamp(21px,2vw,31px); line-height:1.4; color:white; }
+html body main .body :is(.choices,.links) { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+html body main .body .choices button,html body main dialog.modal .body .choices button {
+  background:#ffffff08; color:white; border:1px solid #ffffff55; min-height:44px;
+  font:inherit; font-size:14px; font-weight:600; padding:9px 15px; border-radius:24px;
+  cursor:pointer; text-align:center; white-space:normal;
+}
+html body main :is(.guide,dialog.modal) .body .choices button[aria-pressed=true] { background:#ff9b71; border-color:#ff9b71; color:#211914; }
+html body main .body .choices button:hover { border-color:#ffad82; }
+html body main .body .top button { min-height:40px; color:white; font-size:13px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+html body main .answer { background:#fffaf4; color:#211914; padding:clamp(16px,2vw,28px); border-radius:16px; }
+html body main .body .answer p { margin:0 0 12px; color:#302923; font-size:16px; font-weight:500; line-height:1.78; max-width:none; }
+html body main .body .links a,html body main dialog.modal .body .links button {
+  background:#c23309; color:white; border-radius:25px; display:inline-flex; align-items:center; justify-content:center;
+  font:inherit; font-size:14px; font-weight:650; padding:10px 16px; min-height:44px; text-align:center; line-height:1.55;
+}
+html body main .body .links a+a { color:#852508; background:transparent; padding-inline:6px; text-decoration:underline; text-underline-offset:4px; }
+html body main :is(.guide,.modal) :focus-visible { outline:3px solid #ff965e; outline-offset:3px; }
+html body main:global(.inner-page)[data-sales] [data-shopping-tools] button.trigger { border:1px solid #ca380b; color:#aa300d; }
+html body main:global(.inner-page)[data-sales] [data-shopping-tools] .modal {
+  position:fixed; inset:0; margin:auto; width:min(92%,520px); max-height:88dvh; height:fit-content;
+  border:0; padding:0; overflow:auto; overscroll-behavior:contain;
+}
+.modal::backdrop { background:#140e0ac4; }
+html:has(.modal[open]) { overflow:hidden; }
+.inner { position:relative; border-radius:inherit; }
+html body main dialog.modal .body { display:block; padding:24px; }
+html body main dialog.modal .answer { margin-top:22px; }
+html body main:global(.inner-page)[data-sales] [data-shopping-tools] .modal .close {
+  position:absolute; inset-inline-end:12px; top:12px; display:grid; place-items:center; padding:0;
+  width:44px; height:44px; border-radius:50%; background:#ffffff1c; color:white; font-size:24px;
+}
+html body main:global(.inner-page)[data-sales] [data-shopping-tools] dialog.modal .body .choices button {
+  background:#ffffff08; border:1px solid #ffffff55; color:white; font-size:14px; min-height:44px; padding:9px 15px;
+}
+html body main:global(.inner-page)[data-sales] [data-shopping-tools] dialog.modal .body .choices button[aria-pressed=true] { background:#ff9b71; color:#211914; }
+html body main:global(.inner-page)[data-sales] [data-shopping-tools] dialog.modal .body .links button { background:#c23309; color:white; padding:10px 16px; font-size:14px; }
+html body main:global(.inner-page)[data-sales] .priceFocus:focus { outline:3px solid #ed642e; outline-offset:3px; scroll-margin-top:100px; }
+@media(max-width:850px) {
+  html body main .body { grid-template-columns:1fr; gap:20px; }
+}
+@media(max-width:600px) {
+  html body main:global(.inner-page)[data-sales] [data-shopping-tools]:has(.trigger) { flex-wrap:wrap; padding:6px 8px; gap:4px; }
+  html body main:global(.inner-page)[data-sales] [data-shopping-tools]:has(.trigger)>button { padding:6px; font-size:12px; min-height:44px; }
+  html body main:global(.inner-page)[data-sales] [data-shopping-tools]:has(.trigger)>button svg { display:none; }
+  html body main .body .links a { width:100%; }
+  html body main .body .choices button { font-size:13px; padding-inline:11px; }
+}
+@media(max-width:460px) {
+  html body main:global(.inner-page)[data-sales] [data-shopping-tools]:has(.trigger)>button { flex:1 1 46%; justify-content:center; }
+}
+

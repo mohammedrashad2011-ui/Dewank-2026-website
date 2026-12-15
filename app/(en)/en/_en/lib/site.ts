@@ -1,11 +1,13 @@
 // Single source of truth for the English site's operational contact channels.
 // Official WhatsApp number as approved for this project.
-export const WHATSAPP_NUMBER = "97339066649";
+import { WHATSAPP_NUMBER, whatsappUrl } from "@/app/lib/whatsapp";
+
+export { WHATSAPP_NUMBER };
 export const CONTACT_EMAIL = "hello@dewank.com";
 export const SITE_NAME = "Dewank";
 
 export function whatsappHref(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return whatsappUrl(message);
 }
 
 // The brief is sent by the visitor's own email client, so no server or

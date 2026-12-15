@@ -3,6 +3,7 @@
 import { useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import "./home-service-experience.css";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 type Language = "ar" | "en";
 type Focus = "growth" | "web" | "brand" | "automation";
@@ -96,7 +97,7 @@ export default function HomeServiceExperience({locale}: {locale: Language}) {
   const enquiryText = locale === "ar"
     ? `مرحبًا ديوانك، أريد مناقشة ${item.title} لنشاطي. نشاطي هو: `
     : `Hello Dewank, I'd like to discuss ${item.title} for my business. My business is: `;
-  const enquiryHref = `https://wa.me/97339066649?text=${encodeURIComponent(enquiryText)}`;
+  const enquiryHref = whatsappUrl(enquiryText);
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return;
     const box=event.currentTarget.getBoundingClientRect();

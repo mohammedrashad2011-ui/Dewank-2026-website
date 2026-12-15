@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -51,6 +52,7 @@ export default function WhatsappCrmAutomationGuide() {
         <p>الرد السريع وحده لا يمنع ضياع العميل. النظام الحقيقي يعرف من تواصل، ماذا يريد، من يتابعه، وما الخطوة التالية، ثم يقيس أين توقفت الفرصة.</p>
         <div className="article-meta"><span>آخر تحديث: 5 أكتوبر 2026</span><span>وقت القراءة: 11 دقيقة</span><span>التركيز: الأتمتة والتحويل</span></div>
       </header>
+      <ArticleReader ar={true} />
       <div className="article-layout shell">
         <div className="article-body">
           <h2 id="short-answer">الإجابة المختصرة</h2>

@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -43,6 +44,7 @@ export default function MarketingKpisGuide() {
         <p>مؤشرات الأداء ليست لوحة مليئة بالأرقام. المؤشر الجيد يجيب عن سؤال: هل نتحرك نحو هدف تجاري، وأين يتسرب العميل إذا لم نصل إليه؟</p>
         <div className="article-meta"><span>آخر تحديث: 30 أغسطس 2026</span><span>وقت القراءة: 8 دقائق</span><span>التركيز: القياس والقرار</span></div>
       </header>
+      <ArticleReader ar={true} />
       <div className="article-layout shell">
         <div className="article-body">
           <h2>ما أهم مؤشرات الأداء في التسويق؟</h2>

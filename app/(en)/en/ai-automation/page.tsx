@@ -1,3 +1,8 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { BookingExample } from "@/app/components/sculpted/booking-example";
+import "@/app/components/sculpted/automation-services.css";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -82,8 +87,18 @@ export default function AiAutomationPage() {
     ],
   };
 
+  const map = (
+    <div className="ai-hero-map" aria-hidden="true">
+      <div className="ai-node ai-node-main">AI</div>
+      <div className="ai-node ai-node-a">WhatsApp</div>
+      <div className="ai-node ai-node-b">CRM</div>
+      <div className="ai-node ai-node-c">Sales</div>
+      <div className="ai-node ai-node-d">Reports</div>
+      <i /><i /><i /><i />
+    </div>
+  );
   return (
-    <main id="main-content" className="ai-page en-service" lang="en" dir="ltr">
+    <main data-automation-service={sharedFrameEnabled ? "ai" : undefined} id="main-content" className="ai-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
@@ -100,15 +115,9 @@ export default function AiAutomationPage() {
             <span>WhatsApp</span><span>CRM</span><span>Lead qualification</span><span>Follow-up</span><span>Operations</span>
           </div>
         </div>
-        <div className="ai-hero-map" aria-hidden="true">
-          <div className="ai-node ai-node-main">AI</div>
-          <div className="ai-node ai-node-a">WhatsApp</div>
-          <div className="ai-node ai-node-b">CRM</div>
-          <div className="ai-node ai-node-c">Sales</div>
-          <div className="ai-node ai-node-d">Reports</div>
-          <i /><i /><i /><i />
-        </div>
+        {sharedFrameEnabled ? <BookingExample ar={false}>{map}</BookingExample> : map}
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("ai-automation", false)} />}
 
       <section className="ai-answer shell" id="quick-answer">
         <span className="ai-label">Quick answer</span>
@@ -134,7 +143,7 @@ export default function AiAutomationPage() {
           <h2>From the first message<br /><em>to the booking or order</em></h2>
         </div>
         <div className="ai-flow">
-          {workflow.map(([heading, text], index) => <article key={heading}><div><h3>{heading}</h3><p>{text}</p></div></article>)}
+          {workflow.map(([heading, text]) => <article key={heading}><div><h3>{heading}</h3><p>{text}</p></div></article>)}
         </div>
       </section>
 

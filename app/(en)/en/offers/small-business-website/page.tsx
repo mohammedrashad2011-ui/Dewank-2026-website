@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { resolveCurrentOfferPrice } from "@/app/(ar)/offers/offer-pricing";
 import "@/app/components/crm-contact-preview.css";
@@ -39,7 +42,7 @@ const deliverables = [
   ["Seven days of support after launch", "A short technical follow-up to fix any errors that appear after the site goes live."],
 ];
 
-const process = [
+const processSteps = [
   ["01", "We define the pages", "We understand the business, the services and the goal, then define the five pages or fewer and what each one needs."],
   ["02", "We arrange the content", "We set the order, headings and information required before the design details begin."],
   ["03", "We design and build", "We build the interface, make it responsive, and connect the contact route and the basic analytics."],
@@ -108,8 +111,9 @@ export default function SmallBusinessWebsiteOfferPage() {
   };
 
   return (
-    <main id="main-content" className="inner-page offers-page small-website-page en-service" lang="en" dir="ltr">
+    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} id="main-content" className="inner-page offers-page small-website-page en-service" lang="en" dir="ltr">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("small-business-website", false)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       <section className="shell offer-detail-hero small-website-hero">
@@ -146,7 +150,7 @@ export default function SmallBusinessWebsiteOfferPage() {
 
       <section className="shell small-website-process">
         <div className="small-website-process-head"><span className="section-label">How it is delivered</span><h2>From the first page<br/><em>To launch</em></h2></div>
-        <div className="small-website-process-grid">{process.map(([number, title, text]) => <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="small-website-process-grid">{processSteps.map(([number, title, text]) => <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section className="shell offer-fit small-website-fit">

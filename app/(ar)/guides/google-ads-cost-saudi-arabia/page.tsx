@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -54,6 +55,7 @@ export default function GoogleAdsCostGuide() {
         <p>إذا كنت تبحث عن سعر Google Ads، فرّق أولًا بين ميزانية الإعلان، إعداد وتشغيل الحملة، والإدارة الشهرية. كل بند يؤدي وظيفة مختلفة، وخلطهم هو أسرع طريق لمقارنة أسعار لا تقارن نفس الشيء.</p>
         <div className="article-meta"><span>آخر تحديث: 5 أكتوبر 2026</span><span>وقت القراءة: 7 دقائق</span><span>السوق: السعودية</span></div>
       </header>
+      <ArticleReader ar={true} />
       <div className="article-layout shell"><div className="article-body">
         <h2 id="short-answer">الإجابة المختصرة</h2>
         <div className="article-answer"><p>تكلفة Google Ads في السعودية = <strong>ميزانية Google + إعداد أو إدارة الحملة + صفحة الوصول عند الحاجة + القياس</strong>. إذا أردت تشغيل حملة Search واحدة فقط، ابدأ بتأسيس محدد. وإذا كان الحساب يحتاج تحسينًا مستمرًا، فأنت تبحث عن إدارة Google Ads شهرية.</p></div>
@@ -70,7 +72,7 @@ export default function GoogleAdsCostGuide() {
         <h2 id="setup-vs-management">إعداد حملة Google Ads أم إدارة شهرية؟</h2>
         <p><strong>الإعداد والتشغيل</strong> مناسب عندما يكون لديك عرض واضح وصفحة جاهزة وتريد بناء حملة Search من البداية بشكل منظم. أما <strong>الإدارة الشهرية</strong> فهي للعمل المستمر بعد الإطلاق: تحليل الكلمات وSearch Terms والتحويلات وتعديل عروض الأسعار والميزانية والإعلانات والصفحات عند الحاجة.</p>
         <p>إذا كان احتياجك مجرد تشغيل حملة Search واحدة، راجع <Link className="article-link" href="/offers/google-ads-launch">باقة إعداد وتشغيل Google Ads</Link>. وإذا كان لديك حساب قائم أو تحتاج تحسينًا مستمرًا، راجع <Link className="article-link" href="/paid-ads">خدمة إدارة Google Ads في السعودية</Link>.</p>
-        <div className="article-answer"><p>باقة الإطلاق الحالية تبدأ بسعر <GoogleAdsLaunchPrice /> حسب موقع الزائر، وتشمل نطاق تأسيس محدد. ميزانية Google منفصلة، والإدارة الشهرية ليست ضمن الباقة.</p></div>
+        <div className="article-answer"><div className="guide-launch-price">باقة الإطلاق الحالية تبدأ بسعر <GoogleAdsLaunchPrice /> حسب موقع الزائر، وتشمل نطاق تأسيس محدد. ميزانية Google منفصلة، والإدارة الشهرية ليست ضمن الباقة.</div></div>
 
         <h2 id="budget">كيف تحدد ميزانية اختبار؟</h2>
         <p>ابدأ بعدد محدود من الكلمات عالية النية، ومنطقة جغرافية واضحة، وتحويل رئيسي واحد. الهدف في المرحلة الأولى ليس الوصول لأكبر جمهور، بل معرفة هل البحث الموجود في السوق يتحول إلى استفسارات بجودة مقبولة.</p>

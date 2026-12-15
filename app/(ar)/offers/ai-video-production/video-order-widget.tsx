@@ -108,6 +108,13 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
     }
   };
 
+  function choosePackage(id: VideoPackageId) {
+    select(id, "card");
+    const brief = document.getElementById("video-brief");
+    brief?.focus({ preventScroll: true });
+    brief?.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+
   const message = [
     t.waGreeting,
     t.waPackage + ": " + chosen[locale].title,
@@ -139,7 +146,12 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
         {videoPackages.map((item, index) => {
           const active = item.id === selectedId;
           return (
-            <article key={item.id} className={"vs-package" + (active ? " is-selected" : "")}>
+            <article key={item.id}
+              onClick={(event) => {
+                if ((event.target as Element).closest("a,button,summary,details,input,select,label") || window.getSelection()?.toString()) return;
+                choosePackage(item.id);
+              }}
+              className={"vs-package" + (active ? " is-selected" : "")}>
               <div className="vs-package-demo">
                 <img src={item.demo} width={464} height={720} alt="" loading="lazy" decoding="async" />
                 <span className="vs-package-step" dir="ltr">{item.step}</span>
@@ -156,10 +168,9 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
                   type="button"
                   aria-pressed={active}
                   className="vs-package-action"
-                  onClick={() => {
-                    select(item.id, "card");
-                    document.getElementById("video-brief")?.scrollIntoView({ behavior: "auto", block: "start" });
-                  }}
+                  aria-controls="video-brief"
+                  aria-label={(active ? t.chosen : t.choose) + " · " + item[locale].title}
+                  onClick={() => choosePackage(item.id)}
                 >{active ? t.chosen : t.choose}<span aria-hidden="true">{ar ? "←" : "→"}</span></button>
                 <PromotionalDeadline offerKey={item.priceKey} locale={locale} />
               </div>
@@ -168,7 +179,7 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
         })}
       </div>
 
-      <div id="video-brief" className="vs-brief">
+      <div id="video-brief" tabIndex={-1} role="region" aria-label={t.formTitle} className="vs-brief">
         <div className="vs-brief-intro">
           <span className="vs-eyebrow">{t.briefEyebrow}</span>
           <h2>{t.formTitle}</h2>
@@ -195,6 +206,10 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
           </div>
           <label htmlFor="vs-reference">{t.reference}</label>
           <textarea id="vs-reference" rows={2} maxLength={450} placeholder={t.referencePlaceholder} value={reference} onChange={(event) => setReference(event.target.value)} />
+          <details className="vs-preview-message" data-demo-tools="">
+            <summary>{ar ? "راجع رسالتك قبل فتح واتساب" : "Review your WhatsApp message"}</summary>
+            <p>{message}</p>
+          </details>
           <a className="vs-send" href={whatsapp} target="_blank" rel="noopener noreferrer">{t.send}<span aria-hidden="true">↗</span></a>
           <small className="vs-brief-note">{t.footnote}</small>
         </div>

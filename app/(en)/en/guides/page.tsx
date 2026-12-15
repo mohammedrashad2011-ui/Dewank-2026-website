@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { GrowthGuides } from "@/app/components/sculpted/pages";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -36,6 +38,10 @@ export default function GuidesHubPage() {
     ],
   };
 
+  if (sharedFrameEnabled) return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    <GrowthGuides locale="en" guides={guides}/>
+  </>;
   return (
     <main id="main-content" className="guides-page en-service" lang="en" dir="ltr">
       <Header />

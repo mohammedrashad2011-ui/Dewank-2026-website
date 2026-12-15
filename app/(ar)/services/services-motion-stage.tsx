@@ -11,12 +11,12 @@ const localeCopy = {
     first:"لا تبدأ من",
     second:"اسم الخدمة",
     third:"ابدأ من النتيجة",
-    description:"إعلانات ومواقع ومحتوى وبراند وأتمتة تعمل كمنظومة واحدة  اختر نقطة الاختناق الحالية وخذ أقصر طريق للخدمة المناسبة",
-    explore:"اكتشف مساراتنا",
+    description:"من بناء علامتك إلى جذب العملاء ومتابعتهم، اختر هدفك لنساعدك في تحديد الخدمة المناسبة.",
+    explore:"ساعدني في اختيار الخدمة",
     marquee:["العلامة","المحتوى","النمو","المواقع","القياس","الأتمتة"],
     stages:[
       {label:"بناء العلامة",href:"#brand-services"},
-      {label:"صناعة الطلب",href:"#growth-services"},
+      {label:"المحتوى والإعلانات",href:"#growth-services"},
       {label:"الويب والتحويل",href:"#web-services"},
       {label:"الأتمتة",href:"#automation-services"}
     ]
@@ -28,12 +28,12 @@ const localeCopy = {
     first:"DON'T START",
     second:"WITH A SERVICE",
     third:"START WITH IMPACT",
-    description:"Advertising, websites, content, brand and automation work as one system. Find the bottleneck first, then take the clearest route forward.",
-    explore:"Explore our capabilities",
+    description:"From shaping your brand to bringing in new customers and following up, find the service that fits your goal.",
+    explore:"Help me choose a service",
     marquee:["BRAND","CONTENT","GROWTH","WEB","MEASUREMENT","AUTOMATION"],
     stages:[
       {label:"Brand",href:"#brand"},
-      {label:"Demand",href:"#content"},
+      {label:"Content & ads",href:"#content"},
       {label:"Web & conversion",href:"#web"},
       {label:"Automation",href:"#automation"}
     ]

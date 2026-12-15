@@ -44,17 +44,19 @@ const journeys = [
   },
 ];
 
-export default function WhatsAppHeroDemo() {
+export default function WhatsAppHeroDemo({ interactive = false }: { interactive?: boolean }) {
   const [active, setActive] = useState(0);
+  const [chosen, setChosen] = useState(false);
   const journey = journeys[active];
 
   useEffect(() => {
+    if (interactive && (chosen || window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % journeys.length);
     }, 6000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [interactive, chosen]);
 
   return (
     <div className={styles.demo} aria-label="تجربة تفاعلية توضح أتمتة واتساب">
@@ -118,7 +120,7 @@ export default function WhatsAppHeroDemo() {
             role="tab"
             aria-selected={active === index}
             className={active === index ? styles.activeControl : ""}
-            onClick={() => setActive(index)}
+            onClick={() => { setChosen(true); setActive(index); }}
           >
             <span>0{index + 1}</span>
             {item.label}

@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "branding agency Saudi Arabia",
     "performance marketing Riyadh",
   ],
+  // 15 Dec 2026: this page now renders inside the redesigned shared site frame (header, footer, fonts), so its sitemap date moves with it.
   // This page is a legacy production page that is indexable today (main, robots index, listed in the sitemap). Its
   // production indexing is kept as it is. Only preview builds are noindex, and that does not depend on VERCEL_ENV, so a
   // Hostinger-served production build keeps the page indexable.

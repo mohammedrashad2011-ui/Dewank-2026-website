@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -165,7 +166,8 @@ export default function WebsiteDesignCostGuide() {
           </div>
         </header>
 
-        <div className="article-layout shell">
+        <ArticleReader ar={true} />
+      <div className="article-layout shell">
           <div className="article-body">
             <section id="prices" className="website-price-snapshot" aria-labelledby="website-price-snapshot-title">
               <div className="website-price-snapshot-head">

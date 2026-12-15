@@ -1,3 +1,9 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { ChannelExample } from "@/app/components/sculpted/service-examples";
+import "@/app/components/sculpted/web-services.css";
+import "@/app/components/sculpted/service-examples.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
@@ -66,20 +72,24 @@ export default function AnalyticsConversionTrackingService() {
   };
 
   return (
-    <main className="analytics-service-page">
+    <main data-web-service={sharedFrameEnabled ? "analytics" : undefined} className="analytics-service-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="shell analytics-hero">
-        <nav className="analytics-breadcrumbs" aria-label="مسار الصفحة"><Link href="/">الرئيسية</Link><span>/</span><Link href="/services">الخدمات</Link><span>/</span><span>التحليلات</span></nav>
-        <span className="analytics-label">التحليلات وتتبع التحويلات</span>
-        <h1>الأرقام لا تعني شيئًا<br/><em>إن لم تربطها بالطلبات</em></h1>
-        <p>نعدّ موقعك وإعلاناتك بحيث تعرف أي قناة وأي صفحة تجلب عملاء يتواصلون معك فعلًا، وليس فقط زيارات ونقرات.</p>
-        <div className="analytics-actions">
-          <a className="button primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">اطلب إعداد التتبع <span>↗</span></a>
-          <Link className="button secondary" href="/guides/marketing-kpis">مؤشرات التسويق التي تستحق المتابعة</Link>
+        <div className="analytics-intro">
+          <nav className="analytics-breadcrumbs" aria-label="مسار الصفحة"><Link href="/">الرئيسية</Link><span>/</span><Link href="/services">الخدمات</Link><span>/</span><span>التحليلات</span></nav>
+          <span className="analytics-label">التحليلات وتتبع التحويلات</span>
+          <h1>الأرقام لا تعني شيئًا<br/><em>إن لم تربطها بالطلبات</em></h1>
+          <p>نعدّ موقعك وإعلاناتك بحيث تعرف أي قناة وأي صفحة تجلب عملاء يتواصلون معك فعلًا، وليس فقط زيارات ونقرات.</p>
+          <div className="analytics-actions">
+            <a className="button primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">اطلب إعداد التتبع <span>↗</span></a>
+            <Link className="button secondary" href="/guides/marketing-kpis">مؤشرات التسويق التي تستحق المتابعة</Link>
+          </div>
         </div>
+        {sharedFrameEnabled && <ChannelExample />}
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("analytics-conversion-tracking", true)} alternate={serviceGuide("analytics-conversion-tracking", false)} />}
 
       <section className="shell analytics-answer">
         <h2>ما الذي نعدّه بالضبط؟</h2>

@@ -3,9 +3,10 @@
 import { useOfferPrice } from "../use-offer-price";
 import { StickyOfferBar } from "../brand-naming/sticky-offer-bar";
 import "../offer-sticky-cta.css";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 function starterHref(amount: string, currency: string) {
-  return `https://wa.me/97339066649?text=${encodeURIComponent(`مرحبًا ديوانك، أرغب في بدء باقة أتمتة واتساب التأسيسية بسعر ${amount} ${currency}. نشاطي: `)}`;
+  return whatsappUrl(`مرحبًا ديوانك، أرغب في بدء باقة أتمتة واتساب التأسيسية بسعر ${amount} ${currency}. نشاطي: `);
 }
 
 export function WhatsAppStarterPrice() {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 export type OfferChoice = { id: string; title: string; filter: string };
 type Locale = "ar" | "en";
@@ -47,7 +48,7 @@ export default function OffersDecisionPanel({ locale, offers }: { locale: Locale
         <div className="offers-decision-stage"><label htmlFor="offer-decision-select">{ar ? "العرض الذي يهمك" : "Offer you are considering"}</label><select id="offer-decision-select" value={selectedOffer?.id ?? ""} onChange={(event) => setChosen(event.target.value)}><option value="">{ar ? "أحتاج ترشيحًا" : "Help me choose"}</option>{visible.map((offer) => <option key={offer.id} value={offer.id}>{offer.title}</option>)}</select></div>
         <div className="offers-decision-stage offers-decision-fields"><label htmlFor="offer-business">{ar ? "نشاطك" : "Your business"}</label><input id="offer-business" type="text" maxLength={100} value={business} onChange={(event) => setBusiness(event.target.value)} placeholder={ar ? "مثال: متجر عطور" : "e.g. fragrance shop"} /><label htmlFor="offer-goal">{ar ? "النتيجة المطلوبة" : "Result you need"}</label><input id="offer-goal" type="text" maxLength={160} value={goal} onChange={(event) => setGoal(event.target.value)} placeholder={ar ? "مثال: زيادة الاستفسارات" : "e.g. more enquiries"} /></div>
       </div>
-      <div className="offers-decision-footer"><p>{ar ? "اكتب النشاط والهدف لتجهيز رسالة واتساب محددة." : "Add your business and goal to prepare a focused WhatsApp message."}</p>{ready ? <a className="offers-decision-cta" href={`https://wa.me/97339066649?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">{ar ? "ناقش اختياري على واتساب" : "Discuss my choice on WhatsApp"} <span aria-hidden="true">↗</span></a> : <span className="offers-decision-cta offers-decision-disabled" aria-disabled="true">{ar ? "أكمل النشاط والهدف" : "Add business and goal"}</span>}</div>
+      <div className="offers-decision-footer"><p>{ar ? "اكتب النشاط والهدف لتجهيز رسالة واتساب محددة." : "Add your business and goal to prepare a focused WhatsApp message."}</p>{ready ? <a className="offers-decision-cta" href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer">{ar ? "ناقش اختياري على واتساب" : "Discuss my choice on WhatsApp"} <span aria-hidden="true">↗</span></a> : <span className="offers-decision-cta offers-decision-disabled" aria-disabled="true">{ar ? "أكمل النشاط والهدف" : "Add business and goal"}</span>}</div>
     </div>
   );
 }

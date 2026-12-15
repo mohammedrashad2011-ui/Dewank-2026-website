@@ -1,3 +1,7 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import "@/app/components/sculpted/social.css";
 import "./hero-size.en.css";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
@@ -6,7 +10,7 @@ import { Header } from "../_en/parity/header";
 import { RelatedGuides } from "../_en/parity/related-guides";
 import { OfferPrice } from "../_en/lib/localized-price";
 import { whatsappHref } from "../_en/lib/site";
-import { SocialPaths, SocialProblems, SocialSamples, SocialSectors, socialExtraFaqs } from "../../../(ar)/services/social-media-content/social-extras";
+import { SocialArt, SocialPaths, SocialProblems, SocialSamples, SocialSectors, socialExtraFaqs } from "../../../(ar)/services/social-media-content/social-extras";
 // The Arabic social media page's layout and styles, reused unchanged. English-only direction and type overrides follow.
 import "../../../(ar)/services/social-media-content/social-media-content.css";
 import "../../../(ar)/services/social-media-content/content-spacing-fix.css";
@@ -85,7 +89,7 @@ export default function SocialMediaContentPage() {
   };
 
   return (
-    <main id="main-content" className="inner-page content-service-page en-service" lang="en" dir="ltr">
+    <main data-social={sharedFrameEnabled ? "" : undefined} id="main-content" className="inner-page content-service-page en-service" lang="en" dir="ltr">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
@@ -97,13 +101,15 @@ export default function SocialMediaContentPage() {
           <h1>Social media management that builds<br /><em>presence and demand</em></h1>
           <p>We turn your accounts from scattered posts into a content system with a clear message, ideas, design, captions and a publishing plan that serves a business goal, not only a filled calendar.</p>
           <div className="content-actions">
+            {sharedFrameEnabled && <a className="social-jump" data-social-jump="" href="#monthly-management">Compare monthly plans <span aria-hidden="true">↓</span></a>}
             <a className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start managing your account <span>→</span></a>
             <Link className="button secondary" href="/en/offers/30-day-content-package"><span>30-day package · <OfferPrice offerKey="30-day-content-package" className="sm-price-value" /></span></Link>
           </div>
           <p className="sm-microcopy">No commitment. Send your business and account link, and you receive a written scope and price before you pay.</p>
         </div>
-        <div className="content-orbit" aria-hidden="true"><i /><i /><i /><i /></div>
+        {sharedFrameEnabled ? <SocialArt locale="en" /> : <div className="content-orbit" aria-hidden="true"><i /><i /><i /><i /></div>}
       </section>
+      {sharedFrameEnabled && <Decision ar={false} data={serviceGuide("social-media-content", false)} />}
 
       <SocialSamples locale="en" />
 

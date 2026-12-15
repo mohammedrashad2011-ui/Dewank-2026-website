@@ -3,6 +3,7 @@
 import { useOfferPrice } from "../use-offer-price";
 import { StickyOfferBar } from "../brand-naming/sticky-offer-bar";
 import "../offer-sticky-cta.css";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 export function InstagramUpgradePrice() {
   const price = useOfferPrice("instagram-14-day-upgrade");
@@ -16,12 +17,12 @@ function instagramMessage(amount: string, currency: string) {
 export function InstagramUpgradeWhatsApp({ className, label, id }: { className: string; label: string; id?: string }) {
   const price = useOfferPrice("instagram-14-day-upgrade");
   const text = instagramMessage(price.formattedAmount, price.currencyLabel);
-  return <a id={id} className={className} href={`https://wa.me/97339066649?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">{label} <span>←</span></a>;
+  return <a id={id} className={className} href={whatsappUrl(text)} target="_blank" rel="noreferrer">{label} <span>←</span></a>;
 }
 
 export function InstagramUpgradeSticky({ watchIds }: { watchIds: string[] }) {
   const price = useOfferPrice("instagram-14-day-upgrade");
-  const href = `https://wa.me/97339066649?text=${encodeURIComponent(instagramMessage(price.formattedAmount, price.currencyLabel))}`;
+  const href = whatsappUrl(instagramMessage(price.formattedAmount, price.currencyLabel));
   return (
     <div className="offer-sticky">
       <StickyOfferBar watchIds={watchIds} alwaysWhenHidden ctaMinVisibleRatio={0.5} href={href} label="طوّر حسابك" priceLabel="باقة تطوير إنستجرام" price={`${price.formattedAmount} ${price.currencyLabel}`} arrow="←" />

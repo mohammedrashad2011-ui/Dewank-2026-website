@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import LocalWork from "@/app/components/sculpted/work";
 import Link from "next/link";
 import { enMetadata } from "../_en/metadata";
 import { Footer } from "../_en/parity/footer";
@@ -85,6 +87,10 @@ export default function WorkPage() {
     },
   };
 
+  if (sharedFrameEnabled) return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <LocalWork locale="en" concepts={concepts} testimonials={testimonials}/>
+  </>;
   return (
     <main id="main-content" className="work-page work-proof-page en-service work-cinematic" lang="en" dir="ltr">
       <Header />

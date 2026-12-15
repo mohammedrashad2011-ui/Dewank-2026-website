@@ -1,3 +1,5 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import LocalWork from "@/app/components/sculpted/work";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata } from "../../lib/seo";
@@ -99,6 +101,10 @@ export default function WorkPage() {
     },
   };
 
+  if (sharedFrameEnabled) return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <LocalWork locale="ar" concepts={concepts} testimonials={testimonials}/>
+  </>;
   return (
     <main className="work-page work-proof-page work-cinematic" dir="rtl">
       <Header />

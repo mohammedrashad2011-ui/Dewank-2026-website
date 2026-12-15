@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import "./sitewide-whatsapp-bridge.css";
 
-const whatsappNumber = "97339066649";
 const SESSION_KEY = "dewank-whatsapp-intent-clicked";
 const COLLAPSE_KEY = "dewank-whatsapp-collapsed";
 
@@ -135,7 +135,7 @@ export default function SitewideWhatsAppBridge() {
   const mobileSuppressed = ["/", "/services", "/digital-marketing", "/en", "/en/services", "/en/digital-marketing", "/en/riyadh-marketing-agency", "/conversion-rate-optimization", "/en/conversion-rate-optimization"].includes(pathname);
   const intent = resolveIntent(pathname);
   const message = `${intent.message}\n\n${language.pageLabel}: ${pathname}`;
-  const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const href = whatsappUrl(message);
 
   function trackClick() {
     window.sessionStorage.setItem(SESSION_KEY, "1");

@@ -1,3 +1,6 @@
+import { offerGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import SalesTools from "@/app/components/sculpted/sales-tools";
 import { PromotionalPrice, PromotionalDeadline } from "../../../../(ar)/offers/promotional-price";
 import { PackageWhatsAppCta } from "../../../../(ar)/offers/ai-product-photography/package-cta";
 import { HeroVideo } from "../../../../(ar)/offers/ai-product-photography/hero-video";
@@ -53,8 +56,9 @@ const faqs = [
 
 export default function AiProductPhotographyEnPreview() {
   return (
-    <main id="main-content" className="inner-page offers-page aipp-page" dir="ltr" lang="en">
+    <main data-sales={sharedFrameEnabled ? "ai-product-photography" : undefined} id="main-content" className="inner-page offers-page aipp-page" dir="ltr" lang="en">
       <Header />
+      {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("ai-product-photography", false)} />}
 
       <link rel="preload" as="image" type="image/webp" fetchPriority="high" media="(max-width: 899px)" imageSrcSet="/offers/ai-product-photography/dewank-hero-portrait-640.webp 640w, /offers/ai-product-photography/dewank-hero-portrait-941.webp 941w" imageSizes="100vw" />
       <link rel="preload" as="image" type="image/webp" fetchPriority="high" media="(min-width: 900px)" imageSrcSet="/offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-640.webp 640w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1280.webp 1280w, /offers/ai-product-photography/dewank-demo-coffee-cinematic-hero-1672.webp 1672w" imageSizes="100vw" />

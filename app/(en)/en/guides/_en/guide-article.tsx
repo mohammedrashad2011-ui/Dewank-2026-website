@@ -1,3 +1,4 @@
+import ArticleReader from "@/app/components/sculpted/article-reader";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "../../_en/parity/footer";
@@ -80,7 +81,8 @@ export function GuideArticle({ slug, title, description, crumb, intro, readTime,
           <p>{intro}</p>
           <div className="article-meta"><span>Last updated: {GUIDE_UPDATED}</span><span>Reading time: {readTime}</span><span>Focus: {focus}</span></div>
         </header>
-        <div className="article-layout shell">
+        <ArticleReader ar={false} />
+      <div className="article-layout shell">
           <div className="article-body">
             <h2 id="short-answer">The short answer</h2>
             <div className="article-answer">{answer}</div>

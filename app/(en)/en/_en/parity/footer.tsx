@@ -1,8 +1,10 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
 import Link from "next/link";
 
 // English copy of the Arabic site footer (app/components/site-shell.tsx). The stylesheet is the Arabic footer's,
 // unchanged, so the layout matches. Copy and routes are English.
 export function Footer() {
+  if (sharedFrameEnabled) return null;
   return (
     <footer className="site-footer unified-footer">
       <div className="shell footer-grid unified-footer-grid">

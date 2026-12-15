@@ -1,3 +1,4 @@
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
 import Link from "next/link";
 import { MobileNavigation } from "./mobile-navigation";
 import { ServicesMenu } from "./services-menu";
@@ -26,6 +27,7 @@ function ContactIcon({ type }: { type: "email" | "instagram" | "linkedin" | "wha
 }
 
 export function Header() {
+  if (sharedFrameEnabled) return null;
   return (
     <header className="site-header arabic-site-header">
       <div className="shell nav-wrap">
@@ -49,6 +51,7 @@ export function Header() {
 }
 
 export function Footer() {
+  if (sharedFrameEnabled) return null;
   return (
     <footer className="site-footer unified-footer">
       <div className="shell footer-grid unified-footer-grid">

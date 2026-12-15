@@ -1,3 +1,9 @@
+import Decision from "@/app/components/sculpted/decision";
+import { serviceGuide } from "@/app/components/sculpted/decision-data";
+import { sharedFrameEnabled } from "@/app/lib/site-frame";
+import { ResumeExample } from "@/app/components/sculpted/service-examples";
+import "@/app/components/sculpted/web-services.css";
+import "@/app/components/sculpted/service-examples.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../components/site-shell";
@@ -98,8 +104,28 @@ export default function AtsCvPage() {
     ],
   };
 
+  const resume = (
+    <div className="cv-document" aria-label="تصور لسيرة ذاتية احترافية متوافقة مع ATS">
+      <div className="cv-doc-top"><div><i></i><i></i><i></i></div><span>CV_PREVIEW.pdf</span></div>
+      <div className="cv-sheet">
+        <div className="cv-sheet-head"><div><h3>YOUR NAME</h3><p>MARKETING &amp; GROWTH MANAGER</p></div><div className="cv-score">ATS<br/>READY</div></div>
+        <div className="cv-sheet-grid">
+          <aside>
+            <div className="cv-mini"><b>CONTACT</b><span>Saudi Arabia<br/>email@example.com</span></div>
+            <div className="cv-mini"><b>CORE SKILLS</b><span>Strategy · CRM<br/>Growth · Branding<br/>Automation</span></div>
+            <div className="cv-mini"><b>LANGUAGES</b><span>Arabic · English</span></div>
+          </aside>
+          <div className="resume-body">
+            <div className="cv-mini"><b>PROFESSIONAL SUMMARY</b><p>Clear positioning, targeted experience, and measurable value aligned with the role.</p></div>
+            <div className="cv-exp"><b>EXPERIENCE</b><p>Improved lead-to-booking conversion through CRM automation and structured follow-up.</p></div>
+            <div className="cv-exp"><b>SELECTED IMPACT</b><p>Results, scale, ownership, and business impact — not a list of daily tasks.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
   return (
-    <main className="cv-page">
+    <main data-web-service={sharedFrameEnabled ? "resume" : undefined} className="cv-page">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -111,25 +137,9 @@ export default function AtsCvPage() {
           <div className="cv-actions"><Link className="button primary" href="/contact">اطلب تقييم سيرتك <span>←</span></Link><a className="cv-text-link" href="#process">استعرض طريقة العمل</a></div>
         </div>
 
-        <div className="cv-document" aria-label="تصور لسيرة ذاتية احترافية متوافقة مع ATS">
-          <div className="cv-doc-top"><div><i></i><i></i><i></i></div><span>CV_PREVIEW.pdf</span></div>
-          <div className="cv-sheet">
-            <div className="cv-sheet-head"><div><h3>YOUR NAME</h3><p>MARKETING &amp; GROWTH MANAGER</p></div><div className="cv-score">ATS<br/>READY</div></div>
-            <div className="cv-sheet-grid">
-              <aside>
-                <div className="cv-mini"><b>CONTACT</b><span>Saudi Arabia<br/>email@example.com</span></div>
-                <div className="cv-mini"><b>CORE SKILLS</b><span>Strategy · CRM<br/>Growth · Branding<br/>Automation</span></div>
-                <div className="cv-mini"><b>LANGUAGES</b><span>Arabic · English</span></div>
-              </aside>
-              <main>
-                <div className="cv-mini"><b>PROFESSIONAL SUMMARY</b><p>Clear positioning, targeted experience, and measurable value aligned with the role.</p></div>
-                <div className="cv-exp"><b>EXPERIENCE</b><p>Improved lead-to-booking conversion through CRM automation and structured follow-up.</p></div>
-                <div className="cv-exp"><b>SELECTED IMPACT</b><p>Results, scale, ownership, and business impact — not a list of daily tasks.</p></div>
-              </main>
-            </div>
-          </div>
-        </div>
+        {sharedFrameEnabled ? <ResumeExample>{resume}</ResumeExample> : resume}
       </section>
+      {sharedFrameEnabled && <Decision ar={true} data={serviceGuide("ats-cv", true)} alternate={serviceGuide("ats-cv", false)} />}
 
       <section className="cv-truth">
         <div className="shell cv-truth-grid">

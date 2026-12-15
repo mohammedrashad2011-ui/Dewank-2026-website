@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-
-const whatsappNumber = "97339066649";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 function clean(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value.trim() : "";
@@ -64,7 +63,7 @@ export default function ContactForm() {
       cta_location: "qualified_contact_form",
     });
 
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    const url = whatsappUrl(text);
 
     // A blocked popup must not be reported as success, and we never clear the visitor's form.
     // Calling window.open with "noopener" can return null even when the window opens, so use
