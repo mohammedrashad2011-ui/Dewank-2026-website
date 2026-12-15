@@ -52,13 +52,20 @@ export default function MarketingSetup({ar}:{ar:boolean}){
         </ol>
       </section>
       <section className={s.info} aria-labelledby="example-title">
-        <h2 id="example-title">{ar?"مثال حقيقي من بيانات dewank.com":"A real example from dewank.com data"}</h2>
-        <p className={s.sub}>{ar?"من Search Console، من 14 نوفمبر إلى 12 ديسمبر 2026. استعلامات تظهر في النتائج وتحتاج دفعة صغيرة لتصل للصفحة الأولى.":"From Search Console, 14 November to 12 December 2026. Queries already visible in results that need a small push to reach the first page."}</p>
+        <h2 id="example-title">{ar?"مثال حقيقي من بيانات موقع تجاري":"A real example from a business website"}</h2>
+        <p className={s.sub}>{ar?"من Search Console لموقع حقيقي، من 14 نوفمبر إلى 12 ديسمبر 2026. استعلامات تظهر في النتائج وتحتاج دفعة صغيرة لتصل للصفحة الأولى.":"From the Search Console of a real site, 14 November to 12 December 2026. Queries already visible in results that need a small push to reach the first page."}</p>
         <div className={s.tableWrap}><table className={s.table}>
           <thead><tr><th>{ar?"الاستعلام":"Query"}</th><th>{ar?"مرات الظهور":"Impressions"}</th><th>{ar?"متوسط الترتيب":"Avg. position"}</th></tr></thead>
           <tbody>{[["اختيار اسم تجاري","82","9.7"],["اسم تجاري غير محجوز","37","9.5"],["أتمتة عملية الحجز والمتابعة","33","9.5"]].map(([q,i,pos])=><tr key={q}><td>{q}</td><td>{i}</td><td>{pos}</td></tr>)}</tbody>
         </table></div>
         <p className={s.sub}>{ar?"الخلاصة التي يعطيك إياها التقرير: ابدأ بتحسين عنوان ووصف الصفحات التي ترتيبها قريب من الصفحة الأولى، قبل كتابة محتوى جديد.":"What the report tells you: start by improving the title and description of pages already close to page one, before writing new content."}</p>
+      </section>
+      <section className={s.info} aria-labelledby="growth-title">
+        <h2 id="growth-title">{ar?"كيف تخدم هذه الأرقام نمو مشروعك؟":"How do these numbers help your business grow?"}</h2>
+        <ul className={s.stepsList}>
+          {(ar?["ترى ما يبحث عنه عملاؤك فعلًا قبل أن تكتب محتوى أو تنفق على إعلان.","تكتشف الصفحات القريبة من الصفحة الأولى فتحسّنها بأقل جهد وتكلفة.","تعرف أي الصفحات والقنوات تجلب استفسارات، وأيها يستهلك وقتك دون نتيجة.","تقرّر بالأرقام لا بالتخمين، وتعرف ما تبدأ به هذا الأسبوع."]:["See what your customers actually search for before you write content or pay for ads.","Find pages close to page one and improve them with the least effort and cost.","Know which pages and channels bring enquiries and which use your time for nothing.","Decide from numbers, not guesses, and know what to start with this week."]).map(t=><li key={t}>{t}</li>)}
+        </ul>
+        <p className={s.sub}>{ar?"التحسين يزيد فرص الظهور والنقر، لكننا لا نعد بترتيب معيّن أو بمبيعات.":"Improvements raise the chance of being seen and clicked. We do not promise a ranking or sales."}</p>
       </section>
       <p className={s.legal}>{ar?"Claude وClaude Code علامتان تجاريتان لشركة Anthropic، وGoogle Analytics وSearch Console وGoogle Ads وTag Manager علامات تجارية لشركة Google. ديوانك وكالة مستقلة وغير تابعة لأي منهما.":"Claude and Claude Code are trademarks of Anthropic. Google Analytics, Search Console, Google Ads and Tag Manager are trademarks of Google. Dewank is an independent agency and is not affiliated with either."}</p>
       <section className={s.faq} id="faq">
