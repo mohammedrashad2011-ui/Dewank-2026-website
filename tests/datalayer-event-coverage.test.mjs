@@ -62,3 +62,10 @@ test("classification list has no stale entries", () => {
 test("generate_lead stays flagged until it is published and tested in GTM", () => {
   assert.ok(PENDING_GTM_PUBLISH.has("generate_lead"));
 });
+
+// GTM v15 trigger "EV - home offers grid" (home_offers_view) watches the CSS selector .home-offer-grid on "/".
+// If the homepage no longer renders it, the event silently stops. This was lost once in the redesign.
+test("the homepage keeps the .home-offer-grid element GTM watches", () => {
+  const source = readFileSync("app/components/sculpted/home.tsx", "utf8");
+  assert.ok(/className="home-offer-grid"/.test(source), "home.tsx must render an element with class home-offer-grid");
+});

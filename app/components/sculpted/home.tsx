@@ -18,7 +18,9 @@ function Packages({ locale }: Props) {
     ["small-business-website", ar ? "تصميم موقع" : "Business website", ar ? "موقع من خمس صفحات كحد أقصى." : "A launch-ready site with up to five pages."],
     ["whatsapp-automation-starter", ar ? "أتمتة واتساب" : "WhatsApp automation", ar ? "رد آلي يجمع بيانات العميل ويؤهله." : "Automated replies and lead qualification."],
   ] as const;
-  return <div className={s.cards}>
+  // "home-offer-grid" is the element GTM (home_offers_view, element-visibility trigger) watches on the homepage.
+  // The wrapper keeps that hook without the legacy grid rules of the same class name.
+  return <div className="home-offer-grid" style={{ display: "block", gridTemplateColumns: "none", gap: 0 }}><div className={s.cards}>
     {packs.map(([key, title, text], i) => {
       const quote = resolveCurrentOfferPrice(key, country);
       const amount = new Intl.NumberFormat("en").format(quote.amount);
@@ -37,7 +39,7 @@ function Packages({ locale }: Props) {
         </div>
       </Link>;
     })}
-  </div>;
+  </div></div>;
 }
 
 function Reviews({ locale }: Props) {
