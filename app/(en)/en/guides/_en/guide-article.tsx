@@ -29,11 +29,15 @@ type GuideArticleProps = {
   ctaText: string;
   ctaHref: string;
   ctaLabel: string;
+  // Optional per-guide dates; the shared defaults below apply to the guides written earlier.
+  updated?: string;
+  published?: string;
+  modified?: string;
   children: ReactNode;
 };
 
 // Structured data: Article, FAQPage and BreadcrumbList for each guide. Preview pages are noindex via enMetadata.
-export function guideSchema({ slug, title, description, faqs }: Pick<GuideArticleProps, "slug" | "title" | "description" | "faqs">) {
+export function guideSchema({ slug, title, description, faqs, published, modified }: Pick<GuideArticleProps, "slug" | "title" | "description" | "faqs" | "published" | "modified">) {
   const url = `https://dewank.com/en/guides/${slug}`;
   return {
     "@context": "https://schema.org",
@@ -44,7 +48,8 @@ export function guideSchema({ slug, title, description, faqs }: Pick<GuideArticl
         headline: title,
         description,
         inLanguage: "en",
-        dateModified: "2026-10-11",
+        ...(published ? { datePublished: published } : {}),
+        dateModified: modified ?? "2026-10-11",
         mainEntityOfPage: url,
         author: { "@id": "https://dewank.com/#organization" },
         publisher: { "@id": "https://dewank.com/#organization" },
@@ -66,8 +71,8 @@ export function guideSchema({ slug, title, description, faqs }: Pick<GuideArticl
   };
 }
 
-export function GuideArticle({ slug, title, description, crumb, intro, readTime, focus, answer, toc, faqs, ctaHeading, ctaText, ctaHref, ctaLabel, children }: GuideArticleProps) {
-  const schema = guideSchema({ slug, title, description, faqs });
+export function GuideArticle({ slug, title, description, crumb, intro, readTime, focus, answer, toc, faqs, ctaHeading, ctaText, ctaHref, ctaLabel, updated, published, modified, children }: GuideArticleProps) {
+  const schema = guideSchema({ slug, title, description, faqs, published, modified });
   return (
     <main id="main-content" className="guides-page en-service" lang="en" dir="ltr">
       <Header />
@@ -79,7 +84,7 @@ export function GuideArticle({ slug, title, description, crumb, intro, readTime,
           </nav>
           <h1>{title}</h1>
           <p>{intro}</p>
-          <div className="article-meta"><span>Last updated: {GUIDE_UPDATED}</span><span>Reading time: {readTime}</span><span>Focus: {focus}</span></div>
+          <div className="article-meta"><span>Last updated: {updated ?? GUIDE_UPDATED}</span><span>Reading time: {readTime}</span><span>Focus: {focus}</span></div>
         </header>
         <ArticleReader ar={false} />
       <div className="article-layout shell">

@@ -58,6 +58,7 @@ const sharedPaths = new Set([
   "/guides/google-ads-clicks-no-leads",
   "/guides/google-ads-vs-meta-ads",
   "/guides/marketing-kpis",
+  "/guides/analyze-search-console-ga4-with-ai",
   "/guides/marketing-plan-template",
   "/guides/seo-vs-aeo",
   "/guides/social-media-not-generating-leads",

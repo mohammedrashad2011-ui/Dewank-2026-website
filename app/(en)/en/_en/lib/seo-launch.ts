@@ -42,6 +42,7 @@ export const englishToArabic: Record<string, string> = {
   "/en/guides": "/guides",
   "/en/guides/marketing-plan-template": "/guides/marketing-plan-template",
   "/en/guides/marketing-kpis": "/guides/marketing-kpis",
+  "/en/guides/analyze-search-console-ga4-with-ai": "/guides/analyze-search-console-ga4-with-ai",
   "/en/guides/google-ads-clicks-no-leads": "/guides/google-ads-clicks-no-leads",
   "/en/guides/google-ads-vs-meta-ads": "/guides/google-ads-vs-meta-ads",
   "/en/guides/seo-vs-aeo": "/guides/seo-vs-aeo",
