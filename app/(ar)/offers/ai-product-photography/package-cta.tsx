@@ -2,8 +2,7 @@
 
 import { resolveCurrentOfferPrice, type OfferPriceKey } from "../offer-pricing";
 import { useLocalizedOfferCountry } from "../use-offer-price";
-
-const whatsappNumber = "97339066649"; // same business number as the existing offer pages
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 type Props = { offerKey: OfferPriceKey; name: string; locale?: "ar" | "en"; placement?: "package_card" | "closing_band" };
 
@@ -39,7 +38,7 @@ export function PackageWhatsAppCta({ offerKey, name, locale = "ar", placement = 
   const text = ar
     ? `مرحبًا ديوانك، أرغب في باقة ${name} للتصوير التجاري للمنتجات بسعر ${amount} ${currency}. نشاطي: `
     : `Hello Dewank, I would like the ${name} product photography package at ${amount} ${currency}. My business: `;
-  const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+  const href = whatsappUrl(text);
   return (
     <a
       className="aipp-package-cta"

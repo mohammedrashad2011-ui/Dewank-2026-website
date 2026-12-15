@@ -12,7 +12,7 @@ import {
   validateContact,
   type FieldErrors,
 } from "@/app/(en)/en/_en/lib/contact-schema";
-import { WHATSAPP_NUMBER } from "@/app/(en)/en/_en/lib/site";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 
 // The form does not send anything to a Dewank server. It writes the enquiry out and opens WhatsApp with it. The visitor
 // completes the enquiry by pressing Send inside WhatsApp, so the page never reports the enquiry as delivered.
@@ -132,7 +132,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
       brief: cleanBrief(raw.brief, LIMITS.briefMax),
     };
     const text = buildEnquiryMessage(values);
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = whatsappUrl(text);
 
     trackEnquiry(values.service);
 
