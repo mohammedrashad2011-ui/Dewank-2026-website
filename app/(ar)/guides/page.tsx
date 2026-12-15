@@ -15,6 +15,12 @@ export const metadata: Metadata = createMetadata({
 
 const guides = [
   {
+    category: "ANALYTICS · AI",
+    title: "تحليل بيانات Search Console وGA4 بالذكاء الاصطناعي لنمو موقعك",
+    description: "كيف تربط بياناتك بالذكاء الاصطناعي للقراءة فقط، وما الأسئلة التي تسألها، وكيف تحوّل الأرقام إلى قرارات نمو مع حدود المنهج والخصوصية.",
+    href: "/guides/analyze-search-console-ga4-with-ai",
+  },
+  {
     category: "MARKETING PLAN · STRATEGY",
     title: "نموذج خطة تسويقية جاهزة للشركات: الخطوات والمكونات",
     description: "نموذج عملي يربط الهدف والجمهور والعرض والقنوات والمحتوى والميزانية ومؤشرات الأداء في خطة واحدة قابلة للتنفيذ.",

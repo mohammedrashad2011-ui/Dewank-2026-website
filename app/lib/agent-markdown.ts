@@ -47,6 +47,7 @@ function englishBody() {
     `- [AI agent or workflow automation: which to choose](${url("/en/guides/ai-agent-vs-workflow-automation")})`,
     `- [Why a website does not generate leads](${url("/en/guides/why-website-does-not-generate-leads")})`,
     `- [Marketing plan template](${url("/en/guides/marketing-plan-template")})`,
+    `- [Analyse Search Console and GA4 with AI](${url("/en/guides/analyze-search-console-ga4-with-ai")})`,
     `- [How to choose a brand name in Saudi Arabia (Arabic)](${url("/guides/how-to-choose-brand-name-saudi-arabia")})`,
     "",
     "## Proof and company",

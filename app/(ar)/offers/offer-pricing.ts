@@ -49,7 +49,17 @@ export const offerPricing = {
   "ai-photo-campaign": gcc(1990, 199, 165, 530),
 } as const satisfies Record<string, OfferPriceConfig>;
 
-export type OfferPriceKey = keyof typeof offerPricing;
+// One-time connector setups are outside the seasonal promotion.
+const setupPricing = {
+  "claude-insights": gcc(1490, 149, 125, 399),
+  "claude-priorities": gcc(2490, 249, 207, 665),
+  "claude-execution": gcc(6450, 645, 535, 1720),
+} as const satisfies Record<string, OfferPriceConfig>;
+type SetupKey = keyof typeof setupPricing;
+export type OfferPriceKey = keyof typeof offerPricing | SetupKey;
+function isSetup(key: OfferPriceKey): key is SetupKey {
+  return Object.hasOwn(setupPricing, key);
+}
 
 // Monthly service follows the same fixed market table as other prices, but has no promotional deadline.
 export const socialManagementTiers = ["presence", "growth", "acquisition"] as const;
@@ -66,7 +76,7 @@ export function resolveMonthlySocialManagementPrice(country: string | null, tier
 }
 
 export function getOfferPriceConfig(key: OfferPriceKey): OfferPriceConfig {
-  return offerPricing[key];
+  return isSetup(key) ? setupPricing[key] : offerPricing[key];
 }
 
 /**
@@ -101,7 +111,7 @@ export const offerFuturePricing = {
   "ai-photo-essential": gcc(690, 69, 55, 185),
   "ai-photo-signature": gcc(1390, 139, 115, 370),
   "ai-photo-campaign": gcc(2790, 279, 231, 745),
-} as const satisfies Record<OfferPriceKey, OfferPriceConfig>;
+} as const satisfies Record<keyof typeof offerPricing, OfferPriceConfig>;
 
 export const yearEndOffer = {
   endDate: "2026-12-31",
@@ -126,9 +136,9 @@ function marketPrice(config: OfferPriceConfig, country: string | null): LocalPri
 /** Explicit time input lets server, client and tests share a consistent quote. */
 export function getOfferQuote(key: OfferPriceKey, country: string | null, at: number) {
   const normalized = normalizeOfferCountry(country);
-  const campaignPrice = marketPrice(offerPricing[key], normalized);
-  const futurePrice = marketPrice(offerFuturePricing[key], normalized);
-  const active = isYearEndOfferActive(at);
+  const campaignPrice = marketPrice(getOfferPriceConfig(key), normalized);
+  const futurePrice = isSetup(key) ? campaignPrice : marketPrice(offerFuturePricing[key], normalized);
+  const active = !isSetup(key) && isYearEndOfferActive(at);
   const price = active ? campaignPrice : futurePrice;
   const savings = active ? futurePrice.amount - campaignPrice.amount : 0;
   return {

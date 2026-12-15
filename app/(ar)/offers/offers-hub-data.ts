@@ -20,6 +20,11 @@ export type HubOffer = {
 
 export const hubOffers: HubOffer[] = [
   {
+    slug: "claude-code-marketing", path: "/offers/claude-code-marketing", filter: "automation", priceKey: "claude-insights", icon: "funnel",
+    ar: { category: "تحليلات وأتمتة", time: "دفعة واحدة", title: "ربط Claude Code بأدوات التسويق", hook: "اعرف أين يضيع زوّارك وماذا تصلح أولًا", text: "نربط Search Console وGA4 بـ Claude Code للقراءة فقط: 3 تقارير وجلسة تسليم و7 أيام دعم.", label: "الإعداد من", aria: "ربط Claude Code بأدوات التسويق", cta: "قارن الباقات" },
+    en: { category: "Analytics & automation", time: "One-time setup", title: "Connect Claude Code to your marketing tools", hook: "See where visitors drop off and what to fix first", text: "We connect Search Console and GA4 to Claude Code, read-only: three reports, a handover session and seven days of support.", label: "Setup from", aria: "Connect Claude Code to your marketing tools", cta: "Compare plans" },
+  },
+  {
     slug: "brand-naming", path: "/offers/brand-naming", filter: "brand", priceKey: "brand-naming", icon: "tag",
     ar: { category: "براند", time: "3–5 أيام عمل", title: "اختيار اسم تجاري مميز", hook: "10–15 اسمًا و3 شعارات لفظية", text: "10–15 اسمًا مدروسًا، فحص مبدئي للمعنى والتشابه والدومين وحسابات التواصل، أفضل 3 ترشيحات، و3 شعارات لفظية وتوجه أولي للاسم المختار.", label: "الباقة الجاهزة من", aria: "شاهد تفاصيل باقة اختيار الاسم التجاري", cta: "التفاصيل" },
     en: { category: "Brand", time: "3–5 working days", title: "Brand naming", hook: "10–15 names and 3 taglines", text: "10–15 considered names, preliminary checks of meaning, similarity, domain and social handles, a top three, and 3 taglines and an initial direction for the chosen name.", label: "Package from", aria: "View the brand naming package", cta: "Details" },
@@ -95,7 +100,7 @@ export const hubCopy = {
     title: "باقات تسويق إلكتروني بنطاق واضح",
     titleAccent: "وسعر تعرفه قبل أن تبدأ",
     lead: "خدمات التسويق الإلكتروني في باقات جاهزة: فيديو وريلز، محتوى سوشيال ميديا، إعلانات، مواقع وSEO، هوية وأتمتة واتساب. كل باقة تحدد ما تستلمه ومدتها وسعر بدايتها، وتطلبها مباشرة عبر واتساب.",
-    facts: ["13 عرضًا محدد النطاق", "سعر البداية ظاهر", "تأكيد النطاق قبل الدفع"],
+    facts: ["14 عرضًا محدد النطاق", "سعر البداية ظاهر", "تأكيد النطاق قبل الدفع"],
     browse: "تصفح العروض",
     recommend: "اطلب ترشيحًا مجانيًا",
     recommendMessage: "مرحبًا ديوانك، أرغب في استشارة مجانية مبدئية لاختيار باقة ديوانك المناسبة. نشاطي: . هدفي: ",
@@ -126,7 +131,7 @@ export const hubCopy = {
     title: "Digital marketing packages with a clear scope",
     titleAccent: "and a price you see before you start",
     lead: "Fixed-scope marketing services for small businesses: video and Reels, social media content, ads, websites and SEO, branding and WhatsApp automation. Each package states what you receive, how long it takes and its starting price, and you order it on WhatsApp.",
-    facts: ["13 scoped offers", "Starting price shown", "Scope confirmed before payment"],
+    facts: ["14 scoped offers", "Starting price shown", "Scope confirmed before payment"],
     browse: "Browse the offers",
     recommend: "Get a free recommendation",
     recommendMessage: "Hello Dewank, I would like a free initial consultation to choose the right package. My business is: . My goal is: ",
