@@ -11,7 +11,7 @@ import { InlineOfferPrice } from "../offers/inline-offer-price";
 import "./ai-automation.css";
 
 const title = "أتمتة الأعمال بالذكاء الاصطناعي في السعودية: الحجز والمتابعة | ديوانك";
-const description = "أتمتة الأعمال بالذكاء الاصطناعي للشركات في السعودية: الحجز والمتابعة والمبيعات وخدمة العملاء عبر واتساب وCRM، في سير عمل واضح وقابل للقياس.";
+const description = "أتمتة الأعمال بالذكاء الاصطناعي للشركات في السعودية: أتمتة عملية الحجز والمتابعة والمبيعات وخدمة العملاء عبر واتساب وCRM، في سير عمل واضح وقابل للقياس.";
 
 export const metadata: Metadata = createMetadata({
   title,
@@ -177,7 +177,7 @@ export default function AiAutomationPage() {
       <section className="ai-workflow shell">
         <div className="ai-section-head compact">
           <span className="ai-label">WORKFLOW EXAMPLE</span>
-          <h2>من أول رسالة<br/><em>حتى الحجز أو الطلب</em></h2>
+          <h2>أتمتة عملية الحجز والمتابعة<br/><em>من أول رسالة حتى الحجز أو الطلب</em></h2>
         </div>
         <div className="ai-flow">
           {workflow.map(([heading, text], index) => <article key={heading}><span>0{index + 1}</span><div><h3>{heading}</h3><p>{text}</p></div></article>)}

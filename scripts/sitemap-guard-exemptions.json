@@ -1,24 +1,3 @@
 {
-  "exemptions": {
-    "/privacy": {
-      "reason": "Noindex legal page; only the shared site frame around it changed, so it is not a priority page.",
-      "date": "2026-12-15",
-      "commit": "d4cbfca06436bbc3a8c4c8300c9616d1dde1f922"
-    },
-    "/en/privacy": {
-      "reason": "Noindex legal page; only the shared site frame around it changed, so it is not a priority page.",
-      "date": "2026-12-15",
-      "commit": "d4cbfca06436bbc3a8c4c8300c9616d1dde1f922"
-    },
-    "/about/mohamed-rashad": {
-      "reason": "Noindex personal page; only the shared site frame around it changed, so it is not a priority page.",
-      "date": "2026-12-15",
-      "commit": "d4cbfca06436bbc3a8c4c8300c9616d1dde1f922"
-    },
-    "/en/riyadh-marketing-agency": {
-      "reason": "Page source holds a preview-only noindex branch that the guard regex matches; production stays indexed and only the shared frame changed.",
-      "date": "2026-12-15",
-      "commit": "d4cbfca06436bbc3a8c4c8300c9616d1dde1f922"
-    }
-  }
+  "exemptions": {}
 }
