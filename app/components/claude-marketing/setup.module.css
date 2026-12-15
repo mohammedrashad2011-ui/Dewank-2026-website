@@ -100,3 +100,6 @@
  .guard{padding:18px}
  .page h2{font-size:27px}
 }
+.page .contact {text-align:center;padding:2rem 0 4rem;border-top:1px solid #ded7cd}
+.contact h2 {margin:0 0 1.5rem;font-size:clamp(1.4rem,3vw,2.2rem)}
+.contact .cta {width:100%;min-height:52px;box-sizing:border-box;margin:0}

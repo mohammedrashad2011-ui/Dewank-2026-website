@@ -3,7 +3,6 @@
 import {useState} from "react";
 import {useLocalizedOfferCountry} from "@/app/(ar)/offers/use-offer-price";
 import {resolveCurrentOfferPrice} from "@/app/(ar)/offers/offer-pricing";
-import {CrmOfferActions} from "@/app/components/crm-offer-actions";
 import s from "./setup.module.css";
 
 const tiers = [
@@ -37,7 +36,7 @@ const reports = {
   ]
 };
 
-export function Setup({ar,crm}:{ar:boolean;crm:boolean}) {
+export function Setup({ar}:{ar:boolean}) {
   const lang=ar?"ar":"en";
   const [report,select]=useState(0);
   const country=useLocalizedOfferCountry(900);
@@ -89,9 +88,7 @@ export function Setup({ar,crm}:{ar:boolean;crm:boolean}) {
             <small>{i===2?(ar?"تقدير مقترح من":"Proposed from"):(ar?"دفعة واحدة من":"One payment from")}</small>
             <strong className={s.price}><bdi>{money(key)}</bdi></strong>
             <ul>{lines.slice(0,3).map(line=><li key={line}>{line}</li>)}</ul>
-            <CrmOfferActions enabled={crm&&i!==2} locale={lang} offer="claude-code-marketing">
-              <a className={s.cta} data-tier={key} href={"https://wa.me/97339066649?text="+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{lines[3]} <span aria-hidden="true">↗</span></a>
-            </CrmOfferActions>
+            <a className={s.cta} data-tier={key} href={"https://wa.me/97339066649?text="+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{lines[3]} <span aria-hidden="true">↗</span></a>
           </article>;
         })}
       </div>

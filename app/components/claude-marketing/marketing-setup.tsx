@@ -1,3 +1,4 @@
+import {CrmOfferActions} from "@/app/components/crm-offer-actions";
 import Link from "next/link";
 import {crmVisible} from "@/app/lib/crm/capture-mode";
 import {organizationId,siteUrl} from "@/app/lib/seo";
@@ -35,7 +36,7 @@ export default function MarketingSetup({ar}:{ar:boolean}){
       <nav className={s.crumb} aria-label={ar?"مسار الصفحة":"Breadcrumb"}>
         <Link href={prefix||"/"}>{ar?"الرئيسية":"Home"}</Link> / <Link href={prefix+"/offers"}>{ar?"العروض":"Offers"}</Link> / <bdi>Claude Code</bdi>
       </nav>
-      <Setup ar={ar} crm={crmVisible}/>
+      <Setup ar={ar}/>
       <section className={s.faq} id="faq">
         <div><h2>{ar?"قبل ما تطلب الربط":"Before you connect"}</h2>
           <p>{ar?"أرسل رابط موقعك وحدّد السؤال الذي تريد الإجابة عنه. نراجع جاهزية الحسابات ونؤكّد السعر والنطاق قبل الدفع.":"Send your website and the question you want answered. We check your accounts are ready and confirm scope and price before payment."}</p>
@@ -43,6 +44,12 @@ export default function MarketingSetup({ar}:{ar:boolean}){
         </div>
         <div>{faq.map(([question,answer],i)=><details key={question} open={i===0}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
+      {crmVisible && <section className={`offer-final-cta ${s.contact}`}>
+        <h2>{ar?"محتاج مساعدة في اختيار الباقة؟":"Need help choosing a plan?"}</h2>
+        <CrmOfferActions enabled={crmVisible} locale={ar?"ar":"en"} offer="claude-code-marketing">
+          <a className={s.cta} href={"https://wa.me/97339066649?text="+encodeURIComponent(ar?"أحتاج مساعدة في اختيار باقة ربط Claude Code بأدوات التسويق.":"Help me choose a Claude Code marketing setup plan.")} target="_blank" rel="noopener noreferrer">{ar?"اسألنا على واتساب":"Ask us on WhatsApp"}</a>
+        </CrmOfferActions>
+      </section>}
     </div>
   </main>;
 }
