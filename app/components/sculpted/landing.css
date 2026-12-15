@@ -49,7 +49,7 @@ html body main.inner-page[data-sales] .offer-faq-list details[open]{background:#
 html body main.inner-page[data-sales] .offer-faq-list summary{font-size:clamp(16px,1.4vw,21px)!important;line-height:1.6!important}
 html body main.inner-page[data-sales] .offer-faq-list details p{line-height:1.9!important}
 html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final){background:#181614!important;border-radius:28px!important;color:white!important;padding:clamp(28px,5vw,78px)!important;width:min(90%,1300px)!important;margin:24px auto 70px!important}
-html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final) :is(h2,p,a){color:white!important}
+html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final) :is(h2,p,a:not([data-crm-offer])){color:white!important}
 html body main.inner-page[data-sales] :is(.offer-final-cta,.offer-final) .section-label{color:#ff946e!important}
 @media(prefers-reduced-motion:no-preference){
 html body main.inner-page[data-sales] .offer-price-panel.dp-pilot-panel::after{animation:offer-in .75s cubic-bezier(.16,1,.3,1) both}

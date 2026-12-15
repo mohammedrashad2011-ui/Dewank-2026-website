@@ -52,7 +52,7 @@ html body main[data-web-service="cro"] {
   & .cro-audit-columns { gap:16px; }
   & .cro-list li { line-height:1.7; }
   & .sa-final .button.secondary { color:white; border-color:white; }
-  & .sa-final a:not(.button) { color:#ffccad; }
+  & .sa-final a:not(.button):not([data-crm-offer]) { color:#ffccad; }
 }
 @media(prefers-reduced-motion:no-preference) {
   [data-web-service="cro"] .cro-example :is(b,span,li,p,div) { transition:opacity .22s ease,background-color .22s ease; }
