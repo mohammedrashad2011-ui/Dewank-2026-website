@@ -17,7 +17,7 @@ import "../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
   "AEO, GEO and AI SEO Services in Saudi Arabia",
-  "Answer engine optimization (AEO), generative engine optimization (GEO) and technical SEO for businesses in Saudi Arabia and the Gulf: schema, content structure and measurement for Google and AI answers.",
+  "Answer engine optimization (AEO), GEO and technical SEO for businesses in Saudi Arabia: schema, content and measurement for Google and AI answers.",
   "/en/seo-geo-aeo",
 );
 
