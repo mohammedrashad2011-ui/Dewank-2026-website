@@ -179,7 +179,7 @@ export default function AtsCvPage() {
       </section>
 
       <section className="cv-fit">
-        <div className="shell cv-fit-grid"><div><span className="cv-label">لمن تناسب الخدمة</span><h2 className="cv-section-head">تحتاج إعادة بناء سيرتك<br/><em>عندما لا تعكس مستواك الحقيقي</em></h2></div><div className="cv-fit-list">{fitFor.map((item, index) => <p key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</p>)}</div></div>
+        <div className="shell cv-fit-grid"><div><span className="cv-label">لمن تناسب الخدمة</span><h2>تحتاج إعادة بناء سيرتك<br/><em>عندما لا تعكس مستواك الحقيقي</em></h2></div><div className="cv-fit-list">{fitFor.map((item, index) => <p key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</p>)}</div></div>
       </section>
 
       <section className="cv-faq shell">
