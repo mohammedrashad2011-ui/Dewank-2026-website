@@ -124,3 +124,6 @@ html body main.inner-page[data-sales] .offer-faq-list summary::after{color:#b634
 html body main.inner-page[data-sales] .offer-faq-list details[open] summary{color:#a92e09!important}
 html body main.inner-page[data-sales] .offer-faq-list details[open] p{margin-top:10px!important}
 
+/* These FAQ items are drawn as rounded boxes above, so the text needs inner spacing and the boxes a gap. */
+html body main.inner-page[data-sales] :is(.vs-faq,.aipp-faq-section) details{padding-inline:clamp(16px,3vw,28px)!important}
+html body main.inner-page[data-sales] :is(.vs-faq,.aipp-faq-section) details+details{margin-top:12px!important}
