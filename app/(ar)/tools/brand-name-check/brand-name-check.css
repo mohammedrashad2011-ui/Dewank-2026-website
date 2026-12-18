@@ -59,3 +59,9 @@
 .bnc-sev-ok .bnc-mark{background:#2f7d4f}.bnc-sev-low .bnc-mark{background:#5b6b86}.bnc-sev-medium .bnc-mark{background:#b7791f}.bnc-sev-high .bnc-mark{background:#b83b3b}
 .bnc-sev-high,.bnc-sev-medium,.bnc-sev-low,.bnc-sev-ok{display:grid}
 @media(max-width:560px){.bnc-extras{grid-template-columns:1fr}}
+.bnc-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.bnc-secondary{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:700;padding:12px 4px}
+.bnc-compare{overflow-x:auto}.bnc-compare table{width:100%;border-collapse:collapse;font-size:14.5px}
+.bnc-compare th,.bnc-compare td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bnc-compare tr.bnc-v-risk td:nth-child(2){color:#9a2d2d;font-weight:700}.bnc-compare tr.bnc-v-revise td:nth-child(2){color:#8a5a14;font-weight:700}.bnc-compare tr.bnc-v-ready td:nth-child(2){color:#25603d;font-weight:700}
+@media(max-width:560px){.bnc-cta-row .button{width:100%;justify-content:center}}

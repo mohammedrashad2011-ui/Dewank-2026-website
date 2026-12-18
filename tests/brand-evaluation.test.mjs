@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateName } from "../app/lib/brand-name-check.ts";
+import { evaluateName, nameCheckWhatsappMessage } from "../app/lib/brand-name-check.ts";
 import pool from "../app/lib/known-brands.json" with { type: "json" };
 
 const run = (name, sector = "none", latin = "") => evaluateName({ name, latin, sector }, pool);
@@ -43,4 +43,20 @@ test("a long Latin spelling is flagged for the domain", () => {
 test("empty input produces no findings", () => {
   const r = run("");
   assert.equal(r.distinctiveness.length, 0);
+});
+
+test("the WhatsApp message carries the name, verdict and sector, and has no referral code or link", () => {
+  const m = nameCheckWhatsappMessage({ name: "نسيم", verdict: "revise", sector: "food", tried: ["نسيم", "واحة", "ليمونيل"] });
+  assert.match(m, /«نسيم»/);
+  assert.match(m, /يحتاج تعديلًا/);
+  assert.match(m, /القطاع: مطاعم/);
+  assert.match(m, /أسماء جربتها أيضًا: واحة، ليمونيل/);
+  assert.ok(!/https?:|ref|utm/i.test(m));
+  assert.ok(m.endsWith("نشاطي: "));
+});
+
+test("the WhatsApp message omits the sector and the tried list when there are none", () => {
+  const m = nameCheckWhatsappMessage({ name: "نسيم", verdict: "ready", sector: "none", tried: ["نسيم"] });
+  assert.ok(!m.includes("القطاع"));
+  assert.ok(!m.includes("جربتها"));
 });

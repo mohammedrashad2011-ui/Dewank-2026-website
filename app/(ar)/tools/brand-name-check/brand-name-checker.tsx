@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { evaluateName, sectors, withoutGenericWords, type CheckId, type CheckResult, type Evaluation, type Finding, type SectorId } from "@/app/lib/brand-name-check";
+import { whatsappUrl } from "@/app/lib/whatsapp";
+import { evaluateName, nameCheckWhatsappMessage, sectors, verdictLabels, withoutGenericWords, type CheckId, type CheckResult, type Evaluation, type Finding, type SectorId } from "@/app/lib/brand-name-check";
 
 const labels: Record<CheckId, string> = {
   length: "الطول",
@@ -41,7 +42,7 @@ const mark = { pass: "✓", warn: "!", fail: "✕" } as const;
 const statusText = { pass: "جيد", warn: "ملاحظة", fail: "مشكلة" } as const;
 const sevMark = { ok: "✓", low: "i", medium: "!", high: "✕" } as const;
 const sevText = { ok: "جيد", low: "للعلم", medium: "ملاحظة", high: "مشكلة" } as const;
-const verdictText = { risk: "خطر مرتفع", revise: "يحتاج تعديلًا", ready: "جاهز للفحص الرسمي" } as const;
+const verdictText = verdictLabels;
 const easeText = { good: "سهل", fair: "متوسط", weak: "صعب" } as const;
 
 function pushEvent(payload: Record<string, unknown>) {
@@ -90,6 +91,8 @@ export function BrandNameChecker() {
   const [sector, setSector] = useState<SectorId>("none");
   const [result, setResult] = useState<Evaluation | null>(null);
   const [busy, setBusy] = useState(false);
+  // Names tried in this visit, kept in memory only. Cleared when the page closes.
+  const [tried, setTried] = useState<Array<{ name: string; verdict: Evaluation["verdict"]; band: Evaluation["ease"]["band"] }>>([]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -104,6 +107,7 @@ export function BrandNameChecker() {
     const next = evaluateName({ name: value, latin, sector }, pool);
     setResult(next);
     setBusy(false);
+    if (!next.ease.empty) setTried((list) => [{ name: next.ease.name, verdict: next.verdict, band: next.ease.band }, ...list.filter((x) => x.name !== next.ease.name)].slice(0, 5));
     // The typed name is never sent anywhere. Only the verdict, sector and ease band are pushed.
     if (!next.ease.empty) pushEvent({ event: "brand_name_check_run", verdict: next.verdict, sector, score_band: next.ease.band, language: "ar", page_path: "/tools/brand-name-check" });
   }
@@ -154,7 +158,7 @@ export function BrandNameChecker() {
             </section>
 
             <section className="bnc-card" aria-labelledby={`${inputId}-e`}>
-              <h3 id={`${inputId}-e`}>سهولة الاسم <span>{easeText[result.ease.band]} · {result.ease.score}/100 · تقيس سهولة التذكر والنطق فقط</span></h3>
+              <h3 id={`${inputId}-e`}>سهولة الاسم <span>{easeText[result.ease.band]} · تقيس سهولة التذكر والنطق فقط، لا التميّز ولا التوفر</span></h3>
               {result.ease.capped ? <p className="bnc-cap">الدرجة محدودة لأن في الاسم مشكلة أساسية في معيار حاسم (الطول أو الرموز أو الكلمات العامة).</p> : null}
               <details>
                 <summary>عرض المعايير الثمانية</summary>
@@ -184,10 +188,21 @@ export function BrandNameChecker() {
               <summary>ماذا لو كان الاسم الذي أعجبك مسجلًا باسم شخص آخر؟</summary>
               <p>يمكن للمالك الجديد طلب نقل ملكية علامة تجارية مسجلة عبر خدمة نقل الملكية لدى الهيئة السعودية للملكية الفكرية، وتتم المعالجة عادة خلال 1 إلى 5 أيام عمل بعد اكتمال الطلب. المطلوب يختلف حسب صفة المالك الجديد، لكن الأساس عقد تنازل من المالك الحالي يتضمن اسم العلامة ورقم التسجيل وتاريخه وفئته وبيانات الطرفين، ومصدّق من الغرفة التجارية. إذا كانت العلامة محل نزاع يُعلَّق النقل حتى يُحسم قانونيًا، ويمكن نقل علامة مرهونة. للرسوم والتفاصيل المحدثة راجع الهيئة مباشرة، ولا يغني هذا الشرح عن استشارة قانونية.</p>
             </details>
+            {tried.length > 1 ? (
+              <section className="bnc-card" aria-labelledby={`${inputId}-c`}>
+                <h3 id={`${inputId}-c`}>الأسماء التي جربتها <span>للمقارنة في هذه الزيارة فقط، ولا تُحفظ</span></h3>
+                <div className="bnc-compare"><table><thead><tr><th>الاسم</th><th>الخلاصة</th><th>سهولة الاسم</th></tr></thead><tbody>
+                  {tried.map((x) => <tr key={x.name} className={`bnc-v-${x.verdict}`}><td>{x.name}</td><td>{verdictText[x.verdict]}</td><td>{easeText[x.band]}</td></tr>)}
+                </tbody></table></div>
+              </section>
+            ) : null}
             <div className="bnc-cta">
-              <h3>{result.verdict === "ready" ? "جاهز للتحقق؟ نساعدك في الاختيار النهائي." : "تريد أسماء مدروسة بدل التجربة وحدك؟"}</h3>
-              <p>نقترح لك قائمة قصيرة بأسماء مفحوصة مبدئيًا للمعنى والتشابه وتوفر الدومين وحسابات التواصل.</p>
-              <Link className="button primary" href="/offers/brand-naming" onClick={() => pushEvent({ event: "brand_name_check_cta_click", verdict: result.verdict, language: "ar", page_path: "/tools/brand-name-check" })}>شاهد باقة اختيار الاسم <span>←</span></Link>
+              <h3>{result.verdict === "ready" ? "جاهز للتحقق؟ نساعدك في الاختيار النهائي." : "تحتاج أسماء أقوى؟ نقترحها لك."}</h3>
+              <p>نرسل لك 5 أسماء بديلة مفحوصة مبدئيًا للمعنى والتشابه وتوفر الدومين وحسابات التواصل. تُفتح محادثة واتساب برسالة جاهزة تقدر تعدلها قبل الإرسال.</p>
+              <div className="bnc-cta-row">
+                <a className="button primary" href={whatsappUrl(nameCheckWhatsappMessage({ name: result.ease.name, verdict: result.verdict, sector, tried: tried.map((x) => x.name) }))} onClick={() => pushEvent({ event: "brand_name_check_whatsapp_click", verdict: result.verdict, sector, names_tried: tried.length, language: "ar", page_path: "/tools/brand-name-check" })}>اطلب 5 أسماء بديلة على واتساب <span>←</span></a>
+                <Link className="bnc-secondary" href="/offers/brand-naming" onClick={() => pushEvent({ event: "brand_name_check_cta_click", verdict: result.verdict, language: "ar", page_path: "/tools/brand-name-check" })}>شاهد تفاصيل الباقة</Link>
+              </div>
             </div>
           </>
         ) : null}

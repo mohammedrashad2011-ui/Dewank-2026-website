@@ -369,3 +369,21 @@ export function evaluateName(input: { name: string; latin: string; sector: Secto
   }
   return { ease, match, distinctiveness, readiness, verdict, reason };
 }
+
+export const verdictLabels = { risk: "خطر مرتفع", revise: "يحتاج تعديلًا", ready: "جاهز للفحص الرسمي" } as const;
+
+// Pre-filled WhatsApp message sent when the visitor chooses to ask for alternative names. It carries what the visitor already
+// typed, so the first reply can be specific. No referral code and no tracking data: it is plain text the visitor can edit.
+export function nameCheckWhatsappMessage(input: { name: string; verdict: Evaluation["verdict"]; sector: SectorId; tried: readonly string[] }) {
+  const sectorLabel = sectors.find((x) => x.id === input.sector)?.label;
+  const others = input.tried.filter((n) => n !== input.name).slice(0, 4);
+  const lines = [
+    `مرحبًا ديوانك، فحصت الاسم «${input.name}» في أداة فحص الاسم التجاري، والنتيجة: ${verdictLabels[input.verdict]}.`,
+    "أرغب في 5 أسماء بديلة مدروسة لمشروعي.",
+  ];
+  if (sectorLabel && input.sector !== "none") lines.push(`القطاع: ${sectorLabel}`);
+  if (others.length) lines.push(`أسماء جربتها أيضًا: ${others.join("، ")}`);
+  lines.push("نشاطي: ");
+  return lines.join("\n");
+}
+

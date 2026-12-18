@@ -26,6 +26,7 @@ const INTENTIONALLY_UNTRACKED = {
   bithan_service_click: "case-study page events, passed as a prop name; not a conversion",
   brand_name_check_run: "free-tool preview, no GTM tag until the owner approves publishing it; carries score band only, never the typed name",
   brand_name_check_cta_click: "free-tool preview, no GTM tag until the owner approves publishing it",
+  brand_name_check_whatsapp_click: "free-tool preview; the click itself is already counted by the wa.me link-click trigger, this adds verdict and sector only",
 };
 
 function walk(dir, out = []) {
