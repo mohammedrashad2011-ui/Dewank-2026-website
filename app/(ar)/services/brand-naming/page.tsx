@@ -70,7 +70,7 @@ export default function BrandNamingPage() {
 
     <BithanProofCard variant="naming" />
 
-    <section className="brand-process"><div className="shell"><div className="brand-section-head brand-process-head"><div><h2>نقلّل المخاطر<br/><em>ولا نبيع ضمانًا وهميًا</em></h2></div></div><p className="brand-process-intro">البحث الذي نقدمه مبدئي وإبداعي وتجاري. قرار قبول الاسم أو تسجيل العلامة يظل للجهة الرسمية المختصة، كما أن توفر الدومين أو الحسابات قد يتغير حتى لحظة الحجز.</p></div></section>
+    <section className="brand-process"><div className="shell"><div className="brand-section-head brand-process-head"><div><h2>نقلّل المخاطر<br/><em>ولا نبيع ضمانًا وهميًا</em></h2></div></div><p className="brand-process-intro">البحث الذي نقدمه مبدئي وإبداعي وتجاري. قرار قبول الاسم أو تسجيل العلامة يظل للجهة الرسمية المختصة، كما أن توفر الدومين أو الحسابات قد يتغير حتى لحظة الحجز.</p><p className="brand-process-intro">تريد تجربة اسم قبل أن نبدأ؟ استخدم <Link href="/tools/brand-name-check">أداة فحص الاسم التجاري المجانية</Link>.</p></div></section>
 
     <section className="shell brand-faq"><div className="brand-section-head"><div><h2>وضوح قبل<br/><em>بدء البحث</em></h2></div></div>{faqs.map(([q, a], i) => <details key={q}><summary>{q}</summary>{i === 0 ? <NamingLocalizedPriceAnswer /> : <p>{a}</p>}</details>)}</section>
     <section className="shell brand-cta"><div><h2>ابنِ اسمًا يمكن<br/>لعلامتك أن تكبر داخله</h2></div><div><p>أرسل نوع النشاط والسوق المستهدف وطموح التوسع، ونحدد لك نطاق الخدمة المناسب قبل البدء.</p><a className="button" href={whatsapp} target="_blank" rel="noopener noreferrer">ابدأ عبر واتساب <span>↗</span></a></div></section>
