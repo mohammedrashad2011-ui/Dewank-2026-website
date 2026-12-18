@@ -1,0 +1,37 @@
+.bnc-page{background:var(--paper);color:var(--ink)}
+.bnc-hero{padding:72px 0 28px;max-width:860px}
+.bnc-hero h1{font-size:clamp(34px,6vw,64px);line-height:1.35;letter-spacing:-.03em;margin:0 0 18px}
+.bnc-hero>p{font-size:clamp(16px,2.4vw,19px);line-height:2;color:var(--muted);margin:0;max-width:720px}
+.bnc-main{padding:12px 0 56px;max-width:860px}
+.bnc-tool{border:1px solid var(--line);border-radius:24px;background:#fff;padding:clamp(18px,4vw,34px)}
+.bnc-form label{display:block;font-weight:800;margin-bottom:12px}
+.bnc-row{display:flex;gap:10px;flex-wrap:wrap}
+.bnc-row input{flex:1 1 220px;min-height:52px;padding:0 16px;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.bnc-row input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bnc-row .button{min-height:52px;flex:0 0 auto}
+.bnc-hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.bnc-result{margin-top:22px}
+.bnc-empty{color:var(--muted);margin:0}
+.bnc-score{display:flex;align-items:center;gap:18px;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.bnc-score strong{font-size:clamp(44px,10vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.bnc-score strong small{font-size:.35em;color:var(--muted);margin-inline-start:4px}
+.bnc-score div{display:grid;gap:4px}.bnc-score b{font-size:20px}.bnc-score span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.bnc-score.bnc-good{border-color:#2f7d4f}.bnc-score.bnc-fair{border-color:#b7791f}.bnc-score.bnc-weak{border-color:#b83b3b}
+.bnc-cap{font-size:14px;color:var(--muted);margin:12px 0 0}
+.bnc-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.bnc-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px}
+.bnc-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff}
+.bnc-pass .bnc-mark{background:#2f7d4f}.bnc-warn .bnc-mark{background:#b7791f}.bnc-fail .bnc-mark{background:#b83b3b}
+.bnc-list b{display:block;margin-bottom:2px}.bnc-list em{font-style:normal;font-weight:700;font-size:12px;color:var(--muted);margin-inline-start:6px}
+.bnc-list p{margin:0;font-size:14.5px;line-height:1.9;color:var(--muted)}
+.bnc-limits{margin-top:20px;padding:18px;border-radius:16px;background:#ede9df}
+.bnc-limits p{margin:6px 0 0;line-height:1.9;font-size:14.5px}
+.bnc-official{display:grid;gap:6px}.bnc-official a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.bnc-cta{margin-top:20px;padding:clamp(20px,4vw,30px);border-radius:20px;background:var(--ink);color:#fff}
+.bnc-cta h3{margin:0 0 8px;color:#fff;font-size:clamp(20px,4vw,26px);line-height:1.6}.bnc-cta p{margin:0 0 16px;color:#d0d1d4;line-height:1.9}
+.bnc-about{padding:8px 0 96px;max-width:860px}
+.bnc-about h2{font-size:clamp(24px,4vw,34px);line-height:1.6;margin:36px 0 14px}
+.bnc-about ul{padding-inline-start:22px;display:grid;gap:12px;line-height:2}
+.bnc-about details{border-top:1px solid var(--line);padding:16px 0}.bnc-about summary{cursor:pointer;font-weight:800;line-height:1.8}.bnc-about details p{margin:10px 0 0;line-height:2;color:var(--muted)}
+.bnc-more{margin-top:26px;line-height:2}
+@media(max-width:560px){.bnc-hero{padding-top:52px}.bnc-score{flex-direction:column;align-items:flex-start}.bnc-row .button{width:100%}}
