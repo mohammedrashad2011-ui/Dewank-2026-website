@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { checkBrandName, domainLabel, findKnownBrandMatch, withoutGenericWords, type BrandMatch, type CheckId, type CheckResult, type NameCheck } from "@/app/lib/brand-name-check";
+import { evaluateName, sectors, withoutGenericWords, type CheckId, type CheckResult, type Evaluation, type Finding, type SectorId } from "@/app/lib/brand-name-check";
 
 const labels: Record<CheckId, string> = {
   length: "الطول",
@@ -39,7 +39,10 @@ function message({ id, status, detail }: CheckResult) {
 
 const mark = { pass: "✓", warn: "!", fail: "✕" } as const;
 const statusText = { pass: "جيد", warn: "ملاحظة", fail: "مشكلة" } as const;
-const bandText = { good: "بداية جيدة", fair: "يحتاج تحسينًا", weak: "ضعيف نسبيًا" } as const;
+const sevMark = { ok: "✓", low: "i", medium: "!", high: "✕" } as const;
+const sevText = { ok: "جيد", low: "للعلم", medium: "ملاحظة", high: "مشكلة" } as const;
+const verdictText = { risk: "خطر مرتفع", revise: "يحتاج تعديلًا", ready: "جاهز للفحص الرسمي" } as const;
+const easeText = { good: "سهل", fair: "متوسط", weak: "صعب" } as const;
 
 function pushEvent(payload: Record<string, unknown>) {
   const win = window as Window & { dataLayer?: Record<string, unknown>[] };
@@ -47,11 +50,26 @@ function pushEvent(payload: Record<string, unknown>) {
   win.dataLayer.push(payload);
 }
 
-function Improvements({ result }: { result: NameCheck }) {
+function FindingList({ items }: { items: Finding[] }) {
+  return (
+    <ul className="bnc-list">
+      {items.map((f) => (
+        <li key={f.id} className={`bnc-sev-${f.severity}`}>
+          <span className="bnc-mark" aria-hidden="true">{sevMark[f.severity]}</span>
+          <div><b><em>{sevText[f.severity]}</em></b><p>{f.text}</p></div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function tipsFor(result: Evaluation) {
   const tips: string[] = [];
-  const stripped = withoutGenericWords(result.name);
+  const stripped = withoutGenericWords(result.ease.name);
   if (stripped) tips.push(`جرّب «${stripped}» بدل الاسم الحالي، فإزالة الكلمات الوصفية تجعل الاسم أخف وأكثر تميزًا.`);
-  for (const r of result.results) {
+  if (result.match) tips.push("ابتعد عن الاسم المعروف المشابه، واختر كلمة جديدة أو مركبة لا يحملها أحد في مجالك.");
+  if (result.distinctiveness.some((f) => f.id === "descriptive" && f.severity !== "ok") && !stripped) tips.push("أضف كلمة مميزة تعبّر عن مشروعك بدل الاعتماد على الكلمات التي تصف نشاطك.");
+  for (const r of result.ease.results) {
     if (r.status === "pass") continue;
     if (r.id === "length" || r.id === "words") tips.push("اختصر إلى كلمة أو كلمتين.");
     if (r.id === "pronunciation") tips.push("بدّل حرفًا أو أكثر من الحروف صعبة النطق، أو جرّب اسمًا أقصر.");
@@ -59,36 +77,38 @@ function Improvements({ result }: { result: NameCheck }) {
     if (r.id === "symbols") tips.push("احذف الأرقام والرموز والشرطات.");
     if (r.id === "script") tips.push("اختر لغة واحدة للكتابة، ثم ثبّت الشكل اللاتيني للشعار والدومين.");
     if (r.id === "repetition") tips.push("غيّر الحرف أو الكلمة المتكررة.");
-    if (r.id === "generic" && !stripped) tips.push("أضف كلمة مميزة تعبّر عن مشروعك بدل الاعتماد على الوصف العام.");
   }
-  const unique = [...new Set(tips)].slice(0, 4);
-  if (unique.length === 0) return null;
-  return (
-    <div className="bnc-improve">
-      <b>كيف تحسّنه؟</b>
-      <ul>{unique.map((t) => <li key={t}>{t}</li>)}</ul>
-    </div>
-  );
+  return [...new Set(tips)].slice(0, 4);
 }
 
 export function BrandNameChecker() {
   const inputId = useId();
   const latinId = useId();
+  const sectorId = useId();
   const [value, setValue] = useState("");
   const [latin, setLatin] = useState("");
-  const [result, setResult] = useState<NameCheck | null>(null);
-  const [latinResult, setLatinResult] = useState<NameCheck | null>(null);
-  const [match, setMatch] = useState<BrandMatch | null>(null);
+  const [sector, setSector] = useState<SectorId>("none");
+  const [result, setResult] = useState<Evaluation | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
-    const next = checkBrandName(value);
+    setBusy(true);
+    let pool: string[] = [];
+    try {
+      // Bundled public name list, loaded on first use only. If it fails, the shorter built-in list is still used.
+      pool = (await import("@/app/lib/known-brands.json")).default as string[];
+    } catch {
+      pool = [];
+    }
+    const next = evaluateName({ name: value, latin, sector }, pool);
     setResult(next);
-    setLatinResult(latin.trim() ? checkBrandName(latin) : null);
-    setMatch(next.empty ? null : findKnownBrandMatch(value, latin));
-    // The typed name is never sent anywhere. Only the band and score are pushed.
-    if (!next.empty) pushEvent({ event: "brand_name_check_run", score_band: next.band, score: next.score, language: "ar", page_path: "/tools/brand-name-check" });
+    setBusy(false);
+    // The typed name is never sent anywhere. Only the verdict, sector and ease band are pushed.
+    if (!next.ease.empty) pushEvent({ event: "brand_name_check_run", verdict: next.verdict, sector, score_band: next.ease.band, language: "ar", page_path: "/tools/brand-name-check" });
   }
+
+  const tips = result && !result.ease.empty ? tipsFor(result) : [];
 
   return (
     <div className="bnc-tool">
@@ -96,56 +116,78 @@ export function BrandNameChecker() {
         <label htmlFor={inputId}>اكتب الاسم الذي تفكر فيه</label>
         <div className="bnc-row">
           <input id={inputId} value={value} onChange={(e) => setValue(e.target.value)} maxLength={40} autoComplete="off" placeholder="مثال: نسيم" aria-describedby={`${inputId}-hint`} />
-          <button type="submit" className="button primary">افحص الاسم</button>
+          <button type="submit" className="button primary" disabled={busy}>{busy ? "جارٍ الفحص…" : "افحص الاسم"}</button>
         </div>
-        <label htmlFor={latinId} className="bnc-optional">كتابته بالحروف اللاتينية (اختياري)</label>
-        <input id={latinId} className="bnc-latin" value={latin} onChange={(e) => setLatin(e.target.value)} maxLength={40} autoComplete="off" dir="ltr" placeholder="Nasim" />
+        <div className="bnc-extras">
+          <div>
+            <label htmlFor={sectorId} className="bnc-optional">قطاع مشروعك (اختياري)</label>
+            <select id={sectorId} className="bnc-select" value={sector} onChange={(e) => setSector(e.target.value as SectorId)}>
+              {sectors.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={latinId} className="bnc-optional">كتابته بالحروف اللاتينية (اختياري)</label>
+            <input id={latinId} className="bnc-latin" value={latin} onChange={(e) => setLatin(e.target.value)} maxLength={40} autoComplete="off" dir="ltr" placeholder="Nasim" />
+          </div>
+        </div>
         <p id={`${inputId}-hint`} className="bnc-hint">يعمل الفحص داخل المتصفح. لا يُرسل الاسم إلى أي جهة ولا يُحفظ.</p>
       </form>
 
       <div className="bnc-result" aria-live="polite">
-        {result?.empty ? <p className="bnc-empty">اكتب اسمًا من حرفين على الأقل ثم اضغط افحص.</p> : null}
-        {result && !result.empty ? (
+        {result?.ease.empty ? <p className="bnc-empty">اكتب اسمًا من حرفين على الأقل ثم اضغط افحص.</p> : null}
+        {result && !result.ease.empty ? (
           <>
-            <div className={`bnc-score bnc-${result.band}`}>
-              <strong aria-label={`الدرجة ${result.score} من 100`}>{result.score}<small>/100</small></strong>
-              <div><b>{bandText[result.band]}</b><span>تقييم شكلي لبناء الاسم «{result.name}»</span></div>
+            <div className={`bnc-verdict bnc-v-${result.verdict}`}>
+              <small>الخلاصة عن «{result.ease.name}»</small>
+              <strong>{verdictText[result.verdict]}</strong>
+              <p>{result.reason}</p>
             </div>
-            {result.capped ? <p className="bnc-cap">الدرجة محدودة لأن في الاسم مشكلة أساسية في معيار من المعايير الحاسمة (الطول أو الرموز أو الكلمات العامة).</p> : null}
-            <ul className="bnc-list">
-              {result.results.map((r) => (
-                <li key={r.id} className={`bnc-${r.status}`}>
-                  <span className="bnc-mark" aria-hidden="true">{mark[r.status]}</span>
-                  <div><b>{labels[r.id]} <em>{statusText[r.status]}</em></b><p>{message(r)}</p></div>
-                </li>
-              ))}
-            </ul>
-            {match ? (
-              <div className="bnc-warning" role="note">
-                <b>تنبيه تشابه</b>
-                <p>{match.kind === "same" ? "الاسم مطابق لعلامة معروفة" : match.kind === "close" ? "الاسم قريب جدًا من علامة معروفة" : "الاسم يتضمن اسم علامة معروفة أو يتضمنه"}: <bdi dir="ltr">{match.brand}</bdi>. هذا يرفع احتمال الرفض أو النزاع، فتحقق منه قبل أن تعتمده. القائمة المرجعية قصيرة، وغياب التنبيه لا يعني عدم وجود تشابه.</p>
+
+            <section className="bnc-card" aria-labelledby={`${inputId}-d`}>
+              <h3 id={`${inputId}-d`}>التميّز <span>هل يمكن تمييزه وحمايته؟</span></h3>
+              <FindingList items={result.distinctiveness} />
+            </section>
+
+            <section className="bnc-card" aria-labelledby={`${inputId}-r`}>
+              <h3 id={`${inputId}-r`}>الجاهزية <span>الدومين والحسابات والكتابة</span></h3>
+              {result.readiness.length ? <FindingList items={result.readiness} /> : <p className="bnc-none">لا ملاحظات إضافية.</p>}
+            </section>
+
+            <section className="bnc-card" aria-labelledby={`${inputId}-e`}>
+              <h3 id={`${inputId}-e`}>سهولة الاسم <span>{easeText[result.ease.band]} · {result.ease.score}/100 · تقيس سهولة التذكر والنطق فقط</span></h3>
+              {result.ease.capped ? <p className="bnc-cap">الدرجة محدودة لأن في الاسم مشكلة أساسية في معيار حاسم (الطول أو الرموز أو الكلمات العامة).</p> : null}
+              <details>
+                <summary>عرض المعايير الثمانية</summary>
+                <ul className="bnc-list">
+                  {result.ease.results.map((r) => (
+                    <li key={r.id} className={`bnc-${r.status}`}>
+                      <span className="bnc-mark" aria-hidden="true">{mark[r.status]}</span>
+                      <div><b>{labels[r.id]} <em>{statusText[r.status]}</em></b><p>{message(r)}</p></div>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </section>
+
+            {tips.length ? (
+              <div className="bnc-improve">
+                <b>كيف تحسّنه؟</b>
+                <ul>{tips.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
             ) : null}
-            <Improvements result={result} />
-            {latinResult && !latinResult.empty ? (
-              <div className="bnc-latinbox">
-                <b>شكل الاسم باللاتينية</b>
-                <p><bdi dir="ltr" className="bnc-domain">{domainLabel(latin) || "—"}</bdi> · {domainLabel(latin).length} حرفًا. {domainLabel(latin).length > 15 ? "الدومين طويل نسبيًا." : "طول مناسب للدومين وحسابات التواصل."}</p>
-                {latinResult.results.filter((r) => r.status !== "pass" && ["pronunciation", "spelling", "length", "repetition"].includes(r.id)).map((r) => <p key={r.id}>• {message(r)}</p>)}
-              </div>
-            ) : null}
+
             <div className="bnc-limits">
               <b>ما الذي لم يُفحص؟</b>
-              <p>هذا فحص لشكل الاسم فقط. لا يعني أن الاسم متاح أو مقبول أو قابل للتسجيل. الحجز يقرره المركز السعودي للأعمال التابع لوزارة التجارة، وتسجيل العلامة يقرره بحث الهيئة السعودية للملكية الفكرية. تحقق من الجهتين قبل أن تعتمد الاسم.</p>
+              <p>هذا فحص مبدئي على جهازك. نقارن الاسم بنحو 5 آلاف اسم معروف من بيانات عامة، ولا تغطي القائمة كل العلامات، ولا تعني الخلاصة أن الاسم متاح أو مقبول أو قابل للتسجيل. الحجز يقرره المركز السعودي للأعمال التابع لوزارة التجارة، وتسجيل العلامة يقرره بحث الهيئة السعودية للملكية الفكرية. تحقق من الجهتين قبل أن تعتمد الاسم.</p>
             </div>
             <details className="bnc-transfer">
               <summary>ماذا لو كان الاسم الذي أعجبك مسجلًا باسم شخص آخر؟</summary>
               <p>يمكن للمالك الجديد طلب نقل ملكية علامة تجارية مسجلة عبر خدمة نقل الملكية لدى الهيئة السعودية للملكية الفكرية، وتتم المعالجة عادة خلال 1 إلى 5 أيام عمل بعد اكتمال الطلب. المطلوب يختلف حسب صفة المالك الجديد، لكن الأساس عقد تنازل من المالك الحالي يتضمن اسم العلامة ورقم التسجيل وتاريخه وفئته وبيانات الطرفين، ومصدّق من الغرفة التجارية. إذا كانت العلامة محل نزاع يُعلَّق النقل حتى يُحسم قانونيًا، ويمكن نقل علامة مرهونة. للرسوم والتفاصيل المحدثة راجع الهيئة مباشرة، ولا يغني هذا الشرح عن استشارة قانونية.</p>
             </details>
             <div className="bnc-cta">
-              <h3>تريد أسماء مدروسة بدل التجربة وحدك؟</h3>
+              <h3>{result.verdict === "ready" ? "جاهز للتحقق؟ نساعدك في الاختيار النهائي." : "تريد أسماء مدروسة بدل التجربة وحدك؟"}</h3>
               <p>نقترح لك قائمة قصيرة بأسماء مفحوصة مبدئيًا للمعنى والتشابه وتوفر الدومين وحسابات التواصل.</p>
-              <Link className="button primary" href="/offers/brand-naming" onClick={() => pushEvent({ event: "brand_name_check_cta_click", score_band: result.band, language: "ar", page_path: "/tools/brand-name-check" })}>شاهد باقة اختيار الاسم <span>←</span></Link>
+              <Link className="button primary" href="/offers/brand-naming" onClick={() => pushEvent({ event: "brand_name_check_cta_click", verdict: result.verdict, language: "ar", page_path: "/tools/brand-name-check" })}>شاهد باقة اختيار الاسم <span>←</span></Link>
             </div>
           </>
         ) : null}

@@ -53,7 +53,18 @@ const genericWords = new Set([
   // Latin
   "company", "co", "group", "trading", "solutions", "services", "global", "international", "holding", "enterprises",
   "ltd", "llc", "corp", "saudi", "arabia", "gulf", "tech", "technology", "marketing", "consulting", "agency",
+  // Words that describe nothing in particular
+  "اسم", "تجاري", "تجارية", "مشروع", "جديد", "الجديد", "الأول", "العامة", "عامة", "name", "brand", "business", "new", "first", "best",
 ]);
+
+// Compared in folded form so "للتجارة", "التجارة" and "تجارة" count as the same word.
+function tokenKey(word: string) {
+  const plain = word.replace(diacritics, "").toLowerCase();
+  return foldArabic(plain.startsWith("لل") ? plain.slice(1) : plain);
+}
+const genericKeys = new Set([...genericWords].map(tokenKey));
+export const wordKey = tokenKey;
+export const isGenericWord = (word: string) => genericKeys.has(tokenKey(word));
 
 function normalize(input: string) {
   return input.replace(diacritics, "").replace(/\s+/g, " ").trim();
@@ -123,7 +134,7 @@ export function checkBrandName(raw: string): NameCheck {
   const symbols: CheckStatus = hasSymbol ? "fail" : hasDigit || hasHyphen ? "warn" : "pass";
 
   // 6. Generic descriptive words.
-  const genericCount = words.filter((w) => genericWords.has(w)).length;
+  const genericCount = words.filter(isGenericWord).length;
   const generic: CheckStatus = genericCount === 0 ? "pass" : genericCount === words.length ? "fail" : "warn";
 
   // 7. One script only.
@@ -164,6 +175,12 @@ const knownBrands: ReadonlyArray<readonly [string, string]> = [
   ["hungerstation", "هنقرستيشن"], ["mrsool", "مرسول"], ["tamara", "تمارا"], ["tabby", "تابي"], ["alrajhi", "الراجحي"],
   ["elm", "علم"], ["tawuniya", "التعاونية"], ["bupa", "بوبا"], ["alinma", "الإنماء"], ["albaik", "البيك"], ["kudu", "كودو"],
   ["herfy", "هرفي"], ["jahez", "جاهز"], ["salla", "سلة"], ["zid", "زد"],
+  ["danube", "الدانوب"], ["fakieh", "فقيه"], ["bindawood", "بن داود"], ["nesto", "نستو"], ["sako", "ساكو"], ["sasco", "ساسكو"],
+  ["nadec", "نادك"], ["almosafer", "المسافر"], ["mbc", "إم بي سي"], ["shahid", "شاهد"], ["sephora", "سيفورا"], ["shein", "شي إن"],
+  ["carrefour", "كارفور"], ["costa", "كوستا"], ["dunkin", "دانكن"], ["kfc", "كنتاكي"], ["pizzahut", "بيتزا هت"], ["subway", "صب واي"],
+  ["burgerking", "برجر كنج"], ["timhortons", "تيم هورتنز"], ["mamanoura", "ماما نورة"], ["alshaya", "الشايع"], ["centrepoint", "سنتربوينت"],
+  ["homecentre", "هوم سنتر"], ["redtag", "ريد تاغ"], ["xcite", "اكسايت"], ["axiom", "اكسيوم"], ["alfardan", "الفردان"],
+  ["sadafco", "صدافكو"], ["alsafi", "الصافي"], ["nova", "نوفا"], ["fitnesstime", "فتنس تايم"], ["leejam", "ليجام"],
   ["nike", "نايكي"], ["adidas", "أديداس"], ["apple", "ابل"], ["samsung", "سامسونج"], ["google", "جوجل"], ["amazon", "امازون"],
   ["microsoft", "مايكروسوفت"], ["meta", "ميتا"], ["facebook", "فيسبوك"], ["instagram", "انستغرام"], ["whatsapp", "واتساب"],
   ["tiktok", "تيك توك"], ["snapchat", "سناب شات"], ["uber", "اوبر"], ["netflix", "نتفليكس"], ["tesla", "تسلا"],
@@ -172,7 +189,7 @@ const knownBrands: ReadonlyArray<readonly [string, string]> = [
   ["sony", "سوني"], ["huawei", "هواوي"], ["xiaomi", "شاومي"], ["gucci", "غوتشي"], ["rolex", "رولكس"], ["lego", "ليغو"],
 ];
 
-function foldArabic(text: string) {
+export function foldArabic(text: string) {
   return text
     .replace(diacritics, "")
     .toLowerCase()
@@ -183,7 +200,7 @@ function foldArabic(text: string) {
     .replace(/ى/g, "ي");
 }
 
-function editDistance(a: string, b: string) {
+export function editDistance(a: string, b: string) {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i += 1) {
     let prev = row[0];
@@ -199,36 +216,156 @@ function editDistance(a: string, b: string) {
 
 export type BrandMatch = { brand: string; kind: "same" | "close" | "contains" };
 
-// Compares the Arabic name and the optional Latin spelling with the known brands. Returns the strongest match or null.
-export function findKnownBrandMatch(...inputs: string[]): BrandMatch | null {
+// Compares the Arabic name and the optional Latin spelling with the curated list and an optional larger pool of names.
+// Returns the strongest match or null.
+export function matchBrands(inputs: readonly string[], pool: readonly string[] = []): BrandMatch | null {
+  const candidates: Array<[string, string]> = [];
+  for (const pair of knownBrands) for (const spelling of pair) candidates.push([spelling, pair[0]]);
+  for (const label of pool) candidates.push([label, label]);
+
   let best: (BrandMatch & { rank: number }) | null = null;
   for (const input of inputs) {
     const folded = foldArabic(input);
     if (folded.length < 3) continue;
-    for (const pair of knownBrands) {
-      for (const spelling of pair) {
-        const brand = foldArabic(spelling);
-        if (brand.length < 3) continue;
-        let kind: BrandMatch["kind"] | null = null;
-        let rank = 0;
-        if (folded === brand) { kind = "same"; rank = 3; }
-        else if (brand.length >= 4 && folded.length >= 4 && editDistance(folded, brand) <= (brand.length >= 7 ? 2 : 1)) { kind = "close"; rank = 2; }
-        else if (brand.length >= 4 && (folded.includes(brand) || (folded.length >= 4 && brand.includes(folded) && folded.length >= brand.length - 1))) { kind = "contains"; rank = 1; }
-        if (kind && (!best || rank > best.rank)) best = { brand: pair[0], kind, rank };
-      }
+    for (const [spelling, label] of candidates) {
+      const brand = foldArabic(spelling);
+      if (brand.length < 3 || Math.abs(brand.length - folded.length) > 3 && !(brand.length >= 5 && folded.includes(brand))) continue;
+      let kind: BrandMatch["kind"] | null = null;
+      let rank = 0;
+      if (folded === brand) { kind = "same"; rank = 3; }
+      else if (brand.length >= 4 && folded.length >= 4 && editDistance(folded, brand) <= (brand.length >= 7 ? 2 : 1)) { kind = "close"; rank = 2; }
+      else if ((brand.length >= 5 && folded.includes(brand)) || (folded.length >= 5 && brand.includes(folded) && folded.length >= brand.length - 1)) { kind = "contains"; rank = 1; }
+      if (kind && (!best || rank > best.rank)) best = { brand: label, kind, rank };
+      if (best && best.rank === 3) return { brand: best.brand, kind: best.kind };
     }
   }
   return best ? { brand: best.brand, kind: best.kind } : null;
 }
 
+export function findKnownBrandMatch(...inputs: string[]): BrandMatch | null {
+  return matchBrands(inputs);
+}
+
 // The name without its generic descriptive words, when something distinctive is left. Null when nothing changes.
 export function withoutGenericWords(raw: string): string | null {
   const words = normalize(raw).split(/\s+/).filter(Boolean);
-  const kept = words.filter((w) => !genericWords.has(w.toLowerCase()));
+  const kept = words.filter((w) => !isGenericWord(w));
   return kept.length > 0 && kept.length < words.length ? kept.join(" ") : null;
 }
 
 // How the Latin spelling would look as a domain label: lowercase letters and digits only.
 export function domainLabel(latin: string) {
   return latin.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+// ---- Second layer: distinctiveness and readiness ----
+// Still on-device. It compares against bundled public data and word lists. It cannot know whether a name is free or
+// registrable, so the strongest positive verdict it gives is "ready for the official check".
+
+export type SectorId =
+  | "none" | "food" | "realestate" | "tech" | "beauty" | "fashion" | "marketing" | "construction"
+  | "education" | "health" | "auto" | "ecommerce" | "travel" | "finance";
+
+// Words that simply describe the activity. A name made of them is weak legally and hard to tell apart from competitors.
+export const sectors: ReadonlyArray<{ id: SectorId; label: string; words: readonly string[] }> = [
+  { id: "none", label: "لم أحدد القطاع", words: [] },
+  { id: "food", label: "مطاعم ومقاهي وأغذية", words: ["مطعم", "مطاعم", "مقهى", "كافيه", "كوفي", "قهوة", "مخبز", "حلويات", "بيتزا", "برجر", "شاورما", "مشويات", "وجبات", "طعام", "أكل", "عصائر", "شاي", "cafe", "coffee", "restaurant", "kitchen", "bakery", "burger", "pizza", "grill", "food", "bistro", "tea", "juice"] },
+  { id: "realestate", label: "عقارات", words: ["عقار", "عقارات", "أملاك", "املاك", "أراضي", "مجمع", "سكن", "شقق", "فلل", "تطوير", "properties", "property", "estate", "realty", "homes", "real"] },
+  { id: "tech", label: "تقنية وبرمجة", words: ["تقنية", "برمجة", "برمجيات", "حلول", "تطبيقات", "نظم", "رقمي", "رقمية", "ذكاء", "tech", "soft", "software", "systems", "digital", "cloud", "data", "ai", "labs", "app", "apps", "code"] },
+  { id: "beauty", label: "تجميل وعناية", words: ["تجميل", "صالون", "عناية", "جمال", "مستحضرات", "عطور", "بشرة", "شعر", "سبا", "beauty", "salon", "spa", "care", "cosmetics", "skin", "hair", "perfume", "nails"] },
+  { id: "fashion", label: "أزياء وملابس", words: ["أزياء", "ازياء", "ملابس", "موضة", "عبايات", "عباية", "فساتين", "أحذية", "احذية", "حقائب", "مجوهرات", "fashion", "wear", "style", "clothing", "boutique", "shoes", "bags"] },
+  { id: "marketing", label: "تسويق وإعلان", words: ["تسويق", "إعلان", "اعلان", "دعاية", "إعلانات", "اعلانات", "إعلام", "اعلام", "تصميم", "براند", "هوية", "محتوى", "marketing", "ads", "media", "agency", "creative", "design", "branding", "social"] },
+  { id: "construction", label: "مقاولات وبناء", words: ["مقاولات", "بناء", "إنشاءات", "انشاءات", "تشييد", "هندسة", "صيانة", "ديكور", "تشطيب", "contracting", "construction", "builders", "engineering", "build", "maintenance"] },
+  { id: "education", label: "تعليم وتدريب", words: ["تعليم", "أكاديمية", "اكاديمية", "تدريب", "معهد", "مدرسة", "دورات", "كورس", "تعلم", "academy", "education", "training", "institute", "school", "learn", "courses"] },
+  { id: "health", label: "صحة وطب", words: ["صحة", "طب", "عيادة", "عيادات", "مستشفى", "صيدلية", "أسنان", "اسنان", "علاج", "رعاية", "clinic", "health", "medical", "dental", "pharmacy", "wellness"] },
+  { id: "auto", label: "سيارات", words: ["سيارات", "مركبات", "قطع", "غيار", "تأجير", "ورشة", "كراج", "إطارات", "اطارات", "motors", "auto", "cars", "garage", "tires", "rental"] },
+  { id: "ecommerce", label: "متاجر وتجارة إلكترونية", words: ["متجر", "سوق", "تسوق", "بيع", "مبيعات", "أونلاين", "اونلاين", "shop", "store", "market", "mall", "online", "buy", "sell"] },
+  { id: "travel", label: "سفر وسياحة", words: ["سفر", "سياحة", "رحلات", "فنادق", "حجز", "طيران", "travel", "tours", "trips", "hotel", "flights", "booking", "tourism"] },
+  { id: "finance", label: "تمويل وخدمات مالية", words: ["تمويل", "استثمار", "مالية", "ماليه", "محاسبة", "تأمين", "بنك", "قروض", "finance", "capital", "invest", "investment", "pay", "insurance", "accounting", "bank"] },
+];
+
+export type Severity = "high" | "medium" | "low" | "ok";
+export type Finding = { id: string; severity: Severity; text: string };
+
+export type Evaluation = {
+  ease: NameCheck;
+  match: BrandMatch | null;
+  distinctiveness: Finding[];
+  readiness: Finding[];
+  verdict: "risk" | "revise" | "ready";
+  // The main reason behind the verdict, in one sentence.
+  reason: string;
+};
+
+const worst = (findings: Finding[]): Severity => (findings.some((f) => f.severity === "high") ? "high" : findings.some((f) => f.severity === "medium") ? "medium" : "ok");
+
+export function evaluateName(input: { name: string; latin: string; sector: SectorId }, brandPool: readonly string[] = []): Evaluation {
+  const ease = checkBrandName(input.name);
+  const latin = input.latin.trim();
+  const match = ease.empty ? null : matchBrands(latin ? [input.name, latin] : [input.name], brandPool);
+  const distinctiveness: Finding[] = [];
+  const readiness: Finding[] = [];
+
+  if (!ease.empty) {
+    // 1. Known marks
+    if (match) {
+      distinctiveness.push({
+        id: "known-brand",
+        severity: match.kind === "contains" ? "medium" : "high",
+        text: match.kind === "same" ? `الاسم مطابق لاسم معروف: ${match.brand}.` : match.kind === "close" ? `الاسم قريب جدًا من اسم معروف: ${match.brand}.` : `الاسم يتضمن اسمًا معروفًا أو يتضمنه: ${match.brand}.`,
+      });
+    } else {
+      distinctiveness.push({ id: "known-brand", severity: "ok", text: "لم نجد تطابقًا أو تقاربًا مع الأسماء المعروفة في قاعدتنا. القاعدة جزئية، فهذا لا يضمن خلو الاسم من التشابه." });
+    }
+
+    // 2. Descriptive words for the sector
+    const sector = sectors.find((s) => s.id === input.sector);
+    const sectorKeys = new Set((sector?.words ?? []).map(wordKey));
+    const words = ease.name.split(/[\s\-_.]+/).filter(Boolean);
+    const distinctive = words.filter((w) => !isGenericWord(w));
+    const descriptive = distinctive.filter((w) => sectorKeys.has(wordKey(w)));
+    if (distinctive.length === 0) {
+      distinctiveness.push({ id: "descriptive", severity: "high", text: "الاسم كله كلمات وصفية عامة، ويصعب تمييزه أو حمايته." });
+    } else if (sector && sector.id !== "none" && descriptive.length === distinctive.length) {
+      distinctiveness.push({ id: "descriptive", severity: "high", text: `الاسم كله كلمات تصف نشاطك (${sector.label}). الأسماء الوصفية أضعف حماية وأصعب تمييزًا.` });
+    } else if (descriptive.length > 0 || distinctive.length < words.length) {
+      distinctiveness.push({ id: "descriptive", severity: "medium", text: "فيه جزء وصفي. اجعل الجزء المميز هو الأساس، فالجزء الوصفي لا يحميه أحد." });
+    } else {
+      distinctiveness.push({ id: "descriptive", severity: "ok", text: sector && sector.id !== "none" ? "الاسم لا يعتمد على كلمات تصف نشاطك، وهذا يقوّي تميّزه." : "لا يعتمد على كلمات وصفية عامة. اختر قطاعك لنفحص الوصفية بدقة أكبر." });
+    }
+    if (input.sector === "none") distinctiveness.push({ id: "sector", severity: "low", text: "لم تحدد قطاعك، فلم نفحص وصفية الاسم لنشاطك." });
+
+    // 3. Short names
+    if (ease.name.replace(/\s/g, "").length <= 4 && !match) {
+      distinctiveness.push({ id: "short", severity: "low", text: "الأسماء القصيرة غالبًا محجوزة من قبل. ابدأ بالتحقق الرسمي قبل أن تتعلق بها." });
+    }
+
+    // Readiness
+    const label = domainLabel(latin);
+    if (!latin) {
+      readiness.push({ id: "latin", severity: "low", text: "لم تحدد كتابة لاتينية. ثبّت شكلًا واحدًا لأن الشعار والدومين وحسابات التواصل تحتاجه." });
+    } else if (label.length === 0) {
+      readiness.push({ id: "latin", severity: "medium", text: "الكتابة اللاتينية لا تحتوي حروفًا إنجليزية." });
+    } else {
+      readiness.push({ id: "domain-length", severity: label.length > 15 ? "medium" : "ok", text: label.length > 15 ? `الشكل اللاتيني (${label}) طويل للدومين وحسابات التواصل.` : `الشكل اللاتيني (${label}) بطول مناسب للدومين وحسابات التواصل.` });
+      const latinEase = checkBrandName(latin);
+      if (latinEase.results.some((r) => r.id === "pronunciation" && r.status !== "pass")) readiness.push({ id: "latin-pronunciation", severity: "medium", text: "نطق الشكل اللاتيني قد يكون صعبًا على غير الناطقين بالعربية." });
+      if (latinEase.results.some((r) => r.id === "spelling" && r.status !== "pass")) readiness.push({ id: "latin-spelling", severity: "low", text: "الشكل اللاتيني قد يُكتب بأكثر من طريقة عند سماعه." });
+    }
+    if (ease.results.some((r) => r.id === "script" && r.status !== "pass")) readiness.push({ id: "script", severity: "medium", text: "يجمع العربية واللاتينية، فاختر كتابة موحدة للشعار والدومين." });
+    if (ease.results.some((r) => r.id === "symbols" && r.status !== "pass")) readiness.push({ id: "symbols", severity: "medium", text: "فيه أرقام أو رموز، وهذا يصعّب الدومين وحسابات التواصل." });
+  }
+
+  const level = worst(distinctiveness);
+  const easeWeak = ease.band === "weak";
+  let verdict: Evaluation["verdict"] = "ready";
+  let reason = "الاسم سهل ومميز في حدود ما نفحصه. الخطوة التالية التحقق الرسمي من الحجز والعلامة.";
+  if (level === "high") {
+    verdict = "risk";
+    reason = distinctiveness.find((f) => f.severity === "high")?.text ?? reason;
+  } else if (level === "medium" || easeWeak || ease.band === "fair" || worst(readiness) === "medium") {
+    verdict = "revise";
+    reason = distinctiveness.find((f) => f.severity === "medium")?.text ?? readiness.find((f) => f.severity === "medium")?.text ?? (easeWeak ? "بناء الاسم يحتاج تحسينًا قبل أن تعتمده." : "الاسم مقبول، وبعض النقاط تستحق التعديل.");
+  }
+  return { ease, match, distinctiveness, readiness, verdict, reason };
 }
