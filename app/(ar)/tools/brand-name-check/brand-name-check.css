@@ -26,7 +26,6 @@
 .bnc-list p{margin:0;font-size:14.5px;line-height:1.9;color:var(--muted)}
 .bnc-limits{margin-top:20px;padding:18px;border-radius:16px;background:#ede9df}
 .bnc-limits p{margin:6px 0 0;line-height:1.9;font-size:14.5px}
-.bnc-official{display:grid;gap:6px}.bnc-official a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .bnc-cta{margin-top:20px;padding:clamp(20px,4vw,30px);border-radius:20px;background:var(--ink);color:#fff}
 .bnc-cta h3{margin:0 0 8px;color:#fff;font-size:clamp(20px,4vw,26px);line-height:1.6}.bnc-cta p{margin:0 0 16px;color:#d0d1d4;line-height:1.9}
 .bnc-about{padding:8px 0 96px;max-width:860px}
@@ -35,3 +34,11 @@
 .bnc-about details{border-top:1px solid var(--line);padding:16px 0}.bnc-about summary{cursor:pointer;font-weight:800;line-height:1.8}.bnc-about details p{margin:10px 0 0;line-height:2;color:var(--muted)}
 .bnc-more{margin-top:26px;line-height:2}
 @media(max-width:560px){.bnc-hero{padding-top:52px}.bnc-score{flex-direction:column;align-items:flex-start}.bnc-row .button{width:100%}}
+.bnc-optional{display:block;font-weight:700;font-size:14px;margin:16px 0 8px;color:var(--muted)}
+.bnc-latin{width:100%;min-height:46px;padding:0 14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.bnc-latin:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bnc-warning,.bnc-improve,.bnc-latinbox{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--line)}
+.bnc-warning{background:#fbeeee;border-color:#e0b4b4}.bnc-warning p,.bnc-latinbox p{margin:6px 0 0;line-height:1.9;font-size:14.5px}
+.bnc-improve ul{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:6px;line-height:1.9;font-size:14.5px}
+.bnc-domain{font-weight:800;font-family:Arial,sans-serif}
+.bnc-transfer{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.bnc-transfer summary{cursor:pointer;font-weight:800;line-height:1.8}.bnc-transfer p{margin:10px 0 0;line-height:2;font-size:14.5px;color:var(--muted)}

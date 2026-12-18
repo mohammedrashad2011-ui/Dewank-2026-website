@@ -152,3 +152,83 @@ export function checkBrandName(raw: string): NameCheck {
   const score = Math.min(rawScore, cap);
   return { empty: false, name, rawScore, score, capped: score < rawScore, band: score >= 80 ? "good" : score >= 55 ? "fair" : "weak", results };
 }
+
+// ---- Extra on-device checks (still no network, no AI) ----
+
+// Well-known brands in Saudi Arabia and worldwide, as Latin and Arabic spellings. Used only to warn that a name is close to
+// a famous mark. It is a short curated list, not a trademark database, and a match is a prompt to check, never a verdict.
+const knownBrands: ReadonlyArray<readonly [string, string]> = [
+  ["aramco", "أرامكو"], ["sabic", "سابك"], ["maaden", "معادن"], ["stc", "اس تي سي"], ["mobily", "موبايلي"], ["zain", "زين"],
+  ["almarai", "المراعي"], ["savola", "صافولا"], ["jarir", "جرير"], ["panda", "بنده"], ["othaim", "العثيم"], ["tamimi", "التميمي"],
+  ["lulu", "لولو"], ["nahdi", "النهدي"], ["extra", "إكسترا"], ["noon", "نون"], ["careem", "كريم"], ["jahez", "جاهز"],
+  ["hungerstation", "هنقرستيشن"], ["mrsool", "مرسول"], ["tamara", "تمارا"], ["tabby", "تابي"], ["alrajhi", "الراجحي"],
+  ["elm", "علم"], ["tawuniya", "التعاونية"], ["bupa", "بوبا"], ["alinma", "الإنماء"], ["albaik", "البيك"], ["kudu", "كودو"],
+  ["herfy", "هرفي"], ["jahez", "جاهز"], ["salla", "سلة"], ["zid", "زد"],
+  ["nike", "نايكي"], ["adidas", "أديداس"], ["apple", "ابل"], ["samsung", "سامسونج"], ["google", "جوجل"], ["amazon", "امازون"],
+  ["microsoft", "مايكروسوفت"], ["meta", "ميتا"], ["facebook", "فيسبوك"], ["instagram", "انستغرام"], ["whatsapp", "واتساب"],
+  ["tiktok", "تيك توك"], ["snapchat", "سناب شات"], ["uber", "اوبر"], ["netflix", "نتفليكس"], ["tesla", "تسلا"],
+  ["toyota", "تويوتا"], ["mercedes", "مرسيدس"], ["bmw", "بي ام دبليو"], ["hyundai", "هيونداي"], ["pepsi", "بيبسي"],
+  ["cocacola", "كوكاكولا"], ["mcdonalds", "ماكدونالدز"], ["starbucks", "ستاربكس"], ["ikea", "ايكيا"], ["zara", "زارا"],
+  ["sony", "سوني"], ["huawei", "هواوي"], ["xiaomi", "شاومي"], ["gucci", "غوتشي"], ["rolex", "رولكس"], ["lego", "ليغو"],
+];
+
+function foldArabic(text: string) {
+  return text
+    .replace(diacritics, "")
+    .toLowerCase()
+    .replace(/[\s\-_.]+/g, "")
+    .replace(/^ال/, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي");
+}
+
+function editDistance(a: string, b: string) {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const temp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = temp;
+    }
+  }
+  return row[b.length];
+}
+
+export type BrandMatch = { brand: string; kind: "same" | "close" | "contains" };
+
+// Compares the Arabic name and the optional Latin spelling with the known brands. Returns the strongest match or null.
+export function findKnownBrandMatch(...inputs: string[]): BrandMatch | null {
+  let best: (BrandMatch & { rank: number }) | null = null;
+  for (const input of inputs) {
+    const folded = foldArabic(input);
+    if (folded.length < 3) continue;
+    for (const pair of knownBrands) {
+      for (const spelling of pair) {
+        const brand = foldArabic(spelling);
+        if (brand.length < 3) continue;
+        let kind: BrandMatch["kind"] | null = null;
+        let rank = 0;
+        if (folded === brand) { kind = "same"; rank = 3; }
+        else if (brand.length >= 4 && folded.length >= 4 && editDistance(folded, brand) <= (brand.length >= 7 ? 2 : 1)) { kind = "close"; rank = 2; }
+        else if (brand.length >= 4 && (folded.includes(brand) || (folded.length >= 4 && brand.includes(folded) && folded.length >= brand.length - 1))) { kind = "contains"; rank = 1; }
+        if (kind && (!best || rank > best.rank)) best = { brand: pair[0], kind, rank };
+      }
+    }
+  }
+  return best ? { brand: best.brand, kind: best.kind } : null;
+}
+
+// The name without its generic descriptive words, when something distinctive is left. Null when nothing changes.
+export function withoutGenericWords(raw: string): string | null {
+  const words = normalize(raw).split(/\s+/).filter(Boolean);
+  const kept = words.filter((w) => !genericWords.has(w.toLowerCase()));
+  return kept.length > 0 && kept.length < words.length ? kept.join(" ") : null;
+}
+
+// How the Latin spelling would look as a domain label: lowercase letters and digits only.
+export function domainLabel(latin: string) {
+  return latin.toLowerCase().replace(/[^a-z0-9]/g, "");
+}

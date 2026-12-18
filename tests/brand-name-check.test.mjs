@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkBrandName } from "../app/lib/brand-name-check.ts";
+import { checkBrandName, findKnownBrandMatch, withoutGenericWords, domainLabel } from "../app/lib/brand-name-check.ts";
 
 test("empty or symbol-only input is reported as empty", () => {
   assert.equal(checkBrandName("").empty, true);
@@ -49,4 +49,22 @@ test("a failed core criterion caps the score below good", () => {
 
 test("the same input always gives the same result", () => {
   assert.deepEqual(checkBrandName("لمسة"), checkBrandName("لمسة"));
+});
+
+test("a famous brand is matched by Arabic, Latin and close spellings", () => {
+  assert.equal(findKnownBrandMatch("المراعي").kind, "same");
+  assert.equal(findKnownBrandMatch("Nike").brand, "nike");
+  assert.equal(findKnownBrandMatch("Nikee").kind, "close");
+  assert.equal(findKnownBrandMatch("نسيم", "Nasim"), null);
+  assert.equal(findKnownBrandMatch("نون", "Noon").kind, "same");
+});
+
+test("generic words can be stripped only when something distinctive remains", () => {
+  assert.equal(withoutGenericWords("نسيم للتجارة"), "نسيم");
+  assert.equal(withoutGenericWords("شركة التجارة"), null);
+  assert.equal(withoutGenericWords("نسيم"), null);
+});
+
+test("domain label keeps only lowercase letters and digits", () => {
+  assert.equal(domainLabel("Nasim Co."), "nasimco");
 });
