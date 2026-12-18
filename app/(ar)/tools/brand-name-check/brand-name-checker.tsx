@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { whatsappUrl } from "@/app/lib/whatsapp";
+import { InlineOfferPrice } from "../../offers/inline-offer-price";
 import { evaluateName, nameCheckWhatsappMessage, sectors, verdictLabels, withoutGenericWords, type CheckId, type CheckResult, type Evaluation, type Finding, type SectorId } from "@/app/lib/brand-name-check";
 
 const labels: Record<CheckId, string> = {
@@ -181,8 +182,8 @@ export function BrandNameChecker() {
             ) : null}
 
             <div className="bnc-limits">
-              <b>ما الذي لم يُفحص؟</b>
-              <p>هذا فحص مبدئي على جهازك. نقارن الاسم بنحو 5 آلاف اسم معروف من بيانات عامة، ولا تغطي القائمة كل العلامات، ولا تعني الخلاصة أن الاسم متاح أو مقبول أو قابل للتسجيل. الحجز يقرره المركز السعودي للأعمال التابع لوزارة التجارة، وتسجيل العلامة يقرره بحث الهيئة السعودية للملكية الفكرية. تحقق من الجهتين قبل أن تعتمد الاسم.</p>
+              <b>حدود هذا الفلتر</b>
+              <p>هذا فلتر آلي لتصفية أفكارك على جهازك، وليس بحثًا قانونيًا. نقارن الاسم بنحو 5 آلاف اسم معروف من بيانات عامة، ولا تغطي القائمة كل العلامات، ولا تعني الخلاصة أن الاسم متاح أو مقبول أو قابل للتسجيل. الحجز يقرره المركز السعودي للأعمال التابع لوزارة التجارة، وتسجيل العلامة يقرره بحث الهيئة السعودية للملكية الفكرية. تحقق من الجهتين قبل أن تعتمد الاسم.</p>
             </div>
             <details className="bnc-transfer">
               <summary>ماذا لو كان الاسم الذي أعجبك مسجلًا باسم شخص آخر؟</summary>
@@ -197,11 +198,11 @@ export function BrandNameChecker() {
               </section>
             ) : null}
             <div className="bnc-cta">
-              <h3>{result.verdict === "ready" ? "جاهز للتحقق؟ نساعدك في الاختيار النهائي." : "تحتاج أسماء أقوى؟ نقترحها لك."}</h3>
-              <p>نرسل لك 5 أسماء بديلة مفحوصة مبدئيًا للمعنى والتشابه وتوفر الدومين وحسابات التواصل. تُفتح محادثة واتساب برسالة جاهزة تقدر تعدلها قبل الإرسال.</p>
+              <h3>{result.verdict === "risk" ? "هذا الاسم يحتاج بديلًا. نقترح لك أسماء أقوى." : result.verdict === "revise" ? "الاسم قريب. نطوّره أو نقترح بدائل أقوى." : "اسم واعد. قبل أن تعتمده نختار معك الأفضل."}</h3>
+              <p>الفلتر الآلي يصفّي الأفكار. باقة اختيار الاسم تضيف بحثًا بشريًا: 10–15 اسمًا مدروسًا، وأفضل 3 ترشيحات، وفحصًا مبدئيًا للمعنى والنطق والتشابه والدومين وحسابات التواصل. تبدأ من <InlineOfferPrice offerKey="brand-naming" />.</p>
               <div className="bnc-cta-row">
-                <a className="button primary" href={whatsappUrl(nameCheckWhatsappMessage({ name: result.ease.name, verdict: result.verdict, sector, tried: tried.map((x) => x.name) }))} onClick={() => pushEvent({ event: "brand_name_check_whatsapp_click", verdict: result.verdict, sector, names_tried: tried.length, language: "ar", page_path: "/tools/brand-name-check" })}>اطلب 5 أسماء بديلة على واتساب <span>←</span></a>
-                <Link className="bnc-secondary" href="/offers/brand-naming" onClick={() => pushEvent({ event: "brand_name_check_cta_click", verdict: result.verdict, language: "ar", page_path: "/tools/brand-name-check" })}>شاهد تفاصيل الباقة</Link>
+                <a className="button primary" href={whatsappUrl(nameCheckWhatsappMessage({ name: result.ease.name, verdict: result.verdict, sector, tried: tried.map((x) => x.name) }))} onClick={() => pushEvent({ event: "brand_name_check_whatsapp_click", verdict: result.verdict, sector, names_tried: tried.length, language: "ar", page_path: "/tools/brand-name-check" })}>اسأل عن باقة الاسم على واتساب <span>←</span></a>
+                <Link className="bnc-secondary" href="/offers/brand-naming" onClick={() => pushEvent({ event: "brand_name_check_cta_click", verdict: result.verdict, language: "ar", page_path: "/tools/brand-name-check" })}>شاهد تفاصيل الباقة والسعر</Link>
               </div>
             </div>
           </>

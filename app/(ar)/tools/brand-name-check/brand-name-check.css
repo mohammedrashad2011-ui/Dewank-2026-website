@@ -66,3 +66,15 @@
 .bnc-compare tr.bnc-v-risk td:nth-child(2){color:#9a2d2d;font-weight:700}.bnc-compare tr.bnc-v-revise td:nth-child(2){color:#8a5a14;font-weight:700}.bnc-compare tr.bnc-v-ready td:nth-child(2){color:#25603d;font-weight:700}
 @media(max-width:560px){.bnc-cta-row .button{width:100%;justify-content:center}}
 .bnc-about ol{padding-inline-start:22px;display:grid;gap:12px;line-height:2}
+.bnc-role{margin-top:12px;padding:12px 16px;border-radius:12px;background:#ede9df;font-size:15px;line-height:1.9;color:var(--ink)}
+.bnc-offer{padding:8px 0 24px;max-width:860px}
+.bnc-offer h2{font-size:clamp(24px,4vw,34px);line-height:1.6;margin:24px 0 12px}.bnc-offer>p{line-height:2;color:var(--muted)}
+.bnc-compare-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.bnc-compare-cols>div{padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.bnc-compare-cols h3{margin:0 0 12px;font-size:20px;line-height:1.6}
+.bnc-compare-cols ul{margin:0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.9;font-size:15px}
+.bnc-compare-main{border-color:var(--blue)!important;box-shadow:0 12px 32px rgba(49,85,255,.08)}
+.bnc-price{margin:16px 0 14px;font-weight:800;font-size:17px}
+.bnc-note{margin-top:14px;font-size:14px;color:var(--muted)}
+@media(max-width:700px){.bnc-compare-cols{grid-template-columns:1fr}}
+.bnc-cta .button.primary{background:#fff;color:var(--ink);border-color:#fff}.bnc-cta .button.primary:hover{background:#ede9df}

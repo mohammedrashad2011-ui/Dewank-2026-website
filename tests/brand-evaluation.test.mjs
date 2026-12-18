@@ -52,6 +52,7 @@ test("the WhatsApp message carries the name, verdict and sector, and has no refe
   assert.match(m, /القطاع: مطاعم/);
   assert.match(m, /أسماء جربتها أيضًا: واحة، ليمونيل/);
   assert.ok(!/https?:|ref|utm/i.test(m));
+  assert.ok(!m.includes("5 أسماء"), "the message must not read as a request for free names");
   assert.ok(m.endsWith("نشاطي: "));
 });
 

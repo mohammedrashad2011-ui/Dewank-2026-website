@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl } from "../../../lib/seo";
+import { BithanProofCard } from "../../../components/bithan-proof-card";
+import { InlineOfferPrice } from "../../offers/inline-offer-price";
 import { BrandNameChecker } from "./brand-name-checker";
 import "./brand-name-check.css";
 
@@ -17,6 +19,7 @@ export const metadata: Metadata = createMetadata({
 
 const faqs = [
   ["هل الأداة مجانية؟", "نعم. تعمل بدون تسجيل وبدون إدخال بريد أو رقم جوال."],
+  ["ما الفرق بين الأداة وباقة اختيار الاسم؟", "الأداة فلتر آلي مجاني يفحص الأسماء التي تقترحها أنت. باقة اختيار الاسم بحث بشري يقترح لك 10–15 اسمًا مدروسًا مع أفضل 3 ترشيحات وفحص مبدئي للمعنى والنطق والتشابه والدومين وحسابات التواصل."],
   ["هل الفحص يؤكد أن الاسم متاح؟", "لا. الأداة تفحص الاسم فقط على جهازك. توفر الاسم وقبوله يقرره الحجز لدى وزارة التجارة عبر المركز السعودي للأعمال، وتسجيل العلامة يقرره بحث الهيئة السعودية للملكية الفكرية."],
   ["هل يُحفظ الاسم الذي أكتبه؟", "لا. الحساب يتم داخل متصفحك ولا يُرسل الاسم إلى أي جهة. لا يصلنا شيء إلا إذا ضغطت بنفسك زر واتساب."],
   ["ماذا تعني الخلاصة؟", "«جاهز للفحص الرسمي» يعني أن الاسم سهل ولم نجد فيه مشكلة ظاهرة فيما نفحصه، ولا يعني أنه متاح. «يحتاج تعديلًا» يعني ملاحظات تستحق المعالجة. «خطر مرتفع» يعني تشابهًا مع اسم معروف أو اسمًا وصفيًا بالكامل، فيستحق مراجعة قبل أي خطوة."],
@@ -49,8 +52,36 @@ export default function BrandNameCheckPage() {
       <nav className="article-breadcrumbs" aria-label="مسار الصفحة"><Link href="/">الرئيسية</Link><span>/</span><span>فحص الاسم التجاري</span></nav>
       <h1>فحص الاسم التجاري المبدئي</h1>
       <p>اكتب الاسم الذي تفكر فيه، ونفحصه في ثوانٍ: سهولته، وهل يشبه اسمًا معروفًا، وهل هو كلمات تصف نشاطك فقط، وهل يصلح للدومين.</p>
+      <p className="bnc-role">هذا فلتر آلي لتصفية أفكارك قبل البحث الرسمي. يوفر عليك الأسماء الضعيفة، ولا يغني عن التحقق من الحجز والعلامة.</p>
     </section>
     <section className="bnc-main shell"><BrandNameChecker /></section>
+    <section className="bnc-offer shell" aria-labelledby="bnc-offer-title">
+      <h2 id="bnc-offer-title">الفلتر الآلي أم البحث البشري عن اسمك؟</h2>
+      <p>الفلتر يحكم على الأسماء التي تقترحها أنت. إن لم تجد اسمًا يستحق، أو أردت قائمة أقوى وأكثر تنوعًا، فهذا ما تضيفه باقة اختيار الاسم التجاري.</p>
+      <div className="bnc-compare-cols">
+        <div>
+          <h3>هذه الأداة</h3>
+          <ul>
+            <li>آلية وفورية ومجانية.</li>
+            <li>تصفّي الأسماء الضعيفة أو المتشابهة مع أسماء معروفة.</li>
+            <li>تعمل على الأسماء التي تفكر فيها أنت.</li>
+          </ul>
+        </div>
+        <div className="bnc-compare-main">
+          <h3>باقة اختيار الاسم التجاري</h3>
+          <ul>
+            <li>بحث بشري يقترح لك أسماء جديدة تناسب مشروعك.</li>
+            <li>10–15 اسمًا مدروسًا، وأفضل 3 ترشيحات.</li>
+            <li>فحص مبدئي للمعنى والنطق والتشابه والدومين وحسابات التواصل.</li>
+            <li>توجه أولي للعلامة، وجولة تطوير إن لم يُحسم الاختيار.</li>
+          </ul>
+          <p className="bnc-price">تبدأ من <InlineOfferPrice offerKey="brand-naming" /></p>
+          <Link className="button primary" href="/offers/brand-naming">شاهد تفاصيل الباقة والسعر <span>←</span></Link>
+        </div>
+      </div>
+      <p className="bnc-note">الفحص في الباقة مبدئي أيضًا. قرار قبول الاسم وتسجيل العلامة يبقى للجهات الرسمية.</p>
+    </section>
+    <BithanProofCard variant="naming" />
     <section className="bnc-about shell">
       <h2>كيف تعمل الأداة؟</h2>
       <ol>

@@ -379,7 +379,7 @@ export function nameCheckWhatsappMessage(input: { name: string; verdict: Evaluat
   const others = input.tried.filter((n) => n !== input.name).slice(0, 4);
   const lines = [
     `مرحبًا ديوانك، فحصت الاسم «${input.name}» في أداة فحص الاسم التجاري، والنتيجة: ${verdictLabels[input.verdict]}.`,
-    "أرغب في 5 أسماء بديلة مدروسة لمشروعي.",
+    "أرغب في معرفة تفاصيل باقة اختيار الاسم التجاري لمشروعي.",
   ];
   if (sectorLabel && input.sector !== "none") lines.push(`القطاع: ${sectorLabel}`);
   if (others.length) lines.push(`أسماء جربتها أيضًا: ${others.join("، ")}`);
