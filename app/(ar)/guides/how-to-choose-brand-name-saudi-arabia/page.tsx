@@ -7,8 +7,8 @@ import { createMetadata, organizationId, siteUrl } from "../../../lib/seo";
 import { InlineOfferPrice } from "../../offers/inline-offer-price";
 import "../guides.css";
 
-const title = "كيف تختار اسمًا تجاريًا مميزًا لمشروعك في السعودية؟";
-const description = "كيف تختار اسمًا تجاريًا مميزًا في السعودية: 7 معايير، وفحص مبدئي لمعرفة هل الاسم غير محجوز، والفرق بين حجز الاسم التجاري وتسجيل العلامة، وفحص الدومين والحسابات.";
+const title = "اختيار اسم تجاري مميز في السعودية: كيف تعرف أنه غير محجوز؟";
+const description = "اختيار اسم تجاري مميز في السعودية: 7 معايير، وكيف تفحص مبدئيًا أن الاسم غير محجوز، والفرق بين حجز الاسم وتسجيل العلامة، وفحص الدومين والحسابات.";
 export const metadata: Metadata = createMetadata({ title: "اختيار اسم تجاري في السعودية: 7 معايير وكيف تعرف أنه غير محجوز | ديوانك", description, path: "/guides/how-to-choose-brand-name-saudi-arabia", keywords: ["اختيار اسم تجاري", "اسم تجاري مميز", "اسماء تجارية", "كيف اختار اسم مشروع", "اقتراح أسماء تجارية", "اختيار اسم علامة تجارية", "أسماء تجارية مميزة", "فحص اسم تجاري", "البحث عن علامة تجارية في السعودية", "التحقق من توفر الدومين", "اسماء تجارية غير محجوزة", "اسم محل", "اسم متجر الكتروني", "اسم شركة مقاولات"] });
 
 const faqs = [
@@ -25,7 +25,7 @@ const faqs = [
 export default function BrandNameGuide() {
   const url = `${siteUrl}/guides/how-to-choose-brand-name-saudi-arabia`;
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Article", "@id": `${url}#article`, headline: title, description, inLanguage: "ar", datePublished: "2026-08-04", dateModified: "2026-12-04", mainEntityOfPage: url, author: { "@id": organizationId }, publisher: { "@id": organizationId }, about: ["اختيار اسم تجاري", "تسمية العلامات التجارية", "البحث عن العلامات في السعودية"] },
+    { "@type": "Article", "@id": `${url}#article`, headline: title, description, inLanguage: "ar", datePublished: "2026-08-04", dateModified: "2026-12-19", mainEntityOfPage: url, author: { "@id": organizationId }, publisher: { "@id": organizationId }, about: ["اختيار اسم تجاري", "تسمية العلامات التجارية", "البحث عن العلامات في السعودية"] },
     { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "الرئيسية", item: siteUrl }, { "@type": "ListItem", position: 2, name: "أدلة النمو", item: `${siteUrl}/guides` }, { "@type": "ListItem", position: 3, name: title, item: url }] },
   ] };
