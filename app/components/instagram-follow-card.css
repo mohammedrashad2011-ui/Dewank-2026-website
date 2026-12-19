@@ -18,3 +18,7 @@ aside.instagram-guides-popup>a{grid-column:1 / -1;justify-self:stretch;justify-c
 aside.instagram-guides-popup .instagram-guides-close{top:-12px;left:-6px;width:32px;height:32px;font-size:17px}
 /* The guides hub also shows the WhatsApp bar in the same corner: the card sits above it. */
 body:has(.sitewide-whatsapp-wrap) aside.instagram-guides-popup{bottom:96px}
+/* UX polish: 44x44 hit area for the close button (the visible circle stays 32px, drawn by the background). */
+aside.instagram-guides-popup .instagram-guides-close{top:-22px;left:-8px;width:44px;height:44px;border:0;background:radial-gradient(circle at center,#fff 0 15px,rgba(10,10,10,.13) 15px 16px,transparent 16.5px);box-shadow:none;display:grid;place-items:center}
+/* On phones the card never appears while the WhatsApp bar or its collapsed icon is visible. */
+@media(max-width:720px){body:has(.sitewide-whatsapp-wrap:not(.mobile-suppress-whatsapp)) aside.instagram-guides-popup,body:has(.sitewide-whatsapp-collapsed:not(.mobile-suppress-whatsapp)) aside.instagram-guides-popup{display:none}}
