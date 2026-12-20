@@ -4,6 +4,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../components/site-shell";
 import { createMetadata, organizationId, siteUrl } from "../../lib/seo";
+import Image from "next/image";
+import { Icon } from "@/app/components/sculpted/symbols";
+import { aiTeamGuide } from "@/app/lib/gifts";
+import giftStyles from "../gifts/gifts.module.css";
 import "./guides.css";
 
 export const metadata: Metadata = createMetadata({
@@ -147,7 +151,13 @@ export default function GuidesPage() {
 
   if (sharedFrameEnabled) return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <GrowthGuides locale="ar" guides={guides}/>
+    <GrowthGuides locale="ar" guides={guides} promo={
+      <Link className={giftStyles.strip} href={aiTeamGuide.path}>
+        <Image src={aiTeamGuide.cover.src} width={66} height={93} alt="" unoptimized />
+        <span><strong>حمّل الدليل المجاني</strong><small>{aiTeamGuide.title}</small></span>
+        <Icon name="ArrowLeft" />
+      </Link>
+    }/>
   </>;
   return <main className="guides-page">
     <Header />

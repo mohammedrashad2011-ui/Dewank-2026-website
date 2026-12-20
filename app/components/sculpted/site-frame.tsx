@@ -114,7 +114,7 @@ export default function SiteFrame({ locale, children }: { locale: "ar" | "en"; c
           <div><strong>{nav[0][1]}</strong>{services.map(([slug, title]) =>
             <Link prefetch={false} href={path(slug)} key={slug}>{ar ? <BidiText text={title} /> : title}</Link>)}</div>
           <div><strong>{ar ? "استكشف" : "Explore"}</strong>{links}{contact}
-            {ar ? <Link prefetch={false} href="/ats-cv">السيرة الذاتية <bdi>ATS</bdi></Link> : <Link prefetch={false} href="/en/brand-naming">Brand naming</Link>}</div>
+            {ar ? <><Link prefetch={false} href="/gifts">هدايا ديوانك</Link><Link prefetch={false} href="/ats-cv">السيرة الذاتية <bdi>ATS</bdi></Link></> : <Link prefetch={false} href="/en/brand-naming">Brand naming</Link>}</div>
           <a href="#top" className={s.circle} aria-label={ar ? "العودة للأعلى" : "Back to top"}><Icon name="ArrowUp" /></a>
         </div>
         <div className={s.legal}>

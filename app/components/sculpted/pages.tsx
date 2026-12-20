@@ -31,7 +31,7 @@ function NextStep({locale}: Props) {
   </section>;
 }
 
-export function GrowthGuides({locale,guides}:Props & {guides:Guide[]}) {
+export function GrowthGuides({locale,guides,promo}:Props & {guides:Guide[];promo?:ReactNode}) {
   const ar=locale==="ar";
   const [query,search]=useState("");
   const [filter,choose]=useState(0);
@@ -70,6 +70,7 @@ export function GrowthGuides({locale,guides}:Props & {guides:Guide[]}) {
       </section>
       <section id="library" className={s.pale}>
         <div className={s.wrap}>
+          {promo}
           <div className={s.tools}>
             <h2>{ar?"مكتبة الأدلة.":"Guide library."}</h2>
             <label className={s.search}>

@@ -57,6 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/guides/google-ads-clicks-no-leads", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/branding-identity-cost-saudi-arabia", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/how-to-choose-brand-name-saudi-arabia", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/gifts", priority: 0.7, changeFrequency: "monthly" as const },
+    { path: "/gifts/ai-team-guide", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/tools/brand-name-check", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/website-design-cost-saudi-arabia", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/why-website-does-not-generate-leads", priority: 0.75, changeFrequency: "monthly" as const },
