@@ -17,7 +17,7 @@ import "../../_en/styles/hide-arabic-widgets.css";
 export const metadata = {
   ...enMetadata(
   "AI Product Photography for Ecommerce",
-  "AI product photography from your smartphone photos: art-directed commercial scenes that work to preserve your product's shape, label and colours. No studio visit.",
+  "AI product photography from your phone photos: art-directed commercial scenes that work to preserve your product's shape, label and colours. No studio.",
   "/en/offers/ai-product-photography",
   ),
 };
@@ -58,6 +58,7 @@ const faqs = [
 export default function AiProductPhotographyEnPreview() {
   return (
     <main data-sales={sharedFrameEnabled ? "ai-product-photography" : undefined} id="main-content" className="inner-page offers-page aipp-page" dir="ltr" lang="en">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }, { "@type": "BreadcrumbList", itemListElement: [["Home", "/en"], ["Offers", "/en/offers"], ["AI product photography", "/en/offers/ai-product-photography"]].map(([name, path], index) => ({ "@type": "ListItem", position: index + 1, name, item: `https://dewank.com${path}` })) }] }).replace(/</g, "\\u003c") }} />
       <Header />
       {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("ai-product-photography", false)} />}
 
