@@ -85,7 +85,7 @@ export default function SmallBusinessWebsiteCostGuide() {
         <tr><td><strong>Integrations</strong></td><td>Basic analytics</td><td>A CRM, an ERP or custom data</td></tr>
         <tr><td><strong>Decisions</strong></td><td>One person approves</td><td>Several people with separate rounds of changes</td></tr>
       </tbody></table></div>
-      <p>Page layouts matter more than page count. Ten service pages that share a layout can take less design work than four pages that share nothing.</p>
+      <p>Page layouts matter more than page count. Ten service pages that share a layout can take less design work than four pages that share nothing. If you sell products and have only phone photos, <Link className="article-link" href="/en/offers/ai-product-photography">AI product photography</Link> is one way to avoid a studio shoot.</p>
       <h2 id="running-costs">Costs after launch</h2>
       <p>Put these beside the build price and ask for a yearly total:</p>
       <ul>
