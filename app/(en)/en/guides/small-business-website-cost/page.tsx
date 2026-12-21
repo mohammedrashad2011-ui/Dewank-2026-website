@@ -56,7 +56,12 @@ export default function SmallBusinessWebsiteCostGuide() {
         <tr><td><strong>Fixed-scope package</strong></td><td>A set price for listed items</td><td>Supplying information and approvals</td><td>A company site with standard needs</td></tr>
         <tr><td><strong>Custom agency project</strong></td><td>Discovery, design, development and testing</td><td>Decisions and feedback</td><td>Shops, portals, integrations or several languages</td></tr>
       </tbody></table></div>
-      <p>For market ranges in US dollars, <a className="article-link" href={businessCom} target="_blank" rel="noopener noreferrer">Business.com</a> and <a className="article-link" href={webfx} target="_blank" rel="noopener noreferrer">WebFX</a> both publish estimates. Read them as a rough guide. Their ranges differ, and an agency that sells websites has an interest in the number.</p>
+      <p>Published estimates for the US market, in US dollars, as we read them on 21 December 2026:</p>
+      <ul>
+        <li><a className="article-link" href={businessCom} target="_blank" rel="noopener noreferrer">Business.com</a> says small businesses can expect to spend between $500 and $3,000.</li>
+        <li><a className="article-link" href={webfx} target="_blank" rel="noopener noreferrer">WebFX</a>, an agency, puts a basic small business site at up to $500 with a website builder, and $500 to $5,000 or more from a freelancer or agency.</li>
+      </ul>
+      <p>Read these as a rough guide. They are not our prices, they cover different scopes, and an agency that sells websites has an interest in the number.</p>
       <h2 id="our-prices">What our packages cost</h2>
       <p>These are our current starting prices, shown in your local currency where we support it.</p>
       <div className="guide-price-grid">
