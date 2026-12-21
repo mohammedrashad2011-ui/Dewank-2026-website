@@ -8,7 +8,7 @@ const metaWhatsapp = "https://whatsappbusiness.com/products/business-app/";
 const metaPlatform = "https://whatsappbusiness.com/products/business-platform/";
 const metaPricing = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing";
 const metaCoexistence = "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users";
-const metaDocs = "https://developers.facebook.com/docs/whatsapp/overview";
+const metaDocs = "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview";
 
 export const metadata = enMetadata(title, description, "/en/guides/whatsapp-crm-automation");
 

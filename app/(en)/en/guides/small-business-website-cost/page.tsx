@@ -31,7 +31,7 @@ export default function SmallBusinessWebsiteCostGuide() {
       updated="21 December 2026"
       published="2026-12-21"
       modified="2026-12-21"
-      answer={<p><strong>The cost of a small business website depends mainly on three things: who builds it, how many different page layouts it needs, and how much copy and functionality is included.</strong> Building it yourself costs least in money and most in time. A company site of about five pages costs far less than a shop or a booking system. Add the yearly running costs before you compare quotes.</p>}
+      answer={<p><strong>The cost of a small business website depends mainly on three things: who builds it, how many different page layouts it needs, and how much copy and functionality is included.</strong> Building it yourself costs least in money and most in time. A company site of about five pages usually costs less than a shop or a booking system. Add the yearly running costs before you compare quotes.</p>}
       toc={[
         ["short-answer", "The short answer"],
         ["options", "Four ways to get a website"],
