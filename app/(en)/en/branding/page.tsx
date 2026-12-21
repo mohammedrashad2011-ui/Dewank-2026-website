@@ -55,6 +55,7 @@ const faqs = [
   ["What is the difference between the essential identity and the full identity?", "The essential identity is a defined starting point for a project with an approved name: a core logo, a colour palette, suggested typefaces, a visual direction, three applications and a short guide. It does not include brand strategy or naming. A full identity begins with research and positioning, includes a messaging system and a wider guide, and its scope is set after the discovery session."],
   ["Is the business name part of the identity service?", "Naming can be part of a full identity project where needed and agreed in scope, and it is also available as a separate offer with a visible price. The essential visual identity does not include choosing the name, so the name should be decided before design begins."],
   ["Do you work with businesses outside one country?", "Yes. We work with businesses worldwide, and the whole project can be delivered remotely."],
+  ["Can one team handle brand strategy, identity and the website together?", "Yes. Dewank offers brand strategy and identity as well as website design, so the website can be built on the same positioning, messages and visual rules. The scope and stages are agreed before work starts."],
 ];
 
 const brandOffers = [

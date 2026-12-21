@@ -17,7 +17,7 @@ import "../_en/parity/service-pages.en.css";
 import "../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
-  "WhatsApp automation for business and CRM",
+  "WhatsApp CRM Automation for Sales and Enquiries",
   "WhatsApp chatbot and automation for businesses: instant replies, lead qualification, bookings, follow-up and CRM, with a clear handover to your team.",
   "/en/whatsapp-crm-automation",
 );
@@ -31,6 +31,8 @@ const faqs = [
   { question: "Can the system work in more than one language?", answer: "Yes. Replies and flows can be designed in several languages to suit your audience." },
   { question: "Is automation suitable for clinics, property businesses and services?", answer: "Yes. It also suits education providers, salons, professional services and any business that receives repeated enquiries and needs faster qualification, booking or follow-up." },
   { question: "Can my team step into a conversation?", answer: "Yes. We define the handover points clearly, such as complaints, special cases, customers who are ready to buy, and anything that needs a decision from your team." },
+  { question: "Can a CRM sync with WhatsApp automatically?", answer: "Yes, when the WhatsApp Business Platform or a suitable connector is linked to your CRM. New enquiries, details and status can then be saved automatically. What syncs depends on the tools you use, which we confirm during scoping." },
+  { question: "How does WhatsApp CRM automation help sales?", answer: "It records each enquiry, qualifies it with agreed questions, updates its stage and triggers follow-up, then hands customers who are ready to buy to your sales team." },
 ];
 
 const useCases = [

@@ -26,8 +26,8 @@ import "../../_en/styles/hide-arabic-widgets.css";
 const orderWatchIds = ["order-hero", "order-cta", "order-final", "order-footer"];
 
 export const metadata = enMetadata(
-  "Google Ads Setup for Small Business: Search Campaign",
-  "Setup and launch of one Google Search campaign: buyer keywords, ad copy, negative keywords, conversion tracking and a pre-launch check.",
+  "Google Ads Campaign Setup for Small Business",
+  "Google Ads campaign setup for one Search campaign: buyer keywords, ad copy, negative keywords, conversion tracking and a pre-launch check.",
   "/en/offers/google-ads-launch",
 );
 
@@ -51,6 +51,7 @@ const faqs = [
   ["Is the package suitable for every business?", "It suits businesses whose customers already search on Google for their services or products. Some businesses benefit more from Meta Ads or from building a landing page first."],
   ["What do you need before we start?", "A Google Ads account that can take payment, a working site or page, access to the account and measurement, and a clear service or offer you want to advertise."],
   ["How long does setup take?", "Usually 2 to 4 working days after we receive access, information and your approval of the keywords and ad messages."],
+  ["How do you set up a Google Ads campaign for a small business?", "We research the keywords buyers use, write the ad copy, add the initial negative keywords, set one main conversion goal where the technical requirements are met, and check the campaign before the budget starts running."],
 ];
 
 const allFaqs = [...faqs, ...offerExtras.en.ads.faqs];

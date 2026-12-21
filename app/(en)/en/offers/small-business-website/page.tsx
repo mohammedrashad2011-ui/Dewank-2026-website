@@ -26,8 +26,8 @@ import "../../_en/styles/hide-arabic-widgets.css";
 const orderWatchIds = ["order-cta", "order-panel-cta", "order-final", "order-footer"];
 
 export const metadata = enMetadata(
-  "Small Business Website Design: 5 Pages, Ready to Launch",
-  "A small company website of up to five pages, with WhatsApp and a contact form, basic analytics and SEO, and a pre-launch review.",
+  "Website Design for Small Business: 5 Pages",
+  "Web design for small businesses: up to five pages with WhatsApp, a contact form, analytics, basic SEO and a pre-launch review.",
   "/en/offers/small-business-website",
 );
 
@@ -73,6 +73,8 @@ const faqItems = [
   ["Does it include SEO?", "It includes the technical foundation for the pages included, such as titles, descriptions, structured data and a sitemap. Ongoing competition for keywords needs a separate SEO service."],
   ["Can a shop be added later?", "The scope for expansion can be assessed later, but an online shop is not part of this package and may need its own structure or development project."],
   ["How long does it take?", "Usually 7 to 12 working days after we receive the content and information and approve the direction. The timeline changes if feedback or materials are delayed."],
+  ["What is included in website design for a small business?", "Our small business web design package covers up to five pages, a mobile-friendly design and build, WhatsApp and a contact form, Google Analytics, basic SEO and a pre-launch review, with seven days of technical support after launch."],
+  ["How much does a small business website cost?", "It depends on the number of pages and the features you need. This package starts at the price shown above for up to five pages. The domain, hosting and paid external services are not part of the base package."],
 ];
 
 const allFaqs = [...faqItems, ...websiteExtraFaqs.en];
