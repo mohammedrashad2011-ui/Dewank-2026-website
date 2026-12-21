@@ -26,8 +26,8 @@ import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
 const baseMetadata = enMetadata(
-  "Logo Design Services and Brand Identity Package",
-  "Logo design and brand identity for small businesses: logo, colours, typefaces, visual direction and three applications, in 7–10 working days at a clear price.",
+  "Brand Identity Design Services and Logo Package",
+  "Brand identity design services for small businesses: logo, colours, typefaces, visual direction and three applications, delivered in 7–10 working days.",
   "/en/offers/visual-identity",
 );
 // Page-specific social card (served from app/offers/visual-identity/opengraph-image.tsx).
@@ -60,6 +60,7 @@ const faqs = [
   ["Does it include content writing or social media management?", "No. The package builds the basic visual system. Content creation and account management are separate services."],
   ["How long does it take?", "Delivery usually takes 7–10 working days after we receive the project information and approve the initial direction."],
   ["What files will I receive?", "You receive the primary logo files for digital use and print, the colour codes, the suggested typefaces, the agreed applications and the short guidelines file."],
+  ["What do brand identity design services include?", "Our essential package includes a primary logo and a simplified version, a colour palette, suggested typefaces, a visual direction, three practical applications and a short guidelines file, with two revision rounds."],
 ];
 
 const allFaqs = [...faqs, ...identityExtraFaqs.en];

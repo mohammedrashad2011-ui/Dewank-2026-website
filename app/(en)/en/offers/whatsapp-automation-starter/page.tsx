@@ -25,8 +25,8 @@ import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
-  "WhatsApp Chatbot and Automation for Business: Starter",
-  "A WhatsApp automation foundation: automatic replies, lead qualification, data capture, team handover, basic follow-up and testing. Not a full CRM.",
+  "Automated WhatsApp Messages and Chatbot Setup",
+  "Set up automated WhatsApp messages: replies, lead qualification, data capture, team handover, basic follow-up and testing. Not a full CRM.",
   "/en/offers/whatsapp-automation-starter",
 );
 
@@ -49,6 +49,7 @@ const faqs = [
   ["Can a team member step in at any time?", "Yes. We define the handover points clearly, and some cases can pass straight to your team instead of continuing the automation"],
   ["Does it include WhatsApp fees or external tools?", "No. Any fees charged by WhatsApp platforms, connection providers or external tools are separate. We explain them before work starts if they are needed"],
   ["How long does setup take?", "Usually 3 to 5 working days after we receive your business information, the common questions and the basic replies, and approve the conversation path"],
+  ["Can I send automated WhatsApp messages to customers?", "Yes, within WhatsApp's rules. Automatic replies answer customers who message you. Messages you start yourself need the customer's opt-in, and outside the 24-hour window they need an approved template. This starter covers replies, lead capture, handover and basic follow-up."],
 ];
 
 const allFaqs = [...faqs, ...offerExtras.en.whatsapp.faqs];

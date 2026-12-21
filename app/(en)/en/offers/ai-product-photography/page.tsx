@@ -16,8 +16,8 @@ import "../../_en/styles/hide-arabic-widgets.css";
 // Public offer page. Indexing follows enMetadata (indexable on the approved English launch, never on a preview build).
 export const metadata = {
   ...enMetadata(
-  "Remote Product Photography",
-  "Send smartphone photos and we build an art-directed commercial scene that works to preserve your product's identity: shape, packaging, label and colours. No shipping, no studio visit.",
+  "AI Product Photography for Ecommerce",
+  "AI product photography from your smartphone photos: art-directed commercial scenes that work to preserve your product's shape, label and colours. No studio visit.",
   "/en/offers/ai-product-photography",
   ),
 };
@@ -52,6 +52,7 @@ const faqs = [
   ["Do I need to ship my product?", "No. The whole process runs remotely from your smartphone photos and product details."],
   ["What are the images on this page?", "Showcase images produced by the Dewank creative studio with digital, AI-assisted workflows, showing different art-direction styles: light, composition and mood. They are not the results of a specific client. Your own images start with a fidelity check on your product, covering shape, label, logo and colour."],
   ["What do I receive, and when?", "Finished images of your product in commercial scenes created digitally from your smartphone photos, with the number of images, formats and revision rounds stated in each package. Delivery is estimated at two to seven business days once materials are received and the direction is approved."],
+  ["What is AI product photography for ecommerce?", "It turns smartphone photos of your product into art-directed commercial scenes created digitally with AI-assisted workflows. No shipping or studio visit is needed, and each delivery goes through a production review before approval."],
 ];
 
 export default function AiProductPhotographyEnPreview() {

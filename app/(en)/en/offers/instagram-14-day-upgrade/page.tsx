@@ -24,8 +24,8 @@ import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
 export const metadata = enMetadata(
-  "Instagram Profile Optimization and Audit: 14 Days",
-  "A 14-day Instagram upgrade for an existing account: review, bio and call to action, highlights, content themes, six designs and a plan.",
+  "Instagram Audit and Profile Optimization: 14 Days",
+  "An Instagram audit and 14-day profile optimization: bio and call to action, highlights, content themes, six designs and a plan.",
   "/en/offers/instagram-14-day-upgrade",
 );
 
@@ -47,6 +47,7 @@ const faqs = [
   ["Does it include advertising?", "No. Advertising and campaign management are a separate service. This package focuses on getting the account itself clearer and stronger when a customer visits it."],
   ["Is it suitable for a brand-new account?", "If the account has not started yet and has no structure or content, a full social media content service is a better start. This package is designed mainly for an existing account that needs reorganising and development."],
   ["When does the 14-day period start?", "It starts once we receive access or the required materials, and the basic information about the business, the audience and the service is approved."],
+  ["What does the Instagram audit lead to?", "We review your existing account, then improve the bio and call to action, organise the highlights and content themes, design six pieces and write a 14-day implementation plan."],
 ];
 
 const allFaqs = [...faqs, ...offerExtras.en.instagram.faqs];

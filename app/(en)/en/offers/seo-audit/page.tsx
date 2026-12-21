@@ -60,6 +60,7 @@ const faqItems = [
   ["Is the audit suitable for a new website?", "Yes, if the site is published and can be crawled. For very new sites we focus more on the technical foundation, the page structure, and the topics the content should be built around."],
   ["Can the audit cover a specific country or language?", "Yes. We link the review to the market, language and services you name when you order, and explain the search opportunities for that country or market."],
   ["Does it cover AEO and visibility in AI answer engines?", "Yes. We review how easily your content can be understood: its structure, headings, questions and answers, and structured data. We add recommendations that help search engines and answer engines understand your pages more clearly."],
+  ["What does an SEO audit service include?", "Our audit covers technical SEO, content, speed, keywords and conversion, plus how easily answer engines can understand your pages. You get a PDF report and a 30-day plan, usually within 48 hours."],
 ];
 
 const allFaqs = [...faqItems, ...offerExtras.en.seo.faqs];
