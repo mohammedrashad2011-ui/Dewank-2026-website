@@ -220,7 +220,7 @@ export default function WhatsAppAutomationPage() {
           <a className="button primary" href={contactLink} target="_blank" rel="noopener noreferrer">Discuss your automation map <span>↗</span></a>
         </div>
       </section>
-      <RelatedGuides guides={[{ href: "/en/guides/whatsapp-crm-automation", title: "How WhatsApp automation with a CRM reduces lost customers" }, { href: "/en/guides/ad-to-whatsapp-booking-journey", title: "From advert to WhatsApp to booking: the customer journey" }]} />
+      <RelatedGuides guides={[{ href: "/en/guides/whatsapp-crm-automation", title: "How to connect WhatsApp to a CRM: routes and steps" }, { href: "/en/guides/whatsapp-message-automation", title: "How to send automated WhatsApp messages" }, { href: "/en/guides/ad-to-whatsapp-booking-journey", title: "From advert to WhatsApp to booking: the customer journey" }]} />
       <Footer />
     </main>
   );

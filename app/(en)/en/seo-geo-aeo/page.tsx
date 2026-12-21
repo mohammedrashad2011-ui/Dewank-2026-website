@@ -205,7 +205,7 @@ export default function SeoAeoPage() {
           <p className="sa-contact-email">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
         </div>
       </section>
-      <RelatedGuides guides={[{ href: "/en/guides/seo-vs-aeo", title: "SEO vs AEO: how to appear in Google and AI answers" }, { href: "/en/guides/why-website-does-not-generate-leads", title: "Why your website does not generate leads" }]} />
+      <RelatedGuides guides={[{ href: "/en/guides/seo-audit-checklist", title: "SEO audit checklist: what to check, and in what order" }, { href: "/en/guides/seo-vs-aeo", title: "SEO vs AEO: how to appear in Google and AI answers" }, { href: "/en/guides/why-website-does-not-generate-leads", title: "Why your website does not generate leads" }]} />
       <Footer />
     </main>
   );
