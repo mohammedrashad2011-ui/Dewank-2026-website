@@ -46,6 +46,8 @@ function englishBody() {
     `- [SEO vs AEO: how to appear in Google and AI answers](${url("/en/guides/seo-vs-aeo")})`,
     `- [AI agent or workflow automation: which to choose](${url("/en/guides/ai-agent-vs-workflow-automation")})`,
     `- [Why a website does not generate leads](${url("/en/guides/why-website-does-not-generate-leads")})`,
+    `- [How to connect WhatsApp to a CRM](${url("/en/guides/whatsapp-crm-automation")})`,
+    `- [How much a small business website costs](${url("/en/guides/small-business-website-cost")})`,
     `- [Marketing plan template](${url("/en/guides/marketing-plan-template")})`,
     `- [Analyse Search Console and GA4 with AI](${url("/en/guides/analyze-search-console-ga4-with-ai")})`,
     `- [How to choose a brand name in Saudi Arabia (Arabic)](${url("/guides/how-to-choose-brand-name-saudi-arabia")})`,

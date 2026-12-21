@@ -2,16 +2,19 @@ import Link from "next/link";
 import { enMetadata } from "../../_en/metadata";
 import { GuideArticle } from "../_en/guide-article";
 
-const title = "WhatsApp automation and CRM: fewer lost leads";
-const description = "Connecting WhatsApp with a CRM for replies, qualification, follow-up, booking and reminders, with the measures to track and the mistakes to avoid.";
+const title = "How to connect WhatsApp to a CRM: routes and steps";
+const description = "Three ways to connect WhatsApp to a CRM, the setup steps, what syncs, what Meta charges, and how to qualify and follow up leads without losing them.";
 const metaWhatsapp = "https://whatsappbusiness.com/products/business-app/";
 const metaPlatform = "https://whatsappbusiness.com/products/business-platform/";
-const metaPricing = "https://whatsappbusiness.com/products/platform-pricing/";
-const metaDocs = "https://developers.facebook.com/docs/whatsapp/overview";
+const metaPricing = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing";
+const metaCoexistence = "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users";
+const metaDocs = "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview";
 
 export const metadata = enMetadata(title, description, "/en/guides/whatsapp-crm-automation");
 
 const faqs: [string, string][] = [
+  ["Can I connect my existing WhatsApp Business number to a CRM?", "Often, yes. Meta lets a business connect the number it already uses in the WhatsApp Business app to the Platform through an approved partner, and keep using the app for one-to-one chats. Your CRM or messaging provider has to support this option, and group chats are not synchronised."],
+  ["Does a CRM sync with WhatsApp automatically?", "It can, once the WhatsApp Business Platform is linked to the CRM directly or through a provider. New conversations can then create or update a customer record. What syncs depends on the CRM and the provider, so ask for a list before you pay."],
   ["What is the difference between the WhatsApp Business app and the WhatsApp Business Platform?", "Meta describes the WhatsApp Business app as designed with the small business owner in mind, and the WhatsApp Business Platform as a messaging platform for businesses built on APIs. The platform supports automated conversation flows, passing a conversation to a person, and integration with systems such as a CRM. The right route depends on message volume, the customer journey and your team. Fees and terms are set by Meta and change over time, so check Meta's official pages before deciding."],
   ["Do I need a CRM if I receive few messages?", "If one person can follow up with every customer clearly, you may start with a simple system. A CRM becomes important when conversations, staff members or sales stages multiply, or when follow-ups are missed and you cannot tell where a lead came from or what its status is."],
   ["Should AI answer every message?", "No. Many journeys work better with clear rules and approved messages, especially for prices, bookings and sensitive information. Use AI only where you genuinely need to understand varied questions, with clear limits and a quick handover to a person."],
@@ -36,12 +39,17 @@ export default function WhatsappCrmAutomationGuide() {
       title={title}
       description={description}
       crumb="WhatsApp and CRM"
-      intro="A fast reply alone does not stop customers being lost. A working system knows who got in touch, what they want, who follows them up and what the next step is, then measures where the opportunity stopped."
-      readTime="11 minutes"
+      intro="Connecting the two tools is only the start. A working system also knows who got in touch, what they want, who follows them up and what the next step is, then measures where the opportunity stopped."
+      readTime="14 minutes"
+      updated="21 December 2026"
+      modified="2026-12-21"
       focus="Automation and conversion"
-      answer={<p><strong>WhatsApp automation with a CRM turns a conversation into a manageable path.</strong> It receives the message, collects the necessary information, records the customer and their stage, moves them towards a booking or sale, and triggers a suitable follow-up or reminder. The value is not in the bot itself, but in stopping opportunities falling between the first reply and the follow-up.</p>}
+      answer={<p><strong>To connect WhatsApp to a CRM, link a WhatsApp Business Platform number to the CRM, either through the CRM&apos;s own integration or through a Meta partner.</strong> Then map the customer fields, decide which events create or update a record, and test the handover to your team. You may be able to keep your existing WhatsApp Business app number. The connection pays off when every enquiry has an owner, a status and a next step.</p>}
       toc={[
         ["short-answer", "The short answer"],
+        ["routes", "Three ways to connect them"],
+        ["connect-steps", "Connection steps"],
+        ["connection-cost", "What the connection costs"],
         ["journey", "The customer's journey from message to sale"],
         ["components", "What the system is made of"],
         ["whatsapp-business-platform", "The WhatsApp Business app or the Platform?"],
@@ -58,6 +66,34 @@ export default function WhatsappCrmAutomationGuide() {
       ctaHref="/en/whatsapp-crm-automation"
       ctaLabel="See WhatsApp automation and CRM"
     >
+      <h2 id="routes">Three ways to connect WhatsApp to a CRM</h2>
+      <p>The route you choose decides what can sync and what it costs. Compare them before you look at CRM brands.</p>
+      <div className="article-table"><table><thead><tr><th>Route</th><th>How it works</th><th>Suits</th><th>Watch for</th></tr></thead><tbody>
+        <tr><td><strong>App only</strong></td><td>You talk in the WhatsApp Business app and record customers in the CRM by hand</td><td>One person, a few enquiries a day</td><td>Records that nobody updates</td></tr>
+        <tr><td><strong>App and Platform on one number</strong></td><td>A Meta partner connects your existing app number to the Cloud API, often called coexistence. You keep one-to-one chats in the app while the CRM uses the same number</td><td>A team that wants automation without leaving the app</td><td>Group chats do not sync, and disappearing messages are turned off in one-to-one chats</td></tr>
+        <tr><td><strong>Platform only</strong></td><td>The number works through the Platform and your team replies from a shared inbox or the CRM</td><td>Several staff, routing and reports</td><td>The team has to change where it works</td></tr>
+      </tbody></table></div>
+      <p>For the second route, Meta&apos;s <a className="article-link" href={metaCoexistence} target="_blank" rel="noopener noreferrer">documentation for Business app users</a> says contacts and the most recent six months of one-to-one chats can be synchronised, if you agree to share the history. The connection goes through a Meta Solution Partner or Tech Provider, which may be the CRM itself.</p>
+      <h2 id="connect-steps">How to connect them, step by step</h2>
+      <ol>
+        <li><strong>Check whether your CRM connects directly.</strong> Look for an official WhatsApp Business Platform integration. If there is none, you need a messaging provider or an automation tool between the two.</li>
+        <li><strong>Choose the number.</strong> Decide whether to keep your current app number or use a new one, and who will answer it.</li>
+        <li><strong>Prepare the Meta account.</strong> The business portfolio and the billing should belong to your company, with the provider added as a partner.</li>
+        <li><strong>Map the fields.</strong> Name, number, source, service, status, owner and next step are enough at the start.</li>
+        <li><strong>Set the matching rule.</strong> Use the phone number with its country code to find an existing customer, so one person does not become three records.</li>
+        <li><strong>Write the triggers.</strong> For example, a new conversation creates a lead, and a booking changes the stage and sends a confirmation.</li>
+        <li><strong>Test with real phones.</strong> Try a new customer, a returning one, a customer who replies late and one who asks for a person. Check the CRM record after each.</li>
+      </ol>
+      <div className="article-answer"><p><strong>Ask the provider before you sign:</strong> Does it sync both ways? Are old chats imported? Who owns the number and the account if we leave? What do you charge on top of Meta&apos;s fees? Can we export our data?</p></div>
+      <h2 id="connection-cost">What the connection costs</h2>
+      <p>There are usually four parts: the CRM subscription, the provider&apos;s fee, the setup work, and Meta&apos;s message charges. <a className="article-link" href={metaPricing} target="_blank" rel="noopener noreferrer">Meta&apos;s pricing page</a>, as we read it on 21 December 2026, says this:</p>
+      <ul>
+        <li>Meta charges per delivered message, by category and by the customer&apos;s country code.</li>
+        <li>Since 1 October 2026, each business phone number gets 1,000 free service messages a month. Replies beyond that are charged.</li>
+        <li>Marketing, utility and authentication templates are charged, except inside the free window that opens when you answer someone who came from an ad that opens WhatsApp.</li>
+        <li>With app and Platform on one number, messages your team sends from the app stay free. Messages sent through the API follow Platform pricing.</li>
+      </ul>
+      <p>For the rules on opt-in, templates and the 24-hour window, read <Link className="article-link" href="/en/guides/whatsapp-message-automation">how to send automated WhatsApp messages</Link>.</p>
       <h2 id="journey">The customer&apos;s journey from message to sale</h2>
       {journey.map(([heading, body]) => <section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}
       <h2 id="components">What the system is made of</h2>
@@ -75,7 +111,7 @@ export default function WhatsappCrmAutomationGuide() {
         <li><strong>WhatsApp Business Platform:</strong> Meta describes it as a <a className="article-link" href={metaPlatform} target="_blank" rel="noopener noreferrer">messaging platform for businesses built on WhatsApp APIs</a>, which supports automated conversation flows, passing a conversation to a person, and integration with systems such as CRMs and marketing automation tools.</li>
       </ul>
       <p>In practice: if your team is small and handles conversations by hand, the app may be enough to start. If you need automated flows, a CRM integration and routing between staff members, the route Meta describes for these uses is the Platform, either directly or through a solutions provider.</p>
-      <div className="article-answer"><p><strong>Before you plan:</strong> fees, template rules, message limits and eligibility are set by Meta and change, so we do not repeat them here. Check the <a className="article-link" href={metaPricing} target="_blank" rel="noopener noreferrer">platform pricing page</a> and <a className="article-link" href={metaDocs} target="_blank" rel="noopener noreferrer">Meta&apos;s developer documentation</a> when you plan, and we will confirm the right route with you while we review your scope.</p></div>
+      <div className="article-answer"><p><strong>Before you plan:</strong> fees, template rules, message limits and eligibility are set by Meta and change. Check the <a className="article-link" href={metaPricing} target="_blank" rel="noopener noreferrer">platform pricing page</a> and <a className="article-link" href={metaDocs} target="_blank" rel="noopener noreferrer">Meta&apos;s developer documentation</a> when you plan, and we will confirm the right route with you while we review your scope.</p></div>
       <h2 id="ai-or-rules">When to use AI and when rules are enough</h2>
       <div className="article-table"><table><thead><tr><th>Situation</th><th>Best choice</th></tr></thead><tbody>
         <tr><td><strong>Booking, confirmation and reminders</strong></td><td>Rules and approved messages, which are more precise and easier to review.</td></tr>

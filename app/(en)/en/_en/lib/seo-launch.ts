@@ -69,8 +69,16 @@ export const englishToArabic: Record<string, string> = {
 // Proposed x-default: the Arabic homepage, which is the site's primary entry point. Requires approval (see plan).
 export const proposedXDefault = `${siteUrl}/`;
 
+// English pages with no Arabic equivalent: in the sitemap, and never given hreflang. Do not add them to englishToArabic.
+export const englishOnlyPaths = [
+  "/en/guides/small-business-website-cost",
+  "/en/guides/whatsapp-message-automation",
+  "/en/guides/google-ads-campaign-setup",
+  "/en/guides/seo-audit-checklist",
+];
+
 // English sitemap entries for the launch commit. Riyadh stays in the root sitemap as it is today.
-export const englishSitemapPaths = Object.keys(englishToArabic);
+export const englishSitemapPaths = [...Object.keys(englishToArabic), ...englishOnlyPaths];
 
 // Reverse of englishToArabic: the Arabic side of each genuine pair.
 const arabicToEnglish: Record<string, string> = Object.fromEntries(

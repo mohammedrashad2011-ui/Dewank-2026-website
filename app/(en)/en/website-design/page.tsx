@@ -276,7 +276,7 @@ export default function WebsiteDesignPage() {
           <div className="wd-related"><Link href="/en/seo-geo-aeo">SEO, GEO and AEO</Link><Link href="/en/paid-advertising">Paid advertising</Link><Link href="/en/contact">Contact</Link></div>
         </div>
       </section>
-      <RelatedGuides guides={[{ href: "/en/guides/why-website-does-not-generate-leads", title: "Why your website does not generate leads" }]} />
+      <RelatedGuides guides={[{ href: "/en/guides/small-business-website-cost", title: "How much does a small business website cost?" }, { href: "/en/guides/why-website-does-not-generate-leads", title: "Why your website does not generate leads" }]} />
       <Footer />
     </main>
   );
