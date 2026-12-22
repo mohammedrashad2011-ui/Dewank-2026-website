@@ -39,3 +39,52 @@
 .dm-page .dm-method-list>div{grid-template-columns:minmax(0,1fr);gap:.65rem}
 .dm-page .dm-method-list p{grid-column:1}
 }
+
+/* Desktop alignment (AR/EN). Phones keep the stacked layout above.
+   One heading size, so each half of a heading sits on one line. Headings above cards share the
+   columns of those cards; heading and list sections share one two-column split. */
+.dm-page[data-market] .dm-guide-card-top span:first-child{font-family:inherit;font-size:12px;font-weight:700;line-height:1.5}
+html body main.dm-page[data-market] section.dm-hero .dm-hero-copy>.dm-kicker{background:none!important}
+html body main.dm-page[data-market] section.dm-final>div>span.dm-label{background:#191715!important;color:#ffab88!important}
+@media(min-width:901px){
+main.dm-page[data-market]{--dm-split:minmax(0,1.1fr) minmax(0,.9fr);--dm-split-gap:clamp(2rem,4.5vw,4.5rem);--dm-space:clamp(4rem,5.6vw,6.25rem)}
+main.dm-page[data-market] section:not(.dm-hero) h2:is([id^="dm-"],.dm-truth h2,.dm-section-head h2,.dm-sticky-copy h2,.dm-fit h2,.dm-faq h2,.dm-final h2){margin:0;max-width:none;font-size:clamp(28px,3.15vw,48px);line-height:1.4;letter-spacing:-.012em}
+main.dm-page.en-service[data-market] section:not(.dm-hero) h2:is([id^="dm-"],.dm-truth h2,.dm-section-head h2,.dm-sticky-copy h2,.dm-fit h2,.dm-faq h2,.dm-final h2){line-height:1.2;letter-spacing:-.03em}
+main.dm-page[data-market] .dm-guides{padding-block:var(--dm-space)}
+main.dm-page[data-market] :is(.dm-section-head,.dm-guides-head,.dm-faq-head)>p{max-width:none;margin:0;font-size:1.05rem;line-height:1.85}
+
+/* Heading above cards */
+main.dm-page[data-market] :is(.dm-guides,.dm-journey,.dm-capabilities) :is(.dm-guides-head,.dm-section-head){display:grid;grid-template-columns:repeat(var(--dm-cols),minmax(0,1fr));column-gap:var(--dm-col-gap);row-gap:0;align-items:center;margin-bottom:clamp(1.75rem,2.6vw,2.5rem)}
+main.dm-page[data-market] :is(.dm-guides-head,.dm-section-head):is(.dm-guides *,.dm-journey *,.dm-capabilities *)>div{display:contents}
+main.dm-page[data-market] :is(.dm-guides-head,.dm-section-head)>div>.dm-label{grid-column:1/-1;justify-self:start}
+main.dm-page[data-market] :is(.dm-guides-head,.dm-section-head)>div>h2{grid-column:1/span var(--dm-head)}
+main.dm-page[data-market] :is(.dm-guides,.dm-journey,.dm-capabilities) :is(.dm-guides-head,.dm-section-head)>p{grid-column:calc(var(--dm-head) + 1)/-1}
+main.dm-page[data-market] .dm-guides{--dm-cols:3;--dm-head:2;--dm-col-gap:16px}
+main.dm-page[data-market] .dm-journey{--dm-cols:2;--dm-head:1;--dm-col-gap:12px}
+main.dm-page[data-market] .dm-capabilities{--dm-cols:4;--dm-head:2;--dm-col-gap:16px}
+
+/* Cards in a row: titles and texts start on the same lines */
+@supports(grid-template-rows:subgrid){
+main.dm-page[data-market] .dm-guides-grid>.dm-guide-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+main.dm-page[data-market] .dm-capability-grid>article{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+main.dm-page[data-market] .dm-guide-card>p{margin:0}
+}
+
+/* Heading beside text or a list */
+main.dm-page[data-market] :is(.dm-truth-grid,.dm-deliverables-layout,.dm-fit-layout,.dm-method,.dm-faq){display:grid;grid-template-columns:var(--dm-split);column-gap:var(--dm-split-gap);align-items:start}
+main.dm-page[data-market] .dm-truth-grid{align-items:baseline}
+main.dm-page[data-market] .dm-truth-grid p:last-child{margin-bottom:0}
+main.dm-page[data-market] .dm-method .dm-section-head{display:block;margin:0}
+main.dm-page[data-market] :is(.dm-method .dm-section-head,.dm-sticky-copy)>p,main.dm-page[data-market] .dm-faq-head>p{max-width:46ch;margin-top:1.1rem}
+main.dm-page[data-market] .dm-method .dm-method-list>div{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:1.5rem;align-items:baseline;padding-block:1.6rem}
+html body main.dm-page[data-market] .dm-method .dm-method-list>div>p{grid-column:auto;margin:0}
+main.dm-page[data-market] .dm-faq>.dm-label{grid-area:1/1}
+main.dm-page[data-market] .dm-faq>.dm-faq-head{grid-area:1/1;display:block;margin:0;padding-top:2.9rem}
+main.dm-page[data-market] .dm-faq>.dm-faq-grid{grid-area:1/2;grid-template-columns:minmax(0,1fr);gap:0}
+main.dm-page[data-market] :is(.dm-sticky-copy,.dm-method .dm-section-head,.dm-fit-layout>div:first-child,.dm-faq>.dm-label,.dm-faq>.dm-faq-head){position:sticky;top:7.5rem}
+main.dm-page[data-market] .dm-final{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(2rem,3.4vw,3rem);align-items:center}
+}
+@media(min-width:1101px){
+main.dm-page[data-market] .dm-journey{--dm-cols:5;--dm-head:3}
+main.dm-page[data-market] .dm-capabilities{--dm-head:3}
+}
