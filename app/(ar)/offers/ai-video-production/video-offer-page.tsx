@@ -53,7 +53,7 @@ const copy = {
     closeIntro: "اختر باقتك وشاركنا هدفك. نرد بتأكيد النطاق والتكلفة والمدة قبل أي التزام.",
     closeCta: "ابدأ طلب الفيديو",
     related: "قد تحتاج أيضًا",
-    links: [["إدارة محتوى السوشيال ميديا", "/services/social-media-content"], ["الإعلانات المدفوعة", "/paid-ads"], ["كل عروض ديوانك", "/offers"]],
+    links: [["تصوير المنتجات من صور جوالك", "/offers/ai-product-photography"], ["إدارة محتوى السوشيال ميديا", "/services/social-media-content"], ["الإعلانات المدفوعة", "/paid-ads"], ["كل عروض ديوانك", "/offers"]],
   },
   en: {
     breadcrumb: "Offers",
@@ -89,7 +89,7 @@ const copy = {
     closeIntro: "Choose a package and share your goal. We confirm the scope, price and delivery before any commitment.",
     closeCta: "Start your video brief",
     related: "You may also need",
-    links: [["Social media content", "/en/social-media-content"], ["Paid advertising", "/en/paid-advertising"], ["All Dewank offers", "/en/offers"]],
+    links: [["AI product photography", "/en/offers/ai-product-photography"], ["Social media content", "/en/social-media-content"], ["Paid advertising", "/en/paid-advertising"], ["All Dewank offers", "/en/offers"]],
   },
 } as const;
 
