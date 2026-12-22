@@ -78,6 +78,7 @@ const copy = {
       "selfLead": "فريقك ينشر ويردّ بالفعل؟",
       "selfLink": "اطّلع على باقة تجهيز المحتوى (تسليم مرة واحدة)",
       "setupLink": "أو اطّلع على باقة تطوير الحساب القائم",
+      "photoLink": "تنقصك صور لمنتجاتك؟ اطّلع على تصوير المنتجات من صور جوالك",
       "compare": "دليل أسعار الإدارة الشهرية في السعودية",
       "compareHref": "/guides/social-media-management-cost-saudi-arabia"
     },
@@ -151,6 +152,7 @@ const copy = {
       "selfLead": "Does your team already publish and reply?",
       "selfLink": "See the one-time content delivery package",
       "setupLink": "Or see the existing account upgrade package",
+      "photoLink": "Short on product photos? See product photography from your phone photos",
       "compare": "",
       "compareHref": ""
     },
@@ -255,6 +257,7 @@ export function SocialPaths({ locale }: { locale: Locale }) {
         <Link href={prefix + "/offers/30-day-content-package"}>{t.selfLink}</Link>
         <Link href={prefix + "/offers/instagram-14-day-upgrade"}>{t.setupLink}</Link>
       </aside>
+      <p className="sm-note"><Link href={prefix + "/offers/ai-product-photography"}>{t.photoLink}</Link></p>
       {t.compareHref ? <p className="sm-note"><Link href={t.compareHref}>{t.compare}</Link></p> : null}
     </section>
   );

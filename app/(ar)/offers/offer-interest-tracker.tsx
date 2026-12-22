@@ -15,6 +15,7 @@ const allowedOfferKeys = new Set([
   "instagram-14-day-upgrade",
   "small-business-website",
   "ai-video-production",
+  "ai-product-photography",
 ]);
 
 // Offers whose public URL differs from their offer key. The event keeps reporting the original key.

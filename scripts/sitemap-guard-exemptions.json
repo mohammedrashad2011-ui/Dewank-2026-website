@@ -1,3 +1,9 @@
 {
-  "exemptions": {}
+  "exemptions": {
+    "/en/guides/seo-audit-checklist": {
+      "reason": "New guide whose link edit was merged after the last recorded dates; its text explains the word noindex, which the guard reads as a robots directive. The page is indexable.",
+      "date": "2026-12-21",
+      "commit": "c5270b22489e769e148cc44053537a06f31f6b60"
+    }
+  }
 }

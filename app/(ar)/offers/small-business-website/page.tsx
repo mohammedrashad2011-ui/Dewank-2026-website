@@ -186,7 +186,7 @@ export default function SmallBusinessWebsiteOfferPage() {
         <h2>اجعل لمشروعك<br/><em>عنوانًا رقميًا حقيقيًا</em></h2>
         <p>ابدأ بموقع واضح وسريع، وبعدها وسّعه فقط عندما يحتاج المشروع فعلًا.</p>
         <CrmOfferActions enabled={crmVisible} locale="ar" offer="small-business-website"><SmallWebsiteWhatsApp className="button primary offer-consultation-cta" label="ابدأ موقعك" /></CrmOfferActions>
-        <div className="small-website-links"><Link href="/offers/landing-page-package">تحتاج صفحة هبوط فقط؟</Link><Link href="/website-design">تحتاج موقعًا أكبر؟</Link><Link href="/guides/website-design-cost-saudi-arabia">قارن أسعار تصميم المواقع</Link></div>
+        <div className="small-website-links"><Link href="/offers/landing-page-package">تحتاج صفحة هبوط فقط؟</Link><Link href="/website-design">تحتاج موقعًا أكبر؟</Link><Link href="/guides/website-design-cost-saudi-arabia">قارن أسعار تصميم المواقع</Link><Link href="/offers/ai-product-photography">تصوير منتجات لموقعك</Link></div>
       </section>
 
       <SmallWebsiteSticky watchIds={["order-cta", "order-panel-cta", "order-final", "order-footer"]} />
