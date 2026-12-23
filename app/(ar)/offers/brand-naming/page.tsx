@@ -10,13 +10,16 @@ import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl, servedMarkets } from "../../../lib/seo";
 import { BrandNamingInlinePrice, BrandNamingStickyCta, BrandNamingWhatsApp } from "./localized-brand-naming-offer";
-import { NameToIdentity } from "./name-to-identity";
+import { HeroLetters, LettersToLegacy } from "./letters-to-legacy";
+import { NameExplorer } from "./name-explorer";
+import { BithanPath, ClosingLetters, DeliverySample } from "./naming-showcase";
 import { NamingCaseFile, NamingReviews, NamingRisk, NamingSectors, extraFaqs } from "./naming-extras";
 import "../offers-page.css";
 import "../offer-trust.css";
 import "./brand-naming-offer.css";
 import "./brand-naming-v2.css";
 import "./brand-naming-extras.css";
+import "./brand-naming-legacy.css";
 
 const title = "اختيار اسم تجاري + توجه أولي للعلامة | باقة جاهزة";
 const description = `اختر اسمًا تجاريًا لعلامتك الجديدة: 10–15 اسمًا مدروسًا، فحص لغوي وثقافي، فحص مبدئي للدومين، أفضل 3 ترشيحات وتوجه أولي للعلامة. تبدأ من ${resolveCurrentOfferPrice("brand-naming", null).amount} ريال.`;
@@ -51,20 +54,6 @@ const faqs = [
   ["ما الفرق بين قائمة أسماء شركات مقترحة واسم تجاري مميز مدروس؟", "قوائم اقتراح أسماء الشركات الجاهزة تعطيك كلمات عامة قد يستخدمها غيرك. أما الاسم التجاري المميز فيُبنى على نشاطك وجمهورك وسوقك، ثم يُفحص مبدئيًا للمعنى والنطق والتشابه والدومين. لهذا تستلم 10–15 اسمًا مدروسًا مع سبب كل اسم، ونرشح لك أفضل 3 لتختار اسم شركة مميز بثقة."],
   ["هل تشمل الخدمة حجز الدومين؟", "تشمل التحقق من توفر الدومين وأسماء حسابات التواصل وقت البحث. شراء الدومين ورسومه وفتح الحسابات ليست ضمن الباقة، لأن التوفر قد يتغير حتى لحظة الحجز."],
   ["كم مدة التسليم؟", "التسليم عادة خلال 3–5 أيام عمل بعد استلام معلومات النشاط والسوق والجمهور والاتجاهات المفضلة."],
-];
-
-// Illustrative names only. They show the format of the shortlist and are labelled on the page as an example, not as
-// client work.
-const directions = [
-  "يربط وهج القهوة بالدفء. جرّب نطق الاسم عند الطلب وتخيّل شكله على الكوب.",
-  "يناسب مقهى يركّز على الجلسات المسائية. هل يناسب تجربة الصباح أيضًا؟",
-  "يستحضر هوية المكان. جرّب الاسم مع أسماء الفروع خارج الرياض."
-];
-
-const sampleNames = [
-  { name: "وَهَج", latin: "Wahaj", note: "حضور دافئ وسهل النطق" },
-  { name: "سَمار", latin: "Samar", note: "طابع ليلي هادئ للضيافة" },
-  { name: "نَجد", latin: "Najd", note: "جذر محلي قابل للتوسع" },
 ];
 
 const fits = [
@@ -144,56 +133,25 @@ export default function BrandNamingOfferPage() {
             <a data-demo-tools="" href="#naming-example">شاهد مشروع BITHAN ↓</a>
           </div>}
         </div>
-
-        <div className="bn2-video">
-          <figure className="bn2-video-frame">
-            <video
-              controls
-              preload="none"
-              playsInline
-              lang="ar"
-              poster="/videos/brand-naming-web-poster.webp"
-              width={1280}
-              height={720}
-              aria-label="فيديو خدمة اختيار الاسم التجاري"
-            >
-              <source src="/videos/brand-naming-web-1280.mp4" type="video/mp4" />
-            </video>
-          </figure>
-        </div>
-        <figure id="sample-shortlist" className="bn2-deck" aria-label="مثال توضيحي لشكل القائمة المختصرة">
-          <figcaption className="bn2-deck-head"><span>القائمة المختصرة</span><small>مثال توضيحي</small></figcaption>
-          <div className="bn2-deck-brief"><small>موجز المشروع</small><p>مقهى مختص في الرياض · جمهور شاب · يخطط لفتح فروع</p></div>
-          <ol className="bn2-deck-list">
-            {sampleNames.map((item, index) => (
-              <li key={item.name}>
-                <details name="sample-choice">
-                  <summary>
-                    <span className="bn2-deck-rank">0{index + 1}</span>
-                    <span className="bn2-deck-name"><b>{item.name}</b><small>{item.latin}</small></span>
-                    <span className="bn2-deck-note">{item.note}</span>
-                    <span className="bn2-deck-checks" aria-label="فحوصات مبدئية"><i>المعنى</i><i>النطق</i><i>الدومين</i></span>
-                    <span data-demo-tools="" aria-hidden="true" className="choice-sign">+</span>
-                  </summary>
-                  <p data-demo-tools="">{directions[index]}</p>
-                </details>
-              </li>
-            ))}
-          </ol>
-        </figure>
+        <HeroLetters locale="ar" />
       </section>
 
-      <section className="shell bn2-fit" aria-labelledby="bn2-fit-title">
-        <h2 id="bn2-fit-title">الباقة مناسبة لك إذا كنت</h2>
-        <div className="bn2-fit-grid">
-          {fits.map(([head, text]) => <article key={head}><h3>{head}</h3><p>{text}</p></article>)}
+      <LettersToLegacy locale="ar" />
+
+      <section className="nx-section" id="name-explorer" aria-labelledby="nx-title">
+        <div className="shell">
+          <div className="nx-head">
+            <h2 id="nx-title">الاسم الجيد يمر عبر أكثر من ذوق</h2>
+            <p>نقارن الخيارات وفق التميز، سهولة النطق، قابلية التذكر، ملاءمة السوق، المرونة المستقبلية، والتوفر الرقمي. الهدف ليس اسمًا يعجبنا فقط، بل اسمًا يمكن بناء علامة حوله.</p><p>فكرت في اسم بالفعل؟ اختبره أولًا في <Link href="/tools/brand-name-check">أداة فحص الاسم التجاري المجانية</Link>.</p>
+          </div>
+          <NameExplorer locale="ar" />
         </div>
-        <NamingRisk locale="ar" />
       </section>
 
-      <section className="shell bn2-offer" aria-labelledby="bn2-offer-title">
+      <section id="package" className="shell bn2-offer" aria-labelledby="bn2-offer-title">
         <div className="bn2-offer-copy">
           <h2 id="bn2-offer-title">ماذا تستلم بالضبط</h2>
+          <DeliverySample locale="ar" />
           <ul className="bn2-deliverables">
             {deliverables.map(([item, text]) => <li key={item}><b>{item}</b><p>{text}</p></li>)}
           </ul>
@@ -215,11 +173,20 @@ export default function BrandNamingOfferPage() {
 
       <NamingReviews locale="ar" />
 
-      <section id="naming-example" className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
+      <section className="shell bn2-fit" aria-labelledby="bn2-fit-title">
+        <h2 id="bn2-fit-title">الباقة مناسبة لك إذا كنت</h2>
+        <div className="bn2-fit-grid">
+          {fits.map(([head, text]) => <article key={head}><h3>{head}</h3><p>{text}</p></article>)}
+        </div>
+        <NamingRisk locale="ar" />
+      </section>
+
+      <section id="naming-example" className="brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
         <div>
           <h2 id="brand-naming-case-title">BITHAN: علامة مجوهرات راقية في قطر</h2>
           <p>اختار العميل اسم BITHAN بعد موجز استراتيجي وقائمة مختصرة وجولة تطوير وفحص مبدئي للدومين والتشابه، وهو فحص ليس تصريحًا قانونيًا. والهوية البصرية التي تلت الاسم خارج نطاق هذه الباقة.</p>
         </div>
+        <BithanPath locale="ar" />
         <div>
           <NamingCaseFile locale="ar" />
           <Link className="brand-naming-case-link" href="/work/bithan">اطّلع على دراسة الحالة كاملة ↗</Link>
@@ -236,19 +203,31 @@ export default function BrandNamingOfferPage() {
         </ol>
       </section>
 
-      <NamingSectors locale="ar" />
-
-      <section className="shell brand-naming-proof">
-        <div className="brand-naming-proof-copy">
-          <h2>الاسم الجيد يمر عبر أكثر من ذوق</h2>
-          <p>نقارن الخيارات وفق التميز، سهولة النطق، قابلية التذكر، ملاءمة السوق، المرونة المستقبلية، والتوفر الرقمي. الهدف ليس اسمًا يعجبنا فقط، بل اسمًا يمكن بناء علامة حوله.</p><p>فكرت في اسم بالفعل؟ اختبره أولًا في <Link href="/tools/brand-name-check">أداة فحص الاسم التجاري المجانية</Link>.</p>
+      <section className="shell l2l-film" aria-label="فيديو خدمة اختيار الاسم التجاري">
+        <div className="bn2-video">
+          <figure className="bn2-video-frame">
+            <video
+              controls
+              preload="none"
+              playsInline
+              lang="ar"
+              poster="/videos/brand-naming-web-poster.webp"
+              width={1280}
+              height={720}
+              aria-label="فيديو خدمة اختيار الاسم التجاري"
+            >
+              <source src="/videos/brand-naming-web-1280.mp4" type="video/mp4" />
+            </video>
+          </figure>
         </div>
-        <NameToIdentity locale="ar" />
       </section>
+
+      <NamingSectors locale="ar" />
 
       <section className="shell offer-faq" id="faq"><div className="offer-faq-head"><h2>قبل ما تختار اسمك</h2></div><div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
 
       <section className="shell offer-final-cta brand-naming-final bn2-final">
+        <ClosingLetters locale="ar" />
         <span className="offer-kicker">اختيار اسم تجاري · توجه أولي للعلامة</span>
         <h2>قبل ما تصمم الشعار، اختر اسمًا يستحق أن يوضع عليه</h2>
         <p>أرسل نوع النشاط والسوق المستهدف، وسنبدأ بملخص قصير عن مشروعك قبل البحث.</p>
