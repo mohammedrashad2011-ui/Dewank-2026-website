@@ -79,7 +79,7 @@ const fitFor = [
 
 const guideLinks = [
   { href: "/en/social-media-content", title: "Followers that do not turn into customers: where is the problem?", text: "A practical check of the message, the offer, trust and the call to action, before you publish more." },
-  { href: "/en/services", title: "Compare the services in one place", text: "See the twelve services side by side and find the starting point that matches your bottleneck." },
+  { href: "/en/services", title: "Compare the services in one place", text: "See the services side by side and find the starting point that matches your bottleneck." },
   { href: "/en/contact", title: "Describe the problem and we will suggest the scope", text: "Tell us the business, the goal and what has been tried, and we will suggest a sensible starting point." },
 ];
 

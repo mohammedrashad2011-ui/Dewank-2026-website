@@ -1,0 +1,122 @@
+/* Before and after comparison on the website design pages (Arabic and English). .wc-new is laid out by the width of its
+   frame. .wc-old imitates a fixed-width site of the 2000s and only shrinks on a phone. */
+
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 70%; }
+
+.wc p { margin: 0; }
+.wc-stage { --x: 70%; position: relative; height: 620px; overflow: hidden; border-radius: 28px; background: #141210; isolation: isolate; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.wc-old, .wc-new { position: absolute; inset: 0; container-type: size; }
+.wc-new { clip-path: inset(0 0 0 calc(100% - var(--x))); }
+.wc:lang(en) .wc-new { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+
+/* The divider. The range input over it is for the keyboard and screen readers; the stage itself follows the pointer. */
+.wc .wc-range { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.wc-handle { position: absolute; z-index: 2; inset-block: 0; inset-inline-start: var(--x); width: 4px; margin-inline-start: -2px; background: #fff; pointer-events: none; }
+.wc-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 62px; height: 62px; border-radius: 50%; background: #d93608 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center / 30px no-repeat; box-shadow: 0 0 0 4px #fff; transform: translate(-50%, -50%); }
+.wc-range:focus-visible + .wc-handle::after { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #141210; }
+.wc-tag { position: absolute; z-index: 2; bottom: 18px; padding: 6px 16px; border-radius: 50px; background: #141210; color: #fff; font: 700 15px/1.6 var(--font-arabic), sans-serif; pointer-events: none; }
+.wc-tag-after { inset-inline-start: 18px; background: #d93608; }
+.wc-tag-before { inset-inline-end: 18px; }
+.wc-tag[hidden] { display: none; }
+
+/* ---------- After ---------- */
+.wc-new-page { position: relative; height: 100%; overflow: hidden; background: #d6d3d5; color: #0b352e; font-family: var(--font-arabic), sans-serif; text-align: start; }
+.wc-new-page img { position: absolute; inset: auto 0 0; width: 100%; height: 52%; max-width: none; object-fit: cover; object-position: 0 70%; -webkit-mask-image: linear-gradient(#0000, #000 22%); mask-image: linear-gradient(#0000, #000 22%); }
+.wc:lang(en) .wc-new-page img { transform: scaleX(-1); }
+.wc-new-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 30px; height: 64px; padding: 0 22px; }
+.wc-new-head b { font-size: 20px; font-weight: 850; }
+.wc-new-head div { display: none; gap: 28px; font-size: 16px; font-weight: 600; }
+.wc-new-head i { width: 24px; height: 12px; border-block: 2.5px solid currentColor; }
+.wc-new-copy { position: relative; padding: 8px 22px; }
+.wc .wc-new-headline { font-size: min(31px, 8.4cqw); font-weight: 850; line-height: 1.34; text-wrap: balance; }
+.wc .wc-new-copy > p:nth-child(2) { margin-top: 10px; font-size: 15px; font-weight: 550; line-height: 1.75; }
+.wc-new-copy div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
+.wc-new-copy div b { padding: 12px 24px; border-radius: 6px; background: #0b352e; color: #ffd13a; font-size: 16px; font-weight: 750; line-height: 1.6; }
+.wc-new-copy div span { display: none; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.wc-new-services { display: none; }
+.wc .wc-new-lead { position: absolute; z-index: 1; bottom: 70px; inset-inline-start: 22px; padding: 14px 20px; border-radius: 14px; background: #141210; color: #ffcfb9; font-size: 14px; line-height: 1.7; opacity: 0; visibility: hidden; }
+.wc-new-lead b { display: block; color: #fff; font-size: 16px; }
+.wc[data-focus="growth"] .wc-new-lead { opacity: 1; visibility: visible; }
+
+@container (min-width: 620px) {
+  .wc-new-page img { inset: 0; height: 100%; object-position: 0 78%; -webkit-mask-image: none; mask-image: none; }
+  .wc-new-head { height: 92px; padding: 0 48px; justify-content: flex-start; }
+  .wc-new-head b { font-size: 25px; }
+  .wc-new-head div { display: flex; }
+  .wc-new-head i { display: none; }
+  .wc-new-copy { width: 52%; padding: 22px 48px 0; }
+  .wc .wc-new-headline { font-size: clamp(34px, 4.6cqw, 58px); line-height: 1.28; }
+  .wc .wc-new-copy > p:nth-child(2) { max-width: 40ch; margin-top: 14px; font-size: 18px; }
+  .wc:lang(en) .wc-new-headline { font-size: clamp(32px, 3.9cqw, 50px); }
+  .wc-new-copy div { margin-top: 26px; }
+  .wc-new-copy div b { padding: 14px 32px; font-size: 18px; }
+  .wc-new-copy div span { display: inline; font-size: 17px; }
+  .wc-new-services { position: absolute; bottom: 74px; inset-inline-start: 48px; display: grid; grid-template-columns: repeat(3, auto); gap: 30px; width: 50%; padding-top: 16px; border-top: 2px solid #0b352e; }
+  .wc-new-services p { font-size: 14px; line-height: 1.65; }
+  .wc-new-services b { display: block; font-size: 16px; }
+  .wc .wc-new-lead { top: 30px; bottom: auto; inset-inline: auto 0; inset-inline-start: 40%; width: max-content; }
+}
+@container (min-width: 620px) and (max-width: 1040px) {
+  .wc-new-services { width: 44%; gap: 18px; }
+  .wc-new-services span { display: none; }
+}
+
+/* ---------- Before ---------- */
+.wc-old { background: #aebfd2; }
+.wc-old-page { width: 270%; height: 270%; transform: scale(.37038); transform-origin: 100% 0; background: #f4f4ee; color: #222; font: 14px/1.7 Tahoma, Arial, sans-serif; }
+.wc:lang(en) .wc-old-page { transform-origin: 0 0; }
+.wc .wc-old-title { padding: 9px; background: linear-gradient(#3a6fc4, #0a2f7a); color: #ffee58; font-size: 16px; font-weight: 700; text-align: center; }
+.wc-old-nav { display: flex; background: #c9c9c9; }
+.wc-old-nav span { flex: 1; padding: 6px 4px; border: 2px outset #eee; background: linear-gradient(#fafafa, #bdbdbd); color: #00256e; font-size: 13px; text-align: center; white-space: nowrap; }
+.wc-old-body { display: grid; grid-template-columns: 1fr 232px; gap: 12px; padding: 12px; }
+.wc .wc-old-welcome { color: #b00000; font-size: 22px; font-weight: 700; text-align: center; }
+.wc-old-about { display: grid; grid-template-columns: 1fr 176px; gap: 12px; margin-top: 8px; }
+.wc-old-about i { grid-column: 2; grid-row: 1; height: 118px; border: 3px ridge #ccc; background: url("/website-design/freight-800.webp") 0 0 / 100% 100%; filter: contrast(.8) saturate(1.5); }
+.wc-old-about p { grid-column: 1; grid-row: 1; font-size: 13px; line-height: 1.6; text-align: justify; }
+.wc .wc-old-bar { margin-top: 12px; padding: 4px 10px; background: #1c4fa3; color: #fff; font-size: 14px; font-weight: 700; }
+.wc-old-side .wc-old-bar { margin-top: 0; }
+.wc-old table { width: 100%; margin-bottom: 12px; border-collapse: collapse; }
+.wc-old td { padding: 4px 8px; border: 1px solid #9a9a9a; background: #fff; font-size: 13px; }
+.wc-old u { color: #0000d0; }
+.wc-old-side { display: grid; align-content: start; background: #e3ebf6; border: 1px solid #8ea6c6; }
+.wc-old-side > u { padding: 5px 12px; border-bottom: 1px dotted #7d93b3; font-size: 13px; }
+.wc .wc-old-count { margin: 12px; padding: 8px; background: #000; color: #47ff47; font: 700 14px/1.5 "Courier New", monospace; text-align: center; }
+.wc-old-main > p:last-child b { display: inline-block; margin-inline-end: 8px; padding: 4px 18px; border: 3px outset #ddd; background: #d6d6d6; font-size: 13px; }
+.wc .wc-old-foot { margin-top: 6px; padding: 8px; background: #0a2f7a; color: #fff; font-size: 12px; text-align: center; }
+@container (min-width: 620px) {
+  .wc-old-page { width: 100%; height: 100%; transform: none; }
+}
+
+/* ---------- The part each point is about ---------- */
+.wc[data-focus="clarity"] [data-part="clarity"], .wc[data-focus="trust"] [data-part="trust"], .wc[data-focus="journey"] [data-part="journey"], .wc[data-focus="action"] [data-part="action"], .wc[data-focus="growth"] .wc-old [data-part="growth"] { outline: 3px solid #d93608; outline-offset: 6px; border-radius: 3px; }
+.wc .wc-old [data-part] { outline-offset: 1px; }
+@container (max-width: 619px) {
+  .wc[data-focus="trust"] .wc-new-page img { outline: 3px solid #d93608; outline-offset: -5px; }
+}
+
+.wc .wc-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(14px, 2vw, 28px); margin: 22px 0 0; padding: 0; list-style: none; }
+.wc .wc-stages button { position: relative; display: block; width: 100%; min-height: 48px; padding: 10px 0 4px; border: 0; background: none; color: #141210; font: 700 19px/1.6 var(--font-arabic), sans-serif; text-align: start; cursor: pointer; }
+.wc-stages button::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: #ddd5ca; transition: background-color .18s; }
+.wc-stages button:hover::before { background: #a89d90; }
+.wc .wc-stages button[aria-pressed="true"] { color: #b83109; }
+.wc-stages button[aria-pressed="true"]::before { background: #d93608; }
+.wc .wc-stages p { color: #58534e; font-size: 14.5px; line-height: 1.75; }
+.wc .wc-stages p + p { margin-top: 5px; color: #141210; }
+.wc .wc-note { margin-top: 18px; color: #6a635c; font-size: 13.5px; line-height: 1.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wc:not([data-dragging]) .wc-stage { transition: --x .5s cubic-bezier(.2, .8, .2, 1); }
+  .wc-new-lead { transition: opacity .3s .2s; }
+}
+
+@media (max-width: 920px) {
+  .wc-stage { height: 480px; border-radius: 24px; }
+  .wc-handle::after { width: 54px; height: 54px; }
+  .wc .wc-stages { gap: 0 6px; margin-top: 14px; }
+  .wc-stages li { display: contents; }
+  .wc .wc-stages button { grid-row: 1; min-height: 46px; padding: 9px 0 0; font-size: 15px; text-align: center; }
+  .wc .wc-stages p { display: none; grid-column: 1 / -1; font-size: 15px; }
+  .wc .wc-stages li[data-active] p { display: block; }
+  .wc .wc-stages li[data-active] p:nth-of-type(1) { grid-row: 2; margin-top: 8px; }
+  .wc .wc-stages li[data-active] p:nth-of-type(2) { grid-row: 3; }
+}

@@ -14,16 +14,19 @@ import { Header } from "../../_en/parity/header";
 import { OfferPrice } from "../../_en/lib/localized-price";
 import { EnOfferSticky } from "../offer-sticky-en";
 import { whatsappHref } from "../../_en/lib/site";
-import { WebsitePlan, WebsiteProblems, WebsiteSectors, websiteExtraFaqs } from "../../../../(ar)/offers/small-business-website/website-extras";
+import { WebsiteSectors, websiteExtraFaqs } from "../../../../(ar)/offers/small-business-website/website-extras";
+import { OrderMessageSync, SitePreview } from "../../../../(ar)/offers/small-business-website/site-preview";
 // The Arabic small business website offer's layout and styles, reused unchanged. English-only direction and type overrides follow.
 import "../../../../(ar)/offers/offers-page.css";
 import "../../../../(ar)/offers/offer-trust.css";
 import "../../../../(ar)/offers/small-business-website/small-business-website.css";
 import "../../../../(ar)/offers/small-business-website/website-extras.css";
+import "../../../../(ar)/offers/offer-studio.css";
+import "../../../../(ar)/offers/small-business-website/site-preview.css";
 import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
-const orderWatchIds = ["order-cta", "order-panel-cta", "order-final", "order-footer"];
+const orderWatchIds = ["order-cta", "sws-studio", "order-panel-cta", "order-final", "order-footer"];
 
 export const metadata = enMetadata(
   "Website Design for Small Business: 5 Pages",
@@ -32,21 +35,21 @@ export const metadata = enMetadata(
 );
 
 const deliverables = [
-  ["Up to five pages", "A focused company website of up to five core pages, depending on the business, such as home, services, about, contact and one additional page."],
-  ["Responsive design", "A clear layout that works on mobile, tablet and desktop, with priority given to clarity and an easy way to get in touch."],
-  ["Website development", "The design built into fast, usable pages, with the core links and components checked."],
-  ["WhatsApp and a contact form", "A clear contact route through WhatsApp and a basic form to receive enquiries."],
-  ["Basic analytics", "Google Analytics connected, and the core interactions the site's technical setup can measure."],
-  ["Basic SEO", "Titles, descriptions, legal links, structured data and a sitemap for the pages included."],
-  ["A pre-launch review", "Testing on mobile and desktop, the links, the forms and navigation before the final version is published."],
-  ["Seven days of support after launch", "A short technical follow-up to fix any errors that appear after the site goes live."],
+  ["Up to five pages", "Home, services, about and contact, plus one extra page you choose for your business."],
+  ["Responsive design", "A clear layout on mobile, tablet and desktop, with an easy way to get in touch."],
+  ["Website development", "Fast, usable pages, with the core links and components checked."],
+  ["WhatsApp and a contact form", "A clear route for enquiries from any page."],
+  ["Basic analytics", "Google Analytics connected, measuring the core interactions with the site."],
+  ["Basic SEO", "Titles, descriptions, canonical links, structured data and a sitemap."],
+  ["A pre-launch review", "Mobile, desktop, links and forms tested before the site is published."],
+  ["Seven days of support after launch", "Any errors from the build are fixed after the site goes live."],
 ];
 
 const processSteps = [
-  ["01", "We define the pages", "We understand the business, the services and the goal, then define the five pages or fewer and what each one needs."],
-  ["02", "We arrange the content", "We set the order, headings and information required before the design details begin."],
-  ["03", "We design and build", "We build the interface, make it responsive, and connect the contact route and the basic analytics."],
-  ["04", "We review and launch", "We test the site, close the agreed feedback, and prepare the final version for launch."],
+  ["We define the pages", "We understand the business, the services and the goal, then define the five pages or fewer and what each one needs."],
+  ["We arrange the content", "We set the order, headings and information required before the design details begin."],
+  ["We design and build", "We build the interface, make it responsive, and connect the contact route and the basic analytics."],
+  ["We review and launch", "We test the site, close the agreed feedback, and prepare the final version."],
 ];
 
 const fitFor = [
@@ -113,56 +116,55 @@ export default function SmallBusinessWebsiteOfferPage() {
   };
 
   return (
-    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} id="main-content" className="inner-page offers-page small-website-page en-service" lang="en" dir="ltr">
+    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} id="main-content" className="inner-page offers-page small-website-page st-page en-service" lang="en" dir="ltr">
       <Header />
       {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("small-business-website", false)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
-      <section className="shell offer-detail-hero small-website-hero">
-        <div>
-          <div className="offer-availability"><span className="offer-spots-available"><i aria-hidden="true" /><strong>7–12</strong> working days</span></div>
-          <h1>Small business website design<br/><em>Up to five pages, ready to launch</em></h1>
-          <p>A complete company website: mobile-friendly design and build, WhatsApp and a contact form, analytics, basic SEO and a full review before launch. The package starts at <span className="sw-inline-price"><OfferPrice offerKey="small-business-website" className="sw-price-value" /></span>.</p>
-          <div className="sw-hero-actions">
-            <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a>
-            <p className="sw-microcopy">No commitment. Send your business type, and we confirm the pages and scope before we start.</p>
+      <section className="st-hero" aria-labelledby="sws-title">
+        <div className="st-head">
+          <div>
+            <h1 id="sws-title">Small business website design<br/><em>Up to five pages, ready to launch</em></h1>
+            <p className="st-price-line">Starts at <OfferPrice offerKey="small-business-website" className="sw-price-value" />, usually ready in 7 to 12 working days. The domain and hosting are not in the price.</p>
           </div>
-          <Link className="offer-work-link" href="/en/work">See Dewank work and case studies →</Link>
+          <div className="st-lead">
+            <p>Type your business name and watch your website take shape, then send it to us. The package covers a mobile-friendly design and build, WhatsApp and a contact form, analytics and basic SEO.</p>
+            <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a>
+          </div>
         </div>
-        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel">
+        <SitePreview locale="en" orderHref={contactLink} />
+      </section>
+
+      <section className="shell offer-deliverables st-includes" aria-labelledby="st-includes-title">
+        <div>
+          <h2 id="st-includes-title">What the price includes</h2>
+          <dl>{deliverables.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel" aria-label="Package price">
           <small>Complete package from</small>
           <PromotionalPrice offerKey="small-business-website" locale="en" decisionLayout />
           <ul className="dp-pilot-benefits"><li>Up to 5 pages</li><li>Mobile-friendly</li><li>WhatsApp and analytics</li></ul>
-          
-          <p className="sw-assure">A full review before launch and seven days of technical support after it are included in the price.</p>
+          <p className="sw-assure">A full review before launch and seven days of technical support after it are included. The domain and hosting are not.</p>
           <a id="order-panel-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a>
           <PromotionalDeadline offerKey="small-business-website" locale="en" />
-          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Scope and exclusions</summary><p>Includes up to five pages. The domain, hosting, bespoke programming and paid external services are not included.</p></details></div>
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>Everything not included</summary><ul>{exclusions.map((item) => <li key={item}>{item}</li>)}</ul></details></div>
         </aside>
       </section>
 
-      <WebsitePlan locale="en" />
-
-      <WebsiteProblems locale="en" />
-
-      <section className="shell offer-deliverables small-website-deliverables">
-        <div><span className="section-label">What the package includes</span><h2>All the essentials<br/><em>Nothing padded</em></h2></div>
-        <div className="deliverable-list">{deliverables.map(([title, text]) => <article className="deliverable-item" key={title}><b>{title}</b><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="shell small-website-process">
-        <div className="small-website-process-head"><span className="section-label">How it is delivered</span><h2>From the first page<br/><em>To launch</em></h2></div>
-        <div className="small-website-process-grid">{processSteps.map(([number, title, text]) => <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="shell offer-fit small-website-fit">
-        <span className="section-label">Is the package right for you?</span>
-        <h2>Suited to a company website<br/><em>Not to every type of project</em></h2>
-        <div className="offer-fit-grid">
-          <article className="offer-fit-card good"><h3>Suits you if</h3><ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul></article>
-          <article className="offer-fit-card limits"><h3>Not included</h3><ul>{exclusions.map((item) => <li key={item}>{item}</li>)}</ul></article>
+      <section className="st-process" aria-labelledby="st-process-title">
+        <div className="st-facing">
+          <h2 id="st-process-title">From your first message to launch</h2>
+          <p>Usually 7 to 12 working days, starting once we have the content and you approve the design direction.</p>
         </div>
-        <p className="sw-bigger">Need a shop, a booking system, a CRM or more pages? <Link href="/en/website-design">See the website design and development service</Link></p>
+        <ol>{processSteps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </section>
+
+      <section className="st-fit" aria-labelledby="st-fit-title">
+        <div>
+          <h2 id="st-fit-title">The package suits you if you are</h2>
+          <p className="sw-bigger">Selling products? <Link href="/en/offers/online-store">Compare the online store packages</Link>. Need a booking system, a CRM or more pages? <Link href="/en/website-design">See the website design and development service</Link></p>
+        </div>
+        <ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
 
       <OfferClientProof review="bithan" locale="en" />
@@ -170,20 +172,19 @@ export default function SmallBusinessWebsiteOfferPage() {
       <WebsiteSectors locale="en" />
 
       <section className="shell offer-faq small-website-faq">
-        <div className="offer-faq-head"><span className="section-label">Frequently asked questions</span>
-        <h2>Before you book</h2></div>
+        <div className="offer-faq-head"><h2>Frequently asked questions before you book</h2></div>
         <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final-cta small-website-final">
-        <span className="section-label">Ready to start?</span>
         <h2>Give your business<br/><em>a real digital address</em></h2>
         <p>Start with a clear, fast website, and expand it only when the business actually needs it.</p>
         <CrmOfferActions enabled={crmVisible} locale="en" offer="small-business-website"><a className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a></CrmOfferActions>
-        <div className="small-website-links"><Link href="/en/offers/landing-page-package">Need a landing page only?</Link><Link href="/en/website-design">Need a larger website?</Link><Link href="/en/offers/ai-product-photography">Product photography for your website</Link></div>
+        <div className="small-website-links"><Link href="/en/work">Dewank work</Link><Link href="/en/offers/landing-page-package">Need a landing page only?</Link><Link href="/en/website-design">Need a larger website?</Link><Link href="/en/offers/ai-product-photography">Product photography for your website</Link></div>
       </section>
 
       <EnOfferSticky watchIds={orderWatchIds} href={contactLink} label="Start your website" priceLabel="Complete package from" offerKey="small-business-website" />
+      <OrderMessageSync locale="en" />
       <div id="order-footer"><Footer /></div>
     </main>
   );

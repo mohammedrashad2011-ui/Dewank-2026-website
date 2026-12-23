@@ -1,0 +1,77 @@
+/* Layout shared by the web offers built around a live sample: /offers/small-business-website and
+   /offers/landing-page-package, Arabic and English. The sample itself is in each offer's own stylesheet. */
+
+.st-hero, .st-process, .st-fit { width: min(90%, 1300px); margin-inline: auto; }
+.st-hero { --ink: #141210; --fire: #d93608; --edge: #ddd5ca; --muted: #58534e; padding: 26px 0 clamp(48px, 6vw, 92px); }
+
+/* Heading and offer facing each other */
+.st-head { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, .86fr); gap: clamp(28px, 4vw, 64px); align-items: end; margin-bottom: clamp(24px, 2.6vw, 38px); }
+.st-hero .st-head h1 { margin: 0; max-width: none; color: var(--ink); font: 750 clamp(30px, 3.45vw, 50px)/1.4 var(--font-arabic), sans-serif; letter-spacing: normal; text-wrap: balance; }
+.st-hero:lang(en) .st-head h1 { line-height: 1.12; letter-spacing: -.035em; }
+.st-hero .st-head h1 em { display: block; font: inherit; color: var(--fire); }
+.st-lead > p { margin: 0 0 20px; color: var(--muted); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.85; }
+.st-hero .st-price-line { margin: 14px 0 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.st-hero .st-price-line :is(.inline-offer-price, .sw-price-value, .sw-price-value *) { color: var(--ink); background: none; font-weight: 750; font-size: inherit; }
+.st-hero .st-price-line .sw-price-value { display: inline-flex; gap: .3em; }
+
+/* The callback button sits beside the order button, in the page's own colours */
+
+/* ---------- What the price includes ---------- */
+.st-includes.offer-deliverables { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(360px, .78fr); gap: clamp(32px, 5vw, 84px); align-items: start; }
+.st-includes h2, .st-process h2, .st-fit h2 { margin: 0; }
+.st-includes dl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 2.7vw, 40px) clamp(24px, 3vw, 48px); margin: clamp(24px, 3vw, 44px) 0 0; }
+.st-includes dt { color: #141210; font-size: 19px; font-weight: 700; line-height: 1.6; }
+.st-includes dd { margin: 4px 0 0; color: #58534e; font-size: 16px; line-height: 1.85; }
+.st-includes .dp-pilot-exclusions ul { margin: 8px 0 0; padding-inline-start: 18px; }
+.st-includes .dp-pilot-exclusions a { color: #ffb399; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Steps and fit ---------- */
+.st-process, .st-fit { padding: clamp(48px, 6vw, 92px) 0; border-top: 1px solid #ddd5ca; }
+.st-process h2, .st-fit h2 { color: #141210; font: 700 clamp(28px, 3vw, 50px)/1.4 var(--font-arabic), sans-serif; text-wrap: balance; }
+.st-facing { display: grid; grid-template-columns: 1fr 1fr; gap: 14px clamp(28px, 5vw, 84px); align-items: end; }
+.st-facing > p { margin: 0; color: #58534e; font-size: 17px; line-height: 1.85; }
+.st-process ol { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 40px); margin: clamp(28px, 3.4vw, 50px) 0 0; padding: 0; list-style: none; }
+.st-process li { counter-increment: step; padding-top: 18px; border-top: 3px solid #141210; }
+.st-process li:last-child { border-color: #d93608; }
+.st-process li h3 { margin: 0; color: #141210; font-size: 20px; font-weight: 700; line-height: 1.6; }
+.st-process li h3::before { content: counter(step) ". "; }
+.st-process li p { margin: 6px 0 0; color: #58534e; font-size: 15px; line-height: 1.85; }
+.st-fit { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px clamp(28px, 5vw, 84px); align-items: start; }
+.st-fit ul { display: grid; grid-template-columns: 1fr 1fr; gap: 22px clamp(24px, 3vw, 48px); margin: 6px 0 0; padding: 0; list-style: none; }
+.st-fit li { color: #141210; font-size: 16px; line-height: 1.85; }
+.st-fit .sw-bigger { margin: 16px 0 0; text-align: start; }
+
+/* ---------- Review, questions and closing block, in line with the sections above ---------- */
+main.st-page :is(.offer-client-proof, .sw-sectors, .oe-guide) { width: min(90%, 1300px); margin-inline: auto; }
+main.st-page :is(.sw-sectors, .oe-guide) summary h2 { color: #141210; font-size: clamp(19px, 1.9vw, 26px); font-weight: 700; }
+main.st-page .offer-faq { display: block; }
+main.st-page .offer-faq .offer-faq-head h2 { margin: 0 0 clamp(20px, 2.4vw, 34px); max-width: none; }
+main.st-page .offer-faq .offer-faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+main.st-page .offer-faq .offer-faq-list > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+main.st-page .offer-faq :is(summary, details p) { padding: 0; }
+main.st-page .offer-faq summary::before { content: none; }
+main.st-page .offer-faq details[open] p { padding-top: 10px; }
+main.st-page .offer-final-cta { text-align: center; }
+main.st-page .offer-final-cta :is(h2, h2 em) { font-weight: 700; text-wrap: balance; }
+main.st-page .offer-final-cta > :is(h2, p) { max-width: none; margin-inline: auto; }
+main.st-page .offer-final-cta .button { margin-inline: auto; }
+
+@media (max-width: 1180px) { .st-head { align-items: center; } }
+@media (max-width: 920px) {
+  .st-hero { width: min(91%, 660px); padding-top: 14px; }
+  .st-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 26px; }
+  .st-hero .st-head h1 { font-size: clamp(26px, 7.5vw, 46px); }
+  .st-hero .st-head h1 em { font-size: .84em; }
+  .st-hero .st-price-line { margin-top: 10px; font-size: 15.5px; }
+  .st-lead > p { margin-bottom: 16px; font-size: 15.5px; line-height: 1.8; }
+  .st-lead .button { width: 100%; justify-content: center; }
+  .st-includes.offer-deliverables, .st-facing, .st-fit { grid-template-columns: 1fr; }
+  .st-includes dl, .st-fit ul { gap: 16px; }
+  .st-process ol { grid-template-columns: 1fr 1fr; }
+  main.st-page .offer-faq .offer-faq-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .st-includes dl, .st-fit ul, .st-process ol { grid-template-columns: 1fr; }
+  .st-includes dt { font-size: 17px; }
+  .st-process li { padding-top: 12px; }
+}

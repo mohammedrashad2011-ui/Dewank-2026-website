@@ -25,9 +25,10 @@ export default function Decision({ data, ar, alternate, offer }: Props) {
   function showPrice() {
     const dialog = modal.current;
     const root = dialog?.closest("main");
+    const plans = root?.getElementsByClassName("os-plan") as HTMLCollectionOf<HTMLElement> | undefined;
     const panel = target === "@"
       ? root?.querySelector<HTMLElement>(".offer-price-panel")
-      : root?.querySelectorAll<HTMLElement>(".aipp-package")[Number(target.slice(1))];
+      : root?.querySelectorAll<HTMLElement>(".aipp-package")[Number(target.slice(1))] ?? plans?.[Number(target.slice(1))];
     if (!panel) return;
     dialog?.close();
     panel.classList.add(s.priceFocus);
