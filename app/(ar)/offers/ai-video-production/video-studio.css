@@ -252,3 +252,11 @@
 .vs-sector-grid p { margin-top: 4px; color: var(--vs-muted); font-size: 14px; line-height: 1.8; }
 @media (min-width: 620px) { .vs-sector-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .vs-sectors { padding-block: 0 84px; } .vs-sector-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Three narrow cards in a row: keep the pause button clear of the headline inside the video. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .vs-package-step { top: 8px; }
+  .vs-package-toggle { top: -3px; right: 0; }
+  .vs-package-toggle::before { width: 26px; height: 26px; }
+  .vs-package-toggle span { width: 8px; height: 10px; }
+}
