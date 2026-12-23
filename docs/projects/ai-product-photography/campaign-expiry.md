@@ -11,14 +11,14 @@ Status: documented. The switch is **manual**. Nothing in this repository changes
 
 - `offerPricing` holds the campaign amounts. `offerFuturePricing` holds the regular amounts.
 - `getPricingSnapshotTime()` reads the build-time variable `NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT`:
-  - unset or `campaign` (default): the campaign amounts are shown, whatever the date.
-  - `regular`: the regular amounts are shown, whatever the date.
+  - unset or `regular` (default since the January 2027 switch): the regular amounts are shown, whatever the date.
+  - `campaign`: the campaign amounts are shown, whatever the date.
 - The value is inlined at build time, so changing it requires a **new build and deploy**. The site does not switch on its own after the expiry date.
 
 ## Transition procedure (1 January 2027 or after)
 
 1. Confirm the date in Asia/Riyadh is on or after 2027-01-01.
-2. In the hosting environment for production, set `NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT=regular`.
+2. Merge the pull request that makes `regular` the default in `getPricingSnapshotTime()`. The variable is not set in the production hosting environment (checked 23 December 2026), so the committed default decides.
 3. Build from a clean `npm ci` on Node 22 and deploy to production.
 4. Verify on the live site (see the checklist below). Then record the date and the commit in this file.
 
