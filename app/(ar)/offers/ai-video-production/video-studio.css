@@ -84,8 +84,16 @@
 .vs-package { display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid var(--vs-line); border-radius: 24px; background: #fffdf8; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
 .vs-package.is-selected { border-color: var(--vs-gold); box-shadow: 0 18px 50px rgba(1, 17, 39, .12); }
 .vs-package-demo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--vs-navy); }
-.vs-package-demo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.16, .78, .22, 1); }
-.vs-package:hover .vs-package-demo img { transform: scale(1.05); }
+.vs-package-demo :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.vs-package-demo video { opacity: 0; transition: opacity .35s ease; }
+.vs-package-demo video.is-started { opacity: 1; }
+.vs-package-toggle { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--vs-cream); cursor: pointer; }
+.vs-package-toggle::before { content: ""; grid-area: 1 / 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(1, 17, 39, .82); transition: background-color .2s ease; }
+.vs-package-toggle:hover::before { background: var(--vs-navy); }
+.vs-package-toggle span { position: relative; grid-area: 1 / 1; width: 10px; height: 12px; background: currentColor; clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+.vs-package-toggle[data-playing="true"] span { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+.vs .vs-package-toggle:focus-visible { outline-offset: -5px; }
+.vs-packages-note { margin-top: 14px; color: var(--vs-muted); font-size: 13px; line-height: 1.7; }
 .vs-package-step { position: absolute; top: 8px; left: 8px; padding: 4px 9px; border-radius: 999px; background: var(--vs-navy); color: var(--vs-cyan); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
 .vs-package-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--vs-gold-ink); font-size: 14px; font-weight: 800; }
 .vs-package-fit span { padding: 3px 10px; border-radius: 999px; background: var(--vs-navy); color: var(--vs-gold); font-size: 11px; font-weight: 700; }
@@ -192,8 +200,8 @@
   .vs-package { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
   .vs-package:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(1, 17, 39, .12); }
   .vs-package-demo { aspect-ratio: 3 / 4; border-radius: 0; }
-  .vs-package-demo img { object-position: 50% 72%; }
   .vs-package-step { top: 12px; left: 12px; font-size: 11px; }
+  .vs-package-toggle { top: 4px; right: 4px; }
   .vs-package-body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 24px; }
   .vs-package-note { margin-bottom: 16px; }
   .vs-package-action { margin-top: auto; }
@@ -244,9 +252,3 @@
 .vs-sector-grid p { margin-top: 4px; color: var(--vs-muted); font-size: 14px; line-height: 1.8; }
 @media (min-width: 620px) { .vs-sector-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .vs-sectors { padding-block: 0 84px; } .vs-sector-grid { grid-template-columns: repeat(3, 1fr); } }
-
-/* Phones: shorter package images, so the three packages are easier to compare. */
-@media (max-width: 619px) {
-  .vs-package-demo { aspect-ratio: 16 / 11; }
-  .vs-package-demo img { object-position: 50% 72%; }
-}
