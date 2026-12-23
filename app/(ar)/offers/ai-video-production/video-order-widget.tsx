@@ -6,6 +6,7 @@ import { PromotionalPriceDisplay, PromotionalDeadline } from "../promotional-pri
 import { getVideoOfferPrice, setVideoOfferCountry, useVideoOfferCountry } from "./video-localized-price";
 import { videoPackages, type VideoPackageId } from "./video-offer-content";
 import { pushVideoEvent } from "./video-events";
+import VideoPackageClip from "./video-package-clip";
 
 type Locale = "ar" | "en";
 
@@ -19,6 +20,7 @@ const labels = {
     choose: "اختر هذه الباقة",
     chosen: "الباقة المختارة",
     grid: "باقات إنتاج الفيديو",
+    samples: "الفيديوهات الثلاثة نماذج أنتجتها ديوانك بالذكاء الاصطناعي والتصميم ثلاثي الأبعاد والمونتاج لعطر تخيّلي، وليست أعمال عملاء.",
     briefEyebrow: "طلبك في دقيقة",
     formTitle: "أرسل طلبك على واتساب",
     formSubtitle: "اختر الباقة واكتب نشاطك. تصلنا التفاصيل على واتساب، ونرد بتأكيد النطاق والسعر والمدة قبل أي دفع.",
@@ -54,6 +56,7 @@ const labels = {
     choose: "Choose this package",
     chosen: "Selected package",
     grid: "Video production packages",
+    samples: "The three videos are samples Dewank made with AI, 3D design and editing for a fictional perfume. They are not client work.",
     briefEyebrow: "Your brief in a minute",
     formTitle: "Send your brief on WhatsApp",
     formSubtitle: "Pick a package and name your business. The details reach us on WhatsApp, and we reply with the scope, price and timing before any payment.",
@@ -152,10 +155,7 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
                 choosePackage(item.id);
               }}
               className={"vs-package" + (active ? " is-selected" : "")}>
-              <div className="vs-package-demo">
-                <img src={item.demo} width={464} height={720} alt="" loading="lazy" decoding="async" />
-                <span className="vs-package-step" dir="ltr">{item.step}</span>
-              </div>
+              <VideoPackageClip clip={item.clip} step={item.step} title={item[locale].title} alt={item.clipAlt[locale]} locale={locale} />
               <div className="vs-package-body">
                 <p className="vs-package-fit">{item[locale].fit}{item.id === "ai" && <span>{t.recommended}</span>}</p>
                 <h3>{item[locale].title}</h3>
@@ -178,6 +178,7 @@ export default function VideoOrderWidget({ locale }: { locale: Locale }) {
           );
         })}
       </div>
+      <p className="vs-packages-note">{t.samples}</p>
 
       <div id="video-brief" tabIndex={-1} role="region" aria-label={t.formTitle} className="vs-brief">
         <div className="vs-brief-intro">

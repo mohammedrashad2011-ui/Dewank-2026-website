@@ -6,7 +6,11 @@ export const videoPackages = [
   {
     id: "edit",
     step: "EDIT",
-    demo: "/videos/dewank-method-edit.webp",
+    clip: "edit",
+    clipAlt: {
+      ar: "نموذج مونتاج: لقطة خام لزجاجة عطر، ثم اللقطة نفسها بعد المونتاج وتصحيح الألوان.",
+      en: "Editing sample: a raw shot of a perfume bottle, then the same shot after editing and colour grading.",
+    },
     priceKey: "video-edit",
     priceSAR: resolveCurrentOfferPrice("video-edit", null).amount,
     count: 4,
@@ -29,7 +33,11 @@ export const videoPackages = [
   {
     id: "ai",
     step: "CREATE",
-    demo: "/videos/dewank-method-create.webp",
+    clip: "create",
+    clipAlt: {
+      ar: "نموذج فيديو من الصفر: وصف مكتوب يتحوّل إلى شبكة مضيئة ثم إلى زجاجة عطر مكتملة.",
+      en: "From-scratch sample: a written idea becomes a glowing wireframe, then a finished perfume bottle.",
+    },
     priceKey: "video-ai",
     priceSAR: resolveCurrentOfferPrice("video-ai", null).amount,
     count: 3,
@@ -52,7 +60,11 @@ export const videoPackages = [
   {
     id: "ads",
     step: "SELL",
-    demo: "/videos/dewank-method-sell.webp",
+    clip: "sell",
+    clipAlt: {
+      ar: "نموذج إعلان: الريح تكشف زجاجة عطر من تحت الرمل، ثم يظهر زر «اطلبه الآن».",
+      en: "Ad sample: wind uncovers a perfume bottle in the sand, then an “Order now” button appears.",
+    },
     priceKey: "video-ads",
     priceSAR: resolveCurrentOfferPrice("video-ads", null).amount,
     count: 3,
