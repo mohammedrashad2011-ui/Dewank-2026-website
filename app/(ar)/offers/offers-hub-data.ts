@@ -41,8 +41,8 @@ export const hubOffers: HubOffer[] = [
   },
   {
     slug: "small-business-website", path: "/offers/small-business-website", filter: "web", priceKey: "small-business-website", icon: "browser",
-    ar: { category: "مواقع", time: "حتى 5 صفحات", title: "تصميم وإنشاء موقع إلكتروني", hook: "حتى 5 صفحات، جاهز للإطلاق", text: "تصميم وتطوير متجاوب مع الجوال، ربط واتساب ونموذج تواصل، تحليلات وSEO أساسي، ومراجعة كاملة قبل الإطلاق.", label: "باقة الموقع من", aria: "شاهد تفاصيل باقة الموقع الصغير", cta: "التفاصيل" },
-    en: { category: "Websites", time: "Up to 5 pages", title: "Small business website design", hook: "Up to 5 pages, ready to launch", text: "Mobile-friendly design and build, WhatsApp and a contact form, analytics and basic SEO, and a full review before launch.", label: "Website package from", aria: "View the small business website package", cta: "Details" },
+    ar: { category: "مواقع", time: "حتى 5 صفحات", title: "تصميم وإنشاء موقع إلكتروني", hook: "حتى 5 صفحات، جاهز للإطلاق", text: "اكتب اسم نشاطك وشاهد شكل موقعك قبل أن تطلب. الباقة تشمل التصميم والتطوير المتجاوب، وواتساب ونموذج تواصل، وتحليلات وSEO أساسي.", label: "باقة الموقع من", aria: "شاهد تفاصيل باقة الموقع الصغير", cta: "التفاصيل" },
+    en: { category: "Websites", time: "Up to 5 pages", title: "Small business website design", hook: "Up to 5 pages, ready to launch", text: "Type your business name and see your website before you order. The package covers a mobile-friendly design and build, WhatsApp and a contact form, analytics and basic SEO.", label: "Website package from", aria: "View the small business website package", cta: "Details" },
   },
   {
     slug: "landing-page-package", path: "/offers/landing-page-package", filter: "web conversion", priceKey: "landing-page-package", icon: "layout",

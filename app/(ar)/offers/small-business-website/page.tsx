@@ -13,11 +13,13 @@ import { createMetadata, siteUrl, servedMarkets, serviceId, organizationId } fro
 import { SmallWebsiteSticky, SmallWebsiteWhatsApp } from "./localized-small-website";
 import { OfferClientProof } from "../offer-client-proof";
 import { InlineOfferPrice } from "../inline-offer-price";
-import { WebsitePlan, WebsiteProblems, WebsiteSectors, websiteExtraFaqs } from "./website-extras";
+import { WebsiteSectors, websiteExtraFaqs } from "./website-extras";
+import { OrderMessageSync, SitePreview } from "./site-preview";
 import "../offers-page.css";
 import "../offer-trust.css";
 import "./small-business-website.css";
 import "./website-extras.css";
+import "./site-preview.css";
 
 export const metadata: Metadata = createMetadata({
   title: "تصميم وإنشاء موقع إلكتروني لشركتك | 5 صفحات | ديوانك",
@@ -34,21 +36,21 @@ export const metadata: Metadata = createMetadata({
 });
 
 const deliverables = [
-  ["حتى 5 صفحات", "موقع تعريفي مركز يصل إلى خمس صفحات أساسية حسب احتياج النشاط، مثل الرئيسية والخدمات ومن نحن والتواصل وصفحة إضافية."],
-  ["تصميم متجاوب", "واجهة مرتبة تعمل على الجوال والتابلت والكمبيوتر مع أولوية للوضوح وسهولة التواصل."],
-  ["إنشاء الموقع وتطويره", "تحويل التصميم إلى صفحات فعلية سريعة وقابلة للاستخدام مع مراجعة الروابط والمكونات الأساسية."],
-  ["واتساب ونموذج تواصل", "إضافة مسار تواصل واضح عبر واتساب ونموذج أساسي لاستقبال الاستفسارات."],
-  ["تحليلات أساسية", "ربط Google Analytics وقياس التفاعلات الأساسية المتاحة ضمن البنية التقنية للموقع."],
-  ["SEO أساسي", "إعداد العناوين والوصف والروابط القانونية والسكيما وخريطة الموقع للصفحات المشمولة."],
-  ["مراجعة قبل الإطلاق", "اختبار الجوال والكمبيوتر والروابط والنماذج والتصفح قبل نشر النسخة النهائية."],
-  ["7 أيام دعم بعد الإطلاق", "متابعة تقنية قصيرة لمعالجة الأخطاء الناتجة عن التنفيذ بعد نشر الموقع."],
+  ["حتى 5 صفحات", "الرئيسية والخدمات ومن نحن والتواصل، وصفحة إضافية تختارها حسب نشاطك."],
+  ["تصميم متجاوب", "واجهة مرتبة على الجوال والتابلت والكمبيوتر، والأولوية لوضوح التواصل."],
+  ["إنشاء الموقع وتطويره", "صفحات فعلية سريعة، مع مراجعة الروابط والمكونات الأساسية."],
+  ["واتساب ونموذج تواصل", "مسار واضح لاستقبال الاستفسارات من أي صفحة."],
+  ["تحليلات أساسية", "ربط Google Analytics وقياس التفاعلات الأساسية مع الموقع."],
+  ["SEO أساسي", "العناوين والوصف والروابط الأساسية (Canonical) والسكيما وخريطة الموقع."],
+  ["مراجعة قبل الإطلاق", "اختبار الجوال والكمبيوتر والروابط والنماذج قبل النشر."],
+  ["7 أيام دعم بعد الإطلاق", "معالجة الأخطاء الناتجة عن التنفيذ بعد نشر الموقع."],
 ];
 
 const processSteps = [
-  ["01", "نحدد الصفحات", "نفهم النشاط والخدمات والهدف ثم نحدد الصفحات الخمس أو أقل وما يحتاجه كل جزء."],
-  ["02", "نرتب المحتوى", "نحدد التسلسل والعناوين والمعلومات المطلوبة قبل دخول التصميم في التفاصيل."],
-  ["03", "نصمم ونطوّر", "نبني الواجهة ثم ننفذها بصورة متجاوبة ونربط التواصل والتحليلات الأساسية."],
-  ["04", "نراجع ونطلق", "نختبر الموقع ونغلق الملاحظات المتفق عليها ثم نجهز النسخة النهائية للإطلاق."],
+  ["نحدد الصفحات", "نفهم النشاط والخدمات والهدف، ثم نحدد الصفحات الخمس أو أقل وما يحتاجه كل جزء."],
+  ["نرتب المحتوى", "نحدد التسلسل والعناوين والمعلومات المطلوبة قبل تفاصيل التصميم."],
+  ["نصمم ونطوّر", "نبني الواجهة وننفذها بصورة متجاوبة، ونربط التواصل والتحليلات الأساسية."],
+  ["نراجع ونطلق", "نختبر الموقع ونغلق الملاحظات المتفق عليها، ثم نجهز النسخة النهائية."],
 ];
 
 const fitFor = [
@@ -124,51 +126,50 @@ export default function SmallBusinessWebsiteOfferPage() {
       {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("small-business-website", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="shell offer-detail-hero small-website-hero">
-        <div>
-          <div className="offer-availability"><span className="offer-spots-available"><i aria-hidden="true" /><strong>7–12</strong> يوم عمل</span></div>
-          <h1>تصميم موقع إلكتروني لشركتك<br/><em>حتى 5 صفحات، جاهز للإطلاق</em></h1>
-          <p>موقع تعريفي متكامل: تصميم وتطوير متجاوب مع الجوال، واتساب ونموذج تواصل، تحليلات وSEO أساسي، ومراجعة كاملة قبل الإطلاق. الباقة تبدأ من <span className="sw-inline-price"><InlineOfferPrice offerKey="small-business-website" /></span>.</p>
-          <div className="sw-hero-actions">
-            <SmallWebsiteWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" />
-            <p className="sw-microcopy">بدون أي التزام. أرسل نوع نشاطك، ونؤكد لك الصفحات والنطاق قبل البدء.</p>
+      <section className="sws-hero" aria-labelledby="sws-title">
+        <div className="sws-head">
+          <div>
+            <h1 id="sws-title">تصميم موقع إلكتروني لشركتك<br/><em>حتى 5 صفحات، جاهز للإطلاق</em></h1>
+            <p className="sws-price-line">تبدأ من <InlineOfferPrice offerKey="small-business-website" />، والتنفيذ غالبًا من 7 إلى 12 يوم عمل. الدومين والاستضافة خارج السعر.</p>
           </div>
-          <Link className="offer-work-link" href="/work">شاهد أعمال ديوانك ودراسات الحالة ←</Link>
+          <div className="sws-lead">
+            <p>اكتب اسم نشاطك وشاهد موقعك يتشكل أمامك، ثم أرسله لنا. الباقة تشمل التصميم والتطوير المتجاوب مع الجوال، وواتساب ونموذج تواصل، وتحليلات وSEO أساسي.</p>
+            <CrmOfferActions enabled={crmVisible} locale="ar" offer="small-business-website"><SmallWebsiteWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" /></CrmOfferActions>
+          </div>
         </div>
-        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel">
+        <SitePreview locale="ar" />
+      </section>
+
+      <section className="shell offer-deliverables sws-offer" aria-labelledby="sws-offer-title">
+        <div>
+          <h2 id="sws-offer-title">ماذا يشمل السعر؟</h2>
+          <dl>{deliverables.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
+        <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel" aria-label="سعر الباقة">
           <small>الباقة كاملة من</small>
           <PromotionalPrice offerKey="small-business-website" decisionLayout />
           <ul className="dp-pilot-benefits"><li>حتى 5 صفحات</li><li>متجاوب مع الجوال</li><li>واتساب وتحليلات</li></ul>
-          
-          <p className="sw-assure">مراجعة كاملة قبل الإطلاق، و7 أيام دعم تقني بعده ضمن السعر.</p>
+          <p className="sw-assure">مراجعة كاملة قبل الإطلاق، و7 أيام دعم تقني بعده ضمن السعر. الدومين والاستضافة خارج السعر.</p>
           <SmallWebsiteWhatsApp id="order-panel-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" />
           <PromotionalDeadline offerKey="small-business-website" />
-          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>تفاصيل النطاق وما لا تشمله الباقة</summary><p>يشمل حتى 5 صفحات. لا يشمل الدومين والاستضافة أو البرمجة الخاصة والخدمات الخارجية المدفوعة.</p></details></div>
+          <div className="dp-pilot-secondary"><details className="dp-pilot-exclusions"><summary>كل ما لا تشمله الباقة</summary><ul>{exclusions.map((item) => <li key={item}>{item}</li>)}</ul></details></div>
         </aside>
       </section>
 
-      <WebsitePlan locale="ar" />
-
-      <WebsiteProblems locale="ar" />
-
-      <section className="shell offer-deliverables small-website-deliverables">
-        <div><span className="section-label">ماذا تشمل الباقة؟</span><h2>كل الأساسيات<br/><em>دون حشو</em></h2></div>
-        <div className="deliverable-list">{deliverables.map(([title, text]) => <article className="deliverable-item" key={title}><b>{title}</b><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="shell small-website-process">
-        <div className="small-website-process-head"><span className="section-label">طريقة التنفيذ</span><h2>من أول صفحة<br/><em>حتى الإطلاق</em></h2></div>
-        <div className="small-website-process-grid">{processSteps.map(([number, title, text]) => <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="shell offer-fit small-website-fit">
-        <span className="section-label">هل الباقة مناسبة لك؟</span>
-        <h2>مناسبة للموقع التعريفي<br/><em>وليست لكل نوع مشروع</em></h2>
-        <div className="offer-fit-grid">
-          <article className="offer-fit-card good"><h3>مناسبة إذا</h3><ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul></article>
-          <article className="offer-fit-card limits"><h3>غير مشمول</h3><ul>{exclusions.map((item) => <li key={item}>{item}</li>)}</ul></article>
+      <section className="sws-process" aria-labelledby="sws-process-title">
+        <div className="sws-facing">
+          <h2 id="sws-process-title">من أول رسالة إلى الإطلاق</h2>
+          <p>غالبًا من 7 إلى 12 يوم عمل، تبدأ بعد استلام المحتوى واعتماد اتجاه التصميم.</p>
         </div>
-        <p className="sw-bigger">تحتاج متجرًا أو نظام حجز أو CRM أو عدد صفحات أكبر؟ <Link href="/website-design">شاهد خدمة تصميم وتطوير المواقع</Link></p>
+        <ol>{processSteps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </section>
+
+      <section className="sws-fit" aria-labelledby="sws-fit-title">
+        <div>
+          <h2 id="sws-fit-title">الباقة مناسبة لك إذا كنت</h2>
+          <p className="sw-bigger">تحتاج متجرًا أو نظام حجز أو CRM أو عدد صفحات أكبر؟ <Link href="/website-design">شاهد خدمة تصميم وتطوير المواقع</Link></p>
+        </div>
+        <ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
 
       <OfferClientProof review="bithan" locale="ar" />
@@ -176,20 +177,19 @@ export default function SmallBusinessWebsiteOfferPage() {
       <WebsiteSectors locale="ar" />
 
       <section className="shell offer-faq small-website-faq">
-        <div className="offer-faq-head"><span className="section-label">أسئلة شائعة</span>
-        <h2>قبل حجز الباقة</h2></div>
+        <div className="offer-faq-head"><h2>أسئلة شائعة قبل حجز الباقة</h2></div>
         <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
       <section id="order-final" className="shell offer-final-cta small-website-final">
-        <span className="section-label">جاهز للبدء؟</span>
         <h2>اجعل لمشروعك<br/><em>عنوانًا رقميًا حقيقيًا</em></h2>
         <p>ابدأ بموقع واضح وسريع، وبعدها وسّعه فقط عندما يحتاج المشروع فعلًا.</p>
         <CrmOfferActions enabled={crmVisible} locale="ar" offer="small-business-website"><SmallWebsiteWhatsApp className="button primary offer-consultation-cta" label="ابدأ موقعك" /></CrmOfferActions>
-        <div className="small-website-links"><Link href="/offers/landing-page-package">تحتاج صفحة هبوط فقط؟</Link><Link href="/website-design">تحتاج موقعًا أكبر؟</Link><Link href="/guides/website-design-cost-saudi-arabia">قارن أسعار تصميم المواقع</Link><Link href="/offers/ai-product-photography">تصوير منتجات لموقعك</Link></div>
+        <div className="small-website-links"><Link href="/work">أعمال ديوانك</Link><Link href="/offers/landing-page-package">تحتاج صفحة هبوط فقط؟</Link><Link href="/website-design">تحتاج موقعًا أكبر؟</Link><Link href="/guides/website-design-cost-saudi-arabia">قارن أسعار تصميم المواقع</Link><Link href="/offers/ai-product-photography">تصوير منتجات لموقعك</Link></div>
       </section>
 
-      <SmallWebsiteSticky watchIds={["order-cta", "order-panel-cta", "order-final", "order-footer"]} />
+      <SmallWebsiteSticky watchIds={["order-cta", "sws-studio", "order-panel-cta", "order-final", "order-footer"]} />
+      <OrderMessageSync locale="ar" />
       <div id="order-footer"><Footer /></div>
     </main>
   );
