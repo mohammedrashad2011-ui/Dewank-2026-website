@@ -50,7 +50,7 @@
 .aj-page-track { height: 100%; transform: translateY(calc(var(--at) * -100%)); }
 .aj-page-track > div { height: 100%; padding: 26px 20px 84px; }
 .aj-page-track > div:not(.aj-first) { display: flex; flex-direction: column; justify-content: center; }
-.aj-first { background: var(--photo) 50% calc(100% - 74px) / 112% auto no-repeat, linear-gradient(var(--field) calc(100% - 78px), var(--floor) 0); color: var(--on-field); }
+.aj-first { background: linear-gradient(var(--field) 17%, transparent 44%), var(--photo) 50% calc(100% - 74px) / 112% auto no-repeat, linear-gradient(var(--field) calc(100% - 78px), var(--floor) 0); color: var(--on-field); }
 .aj-first b { display: block; margin-bottom: 14px; font-size: 14px; line-height: 1.6; }
 .aj-head { font: var(--dw) 28px/1.35 var(--d), sans-serif; text-wrap: balance; overflow-wrap: anywhere; }
 .aj-first .aj-head { font-size: min(46px, calc(640px / var(--len))); line-height: 1.25; }
