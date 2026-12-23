@@ -4,7 +4,6 @@ import { useOfferPrice } from "../use-offer-price";
 import { StickyOfferBar } from "../brand-naming/sticky-offer-bar";
 import "../offer-sticky-cta.css";
 import { whatsappUrl } from "@/app/lib/whatsapp";
-import { orderText } from "./site-order";
 
 export function SmallWebsitePrice() {
   const price = useOfferPrice("small-business-website");
@@ -13,13 +12,15 @@ export function SmallWebsitePrice() {
 
 export function SmallWebsiteWhatsApp({ className, label, id }: { className: string; label: string; id?: string }) {
   const price = useOfferPrice("small-business-website");
-  const href = whatsappUrl(orderText("ar", `${price.formattedAmount} ${price.currencyLabel}`));
+  const text = `مرحبًا ديوانك، أرغب في بدء موقع لشركتي من باقة الموقع الصغير بسعر ${price.formattedAmount} ${price.currencyLabel}. نشاطي: `;
+  const href = whatsappUrl(text);
   return <a id={id} className={className} href={href} target="_blank" rel="noreferrer">{label} <span>←</span></a>;
 }
 
 export function SmallWebsiteSticky({ watchIds }: { watchIds: string[] }) {
   const price = useOfferPrice("small-business-website");
-  const href = whatsappUrl(orderText("ar", `${price.formattedAmount} ${price.currencyLabel}`));
+  const text = `مرحبًا ديوانك، أرغب في بدء موقع لشركتي من باقة الموقع الصغير بسعر ${price.formattedAmount} ${price.currencyLabel}. نشاطي: `;
+  const href = whatsappUrl(text);
   return (
     <div className="offer-sticky">
       <StickyOfferBar

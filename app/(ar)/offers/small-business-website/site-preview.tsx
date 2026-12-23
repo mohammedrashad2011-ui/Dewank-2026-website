@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from "react";
 import { whatsappUrl } from "@/app/lib/whatsapp";
-import { useOfferPrice } from "../use-offer-price";
-import { orderText, orderTextWithSample } from "./site-order";
+import { SmallWebsiteWhatsApp } from "./localized-small-website";
+import { withSample } from "./site-order";
 import { pageOrder, previewCopy, sectorOrder, type Locale, type PageKey, type SectorKey } from "./site-preview-data";
 
 // The live sample site of the small business website offer. The visitor types a business name in the address bar and picks
@@ -34,11 +34,6 @@ const tidy = (name: string) => name.trim().replace(/\s+/g, " ");
 function lineLength(name: string) {
   const longestWord = Math.max(...name.split(" ").map((word) => word.length));
   return Math.max(name.length > 13 ? Math.ceil(name.length * 0.6) : name.length, longestWord, 6);
-}
-
-function useOrderPrice() {
-  const price = useOfferPrice("small-business-website");
-  return `${price.formattedAmount} ${price.currencyLabel}`;
 }
 
 function SampleSite({ locale, live }: { locale: Locale; live: boolean }) {
@@ -102,13 +97,15 @@ function SampleSite({ locale, live }: { locale: Locale; live: boolean }) {
   );
 }
 
-export function SitePreview({ locale }: { locale: Locale }) {
+// The Arabic order link builds its own message with the visitor's price. The English page passes its link in orderHref.
+export function SitePreview({ locale, orderHref }: { locale: "ar"; orderHref?: undefined } | { locale: "en"; orderHref: string }) {
   const { name, sector, page, moved } = usePreview();
   const copy = previewCopy[locale];
   const sample = copy.samples[sector];
-  const price = useOrderPrice();
   const tabs = useRef<HTMLDivElement>(null);
   const typed = tidy(name);
+  const label = typed ? copy.ctaNamed(typed) : copy.cta;
+  const button = "button primary offer-consultation-cta";
 
   function pick(key: SectorKey) {
     update({ sector: key, page: "home", picked: true, moved: true });
@@ -164,9 +161,11 @@ export function SitePreview({ locale }: { locale: Locale }) {
 
       <div className="sws-close">
         <p>{copy.note}</p>
-        <a id="order-stage" className="button primary offer-consultation-cta" href={whatsappUrl(orderText(locale, price))} target="_blank" rel="noopener noreferrer">
-          <bdi data-clarity-mask={typed ? "true" : undefined}>{typed ? copy.ctaNamed(typed) : copy.cta}</bdi> <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
-        </a>
+        <div className="sws-order" data-clarity-mask={typed ? "true" : undefined}>
+          {locale === "ar"
+            ? <SmallWebsiteWhatsApp id="order-stage" className={button} label={label} />
+            : <a id="order-stage" className={button} href={orderHref} target="_blank" rel="noopener noreferrer">{label} <span>→</span></a>}
+        </div>
       </div>
     </div>
   );
@@ -177,22 +176,24 @@ export function SitePreview({ locale }: { locale: Locale }) {
 // WhatsApp and not the analytics that record clicked links.
 export function OrderMessageSync({ locale }: { locale: Locale }) {
   const { name, sector, picked } = usePreview();
-  const price = useOrderPrice();
-  const plain = whatsappUrl(orderText(locale, price));
-  const personal = whatsappUrl(orderTextWithSample(locale, price, tidy(name), picked ? previewCopy[locale].samples[sector].tab : null));
+  const typed = tidy(name);
+  const sample = picked ? previewCopy[locale].samples[sector].tab : null;
 
   useEffect(() => {
-    if (personal === plain) return;
+    if (!typed && !sample) return;
     function onClick(event: MouseEvent) {
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href^='https://wa.me/']") : null;
-      const original = link?.getAttribute("href");
-      if (!link || original !== plain) return;
-      link.setAttribute("href", personal);
-      window.setTimeout(() => link.setAttribute("href", original), 0);
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("main a[href^='https://wa.me/']") : null;
+      const plain = link?.getAttribute("href");
+      if (!link || !plain) return;
+      const message = new URL(plain).searchParams.get("text") ?? "";
+      const personal = withSample(locale, message, typed, sample);
+      if (personal === message) return;
+      link.setAttribute("href", whatsappUrl(personal));
+      window.setTimeout(() => link.setAttribute("href", plain), 0);
     }
     window.addEventListener("click", onClick);
     return () => window.removeEventListener("click", onClick);
-  }, [plain, personal]);
+  }, [locale, typed, sample]);
 
   return null;
 }

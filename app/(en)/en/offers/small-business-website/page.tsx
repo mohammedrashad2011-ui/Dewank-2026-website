@@ -16,7 +16,6 @@ import { EnOfferSticky } from "../offer-sticky-en";
 import { whatsappHref } from "../../_en/lib/site";
 import { WebsiteSectors, websiteExtraFaqs } from "../../../../(ar)/offers/small-business-website/website-extras";
 import { OrderMessageSync, SitePreview } from "../../../../(ar)/offers/small-business-website/site-preview";
-import { orderText } from "../../../../(ar)/offers/small-business-website/site-order";
 // The Arabic small business website offer's layout and styles, reused unchanged. English-only direction and type overrides follow.
 import "../../../../(ar)/offers/offers-page.css";
 import "../../../../(ar)/offers/offer-trust.css";
@@ -83,7 +82,7 @@ const faqItems = [
 const allFaqs = [...faqItems, ...websiteExtraFaqs.en];
 
 export default function SmallBusinessWebsiteOfferPage() {
-  const contactLink = whatsappHref(orderText("en", ""));
+  const contactLink = whatsappHref("Hello Dewank, I would like to start a website with your small business website package. My business is: ");
   const url = "https://dewank.com/en/offers/small-business-website";
   const schema = {
     "@context": "https://schema.org",
@@ -132,7 +131,7 @@ export default function SmallBusinessWebsiteOfferPage() {
             <CrmOfferActions enabled={crmVisible} locale="en" offer="small-business-website"><a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a></CrmOfferActions>
           </div>
         </div>
-        <SitePreview locale="en" />
+        <SitePreview locale="en" orderHref={contactLink} />
       </section>
 
       <section className="shell offer-deliverables sws-offer" aria-labelledby="sws-offer-title">
