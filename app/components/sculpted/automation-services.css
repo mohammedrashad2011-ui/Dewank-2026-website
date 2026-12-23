@@ -61,7 +61,7 @@ html body main[data-automation-service] {
   & .connected-system .network-node { font-size:14px; min-height:44px; }
   & .connected-system .network-node.is-active { background:#ff9468; color:var(--ink); }
   & .connected-system .network-node::before { background:currentColor; box-shadow:none; }
-  & .wa-crm-decision small { color:#a32a08; }
+  & .wa-crm-decision :is(small,a) { color:#a32a08; }
   & .ai-final .ai-label { color:#ffaa85!important; }
   & .flow-map button { min-width:0; padding-inline:12px; box-shadow:none; align-self:stretch; }
   & .flow-map button b { white-space:normal; overflow-wrap:anywhere; font-size:16px; }
