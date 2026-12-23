@@ -129,7 +129,7 @@ export default function SmallBusinessWebsiteOfferPage() {
           </div>
           <div className="st-lead">
             <p>Type your business name and watch your website take shape, then send it to us. The package covers a mobile-friendly design and build, WhatsApp and a contact form, analytics and basic SEO.</p>
-            <CrmOfferActions enabled={crmVisible} locale="en" offer="small-business-website"><a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a></CrmOfferActions>
+            <a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a>
           </div>
         </div>
         <SitePreview locale="en" orderHref={contactLink} />

@@ -135,7 +135,7 @@ export default function SmallBusinessWebsiteOfferPage() {
           </div>
           <div className="st-lead">
             <p>اكتب اسم نشاطك وشاهد موقعك يتشكل أمامك، ثم أرسله لنا. الباقة تشمل التصميم والتطوير المتجاوب مع الجوال، وواتساب ونموذج تواصل، وتحليلات وSEO أساسي.</p>
-            <CrmOfferActions enabled={crmVisible} locale="ar" offer="small-business-website"><SmallWebsiteWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" /></CrmOfferActions>
+            <SmallWebsiteWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" />
           </div>
         </div>
         <SitePreview locale="ar" />

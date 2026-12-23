@@ -96,7 +96,7 @@ export default function LandingPageOffer() {
           </div>
           <div className="st-lead">
             <p>اكتب العرض الذي تعلن عنه وامشِ رحلة عميلك من الإعلان حتى يصلك طلبه. نكتب النص ونصمم الصفحة ونربط واتساب والنموذج والتحليلات.</p>
-            <CrmOfferActions enabled={crmVisible} locale="ar" offer="landing-page-package"><LandingOfferWhatsApp kind="base" id="order-hero" className="button primary offer-consultation-cta" label="ابدأ صفحتك" /></CrmOfferActions>
+            <LandingOfferWhatsApp kind="base" id="order-hero" className="button primary offer-consultation-cta" label="ابدأ صفحتك" />
           </div>
         </div>
         <AdJourney locale="ar" />

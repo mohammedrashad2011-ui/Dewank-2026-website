@@ -108,7 +108,7 @@ export default function OnlineStoreOffer() {
           </div>
           <div className="st-lead">
             <p>Type your store name, take a product off the shelf and place the order, as your customer will. We set up the storefront, products, payment and shipping.</p>
-            <CrmOfferActions enabled={crmVisible} locale="en" offer="online-store"><StoreOrderLink locale="en" id="order-cta" className="button primary offer-consultation-cta" label="Start your store" /></CrmOfferActions>
+            <StoreOrderLink locale="en" id="order-cta" className="button primary offer-consultation-cta" label="Start your store" />
           </div>
         </div>
         <StoreStage locale="en" />

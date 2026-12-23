@@ -15,11 +15,6 @@
 .st-hero .st-price-line .sw-price-value { display: inline-flex; gap: .3em; }
 
 /* The callback button sits beside the order button, in the page's own colours */
-.st-lead .crm-offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: auto; max-width: 100%; }
-.st-lead .crm-offer-actions > a.button { width: auto; }
-.st-lead .crm-offer-actions > .crm-offer-contact-row { flex: none; width: auto; margin: 0; }
-.st-lead .crm-offer-actions > .crm-offer-contact-row > a.crm-preview-contact-link { max-width: none; min-height: 52px; padding-inline: 22px; border: 1.5px solid var(--ink); border-radius: 50px; background: none; color: var(--ink); font-weight: 650; }
-.st-lead .crm-offer-actions > .crm-offer-contact-row > a.crm-preview-contact-link:hover { background: var(--ink); color: #fff; }
 
 /* ---------- What the price includes ---------- */
 .st-includes.offer-deliverables { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(360px, .78fr); gap: clamp(32px, 5vw, 84px); align-items: start; }
@@ -69,8 +64,7 @@ main.st-page .offer-final-cta .button { margin-inline: auto; }
   .st-hero .st-head h1 em { font-size: .84em; }
   .st-hero .st-price-line { margin-top: 10px; font-size: 15.5px; }
   .st-lead > p { margin-bottom: 16px; font-size: 15.5px; line-height: 1.8; }
-  .st-lead .button, .st-lead .crm-offer-actions > :is(a.button, .crm-offer-contact-row) { width: 100%; justify-content: center; }
-  .st-lead .crm-offer-actions > .crm-offer-contact-row > a.crm-preview-contact-link { width: 100%; justify-content: center; }
+  .st-lead .button { width: 100%; justify-content: center; }
   .st-includes.offer-deliverables, .st-facing, .st-fit { grid-template-columns: 1fr; }
   .st-includes dl, .st-fit ul { gap: 16px; }
   .st-process ol { grid-template-columns: 1fr 1fr; }

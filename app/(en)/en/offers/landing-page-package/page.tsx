@@ -99,7 +99,7 @@ export default function LandingPageOffer() {
           </div>
           <div className="st-lead">
             <p>Type the offer you advertise and walk your customer&apos;s path, from the ad to the enquiry on your phone. We write the copy, design the page and connect WhatsApp, the form and analytics.</p>
-            <CrmOfferActions enabled={crmVisible} locale="en" offer="landing-page-package"><a id="order-hero" className="button primary offer-consultation-cta" href={contactBase} target="_blank" rel="noopener noreferrer">Start your page <span>→</span></a></CrmOfferActions>
+            <a id="order-hero" className="button primary offer-consultation-cta" href={contactBase} target="_blank" rel="noopener noreferrer">Start your page <span>→</span></a>
           </div>
         </div>
         <AdJourney locale="en" orderHref={contactBase} />
