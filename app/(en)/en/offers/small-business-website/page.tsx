@@ -21,6 +21,7 @@ import "../../../../(ar)/offers/offers-page.css";
 import "../../../../(ar)/offers/offer-trust.css";
 import "../../../../(ar)/offers/small-business-website/small-business-website.css";
 import "../../../../(ar)/offers/small-business-website/website-extras.css";
+import "../../../../(ar)/offers/offer-studio.css";
 import "../../../../(ar)/offers/small-business-website/site-preview.css";
 import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
@@ -115,18 +116,18 @@ export default function SmallBusinessWebsiteOfferPage() {
   };
 
   return (
-    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} id="main-content" className="inner-page offers-page small-website-page en-service" lang="en" dir="ltr">
+    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} id="main-content" className="inner-page offers-page small-website-page st-page en-service" lang="en" dir="ltr">
       <Header />
       {sharedFrameEnabled && <SalesTools ar={false} guide={offerGuide("small-business-website", false)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
-      <section className="sws-hero" aria-labelledby="sws-title">
-        <div className="sws-head">
+      <section className="st-hero" aria-labelledby="sws-title">
+        <div className="st-head">
           <div>
             <h1 id="sws-title">Small business website design<br/><em>Up to five pages, ready to launch</em></h1>
-            <p className="sws-price-line">Starts at <OfferPrice offerKey="small-business-website" className="sw-price-value" />, usually ready in 7 to 12 working days. The domain and hosting are not in the price.</p>
+            <p className="st-price-line">Starts at <OfferPrice offerKey="small-business-website" className="sw-price-value" />, usually ready in 7 to 12 working days. The domain and hosting are not in the price.</p>
           </div>
-          <div className="sws-lead">
+          <div className="st-lead">
             <p>Type your business name and watch your website take shape, then send it to us. The package covers a mobile-friendly design and build, WhatsApp and a contact form, analytics and basic SEO.</p>
             <CrmOfferActions enabled={crmVisible} locale="en" offer="small-business-website"><a id="order-cta" className="button primary offer-consultation-cta" href={contactLink} target="_blank" rel="noopener noreferrer">Start your website <span>→</span></a></CrmOfferActions>
           </div>
@@ -134,9 +135,9 @@ export default function SmallBusinessWebsiteOfferPage() {
         <SitePreview locale="en" orderHref={contactLink} />
       </section>
 
-      <section className="shell offer-deliverables sws-offer" aria-labelledby="sws-offer-title">
+      <section className="shell offer-deliverables st-includes" aria-labelledby="st-includes-title">
         <div>
-          <h2 id="sws-offer-title">What the price includes</h2>
+          <h2 id="st-includes-title">What the price includes</h2>
           <dl>{deliverables.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
         </div>
         <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel" aria-label="Package price">
@@ -150,17 +151,17 @@ export default function SmallBusinessWebsiteOfferPage() {
         </aside>
       </section>
 
-      <section className="sws-process" aria-labelledby="sws-process-title">
-        <div className="sws-facing">
-          <h2 id="sws-process-title">From your first message to launch</h2>
+      <section className="st-process" aria-labelledby="st-process-title">
+        <div className="st-facing">
+          <h2 id="st-process-title">From your first message to launch</h2>
           <p>Usually 7 to 12 working days, starting once we have the content and you approve the design direction.</p>
         </div>
         <ol>{processSteps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
 
-      <section className="sws-fit" aria-labelledby="sws-fit-title">
+      <section className="st-fit" aria-labelledby="st-fit-title">
         <div>
-          <h2 id="sws-fit-title">The package suits you if you are</h2>
+          <h2 id="st-fit-title">The package suits you if you are</h2>
           <p className="sw-bigger">Need a shop, a booking system, a CRM or more pages? <Link href="/en/website-design">See the website design and development service</Link></p>
         </div>
         <ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul>

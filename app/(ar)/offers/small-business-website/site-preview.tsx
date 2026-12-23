@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from "react";
-import { whatsappUrl } from "@/app/lib/whatsapp";
+import { useMemo, useRef, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from "react";
+import { useMessageOnClick } from "../use-message-on-click";
 import { SmallWebsiteWhatsApp } from "./localized-small-website";
 import { withSample } from "./site-order";
 import { pageOrder, previewCopy, sectorOrder, type Locale, type PageKey, type SectorKey } from "./site-preview-data";
@@ -171,29 +171,11 @@ export function SitePreview({ locale, orderHref }: { locale: "ar"; orderHref?: u
   );
 }
 
-// Adds the typed name and the chosen sample to the WhatsApp message of any order button on the page. The link in the page
-// keeps the plain message, and the address changes only after every other click listener has run, so the name reaches
-// WhatsApp and not the analytics that record clicked links.
+// Adds the typed name and the chosen sample to the WhatsApp message of any order button on the page.
 export function OrderMessageSync({ locale }: { locale: Locale }) {
   const { name, sector, picked } = usePreview();
   const typed = tidy(name);
   const sample = picked ? previewCopy[locale].samples[sector].tab : null;
-
-  useEffect(() => {
-    if (!typed && !sample) return;
-    function onClick(event: MouseEvent) {
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("main a[href^='https://wa.me/']") : null;
-      const plain = link?.getAttribute("href");
-      if (!link || !plain) return;
-      const message = new URL(plain).searchParams.get("text") ?? "";
-      const personal = withSample(locale, message, typed, sample);
-      if (personal === message) return;
-      link.setAttribute("href", whatsappUrl(personal));
-      window.setTimeout(() => link.setAttribute("href", plain), 0);
-    }
-    window.addEventListener("click", onClick);
-    return () => window.removeEventListener("click", onClick);
-  }, [locale, typed, sample]);
-
+  useMessageOnClick(useMemo(() => (typed || sample ? (message: string) => withSample(locale, message, typed, sample) : null), [locale, typed, sample]));
   return null;
 }

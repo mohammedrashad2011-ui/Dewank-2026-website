@@ -19,6 +19,7 @@ import "../offers-page.css";
 import "../offer-trust.css";
 import "./small-business-website.css";
 import "./website-extras.css";
+import "../offer-studio.css";
 import "./site-preview.css";
 
 export const metadata: Metadata = createMetadata({
@@ -121,18 +122,18 @@ export default function SmallBusinessWebsiteOfferPage() {
   };
 
   return (
-    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} className="inner-page offers-page small-website-page">
+    <main data-sales={sharedFrameEnabled ? "small-business-website" : undefined} className="inner-page offers-page small-website-page st-page">
       <Header />
       {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("small-business-website", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="sws-hero" aria-labelledby="sws-title">
-        <div className="sws-head">
+      <section className="st-hero" aria-labelledby="sws-title">
+        <div className="st-head">
           <div>
             <h1 id="sws-title">تصميم موقع إلكتروني لشركتك<br/><em>حتى 5 صفحات، جاهز للإطلاق</em></h1>
-            <p className="sws-price-line">تبدأ من <InlineOfferPrice offerKey="small-business-website" />، والتنفيذ غالبًا من 7 إلى 12 يوم عمل. الدومين والاستضافة خارج السعر.</p>
+            <p className="st-price-line">تبدأ من <InlineOfferPrice offerKey="small-business-website" />، والتنفيذ غالبًا من 7 إلى 12 يوم عمل. الدومين والاستضافة خارج السعر.</p>
           </div>
-          <div className="sws-lead">
+          <div className="st-lead">
             <p>اكتب اسم نشاطك وشاهد موقعك يتشكل أمامك، ثم أرسله لنا. الباقة تشمل التصميم والتطوير المتجاوب مع الجوال، وواتساب ونموذج تواصل، وتحليلات وSEO أساسي.</p>
             <CrmOfferActions enabled={crmVisible} locale="ar" offer="small-business-website"><SmallWebsiteWhatsApp id="order-cta" className="button primary offer-consultation-cta" label="ابدأ موقعك" /></CrmOfferActions>
           </div>
@@ -140,9 +141,9 @@ export default function SmallBusinessWebsiteOfferPage() {
         <SitePreview locale="ar" />
       </section>
 
-      <section className="shell offer-deliverables sws-offer" aria-labelledby="sws-offer-title">
+      <section className="shell offer-deliverables st-includes" aria-labelledby="st-includes-title">
         <div>
-          <h2 id="sws-offer-title">ماذا يشمل السعر؟</h2>
+          <h2 id="st-includes-title">ماذا يشمل السعر؟</h2>
           <dl>{deliverables.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
         </div>
         <aside id="order-panel" className="offer-price-panel dp-pilot-panel small-website-price-panel" aria-label="سعر الباقة">
@@ -156,17 +157,17 @@ export default function SmallBusinessWebsiteOfferPage() {
         </aside>
       </section>
 
-      <section className="sws-process" aria-labelledby="sws-process-title">
-        <div className="sws-facing">
-          <h2 id="sws-process-title">من أول رسالة إلى الإطلاق</h2>
+      <section className="st-process" aria-labelledby="st-process-title">
+        <div className="st-facing">
+          <h2 id="st-process-title">من أول رسالة إلى الإطلاق</h2>
           <p>غالبًا من 7 إلى 12 يوم عمل، تبدأ بعد استلام المحتوى واعتماد اتجاه التصميم.</p>
         </div>
         <ol>{processSteps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
 
-      <section className="sws-fit" aria-labelledby="sws-fit-title">
+      <section className="st-fit" aria-labelledby="st-fit-title">
         <div>
-          <h2 id="sws-fit-title">الباقة مناسبة لك إذا كنت</h2>
+          <h2 id="st-fit-title">الباقة مناسبة لك إذا كنت</h2>
           <p className="sw-bigger">تحتاج متجرًا أو نظام حجز أو CRM أو عدد صفحات أكبر؟ <Link href="/website-design">شاهد خدمة تصميم وتطوير المواقع</Link></p>
         </div>
         <ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul>
