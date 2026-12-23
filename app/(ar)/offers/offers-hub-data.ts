@@ -45,6 +45,11 @@ export const hubOffers: HubOffer[] = [
     en: { category: "Websites", time: "Up to 5 pages", title: "Small business website design", hook: "Up to 5 pages, ready to launch", text: "Type your business name and see your website before you order. The package covers a mobile-friendly design and build, WhatsApp and a contact form, analytics and basic SEO.", label: "Website package from", aria: "View the small business website package", cta: "Details" },
   },
   {
+    slug: "online-store", path: "/offers/online-store", filter: "web", priceKey: "store-start", icon: "store",
+    ar: { category: "متاجر إلكترونية", time: "5–14 يوم عمل", title: "إنشاء متجر إلكتروني", hook: "3 باقات على سلة أو زد", text: "متجر على سلة أو زد: نجهز الواجهة والمنتجات والدفع والشحن، ثم نجرّب طلبًا كاملًا قبل الإطلاق. الحساب باسمك، واشتراك المنصة خارج السعر.", label: "الباقات من", aria: "شاهد باقات إنشاء متجر إلكتروني", cta: "قارن الباقات" },
+    en: { category: "Online stores", time: "5–14 working days", title: "Online store design", hook: "3 packages on Salla or Zid", text: "A store on Salla or Zid: we set up the storefront, products, payment and shipping, then run a full test order before launch. The account is yours, and the platform subscription is separate.", label: "Packages from", aria: "Compare the online store packages", cta: "Compare packages" },
+  },
+  {
     slug: "landing-page-package", path: "/offers/landing-page-package", filter: "web conversion", priceKey: "landing-page-package", icon: "layout",
     ar: { category: "ويب وتحويل", time: "7–10 أيام عمل", title: "تصميم صفحة هبوط لإعلاناتك", hook: "مبنية لتحويل الزائر إلى طلب على واتساب", text: "صفحة مخصصة لعرض واحد: نكتب النص ونصمم ونربط واتساب والنموذج والتحليلات، والباقة الكاملة تشمل الدومين والاستضافة لسنة.", label: "الباقة الأساسية من", aria: "شاهد تفاصيل باقة صفحة الهبوط", cta: "التفاصيل" },
     en: { category: "Web and conversion", time: "7–10 working days", title: "Landing page design for your ads", hook: "Built to turn visits into WhatsApp enquiries", text: "One page for one offer: we write the copy, design it and connect WhatsApp, the form and analytics. The full package includes the domain and hosting for a year.", label: "Base package from", aria: "View the landing page package", cta: "Details" },

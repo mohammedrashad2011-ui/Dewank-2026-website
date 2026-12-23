@@ -239,7 +239,7 @@ export default function WebsiteDesignCostGuide() {
                 <tbody>
                   <tr><td><strong>صفحة هبوط</strong></td><td>إعلان أو خدمة أو عرض واحد</td><td>البحث، النص، التصميم، النماذج والتتبع</td></tr>
                   <tr><td><strong>موقع شركة</strong></td><td>الخدمات والثقة والظهور في البحث</td><td>الصفحات، المحتوى، SEO، اللغات والتكاملات</td></tr>
-                  <tr><td><strong>متجر إلكتروني</strong></td><td>بيع المنتجات وإدارة الطلبات</td><td>الكتالوج، الدفع، الشحن، الضرائب والعمليات</td></tr>
+                  <tr><td><strong><Link href="/offers/online-store">متجر إلكتروني</Link></strong></td><td>بيع المنتجات وإدارة الطلبات</td><td>الكتالوج، الدفع، الشحن، الضرائب والعمليات</td></tr>
                   <tr><td><strong>منصة مخصصة</strong></td><td>حجوزات أو حسابات أو عمليات خاصة</td><td>المنطق البرمجي، الصلاحيات، الأمان والاختبارات</td></tr>
                 </tbody>
               </table>

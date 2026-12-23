@@ -10,6 +10,7 @@ const allowedOfferKeys = new Set([
   "google-ads-launch",
   "instagram-14-day-upgrade",
   "small-business-website",
+  "online-store",
   "ai-video-production",
   "ai-product-photography",
 ]);

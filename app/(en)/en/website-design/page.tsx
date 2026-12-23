@@ -164,7 +164,7 @@ export default function WebsiteDesignPage() {
           <p>SEO, speed, conversion and tracking are part of the build from the first day, not add-ons after launch.</p>
         </div>
         <dl>{includes.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-        <p className="wdx-more"><Link href="/en/seo-geo-aeo">SEO, GEO and AEO</Link><Link href="/en/paid-advertising">Paid advertising</Link><Link href="/en/work">Dewank work</Link><Link href="/en/contact">Contact</Link></p>
+        <p className="wdx-more"><Link href="/en/offers/online-store">Online stores</Link><Link href="/en/seo-geo-aeo">SEO, GEO and AEO</Link><Link href="/en/paid-advertising">Paid advertising</Link><Link href="/en/work">Dewank work</Link><Link href="/en/contact">Contact</Link></p>
       </section>
 
       <section className="wdx-fit" aria-labelledby="wdx-fit-title">

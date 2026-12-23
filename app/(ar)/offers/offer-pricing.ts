@@ -49,11 +49,15 @@ export const offerPricing = {
   "ai-photo-campaign": gcc(1990, 199, 165, 530),
 } as const satisfies Record<string, OfferPriceConfig>;
 
-// One-time connector setups are outside the seasonal promotion.
+// One-time setups with one fixed price, outside the seasonal promotion: they never show a saving or a later price.
 const setupPricing = {
   "claude-insights": gcc(1490, 149, 125, 399),
   "claude-priorities": gcc(2490, 249, 207, 665),
   "claude-execution": gcc(6450, 645, 535, 1720),
+  // Online store packages, proposed to the owner on 2026-12-23. Non-SAR amounts follow the ratios used above.
+  "store-start": gcc(1490, 149, 125, 399),
+  "store-sell": gcc(2490, 249, 207, 665),
+  "store-launch": gcc(3990, 399, 333, 1065),
 } as const satisfies Record<string, OfferPriceConfig>;
 type SetupKey = keyof typeof setupPricing;
 export type OfferPriceKey = keyof typeof offerPricing | SetupKey;

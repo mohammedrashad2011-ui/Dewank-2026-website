@@ -50,10 +50,11 @@ const cards: Card[] = [
   { id: "paid-acquisition", no: "06", label: "PAID ADVERTISING", tone: "growth", visual: "ad-signal", title: "Ads cannot fix a broken journey.", hook: "Fix the path first.", text: "Google and Meta campaigns managed with tracking, landing pages and follow-up in mind, so spend is tied to conversions, not only clicks.", tags: ["Google Ads", "Meta Ads", "Tracking"], href: "/en/paid-advertising", cta: "See paid advertising" },
   { id: "websites", no: "07", label: "WEBSITE DESIGN AND CRO", tone: "web", visual: "web", title: "Your website is a sales tool, not a brochure.", hook: "Make the next step obvious.", text: "Fast, responsive sites that combine your message, user experience, SEO and clear calls to action, so visitors get in touch, book or buy.", tags: ["UX/UI", "Web", "Conversion"], href: "/en/website-design", cta: "See website design" },
   { id: "landing-pages", no: "08", label: "LANDING AND SALES PAGES", tone: "web", visual: "conversion-funnel", title: "One page. One clear goal.", hook: "Built for a campaign or an offer.", text: "Dedicated pages for campaigns and offers, combining copy, design, a form or WhatsApp route and tracking, to turn a visit into an enquiry.", tags: ["Landing page", "Copy", "Leads"], href: "/en/website-design#landing-pages", cta: "See landing pages" },
-  { id: "seo-aeo", no: "09", label: "SEO, GEO AND AEO", tone: "web", visual: "search", title: "Being present is not enough.", hook: "Be the clearest answer.", text: "Technical SEO, content structure and schema that help search engines and AI answer systems understand your expertise and show it to the right audience.", tags: ["Technical SEO", "GEO", "AEO"], href: "/en/seo-geo-aeo", cta: "See SEO, GEO and AEO" },
-  { id: "analytics", no: "10", label: "ANALYTICS AND TRACKING", tone: "web", visual: "analytics-bars", title: "Numbers mean little on their own.", hook: "Connect them to decisions.", text: "GA4, Google Tag Manager and conversion events, included in website, advertising and automation projects. There is no separate analytics package yet.", tags: ["GA4", "GTM", "Conversions"], href: "/en/contact", cta: "Request a tracking review" },
-  { id: "whatsapp-crm", no: "11", label: "WHATSAPP AND CRM", tone: "automation", visual: "automation", title: "WhatsApp should not only reply.", hook: "It should qualify and follow up.", text: "WhatsApp flows for replies, qualification, booking, reminders and follow-up, connected to a CRM so every conversation is tracked and measurable.", tags: ["WhatsApp", "CRM", "Follow-up"], href: "/en/whatsapp-crm-automation", cta: "See WhatsApp and CRM" },
-  { id: "ai-automation", no: "12", label: "AI AUTOMATION", tone: "automation", visual: "ai", title: "Do not add AI to a messy process.", hook: "Organise the process, then automate it.", text: "Automation and AI workflows that connect marketing, sales, customer service and operations, reducing manual work and speeding decisions.", tags: ["AI agents", "Workflows", "Integrations"], href: "/en/ai-automation", cta: "See AI automation" },
+  { id: "online-stores", no: "09", label: "ONLINE STORES", tone: "web", visual: "web", title: "Open your store.", hook: "Take the first order with confidence.", text: "Online store design on Salla or Zid in three packages: a clear storefront, products uploaded, payment and shipping that work, and a full test order before launch.", tags: ["Salla", "Zid", "E-commerce"], href: "/en/offers/online-store", cta: "Compare store packages" },
+  { id: "seo-aeo", no: "10", label: "SEO, GEO AND AEO", tone: "web", visual: "search", title: "Being present is not enough.", hook: "Be the clearest answer.", text: "Technical SEO, content structure and schema that help search engines and AI answer systems understand your expertise and show it to the right audience.", tags: ["Technical SEO", "GEO", "AEO"], href: "/en/seo-geo-aeo", cta: "See SEO, GEO and AEO" },
+  { id: "analytics", no: "11", label: "ANALYTICS AND TRACKING", tone: "web", visual: "analytics-bars", title: "Numbers mean little on their own.", hook: "Connect them to decisions.", text: "GA4, Google Tag Manager and conversion events, included in website, advertising and automation projects. There is no separate analytics package yet.", tags: ["GA4", "GTM", "Conversions"], href: "/en/contact", cta: "Request a tracking review" },
+  { id: "whatsapp-crm", no: "12", label: "WHATSAPP AND CRM", tone: "automation", visual: "automation", title: "WhatsApp should not only reply.", hook: "It should qualify and follow up.", text: "WhatsApp flows for replies, qualification, booking, reminders and follow-up, connected to a CRM so every conversation is tracked and measurable.", tags: ["WhatsApp", "CRM", "Follow-up"], href: "/en/whatsapp-crm-automation", cta: "See WhatsApp and CRM" },
+  { id: "ai-automation", no: "13", label: "AI AUTOMATION", tone: "automation", visual: "ai", title: "Do not add AI to a messy process.", hook: "Organise the process, then automate it.", text: "Automation and AI workflows that connect marketing, sales, customer service and operations, reducing manual work and speeding decisions.", tags: ["AI agents", "Workflows", "Integrations"], href: "/en/ai-automation", cta: "See AI automation" },
 ];
 
 const faqs = [
@@ -171,7 +172,7 @@ export default function ServicesPage() {
           <h2 id="web-title">Make every visit easy to understand and act on.</h2>
           <p>We build the experience, improve visibility and link the numbers to business outcomes.</p>
         </div>
-        <div className="services-detail-bento services-grid-refined">{cards.slice(6, 10).map(renderCard)}</div>
+        <div className="services-detail-bento services-grid-refined">{cards.slice(6, 11).map(renderCard)}</div>
       </section>
 
       <section id="automation" className="shell service-group" aria-labelledby="automation-title">
@@ -180,7 +181,7 @@ export default function ServicesPage() {
           <h2 id="automation-title">Do not leave the customer waiting on a manual process.</h2>
           <p>We connect replies, qualification and follow-up so operations are fast and consistent.</p>
         </div>
-        <div className="services-detail-bento services-grid-refined">{cards.slice(10).map(renderCard)}</div>
+        <div className="services-detail-bento services-grid-refined">{cards.slice(11).map(renderCard)}</div>
       </section>
 
       <section id="services-overview" className="shell services-aeo-answer" aria-labelledby="services-aeo-title">

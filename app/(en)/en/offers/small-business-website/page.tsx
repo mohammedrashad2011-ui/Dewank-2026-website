@@ -162,7 +162,7 @@ export default function SmallBusinessWebsiteOfferPage() {
       <section className="st-fit" aria-labelledby="st-fit-title">
         <div>
           <h2 id="st-fit-title">The package suits you if you are</h2>
-          <p className="sw-bigger">Need a shop, a booking system, a CRM or more pages? <Link href="/en/website-design">See the website design and development service</Link></p>
+          <p className="sw-bigger">Selling products? <Link href="/en/offers/online-store">Compare the online store packages</Link>. Need a booking system, a CRM or more pages? <Link href="/en/website-design">See the website design and development service</Link></p>
         </div>
         <ul>{fitFor.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>

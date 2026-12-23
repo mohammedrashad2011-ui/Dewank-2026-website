@@ -23,6 +23,12 @@ export const CRM_OFFERS = Object.freeze({
     "تصميم موقع إلكتروني",
     "Small business website"
   ],
+  "online-store": [
+    "website-conversion",
+    "/offers/online-store",
+    "إنشاء متجر إلكتروني",
+    "Online store"
+  ],
   "landing-page-package": [
     "website-conversion",
     "/offers/landing-page-package",

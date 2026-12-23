@@ -185,7 +185,7 @@ export default function WebsiteDesignPage() {
           <p>SEO والسرعة والتحويل والتتبع جزء من البناء من أول يوم، وليست إضافات بعد التسليم.</p>
         </div>
         <dl>{includes.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-        <p className="wdx-more"><Link href="/seo-aeo">خدمة SEO وAEO</Link><Link href="/paid-ads">إدارة الإعلانات</Link><Link href="/work">أعمال ديوانك</Link></p>
+        <p className="wdx-more"><Link href="/offers/online-store">إنشاء متجر إلكتروني</Link><Link href="/seo-aeo">خدمة SEO وAEO</Link><Link href="/paid-ads">إدارة الإعلانات</Link><Link href="/work">أعمال ديوانك</Link></p>
       </section>
 
       <section className="wdx-fit" aria-labelledby="wdx-fit-title">
