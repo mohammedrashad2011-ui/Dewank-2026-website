@@ -11,7 +11,9 @@ import { Header } from "../../_en/parity/header";
 import { OfferPrice } from "../../_en/lib/localized-price";
 import { PromotionalPrice, PromotionalDeadline } from "@/app/(ar)/offers/promotional-price";
 import { whatsappHref } from "../../_en/lib/site";
-import { NameToIdentity } from "../../../../(ar)/offers/brand-naming/name-to-identity";
+import { HeroLetters, LettersToLegacy } from "../../../../(ar)/offers/brand-naming/letters-to-legacy";
+import { NameExplorer } from "../../../../(ar)/offers/brand-naming/name-explorer";
+import { BithanPath, ClosingLetters, DeliverySample } from "../../../../(ar)/offers/brand-naming/naming-showcase";
 import { StickyOfferBar } from "../../../../(ar)/offers/brand-naming/sticky-offer-bar";
 import { NamingCaseFile, NamingReviews, NamingRisk, NamingSectors, extraFaqs } from "../../../../(ar)/offers/brand-naming/naming-extras";
 // The Arabic brand naming offer's layout and styles, reused unchanged. English-only direction and type overrides follow.
@@ -20,6 +22,7 @@ import "../../../../(ar)/offers/offer-trust.css";
 import "../../../../(ar)/offers/brand-naming/brand-naming-offer.css";
 import "../../../../(ar)/offers/brand-naming/brand-naming-v2.css";
 import "../../../../(ar)/offers/brand-naming/brand-naming-extras.css";
+import "../../../../(ar)/offers/brand-naming/brand-naming-legacy.css";
 import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
@@ -40,20 +43,6 @@ const deliverables = [
   ["3 taglines", "3 short taglines for the name you choose, in Arabic or English, with the reason for each."],
   ["An initial brand direction", "A preliminary direction for the personality, tone of voice, visual mood and keywords that suit the chosen name."],
   ["One development round", "The development of one direction based on specific feedback, if the first round does not settle the choice."],
-];
-
-// Illustrative names only. They show the format of the short list and are labelled on the page as an example, not as
-// client work. They match the Arabic page.
-const directions = [
-  "Wahaj evokes warmth. Say it at the counter and picture it on a takeaway cup.",
-  "Samar suggests evenings together. Would it suit the morning experience too?",
-  "Najd evokes a sense of place. Try it alongside branch names outside Riyadh."
-];
-
-const sampleNames = [
-  { name: "Wahaj", arabic: "وَهَج", note: "A warm presence, easy to say" },
-  { name: "Samar", arabic: "سَمار", note: "A calm evening mood for hospitality" },
-  { name: "Najd", arabic: "نَجد", note: "A local root that can scale" },
 ];
 
 const fits = [
@@ -144,51 +133,26 @@ export default function BrandNamingOfferPage() {
           </div>}
         </div>
 
-        <figure id="sample-shortlist" className="bn2-deck" aria-label="An illustrative example of the short list">
-          <figcaption className="bn2-deck-head"><span>The short list</span><small>Illustrative example</small></figcaption>
-          <div className="bn2-deck-brief"><small>Project brief</small><p>Specialty coffee shop in Riyadh · young audience · planning more branches</p></div>
-          <ol className="bn2-deck-list">
-            {sampleNames.map((item, index) => (
-              <li key={item.name}>
-                <details name="sample-choice">
-                  <summary>
-                    <span className="bn2-deck-rank">0{index + 1}</span>
-                    <span className="bn2-deck-name"><b>{item.name}</b><small lang="ar" dir="rtl">{item.arabic}</small></span>
-                    <span className="bn2-deck-note">{item.note}</span>
-                    <span className="bn2-deck-checks" aria-label="Preliminary checks"><i>Meaning</i><i>Pronunciation</i><i>Domain</i></span>
-                    <span data-demo-tools="" aria-hidden="true" className="choice-sign">+</span>
-                  </summary>
-                  <p data-demo-tools="">{directions[index]}</p>
-                </details>
-              </li>
-            ))}
-          </ol>
-        </figure>
+        <HeroLetters locale="en" />
       </section>
 
-      <NamingReviews locale="en" />
+      <LettersToLegacy locale="en" />
 
-      <section className="shell bn2-fit" aria-labelledby="bn2-fit-title">
-        <h2 id="bn2-fit-title">This package fits you if</h2>
-        <div className="bn2-fit-grid">
-          {fits.map(([head, text]) => <article key={head}><h3>{head}</h3><p>{text}</p></article>)}
+      <section className="nx-section" id="name-explorer" aria-labelledby="nx-title">
+        <div className="shell">
+          <div className="nx-head">
+            <span className="section-label">How we decide</span>
+            <h2 id="nx-title">A good name passes more than one taste test</h2>
+            <p>We compare the options on distinctiveness, ease of pronunciation, memorability, fit with the market, future flexibility and digital availability. The goal is not a name we like, but a name a brand can be built around.</p>
+          </div>
+          <NameExplorer locale="en" />
         </div>
-        <NamingRisk locale="en" />
       </section>
 
-      <section className="shell bn2-steps" aria-labelledby="bn2-steps-title">
-        <div className="bn2-section-head">
-          <h2 id="bn2-steps-title">From one WhatsApp message to a name you can choose with confidence</h2>
-          <p>No long forms and no meetings. A short summary of your project is enough to start the research.</p>
-        </div>
-        <ol className="bn2-steps-list">
-          {steps.map(([when, head, text]) => <li key={head}><small>{when}</small><h3>{head}</h3><p>{text}</p></li>)}
-        </ol>
-      </section>
-
-      <section className="shell bn2-offer" aria-labelledby="bn2-offer-title">
+      <section id="package" className="shell bn2-offer" aria-labelledby="bn2-offer-title">
         <div className="bn2-offer-copy">
           <h2 id="bn2-offer-title">Exactly what you receive</h2>
+          <DeliverySample locale="en" />
           <ul className="bn2-deliverables">
             {deliverables.map(([item, text]) => <li key={item}><b>{item}</b><p>{text}</p></li>)}
           </ul>
@@ -208,32 +172,45 @@ export default function BrandNamingOfferPage() {
         </aside>
       </section>
 
-      <section id="naming-example" className="shell brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
+      <NamingReviews locale="en" />
+
+      <section className="shell bn2-fit" aria-labelledby="bn2-fit-title">
+        <h2 id="bn2-fit-title">This package fits you if</h2>
+        <div className="bn2-fit-grid">
+          {fits.map(([head, text]) => <article key={head}><h3>{head}</h3><p>{text}</p></article>)}
+        </div>
+        <NamingRisk locale="en" />
+      </section>
+
+      <section id="naming-example" className="brand-naming-case bn2-case" aria-labelledby="brand-naming-case-title">
         <div>
           <span className="section-label">A real naming project</span>
           <h2 id="brand-naming-case-title">BITHAN: a fine jewellery brand in Qatar</h2>
           <p>The client chose the name BITHAN after a strategic brief, a short list, a development round, and a preliminary domain and similarity check. That check is not a legal clearance. The visual identity that followed the name is outside the scope of this package.</p>
         </div>
+        <BithanPath locale="en" />
         <div>
           <NamingCaseFile locale="en" />
           <Link className="brand-naming-case-link" href="/en/work/bithan">Read the full case study ↗</Link>
         </div>
       </section>
 
-      <NamingSectors locale="en" />
-
-      <section className="shell brand-naming-proof">
-        <div className="brand-naming-proof-copy">
-          <span className="section-label">How we decide</span>
-          <h2>A good name passes more than one taste test</h2>
-          <p>We compare the options on distinctiveness, ease of pronunciation, memorability, fit with the market, future flexibility and digital availability. The goal is not a name we like, but a name a brand can be built around.</p>
+      <section className="shell bn2-steps" aria-labelledby="bn2-steps-title">
+        <div className="bn2-section-head">
+          <h2 id="bn2-steps-title">From one WhatsApp message to a name you can choose with confidence</h2>
+          <p>No long forms and no meetings. A short summary of your project is enough to start the research.</p>
         </div>
-        <NameToIdentity locale="en" />
+        <ol className="bn2-steps-list">
+          {steps.map(([when, head, text]) => <li key={head}><small>{when}</small><h3>{head}</h3><p>{text}</p></li>)}
+        </ol>
       </section>
+
+      <NamingSectors locale="en" />
 
       <section className="shell offer-faq" id="faq"><div className="offer-faq-head"><span className="section-label">Frequently asked questions</span><h2>Before you choose your name</h2></div><div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
 
       <section className="shell offer-final-cta brand-naming-final bn2-final">
+        <ClosingLetters locale="en" />
         <span className="offer-kicker">Brand naming · initial brand direction</span>
         <h2>Before you design the logo, choose a name worth putting it on</h2>
         <p>Send us your business type and target market, and we will start with a short summary of your project before the research.</p>
