@@ -138,7 +138,7 @@ export function LettersToLegacy({ locale }: { locale: Locale }) {
                 className="l2l-letter"
                 style={{ "--wx": letter.x, "--wy": letter.y, "--sx": scatter[index][0], "--sy": scatter[index][1], "--sk": scatter[index][2], "--sr": `${scatter[index][3]}deg`, "--i": index } as CSSProperties}
               >
-                <i className="l2l-solid" style={{ "--sheet": `url(/offers/naming/spin-${letter.id}.webp)` } as CSSProperties} />
+                <i className="l2l-solid" data-sheet={`/offers/naming/spin-${letter.id}.webp`} style={{ "--sheet": `url(/offers/naming/spin-${letter.id}.webp)` } as CSSProperties} />
                 <svg className="l2l-flat" viewBox="-650 -650 1300 1300"><path d={letter.d} /></svg>
               </span>
             ))}

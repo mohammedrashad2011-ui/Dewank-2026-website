@@ -118,7 +118,7 @@ export function SceneMotion() {
         if (story.dataset.load) return;
         story.dataset.load = "1";
         letters.forEach((letter) => {
-          const sheet = letter.querySelector<HTMLElement>(".l2l-solid")?.style.getPropertyValue("--sheet").match(/url\(["']?(.+?)["']?\)/)?.[1];
+          const sheet = letter.querySelector<HTMLElement>(".l2l-solid")?.dataset.sheet;
           const show = () => { letter.dataset.in = "1"; };
           if (lite || !sheet) return show();
           const image = new Image(); image.src = sheet; image.decode().then(show, show);
