@@ -25,18 +25,11 @@ import "../../../../(ar)/offers/visual-identity/identity-extras.css";
 import "../../_en/parity/service-pages.en.css";
 import "../../_en/styles/hide-arabic-widgets.css";
 
-const baseMetadata = enMetadata(
+export const metadata: Metadata = enMetadata(
   "Brand Identity Design Services and Logo Package",
   "Brand identity design services for small businesses: logo, colours, typefaces, visual direction and three applications, delivered in 7–10 working days.",
   "/en/offers/visual-identity",
 );
-// Page-specific social card (served from app/offers/visual-identity/opengraph-image.tsx).
-const socialImage = { url: "/offers/visual-identity/opengraph-image", width: 1200, height: 630, alt: "Dewank: essential logo and brand identity design package" };
-export const metadata: Metadata = {
-  ...baseMetadata,
-  openGraph: { ...baseMetadata.openGraph, images: [socialImage] },
-  twitter: { ...baseMetadata.twitter, images: [{ url: socialImage.url, alt: socialImage.alt }] },
-};
 
 const deliverables = [
   ["A primary logo", "A main logo that is clear and usable on digital channels and essential print."],
