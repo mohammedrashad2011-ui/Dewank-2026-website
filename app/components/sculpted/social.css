@@ -71,6 +71,7 @@ html body main.content-service-page[data-social] {
   & .content-step-grid article>span:first-child { color:#b32d07; background:none; border:0; font-size:22px; font-weight:650; }
   & .content-step-grid h3 { margin:24px 0 10px; font-size:22px; }
   & .content-system-card { margin:0; }
+  & .content-system-card a { color:#a32a08; }
   & summary { cursor:pointer; color:var(--ink); }
   & .content-faq details { border:0; border-top:1px solid var(--edge); background:none; border-radius:0; padding:18px 0; }
   & .content-faq summary { font-size:clamp(17px,1.55vw,23px); font-weight:650; }
