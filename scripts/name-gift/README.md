@@ -12,7 +12,7 @@ One product: a first name in Arabic calligraphy as print, phone, tattoo and card
 | --- | --- |
 | `NAME_GIFT_SALES` | `true` opens the checkout. Anything else keeps it closed. |
 | `PAYPAL_API_BASE` | `https://api-m.paypal.com` (real money) or `https://api-m.sandbox.paypal.com` (test) |
-| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | From the PayPal developer page. Only on the server, never in the repository. |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | From the PayPal developer page. Only on the server, never in the repository. After setting these, build the site again: until then the product page says "Checkout opens soon". |
 | `NAME_GIFT_SECRET` | A long random text, 32 characters or more. It signs the download links. Changing it stops old links. |
 
 The delivery email uses the site's existing `SMTP_*` settings. Without them the buyer still gets the download on screen.

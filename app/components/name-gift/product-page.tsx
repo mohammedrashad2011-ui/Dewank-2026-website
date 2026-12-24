@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SculptedHome from "@/app/components/sculpted/home";
 import { Icon } from "@/app/components/sculpted/symbols";
+import { shopSettings } from "@/app/lib/name-gift/paypal.mjs";
 import { giftPath, giftPrice } from "@/app/lib/name-gift/product.mjs";
 import { namePath, pageNames, pickNames, publicNames, shapesOf } from "@/app/lib/name-gift/public";
 import { jsonLd, organizationId, siteUrl } from "@/app/lib/seo";
@@ -56,10 +57,12 @@ export const giftImage = "/names/sarah-in-arabic.png";
 export function ProductPage({ locale }: { locale: Locale }) {
   const start = publicNames.find(name => name.slug === "sarah") ?? publicNames[0];
   if (!start) notFound();
+  // Read when the site is built: after the PayPal settings change, the site needs a new build.
+  const open = shopSettings() !== null;
   const c = content[locale], shapes = shapesOf(start.slug), prefix = locale === "ar" ? "" : "/en", url = `${siteUrl}${prefix}${giftPath}`;
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "Product", "@id": `${url}#product`, name: c.name, description: c.description, image: `${siteUrl}${giftImage}`, url, category: "Digital art prints", brand: { "@type": "Brand", name: "Dewank" },
-      offers: { "@type": "Offer", url, price: giftPrice.amount, priceCurrency: giftPrice.currency, availability: "https://schema.org/InStock", seller: { "@id": organizationId } } },
+      offers: { "@type": "Offer", url, price: giftPrice.amount, priceCurrency: giftPrice.currency, availability: `https://schema.org/${open ? "InStock" : "OutOfStock"}`, seller: { "@id": organizationId } } },
     { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: locale, mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     { "@type": "BreadcrumbList", itemListElement: [[c.home, prefix || "/"], [c.products, `${prefix}/products`], [c.name, `${prefix}${giftPath}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(path, siteUrl).toString() })) },
   ] };
@@ -68,7 +71,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
     <SculptedHome locale={locale}>
       <div className={s.gift}>
-        <Studio locale={locale} names={pickNames} start={start.en} startShapes={shapes}>
+        <Studio locale={locale} open={open} names={pickNames} start={start.en} startShapes={shapes}>
           <section className={s.wrap}>
             <div className={s.facing}><h2>{c.joinTitle}</h2><div>{c.join.map(line => <p className={s.big} key={line}>{line}</p>)}</div></div>
             <div className={s.compare}>

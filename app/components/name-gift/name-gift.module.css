@@ -116,6 +116,7 @@
 .agree input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--ink);flex:none}
 .gift .pay{background:var(--ink);color:#fff;border:0;border-radius:60px;padding:17px 32px;font-weight:700;font-size:1.06em;min-height:54px}
 .pay:disabled{opacity:.6;cursor:progress}
+.soon{font-weight:700;font-size:1.06em;padding-top:8px}
 .slip .message{min-height:1.7em;margin-top:12px;color:#a32606;font-weight:600}
 .slip .after{font-size:.92em;max-width:40em}
 

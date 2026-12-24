@@ -36,7 +36,7 @@ function NameCard({ name, shape, title }: { name: Picked; shape: Shapes[string];
   </svg>;
 }
 
-export function Studio({ locale, names, start, startShapes, children }: { locale: Locale; names: PickName[]; start: string; startShapes: Shapes; children: ReactNode }) {
+export function Studio({ locale, open, names, start, startShapes, children }: { locale: Locale; open: boolean; names: PickName[]; start: string; startShapes: Shapes; children: ReactNode }) {
   const t = copy[locale], ar = locale === "ar";
   const first = useMemo(() => match(names, start)!, [names, start]);
   const [text, setText] = useState(first.spelling);
@@ -168,10 +168,10 @@ export function Studio({ locale, names, start, startShapes, children }: { locale
             <div><dt>{t.orderFiles}</dt><dd>{t.orderFilesValue}</dd></div>
             <div className={s.total}><dt>{t.total}</dt><dd>{t.price}</dd></div>
           </dl>
-          <label className={s.agree}><input type="checkbox" checked={agreed} onChange={event => { setAgreed(event.target.checked); setMessage(""); }} /><span>{t.agree}</span></label>
+          {open ? <><label className={s.agree}><input type="checkbox" checked={agreed} onChange={event => { setAgreed(event.target.checked); setMessage(""); }} /><span>{t.agree}</span></label>
           <button className={s.pay} type="submit" disabled={paying}>{paying ? t.paying : t.pay}</button>
           <p className={s.message} role="alert">{message}</p>
-          <p className={s.after}>{t.after}</p>
+          <p className={s.after}>{t.after}</p></> : <p className={s.soon}>{t.soon}</p>}
         </div>
       </form>
     </section>
