@@ -101,3 +101,10 @@ h1 span:last-child{color:#d93a0b}
 .cv h6{width:44%;height:18px;margin-top:38px;border-radius:8px;background:#e4380a}
 .grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:100%}
 .grid4 span{overflow:hidden}
+
+.mdfile{position:absolute;left:58px;top:58px;width:444px;height:640px;padding:0 34px;border-radius:22px;background:#171514;color:#e8dfd4;box-shadow:0 24px 50px -14px #0007;font-size:23px;line-height:1.75}
+.mdfile header{margin:0 -34px 24px;padding:18px 34px;border-bottom:1px solid #3a342f;color:#fffcf7;font-weight:700;font-size:21px}
+.mdfile :is(h3,h4,p){display:flex;gap:12px;margin:0}
+.mdfile h3{font-size:31px;color:#fffcf7}
+.mdfile h4{margin-top:26px;font-size:25px;color:#ff926e}
+.mdfile i{font:400 .9em/inherit Consolas,monospace;color:#94887c;font-style:normal;align-self:center}

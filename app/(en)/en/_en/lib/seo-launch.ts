@@ -64,6 +64,7 @@ export const englishToArabic: Record<string, string> = {
   "/en/conversion-rate-optimization": "/conversion-rate-optimization",
   "/en/products": "/products",
   "/en/products/arabic-name-gift": "/products/arabic-name-gift",
+  "/en/tools/claude-md-generator": "/tools/claude-md-generator",
 };
 
 // Deliberately without an Arabic equivalent: /en/privacy (the Arabic site has no privacy page to pair with) and

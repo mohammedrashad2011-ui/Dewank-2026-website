@@ -55,6 +55,7 @@ const sharedPaths = new Set([
   "/offers/seo-audit",
   "/offers/small-business-website",
   "/offers/online-store",
+  "/tools/claude-md-generator",
   "/offers/claude-code-marketing",
   "/offers/whatsapp-automation-starter",
   "/guides/ad-to-whatsapp-booking-journey",
