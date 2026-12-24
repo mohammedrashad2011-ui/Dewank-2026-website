@@ -106,6 +106,7 @@ html body main[data-automation-service] {
   & :is(.wa-choice,.wa-ai-bridge,.ai-bridge,.wa-connected,.wa-method,.ai-answer) :is(h2,h3,strong,summary) { color:var(--ink); }
   & :is(.wa-final,.ai-final) { background:#1c1916; color:white; padding:clamp(32px,5vw,72px) 5%; margin-block:36px; border-radius:26px; width:min(89%,1280px); margin-inline:auto; }
   & :is(.wa-final,.ai-final) :is(h2,p) { color:white!important; }
+  & .wa-final h2 mark { color:#ff9468; }
   & :is(.wa-final,.ai-final) .button.secondary { color:white; border-color:white; }
 }
 @media(prefers-reduced-motion:no-preference) {
