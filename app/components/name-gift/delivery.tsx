@@ -21,6 +21,7 @@ const copy = {
     errors: {
       not_approved: ["You have not paid yet", "PayPal did not finish the payment, so nothing was charged. Go back and try again."],
       declined: ["PayPal could not take the payment", "Your bank or card declined it, so nothing was charged. Go back and choose another way to pay on PayPal’s page."],
+      refused: ["PayPal did not accept this payment", "Nothing was charged. Go back and try again. If it happens twice, write to us and we will help."],
       pending: ["PayPal is still checking the payment", "Some payments take longer, for example from a bank account. Open this page again later from this browser, or write to us with your PayPal order number."],
       refunded: ["This order was refunded", "The money went back to you, so the files are no longer available."],
       missing: ["There is no order here", "Open this page from the browser you paid with, or use the link in our email."],
@@ -35,6 +36,7 @@ const copy = {
     errors: {
       not_approved: ["لم يكتمل الدفع", "لم يُنهِ PayPal عملية الدفع، ولم يُخصم شيء. ارجع وحاول مرة أخرى."],
       declined: ["لم يتمكن PayPal من إتمام الدفع", "رفض البنك أو البطاقة العملية، ولم يُخصم شيء. ارجع واختر وسيلة دفع أخرى في صفحة PayPal."],
+      refused: ["لم يقبل PayPal هذه العملية", "لم يُخصم شيء. ارجع وحاول مرة أخرى، وإن تكرر الأمر فراسلنا وسنساعدك."],
       pending: ["ما زال PayPal يراجع الدفع", "بعض المدفوعات تأخذ وقتًا أطول، مثل الدفع من حساب بنكي. افتح هذه الصفحة لاحقًا من المتصفح نفسه، أو راسلنا برقم الطلب."],
       refunded: ["تم رد مبلغ هذا الطلب", "عاد المبلغ إليك، لذلك لم تعد الملفات متاحة."],
       missing: ["لا يوجد طلب هنا", "افتح هذه الصفحة من المتصفح الذي دفعت منه، أو استخدم الرابط الذي وصلك بالبريد."],

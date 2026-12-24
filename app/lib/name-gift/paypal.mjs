@@ -81,7 +81,12 @@ export async function captureOrder(settings, orderId, options = {}) {
   if (issue === "INSTRUMENT_DECLINED") throw new PaymentError("declined");
   if (issue === "ORDER_NOT_APPROVED") throw new PaymentError("not_approved");
   if (status === 404) throw new PaymentError("unknown_order");
-  if (status >= 300) throw new PaymentError("unavailable");
+  if (status >= 300) {
+    // PayPal's reason and its debug number, for the server log. Neither says anything about the buyer.
+    console.error("[name-gift] PayPal did not take a payment:", status, issue ?? data.name ?? "no reason given", data.debug_id ?? "");
+    // 422 is PayPal's own refusal: it was reached, and no money moved.
+    throw new PaymentError(status === 422 ? "refused" : "unavailable");
+  }
   const unit = data.purchase_units?.[0], capture = unit?.payments?.captures?.[0];
   if (capture?.status === "PENDING") throw new PaymentError("pending");
   if (capture?.status === "REFUNDED" || capture?.status === "PARTIALLY_REFUNDED") throw new PaymentError("refunded");
