@@ -5,7 +5,7 @@ import SculptedHome from "@/app/components/sculpted/home";
 import { Icon } from "@/app/components/sculpted/symbols";
 import base from "@/app/components/sculpted/pages.module.css";
 import { Footer, Header } from "@/app/components/site-shell";
-import { giftCards } from "@/app/lib/gifts";
+import { giftCards } from "@/app/lib/gift-cards";
 import { createMetadata, jsonLd, organizationId, siteUrl } from "@/app/lib/seo";
 import s from "./gifts.module.css";
 
