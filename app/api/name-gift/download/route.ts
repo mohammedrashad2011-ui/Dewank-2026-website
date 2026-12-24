@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const settings = shopSettings();
   if (!settings) return json({ error: "closed" }, 503);
   const paid = readDownloadToken(settings.signing, new URL(request.url).searchParams.get("t") ?? "");
-  if (!paid) return json({ error: "This link is not valid or has expired. Write to hello@dewank.com with your PayPal order number and we will send a new one." }, 403);
+  if (!paid) return json({ error: "This link is not valid or has expired. Write to hello@dewank.com with your order number and we will send a new one." }, 403);
   const key = `${paid.slug}.${paid.style}.${paid.spelling}`;
   let pack = recent.get(key);
   if (!pack) {

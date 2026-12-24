@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { inflateRawSync, inflateSync } from "node:zlib";
 import { allNames, anatomy, findName, getName, giftPrice, hasPlainMeaning, isApproved, pageSlugs, spell, styles } from "../app/lib/name-gift/catalog.mjs";
-import { createDownloadToken, readDownloadToken } from "../app/lib/name-gift/delivery.mjs";
+import { createHmac } from "node:crypto";
+import { createDownloadToken, deliver, readDownloadToken } from "../app/lib/name-gift/delivery.mjs";
 import { rect, toPng } from "../app/lib/name-gift/draw.mjs";
 import { buildPack, cardScene } from "../app/lib/name-gift/pack.mjs";
 import { captureOrder, createOrder, PaymentError, shopSettings } from "../app/lib/name-gift/paypal.mjs";
+import * as payments from "../app/lib/name-gift/payments.mjs";
+import * as xpay from "../app/lib/name-gift/xpay.mjs";
 import outlines from "../app/lib/name-gift/outlines.json" with { type: "json" };
 import previews from "../app/lib/name-gift/previews.json" with { type: "json" };
 
@@ -100,6 +103,90 @@ test("download links cannot be changed, reused with another key or used after 30
   assert.equal(readDownloadToken("y".repeat(40), token, now), null);
   assert.equal(readDownloadToken(secret, token, now + 31 * 86400000), null);
   for (const bad of ["", ".", "a.b", "a.b.c", null, "x".repeat(500)]) assert.equal(readDownloadToken(secret, bad, now), null);
+});
+
+const card = { NAME_GIFT_SALES: "true", NAME_GIFT_PAYMENTS: "xpay", XPAY_SECRET_KEY: "sk_test_abcdefgh1234", XPAY_WEBHOOK_SECRET: "whsec_abcdefgh1234", NAME_GIFT_SECRET: secret, DEWANK_SITE_ENV: "preview" };
+const liveCard = { ...card, XPAY_SECRET_KEY: "sk_live_abcdefgh1234", DEWANK_SITE_ENV: undefined };
+const session = (over = {}) => ({ id: "cs_test_AbC123456", status: "complete", paymentStatus: "paid", livemode: false, currency: "USD", amountTotal: 1500, metadata: { product: "arabic-name-gift", slug: "sarah", style: "kufi", spelling: "Sarah", locale: "en" }, customer: { email: "a@b.co" }, paymentIntent: { status: "succeeded", latestCharge: { refunded: false, amountRefunded: 0 } }, ...over });
+const answers = (...list) => async (url, init) => { const answer = list.shift(); answer.seen?.(url, init); return Response.json(answer.body, { status: answer.status ?? 200 }); };
+
+test("the provider is chosen in one place and PayPal stays the default", () => {
+  assert.equal(payments.shopSettings(env).provider, "paypal");
+  assert.equal(payments.shopSettings(card).provider, "xpay");
+  assert.equal(payments.shopSettings({ ...card, NAME_GIFT_PAYMENTS: undefined }), null);
+  assert.deepEqual([payments.paymentProvider({}), payments.paymentProvider(card)], ["paypal", "xpay"]);
+});
+
+test("XPay stays closed unless every setting is right, and test cards never open the public shop", () => {
+  assert.equal(xpay.shopSettings(card).live, false);
+  assert.equal(xpay.shopSettings(liveCard).live, true);
+  assert.equal(xpay.shopSettings({ ...card, XPAY_SECRET_KEY: "rk_test_abcdefgh1234" }).live, false);
+  for (const key of ["NAME_GIFT_SALES", "XPAY_SECRET_KEY", "NAME_GIFT_SECRET", "DEWANK_SITE_ENV"]) assert.equal(xpay.shopSettings({ ...card, [key]: "" }), null, key);
+  assert.equal(xpay.shopSettings({ ...card, VERCEL_ENV: "preview" }), null);
+  assert.equal(xpay.shopSettings({ ...liveCard, VERCEL_ENV: "preview" }), null);
+  assert.equal(xpay.shopSettings({ ...liveCard, XPAY_WEBHOOK_SECRET: "" }), null);
+  assert.equal(xpay.shopSettings({ ...liveCard, XPAY_API_BASE: "http://127.0.0.1:8898" }), null);
+  assert.equal(xpay.shopSettings({ ...card, XPAY_API_BASE: "https://api.xpay.app.evil.example" }), null);
+  assert.equal(xpay.shopSettings({ ...card, XPAY_SECRET_KEY: "pk_test_abcdefgh1234" }), null);
+});
+
+test("an XPay checkout asks for the exact dollar price by card and only XPay's page is accepted", async () => {
+  const settings = xpay.shopSettings(card), input = { slug: "sarah", style: "kufi", spelling: "Sarah", title: "Sarah", returnUrl: "https://dewank.com/a", arabic: false };
+  let sent;
+  const good = await xpay.createOrder(settings, input, { fetcher: answers({ status: 201, seen: (url, init) => { sent = { url, ...init, body: JSON.parse(init.body) }; }, body: { id: "cs_test_AbC123456", url: "https://checkout.xpay.app/c/cs_test_AbC123456" } }) });
+  assert.equal(good.url, "https://checkout.xpay.app/c/cs_test_AbC123456");
+  assert.equal(sent.url, "https://api.xpay.app/checkout/sessions");
+  assert.match(sent.headers["Idempotency-Key"], /^[0-9a-f-]{36}$/);
+  const { currency, lineItems: [{ quantity, priceData }], afterCompletion, paymentMethodTypes, feeConfig, cancelUrl } = sent.body;
+  assert.deepEqual([currency, quantity, priceData.currency, priceData.unitAmount, cancelUrl], ["USD", 1, "USD", 1500, undefined]);
+  assert.deepEqual([paymentMethodTypes, feeConfig.feesPassThrough, feeConfig.vatCollectionEnabled], [["card"], false, false]);
+  assert.equal(afterCompletion.redirect.url, "https://dewank.com/a?session={CHECKOUT_SESSION_ID}");
+  await assert.rejects(xpay.createOrder(settings, input, { fetcher: answers({ status: 201, body: { id: "cs_test_AbC123456", url: "https://checkout.xpay.app.evil.example/c/1" } }) }), code("unavailable"));
+});
+
+test("XPay files are released only for our own product, paid in full and not refunded", async () => {
+  const settings = xpay.shopSettings(card), run = (...list) => xpay.captureOrder(settings, "cs_test_AbC123456", { wait: 1, fetcher: answers(...list) });
+  assert.deepEqual(await run({ body: session() }), { orderId: "cs_test_AbC123456", slug: "sarah", style: "kufi", spelling: "Sarah", locale: "en", email: "a@b.co", first: true });
+  const waiting = session({ status: "open", paymentStatus: "unpaid", paymentIntent: { status: "processing" } });
+  assert.equal((await run({ body: waiting }, { body: session() })).slug, "sarah");
+  const cases = [
+    ["pending", [waiting, waiting]],
+    ["pending", [session({ paymentStatus: "unpaid" }), session({ paymentStatus: "unpaid" })]],
+    ["declined", [session({ status: "open", paymentStatus: "unpaid", paymentIntent: { status: "requires_payment_method", lastPaymentError: { code: "card_declined" } } })]],
+    ["not_approved", [session({ status: "expired", paymentStatus: "unpaid", paymentIntent: null })]],
+    ["not_paid", [session({ amountTotal: 100 })]], ["not_paid", [session({ currency: "EGP" })]], ["not_paid", [session({ livemode: true })]],
+    ["unknown_order", [session({ metadata: { product: "something-else" } })]], ["unknown_order", [session({ metadata: null })]],
+    ["refunded", [session({ paymentIntent: { status: "succeeded", latestCharge: { refunded: true, amountRefunded: 1500 } } })]],
+  ];
+  for (const [expected, list] of cases) await assert.rejects(run(...list.map(body => ({ body }))), code(expected), expected);
+  await assert.rejects(run({ status: 404, body: {} }), code("unknown_order"));
+  await assert.rejects(run({ status: 500, body: {} }), code("unavailable"));
+  for (const bad of ["../../x", "ORDER1234567", "cs_test_", null]) await assert.rejects(xpay.captureOrder(settings, bad), code("unknown_order"));
+});
+
+test("a notice is trusted only when XPay signed it in the last five minutes", () => {
+  const settings = xpay.shopSettings(card), now = Date.now(), t = Math.floor(now / 1000);
+  const signed = (event, time = t, key = card.XPAY_WEBHOOK_SECRET) => { const raw = JSON.stringify(event); return [`t=${time},v1=${createHmac("sha256", key).update(`${time}.${raw}`).digest("hex")}`, raw]; };
+  const paid = { type: "checkout.session.completed", data: { object: session() } };
+  assert.equal(xpay.readNotice(settings, ...signed(paid), now), "cs_test_AbC123456");
+  assert.equal(xpay.readNotice(settings, ...signed({ ...paid, data: { object: session({ paymentStatus: "unpaid" }) } }), now), null);
+  assert.equal(xpay.readNotice(settings, ...signed({ ...paid, type: "checkout.session.expired" }), now), null);
+  assert.equal(xpay.readNotice(settings, ...signed({ ...paid, data: { object: session({ metadata: { product: "other" } }) } }), now), null);
+  assert.throws(() => xpay.readNotice(settings, ...signed(paid, t - 400), now));
+  assert.throws(() => xpay.readNotice(settings, ...signed(paid, t, "whsec_someoneelse"), now));
+  assert.throws(() => xpay.readNotice(settings, signed(paid)[0], JSON.stringify(paid) + " ", now));
+  for (const header of [null, "", "t=,v1=", "v1=abc", `t=${t}`]) assert.throws(() => xpay.readNotice(settings, header, "{}", now), String(header));
+});
+
+test("an order is emailed once, and tried again when the email failed", async () => {
+  const mails = [], settings = { signing: secret }, paid = { orderId: "cs_test_mail1", slug: "sarah", style: "kufi", spelling: "Sarah", email: "a@b.co", first: true };
+  const send = result => async (to, message) => { mails.push([to, message.text]); return result; };
+  assert.equal((await deliver(settings, paid, "https://dewank.com", "en", send(false))).emailed, false);
+  const both = await Promise.all([deliver(settings, paid, "https://dewank.com", "en", send(true)), deliver(settings, paid, "https://dewank.com", "en", send(true))]);
+  assert.deepEqual(both.map(given => given.emailed), [true, true]);
+  assert.equal(mails.length, 2);
+  assert.match(mails[1][1], /https:\/\/dewank\.com\/api\/name-gift\/download\?t=/);
+  assert.equal(await deliver(settings, { ...paid, slug: "nobody" }, "https://dewank.com", "en", send(true)), null);
 });
 
 function pixels(png) {

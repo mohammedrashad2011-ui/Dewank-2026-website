@@ -1,11 +1,11 @@
 import { getName, isApproved, isStyle, giftPath } from "@/app/lib/name-gift/catalog.mjs";
 import { json, overLimit, readJson, shopSettings, trustedOrigin } from "@/app/lib/name-gift/http";
-import { createOrder } from "@/app/lib/name-gift/paypal.mjs";
+import { createOrder } from "@/app/lib/name-gift/payments.mjs";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Starts a purchase: creates the PayPal order and returns PayPal's page. No money moves here.
+// Starts a purchase: creates the order and returns the payment page. No money moves here.
 export async function POST(request: Request) {
   const settings = shopSettings();
   if (!settings) return json({ error: "closed" }, 503);
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const arabic = body.locale === "ar", page = `${origin}${arabic ? "" : "/en"}${giftPath}`;
   try {
     const order = await createOrder(settings, {
-      slug: name.slug, style, spelling: name.en, title: `${name.en} in Arabic calligraphy, digital files`, locale: arabic ? "ar-EG" : "en-US",
+      slug: name.slug, style, spelling: name.en, title: `${name.en} in Arabic calligraphy, digital files`, arabic, locale: arabic ? "ar-EG" : "en-US",
       returnUrl: `${page}/download`, cancelUrl: `${page}?name=${encodeURIComponent(name.en)}&style=${style}&cancelled=1#order`,
     });
     return json({ url: order.url });

@@ -1,4 +1,5 @@
 export type Locale = "ar" | "en";
+export type Provider = "paypal" | "xpay";
 
 // Dewank Products are priced in US dollars only, in both languages.
 export const copy = {
@@ -28,14 +29,17 @@ export const copy = {
     agree: "I want the files right away, and I understand that an order cannot be cancelled after download.",
     agreeFirst: "Please tick the box first.",
     soon: "Checkout opens soon. The free preview above already works.",
-    pay: "Pay $15 with PayPal", paying: "Opening PayPal…",
-    after: "You pay on PayPal’s page. The download appears here right after, and the link also goes to your PayPal email.",
+    pay: { paypal: "Pay $15 with PayPal", xpay: "Pay $15 by card" }, paying: "Opening the payment page…",
+    after: {
+      paypal: "You pay on PayPal’s page. The download appears here right after, and the link also goes to your PayPal email.",
+      xpay: "You pay on a secure page run by XPay. It shows $15 and the same amount in Egyptian pounds, which is what your card is charged. The download appears here right after, and the link also goes to your email.",
+    },
     cancelled: "You came back without paying, and nothing was charged. Your choices are still here.",
     errors: {
       closed: "Checkout is not open yet. Please come back soon.",
       not_ready: "This name is still being checked, so it is not for sale yet.",
       busy: "Many orders at once. Please try again in a minute.",
-      other: "PayPal did not answer. Nothing was charged. Please try again.",
+      other: "The payment page did not open. Nothing was charged. Please try again.",
     },
   },
   ar: {
@@ -64,14 +68,17 @@ export const copy = {
     agree: "أريد الملفات فورًا، وأعرف أن الطلب لا يُلغى بعد التحميل.",
     agreeFirst: "ضع علامة في المربع أولًا.",
     soon: "الشراء يُفتح قريبًا. والمعاينة المجانية بالأعلى تعمل من الآن.",
-    pay: "ادفع 15 دولارًا عبر PayPal", paying: "نفتح PayPal…",
-    after: "تدفع في صفحة PayPal نفسها. بعدها يظهر زر التحميل هنا مباشرة، ويصل الرابط أيضًا إلى بريدك المسجل في PayPal.",
+    pay: { paypal: "ادفع 15 دولارًا عبر PayPal", xpay: "ادفع 15 دولارًا بالبطاقة" }, paying: "نفتح صفحة الدفع…",
+    after: {
+      paypal: "تدفع في صفحة PayPal نفسها. بعدها يظهر زر التحميل هنا مباشرة، ويصل الرابط أيضًا إلى بريدك المسجل في PayPal.",
+      xpay: "تدفع في صفحة آمنة تديرها شركة XPay. يظهر فيها السعر 15 دولارًا وما يعادله بالجنيه المصري، وهو المبلغ الذي يُخصم من بطاقتك. بعدها يظهر زر التحميل هنا مباشرة، ويصل الرابط أيضًا إلى بريدك.",
+    },
     cancelled: "رجعت دون دفع، ولم يُخصم شيء. اختياراتك كما هي.",
     errors: {
       closed: "الشراء لم يُفتح بعد. عد إلينا قريبًا.",
       not_ready: "هذا الاسم ما زال تحت المراجعة، لذلك لم يُعرض للبيع بعد.",
       busy: "طلبات كثيرة في اللحظة نفسها. حاول بعد دقيقة.",
-      other: "لم يستجب PayPal، ولم يُخصم شيء. حاول مرة أخرى.",
+      other: "لم تُفتح صفحة الدفع، ولم يُخصم شيء. حاول مرة أخرى.",
     },
   },
 };
