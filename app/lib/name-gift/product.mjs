@@ -1,7 +1,11 @@
 // What the Arabic name gift is: price, address, styles and letters. Shared by the pages, the checkout and the file builder.
 
-/** Dewank Products are priced and paid in US dollars only (owner's decision, 24 Dec 2026). No price localization here. */
-export const giftPrice = { amount: "15.00", label: "$15", currency: "USD" };
+/**
+ * Dewank Products are priced in US dollars (owner's decision, 24 Dec 2026). No price localization here. One exception, approved
+ * the same day because XPay asks for it: the product page also shows about how much that is in Egyptian pounds. XPay's test page
+ * showed EGP 809.74 on 24 Dec 2026. Update it when the dollar moves; the payment page always shows the exact amount.
+ */
+export const giftPrice = { amount: "15.00", label: "$15", currency: "USD", pounds: 810 };
 export const giftPath = "/products/arabic-name-gift";
 
 export const styles = [

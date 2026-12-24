@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { inflateRawSync, inflateSync } from "node:zlib";
 import { allNames, anatomy, findName, getName, giftPrice, hasPlainMeaning, isApproved, pageSlugs, spell, styles } from "../app/lib/name-gift/catalog.mjs";
+import { readFile } from "node:fs/promises";
 import { createHmac } from "node:crypto";
 import { createDownloadToken, deliver, readDownloadToken } from "../app/lib/name-gift/delivery.mjs";
 import { rect, toPng } from "../app/lib/name-gift/draw.mjs";
@@ -228,5 +229,15 @@ test("every name card stays inside its page", () => {
   for (const { slug } of allNames) {
     const { w, h, items } = cardScene(slug, "ruqaa");
     for (const { ops } of items) for (const [, ...n] of ops) n.forEach((value, i) => assert.ok(value >= -0.01 && value <= (i % 2 ? h : w) + 0.01, `${slug}: ${value}`));
+  }
+});
+
+test("terms, refunds and the price in pounds stay off the live site until the seller's address is filled in", async () => {
+  const seller = await readFile(new URL("../app/lib/name-gift/seller.ts", import.meta.url), "utf8");
+  assert.match(seller, /showSeller = isPreviewBuild \|\| Boolean\(sellerAddress\.ar && sellerAddress\.en\)/);
+  const page = await readFile(new URL("../app/components/name-gift/policy-page.tsx", import.meta.url), "utf8");
+  assert.match(page, /if \(!showSeller\) notFound\(\)/);
+  for (const path of ["(ar)/products/terms", "(ar)/products/refunds", "(en)/en/products/terms", "(en)/en/products/refunds"]) {
+    assert.match(await readFile(new URL(`../app/${path}/page.tsx`, import.meta.url), "utf8"), /robots: \{ index: false, follow: true \}/, path);
   }
 });

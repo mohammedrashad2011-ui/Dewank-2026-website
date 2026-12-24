@@ -1,7 +1,7 @@
 export type Locale = "ar" | "en";
 export type Provider = "paypal" | "xpay";
 
-// Dewank Products are priced in US dollars only, in both languages.
+// Dewank Products are priced in US dollars, in both languages. The amount in Egyptian pounds is only a guide (see product.mjs).
 export const copy = {
   en: {
     h1: "Your name in Arabic calligraphy",
@@ -13,7 +13,7 @@ export const copy = {
     unknown: "This name is not in our list yet. We only sell names that a native Arabic speaker has checked.",
     ask: "Ask us to add it", askSubject: "Please add a name", askBody: (name: string) => `Hello Dewank,\n\nPlease add this name: ${name}\n`,
     style: "Style", colour: "Color", colours: { sand: "Sand", night: "Night", clay: "Clay" },
-    get: "Get the files", price: "$15", once: "One payment, instant download",
+    get: "Get the files", price: "$15", pounds: (amount: number) => `About EGP ${amount}`, terms: "Terms", refunds: "Refunds and exchanges", once: "One payment, instant download",
     artTitle: (name: string, style: string) => `${name} in Arabic, ${style} style`,
     insideTitle: "Everything in the download",
     insideLead: "26 files with your name in your favorite style. What you see here is what arrives.",
@@ -52,7 +52,7 @@ export const copy = {
     unknown: "هذا الاسم ليس في قائمتنا بعد. لا نبيع إلا الأسماء التي راجعها متحدث بالعربية.",
     ask: "اطلب إضافته", askSubject: "طلب إضافة اسم", askBody: (name: string) => `مرحبًا ديوانك،\n\nأرجو إضافة هذا الاسم: ${name}\n`,
     style: "الخط", colour: "اللون", colours: { sand: "رملي", night: "ليلي", clay: "طيني" },
-    get: "احصل على الملفات", price: "15 دولارًا", once: "دفعة واحدة، وتحميل فوري",
+    get: "احصل على الملفات", price: "15 دولارًا", pounds: (amount: number) => `نحو ${amount} جنيهات مصرية`, terms: "الشروط", refunds: "الاستبدال والاسترجاع", once: "دفعة واحدة، وتحميل فوري",
     artTitle: (name: string, style: string) => `اسم ${name} بالعربية بخط ${style}`,
     insideTitle: "كل ما ستحمّله",
     insideLead: "26 ملفًا بالاسم والخط اللذين تختارهما. ما تراه هنا هو ما يصلك.",

@@ -5,6 +5,7 @@ import { Icon } from "@/app/components/sculpted/symbols";
 import { paymentProvider, shopSettings } from "@/app/lib/name-gift/payments.mjs";
 import { giftPath, giftPrice } from "@/app/lib/name-gift/product.mjs";
 import { namePath, pageNames, pickNames, publicNames, shapesOf } from "@/app/lib/name-gift/public";
+import { refundsPath, showSeller, termsPath } from "@/app/lib/name-gift/seller";
 import { jsonLd, organizationId, siteUrl } from "@/app/lib/seo";
 import { Word } from "./art";
 import type { Locale } from "./copy";
@@ -73,7 +74,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
     <SculptedHome locale={locale}>
       <div className={s.gift}>
-        <Studio locale={locale} open={open} provider={provider} names={pickNames} start={start.en} startShapes={shapes}>
+        <Studio locale={locale} open={open} provider={provider} pounds={showSeller ? giftPrice.pounds : undefined} policies={showSeller ? { terms: `${prefix}${termsPath}`, refunds: `${prefix}${refundsPath}` } : undefined} names={pickNames} start={start.en} startShapes={shapes}>
           <section className={s.wrap}>
             <div className={s.facing}><h2>{c.joinTitle}</h2><div>{c.join.map(line => <p className={s.big} key={line}>{line}</p>)}</div></div>
             <div className={s.compare}>

@@ -31,6 +31,8 @@ const englishToArabic: Record<string, string> = Object.fromEntries(
 const sharedPaths = new Set([
   "/products/arabic-name-gift",
   "/products/arabic-name-gift/download",
+  "/products/terms",
+  "/products/refunds",
   "/about",
   "/contact",
   "/services",

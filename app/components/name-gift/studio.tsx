@@ -36,7 +36,7 @@ function NameCard({ name, shape, title }: { name: Picked; shape: Shapes[string];
   </svg>;
 }
 
-export function Studio({ locale, open, provider, names, start, startShapes, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; children: ReactNode }) {
+export function Studio({ locale, open, provider, names, start, startShapes, pounds, policies, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; pounds?: number; policies?: { terms: string; refunds: string }; children: ReactNode }) {
   const t = copy[locale], ar = locale === "ar";
   const first = useMemo(() => match(names, start)!, [names, start]);
   const [text, setText] = useState(first.spelling);
@@ -140,7 +140,7 @@ export function Studio({ locale, open, provider, names, start, startShapes, chil
           {themeKeys.map(key => <label key={key}><input type="radio" name="colour" value={key} checked={theme === key} onChange={() => setTheme(key)} /><i style={{ background: `linear-gradient(135deg, ${themes[key].background} 50%, ${themes[key].disc} 50%)` }} /><span>{t.colours[key]}</span></label>)}
         </fieldset>
         <a className={s.cta} href="#order"><span>{t.get}</span><b>{t.price}</b></a>
-        <p>{t.once}</p>
+        <p>{pounds ? <><b>{t.pounds(pounds)}</b><br /></> : null}{t.once}</p>
       </div>
     </section>
 
@@ -166,12 +166,13 @@ export function Studio({ locale, open, provider, names, start, startShapes, chil
             <div><dt>{t.orderName}</dt><dd><bdi>{ready ? picked.spelling : "…"}</bdi> <span lang="ar" dir="rtl">{ready ? picked.ar : ""}</span> <a href="#name">{t.change}</a></dd></div>
             <div><dt>{t.orderStyle}</dt><dd>{styleName}</dd></div>
             <div><dt>{t.orderFiles}</dt><dd>{t.orderFilesValue}</dd></div>
-            <div className={s.total}><dt>{t.total}</dt><dd>{t.price}</dd></div>
+            <div className={s.total}><dt>{t.total}</dt><dd>{t.price}{pounds ? <small>{t.pounds(pounds)}</small> : null}</dd></div>
           </dl>
           {open ? <><label className={s.agree}><input type="checkbox" checked={agreed} onChange={event => { setAgreed(event.target.checked); setMessage(""); }} /><span>{t.agree}</span></label>
           <button className={s.pay} type="submit" disabled={paying}>{paying ? t.paying : t.pay[provider]}</button>
           <p className={s.message} role="alert">{message}</p>
           <p className={s.after}>{t.after[provider]}</p></> : <p className={s.soon}>{t.soon}</p>}
+          {policies ? <p className={s.rules}><a href={policies.terms}>{t.terms}</a><a href={policies.refunds}>{t.refunds}</a></p> : null}
         </div>
       </form>
     </section>
