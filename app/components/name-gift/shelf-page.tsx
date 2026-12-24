@@ -12,13 +12,13 @@ const text = {
   en: {
     path: "/en/products", home: ["Home", "/en"], h1: "Dewank Products", lead: "Small digital products made by our studio. Pay once in US dollars and download right away.",
     name: "Arabic name gift", about: "Type a first name and see it drawn in six Arabic calligraphy styles. The download has print-ready posters, phone wallpapers, a real-size tattoo sheet and a pronunciation card.", open: "Draw a name",
-    freeTitle: "Free, no sign-up", free: [["English names in Arabic, with pronunciation", "/en/names-in-arabic"]],
+    freeTitle: "Free, no sign-up", free: [["CLAUDE.md file for your business", "/en/tools/claude-md-generator"], ["English names in Arabic, with pronunciation", "/en/names-in-arabic"]],
     title: "Dewank Products: digital downloads from our studio", description: "Digital products made by Dewank, starting with your name in Arabic calligraphy, ready to print, frame or tattoo. One payment, instant download.",
   },
   ar: {
     path: "/products", home: ["الرئيسية", "/"], h1: "منتجات ديوانك", lead: "منتجات رقمية صغيرة من صنع الاستوديو. تدفع مرة واحدة بالدولار الأمريكي وتحمّلها فورًا.",
     name: "اسمك بالخط العربي", about: "اكتب اسم صديقك الأجنبي وشاهده بستة خطوط عربية. التحميل فيه ملصقات جاهزة للطباعة، وخلفيات للجوال، وورقة مقاسات حقيقية، وبطاقة بنطق الاسم وأصله.", open: "ارسم الاسم",
-    freeTitle: "مجانًا وبدون تسجيل", free: [["هدايا ديوانك: أدلة وموارد لمشروعك", "/gifts"], ["فحص اسم مشروعك", "/tools/brand-name-check"]],
+    freeTitle: "مجانًا وبدون تسجيل", free: [["هدايا ديوانك: أدلة وموارد لمشروعك", "/gifts"], ["ملف CLAUDE.md لمشروعك", "/tools/claude-md-generator"], ["فحص اسم مشروعك", "/tools/brand-name-check"]],
     title: "منتجات ديوانك: منتجات رقمية بتحميل فوري | ديوانك", description: "منتجات رقمية من صنع ديوانك، أولها اسمك بالخط العربي جاهزًا للطباعة والإهداء. دفعة واحدة بالدولار وتحميل فوري.",
   },
 } as const;

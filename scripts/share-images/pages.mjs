@@ -42,6 +42,7 @@ export const pages = [
   ["/gifts", "book", "هدايا", "ديوانك"],
   ["/gifts/ai-team-guide", "book", "دليلك لبناء فريق عمل", "بالذكاء الاصطناعي"],
   ["/tools/brand-name-check", "check", "فحص الاسم التجاري", "المبدئي"],
+  ["/tools/claude-md-generator", "claudeMd", "ملف CLAUDE.md", "جاهز لمشروعك"],
   // Guides
   ["/guides", "guide:cursor", "سؤالك اليوم،", "خطوتك القادمة"],
   ["/guides/ad-to-whatsapp-booking-journey", "guide:chat", "رحلة العميل من الإعلان", "إلى واتساب ثم الحجز"],
@@ -100,6 +101,7 @@ export const pages = [
   ["/en/contact", "talk", "Tell us about", "your project"],
   ["/en/work", "work", "Our work,", "up close"],
   ["/en/work/bithan", "bithan", "Case study:", "BITHAN"],
+  ["/en/tools/claude-md-generator", "claudeMd", "A CLAUDE.md file", "for your business"],
   // English guides
   ["/en/guides", "guide:cursor", "Your question.", "Your next step."],
   ["/en/guides/ad-to-whatsapp-booking-journey", "guide:chat", "From advert to WhatsApp", "to booking"],
