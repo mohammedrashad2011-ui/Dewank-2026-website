@@ -86,6 +86,8 @@ test("files are released only for a completed payment of the exact price", async
   await assert.rejects(run({ status: 201, body: paidOrder({}, { status: "PENDING" }) }), code("pending"));
   await assert.rejects(run({ status: 422, body: { details: [{ issue: "ORDER_ALREADY_CAPTURED" }] } }, { body: paidOrder({}, { status: "REFUNDED" }) }), code("refunded"));
   await assert.rejects(run({ status: 422, body: { details: [{ issue: "INSTRUMENT_DECLINED" }] } }), code("declined"));
+  await assert.rejects(run({ status: 422, body: { name: "UNPROCESSABLE_ENTITY", details: [{ issue: "COMPLIANCE_VIOLATION" }] } }), code("refused"));
+  await assert.rejects(run({ status: 503, body: {} }), code("unavailable"));
   await assert.rejects(run({ status: 422, body: { details: [{ issue: "ORDER_NOT_APPROVED" }] } }), code("not_approved"));
   await assert.rejects(captureOrder(settings, "../../x"), code("unknown_order"));
 });
