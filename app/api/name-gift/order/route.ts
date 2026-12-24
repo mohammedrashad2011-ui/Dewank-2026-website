@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const arabic = body.locale === "ar", page = `${origin}${arabic ? "" : "/en"}${giftPath}`;
   try {
     const order = await createOrder(settings, {
-      slug: name.slug, style, spelling: name.en, title: `${name.en} in Arabic calligraphy, digital files`, arabic, locale: arabic ? "ar-EG" : "en-US",
+      slug: name.slug, style, spelling: name.en, title: arabic ? `اسم ${name.en} بالخط العربي، ملفات رقمية` : `${name.en} in Arabic calligraphy, digital files`, arabic, locale: arabic ? "ar-EG" : "en-US",
       returnUrl: `${page}/download`, cancelUrl: `${page}?name=${encodeURIComponent(name.en)}&style=${style}&cancelled=1#order`,
     });
     return json({ url: order.url });
