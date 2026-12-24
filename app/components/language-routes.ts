@@ -20,6 +20,7 @@ const arabicToEnglish: Record<string, string> = {
   "/ai-automation": "/en/ai-automation",
   "/services/social-media-content": "/en/social-media-content",
   "/services/brand-naming": "/en/brand-naming",
+  "/products": "/en/products",
 };
 
 const englishToArabic: Record<string, string> = Object.fromEntries(
@@ -28,6 +29,8 @@ const englishToArabic: Record<string, string> = Object.fromEntries(
 
 // Pages that exist on both sites under the same path, after the /en prefix is removed (for example /offers/seo-audit).
 const sharedPaths = new Set([
+  "/products/arabic-name-gift",
+  "/products/arabic-name-gift/download",
   "/about",
   "/contact",
   "/services",

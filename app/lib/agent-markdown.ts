@@ -1,3 +1,4 @@
+import { publicNames } from "@/app/lib/name-gift/public";
 import { hubOffers, hubVideo } from "../(ar)/offers/offers-hub-data";
 import { canonicalServiceNames, defaultDescription, siteUrl } from "./seo";
 
@@ -52,6 +53,10 @@ function englishBody() {
     `- [Analyse Search Console and GA4 with AI](${url("/en/guides/analyze-search-console-ga4-with-ai")})`,
     `- [How to choose a brand name in Saudi Arabia (Arabic)](${url("/guides/how-to-choose-brand-name-saudi-arabia")})`,
     `- [Free preliminary brand name check tool (Arabic)](${url("/tools/brand-name-check")})`,
+    ...(publicNames.length ? [
+      `- [Arabic name gift: a first name in Arabic calligraphy as print, wallpaper and tattoo files, $15 (USD)](${url("/en/products/arabic-name-gift")})`,
+      `- [English names in Arabic, with pronunciation](${url("/en/names-in-arabic")})`,
+    ] : []),
     "",
     "## Proof and company",
     `- [Selected work](${url("/en/work")})`,

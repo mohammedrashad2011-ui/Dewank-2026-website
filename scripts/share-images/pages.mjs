@@ -1,3 +1,5 @@
+import { getName, pageSlugs } from "../../app/lib/name-gift/catalog.mjs";
+
 // One entry per page: [path, scene, first line, second line]. Headings are short forms of each page's own H1.
 // Never add prices here: they change by country and by date, and a shared picture cannot follow them.
 export const pages = [
@@ -115,6 +117,13 @@ export const pages = [
   ["/en/guides/whatsapp-crm-automation", "guide:chat", "How to connect", "WhatsApp to a CRM"],
   ["/en/guides/whatsapp-message-automation", "guide:chat", "How to send automated", "WhatsApp messages"],
   ["/en/guides/why-website-does-not-generate-leads", "guide:cursor", "Why your website", "does not generate leads"],
+  // Dewank Products and the free name pages
+  ["/products", "name:sarah.clay", "منتجات ديوانك", "تحميل فوري"],
+  ["/products/arabic-name-gift", "name:sarah.sand", "اسمك", "بالخط العربي"],
+  ["/en/products", "name:sarah.clay", "Dewank Products", "Instant downloads"],
+  ["/en/products/arabic-name-gift", "name:sarah.sand", "Your name", "in Arabic calligraphy"],
+  ["/en/names-in-arabic", "name:michael.night", "English names", "in Arabic"],
+  ...pageSlugs.map((slug) => [`/en/names-in-arabic/${slug}`, `name:${slug}.sand`, getName(slug).en, "in Arabic"]),
 ];
 
 export const imagePath = (path) => {
