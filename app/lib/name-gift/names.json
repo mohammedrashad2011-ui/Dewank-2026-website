@@ -1,0 +1,1139 @@
+[
+ {
+  "slug": "sarah", 
+  "en": "Sarah", 
+  "ar": "سارة", 
+  "say": "SAA-ra", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "Princess, noblewoman", 
+  "meaningAr": "أميرة", 
+  "classic": "سارة", 
+  "aliases": [
+   "Sara"
+  ]
+ }, 
+ {
+  "slug": "maria", 
+  "en": "Maria", 
+  "ar": "ماريا", 
+  "say": "maa-REE-yaa", 
+  "g": "f", 
+  "origin": "Latin form of Mary", 
+  "meaning": "From the Hebrew name Miryam. Its exact meaning is debated", 
+  "meaningAr": "من الاسم العبري مريم، ومعناه الدقيق مختلف عليه", 
+  "classic": "مريم", 
+  "classicSay": "MAR-yam"
+ }, 
+ {
+  "slug": "mary", 
+  "en": "Mary", 
+  "ar": "ماري", 
+  "say": "MAA-ree", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "From the Hebrew name Miryam. Its exact meaning is debated", 
+  "meaningAr": "من الاسم العبري مريم، ومعناه الدقيق مختلف عليه", 
+  "classic": "مريم", 
+  "classicSay": "MAR-yam"
+ }, 
+ {
+  "slug": "emma", 
+  "en": "Emma", 
+  "ar": "إيما", 
+  "say": "EE-maa", 
+  "g": "f", 
+  "origin": "Germanic", 
+  "meaning": "Whole, complete", 
+  "meaningAr": "الكاملة"
+ }, 
+ {
+  "slug": "olivia", 
+  "en": "Olivia", 
+  "ar": "أوليفيا", 
+  "say": "oo-LEE-fi-yaa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Olive tree", 
+  "meaningAr": "شجرة الزيتون"
+ }, 
+ {
+  "slug": "sophia", 
+  "en": "Sophia", 
+  "ar": "صوفيا", 
+  "say": "SOO-fi-yaa", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Wisdom", 
+  "meaningAr": "الحكمة", 
+  "aliases": [
+   "Sofia"
+  ]
+ }, 
+ {
+  "slug": "isabella", 
+  "en": "Isabella", 
+  "ar": "إيزابيلا", 
+  "say": "ee-zaa-BEL-laa", 
+  "g": "f", 
+  "origin": "Form of Elizabeth", 
+  "meaning": "My God is an oath", 
+  "meaningAr": "إلهي قَسَم", 
+  "aliases": [
+   "Izabella"
+  ]
+ }, 
+ {
+  "slug": "mia", 
+  "en": "Mia", 
+  "ar": "ميا", 
+  "say": "MEE-yaa", 
+  "g": "f", 
+  "origin": "Short form of Maria", 
+  "meaning": "A short form of Maria", 
+  "meaningAr": "صيغة قصيرة من ماريا"
+ }, 
+ {
+  "slug": "charlotte", 
+  "en": "Charlotte", 
+  "ar": "شارلوت", 
+  "say": "shaar-LOT", 
+  "g": "f", 
+  "origin": "French, from Charles", 
+  "meaning": "Free person", 
+  "meaningAr": "الحرة"
+ }, 
+ {
+  "slug": "amelia", 
+  "en": "Amelia", 
+  "ar": "أميليا", 
+  "say": "a-MEE-li-yaa", 
+  "g": "f", 
+  "origin": "Germanic", 
+  "meaning": "Work, industrious", 
+  "meaningAr": "المجتهدة"
+ }, 
+ {
+  "slug": "ava", 
+  "en": "Ava", 
+  "ar": "آفا", 
+  "say": "AA-faa", 
+  "g": "f", 
+  "origin": "Uncertain", 
+  "meaning": "Origin uncertain, often linked to Eve", 
+  "meaningAr": "أصله غير مؤكد، ويُربط كثيرًا باسم حواء"
+ }, 
+ {
+  "slug": "emily", 
+  "en": "Emily", 
+  "ar": "إيميلي", 
+  "say": "EE-mee-lee", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "From the Roman family name Aemilius", 
+  "meaningAr": "من اسم عائلة رومانية قديمة"
+ }, 
+ {
+  "slug": "elizabeth", 
+  "en": "Elizabeth", 
+  "ar": "إليزابيث", 
+  "say": "i-lee-zaa-BEETH", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "My God is an oath", 
+  "meaningAr": "إلهي قَسَم", 
+  "classic": "أليصابات", 
+  "classicSay": "a-lee-saa-BAAT", 
+  "aliases": [
+   "Elisabeth"
+  ]
+ }, 
+ {
+  "slug": "anna", 
+  "en": "Anna", 
+  "ar": "آنا", 
+  "say": "AA-naa", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "Grace", 
+  "meaningAr": "النعمة", 
+  "classic": "حنة", 
+  "classicSay": "HAN-na", 
+  "aliases": [
+   "Ana"
+  ], 
+  "note": "We write it with a long A (آ), because أنا with a plain alif is the Arabic word for \"I\"."
+ }, 
+ {
+  "slug": "laura", 
+  "en": "Laura", 
+  "ar": "لورا", 
+  "say": "LOO-raa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Laurel tree", 
+  "meaningAr": "شجرة الغار"
+ }, 
+ {
+  "slug": "julia", 
+  "en": "Julia", 
+  "ar": "جوليا", 
+  "say": "JOOL-yaa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "From the Roman family name Julius", 
+  "meaningAr": "من اسم عائلة يوليوس الرومانية"
+ }, 
+ {
+  "slug": "jessica", 
+  "en": "Jessica", 
+  "ar": "جيسيكا", 
+  "say": "JEE-see-kaa", 
+  "g": "f", 
+  "origin": "English", 
+  "meaning": "First used by Shakespeare, possibly from a biblical name", 
+  "meaningAr": "ظهر أول مرة عند شكسبير، وقد يكون من اسم توراتي"
+ }, 
+ {
+  "slug": "jennifer", 
+  "en": "Jennifer", 
+  "ar": "جينيفر", 
+  "say": "JEE-nee-fer", 
+  "g": "f", 
+  "origin": "Cornish form of Guinevere", 
+  "meaning": "Fair, white", 
+  "meaningAr": "البيضاء"
+ }, 
+ {
+  "slug": "ashley", 
+  "en": "Ashley", 
+  "ar": "آشلي", 
+  "say": "AASH-lee", 
+  "g": "f", 
+  "origin": "Old English", 
+  "meaning": "Ash tree clearing", 
+  "meaningAr": "فسحة بين أشجار الدردار"
+ }, 
+ {
+  "slug": "amanda", 
+  "en": "Amanda", 
+  "ar": "أماندا", 
+  "say": "a-MAAN-daa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Worthy of love", 
+  "meaningAr": "الجديرة بالحب"
+ }, 
+ {
+  "slug": "stephanie", 
+  "en": "Stephanie", 
+  "ar": "ستيفاني", 
+  "say": "stee-FAA-nee", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Crown", 
+  "meaningAr": "التاج"
+ }, 
+ {
+  "slug": "nicole", 
+  "en": "Nicole", 
+  "ar": "نيكول", 
+  "say": "nee-KOL", 
+  "g": "f", 
+  "origin": "French, from Greek", 
+  "meaning": "Victory of the people", 
+  "meaningAr": "نصر الشعب"
+ }, 
+ {
+  "slug": "melissa", 
+  "en": "Melissa", 
+  "ar": "ميليسا", 
+  "say": "mee-LEE-saa", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Honey bee", 
+  "meaningAr": "نحلة العسل"
+ }, 
+ {
+  "slug": "rebecca", 
+  "en": "Rebecca", 
+  "ar": "ريبيكا", 
+  "say": "ree-BEE-kaa", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "Meaning debated, often given as \"to bind\"", 
+  "meaningAr": "معناه مختلف عليه، ويُذكر أنه الرباط", 
+  "classic": "رفقة", 
+  "classicSay": "RIF-qa", 
+  "aliases": [
+   "Rebekah"
+  ]
+ }, 
+ {
+  "slug": "rachel", 
+  "en": "Rachel", 
+  "ar": "راشيل", 
+  "say": "raa-SHEEL", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "Ewe, a female sheep", 
+  "meaningAr": "النعجة", 
+  "classic": "راحيل", 
+  "classicSay": "raa-HEEL"
+ }, 
+ {
+  "slug": "hannah", 
+  "en": "Hannah", 
+  "ar": "هانا", 
+  "say": "HAA-naa", 
+  "g": "f", 
+  "origin": "Hebrew", 
+  "meaning": "Grace", 
+  "meaningAr": "النعمة", 
+  "classic": "حنة", 
+  "classicSay": "HAN-na", 
+  "aliases": [
+   "Hanna"
+  ]
+ }, 
+ {
+  "slug": "grace", 
+  "en": "Grace", 
+  "ar": "غريس", 
+  "say": "GREES", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Grace", 
+  "meaningAr": "النعمة"
+ }, 
+ {
+  "slug": "chloe", 
+  "en": "Chloe", 
+  "ar": "كلوي", 
+  "say": "KLO-wee", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Young green shoot", 
+  "meaningAr": "البرعم الأخضر"
+ }, 
+ {
+  "slug": "zoe", 
+  "en": "Zoe", 
+  "ar": "زوي", 
+  "say": "ZO-wee", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Life", 
+  "meaningAr": "الحياة", 
+  "aliases": [
+   "Zoey"
+  ]
+ }, 
+ {
+  "slug": "lily", 
+  "en": "Lily", 
+  "ar": "ليلي", 
+  "say": "LEE-lee", 
+  "g": "f", 
+  "origin": "English", 
+  "meaning": "The lily flower", 
+  "meaningAr": "زهرة الزنبق", 
+  "note": "Many readers will also see the Arabic name Layla, which looks almost the same: ليلى."
+ }, 
+ {
+  "slug": "lucy", 
+  "en": "Lucy", 
+  "ar": "لوسي", 
+  "say": "LOO-see", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Light", 
+  "meaningAr": "النور"
+ }, 
+ {
+  "slug": "alice", 
+  "en": "Alice", 
+  "ar": "أليس", 
+  "say": "a-LEES", 
+  "g": "f", 
+  "origin": "Germanic", 
+  "meaning": "Noble", 
+  "meaningAr": "النبيلة", 
+  "note": "This is the standard spelling, used for Alice in Wonderland. The same letters can also start a question: \"isn't it...?\""
+ }, 
+ {
+  "slug": "victoria", 
+  "en": "Victoria", 
+  "ar": "فيكتوريا", 
+  "say": "feek-TOR-yaa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Victory", 
+  "meaningAr": "النصر"
+ }, 
+ {
+  "slug": "natalie", 
+  "en": "Natalie", 
+  "ar": "ناتالي", 
+  "say": "naa-TAA-lee", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Birthday, linked to Christmas", 
+  "meaningAr": "يوم الميلاد"
+ }, 
+ {
+  "slug": "samantha", 
+  "en": "Samantha", 
+  "ar": "سامانثا", 
+  "say": "saa-MAAN-thaa", 
+  "g": "f", 
+  "origin": "American English", 
+  "meaning": "Origin uncertain", 
+  "meaningAr": "أصله غير مؤكد"
+ }, 
+ {
+  "slug": "katherine", 
+  "en": "Katherine", 
+  "ar": "كاثرين", 
+  "say": "KAATH-reen", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Traditionally linked to \"pure\"", 
+  "meaningAr": "يُربط عادة بمعنى النقية", 
+  "aliases": [
+   "Catherine", 
+   "Kathryn"
+  ]
+ }, 
+ {
+  "slug": "christina", 
+  "en": "Christina", 
+  "ar": "كريستينا", 
+  "say": "krees-TEE-naa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "Follower of Christ", 
+  "meaningAr": "التابعة للمسيح", 
+  "aliases": [
+   "Kristina"
+  ]
+ }, 
+ {
+  "slug": "michelle", 
+  "en": "Michelle", 
+  "ar": "ميشيل", 
+  "say": "mee-SHEEL", 
+  "g": "f", 
+  "origin": "French, from Michael", 
+  "meaning": "Who is like God?", 
+  "meaningAr": "من مثل الله؟", 
+  "note": "The man's name Michel is written the same way in Arabic."
+ }, 
+ {
+  "slug": "kimberly", 
+  "en": "Kimberly", 
+  "ar": "كيمبرلي", 
+  "say": "KEEM-ber-lee", 
+  "g": "f", 
+  "origin": "English", 
+  "meaning": "From the town of Kimberley in South Africa", 
+  "meaningAr": "من مدينة كيمبرلي في جنوب أفريقيا", 
+  "aliases": [
+   "Kimberley"
+  ]
+ }, 
+ {
+  "slug": "lisa", 
+  "en": "Lisa", 
+  "ar": "ليزا", 
+  "say": "LEE-zaa", 
+  "g": "f", 
+  "origin": "Short form of Elizabeth", 
+  "meaning": "My God is an oath", 
+  "meaningAr": "إلهي قَسَم", 
+  "note": "This is the spelling Arabic uses for the Mona Lisa. It is read with a Z."
+ }, 
+ {
+  "slug": "angela", 
+  "en": "Angela", 
+  "ar": "أنجيلا", 
+  "say": "AN-jee-laa", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Messenger, angel", 
+  "meaningAr": "الملاك"
+ }, 
+ {
+  "slug": "diana", 
+  "en": "Diana", 
+  "ar": "ديانا", 
+  "say": "dee-YAA-naa", 
+  "g": "f", 
+  "origin": "Latin", 
+  "meaning": "The Roman goddess of the hunt", 
+  "meaningAr": "إلهة الصيد عند الرومان"
+ }, 
+ {
+  "slug": "monica", 
+  "en": "Monica", 
+  "ar": "مونيكا", 
+  "say": "MOO-nee-kaa", 
+  "g": "f", 
+  "origin": "Uncertain", 
+  "meaning": "Origin uncertain", 
+  "meaningAr": "أصله غير مؤكد"
+ }, 
+ {
+  "slug": "vanessa", 
+  "en": "Vanessa", 
+  "ar": "فانيسا", 
+  "say": "faa-NEE-saa", 
+  "g": "f", 
+  "origin": "English", 
+  "meaning": "Invented by the writer Jonathan Swift", 
+  "meaningAr": "ابتكره الكاتب جوناثان سويفت"
+ }, 
+ {
+  "slug": "andrea", 
+  "en": "Andrea", 
+  "ar": "أندريا", 
+  "say": "an-DREE-yaa", 
+  "g": "f", 
+  "origin": "Greek", 
+  "meaning": "Brave", 
+  "meaningAr": "الشجاعة"
+ }, 
+ {
+  "slug": "linda", 
+  "en": "Linda", 
+  "ar": "ليندا", 
+  "say": "LEEN-daa", 
+  "g": "f", 
+  "origin": "Germanic, also Spanish", 
+  "meaning": "Pretty, in Spanish", 
+  "meaningAr": "الجميلة بالإسبانية"
+ }, 
+ {
+  "slug": "nancy", 
+  "en": "Nancy", 
+  "ar": "نانسي", 
+  "say": "NAAN-see", 
+  "g": "f", 
+  "origin": "English, from Anne", 
+  "meaning": "Grace", 
+  "meaningAr": "النعمة"
+ }, 
+ {
+  "slug": "megan", 
+  "en": "Megan", 
+  "ar": "ميغان", 
+  "say": "MEE-ghaan", 
+  "g": "f", 
+  "origin": "Welsh, from Margaret", 
+  "meaning": "Pearl", 
+  "meaningAr": "اللؤلؤة"
+ }, 
+ {
+  "slug": "claire", 
+  "en": "Claire", 
+  "ar": "كلير", 
+  "say": "KLEER", 
+  "g": "f", 
+  "origin": "French, from Latin", 
+  "meaning": "Clear, bright", 
+  "meaningAr": "الواضحة المشرقة", 
+  "aliases": [
+   "Clare"
+  ]
+ }, 
+ {
+  "slug": "maya", 
+  "en": "Maya", 
+  "ar": "مايا", 
+  "say": "MAA-yaa", 
+  "g": "f", 
+  "origin": "Several languages", 
+  "meaning": "Different meanings in different languages", 
+  "meaningAr": "له معانٍ مختلفة حسب اللغة"
+ }, 
+ {
+  "slug": "adam", 
+  "en": "Adam", 
+  "ar": "آدم", 
+  "say": "AA-dam", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Man, linked to \"earth\"", 
+  "meaningAr": "الإنسان، ويُربط بالأرض", 
+  "classic": "آدم"
+ }, 
+ {
+  "slug": "daniel", 
+  "en": "Daniel", 
+  "ar": "دانيال", 
+  "say": "daa-ni-YAAL", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "God is my judge", 
+  "meaningAr": "الله قاضيّ", 
+  "classic": "دانيال"
+ }, 
+ {
+  "slug": "david", 
+  "en": "David", 
+  "ar": "ديفيد", 
+  "say": "DEE-feed", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Beloved", 
+  "meaningAr": "المحبوب", 
+  "classic": "داود", 
+  "classicSay": "daa-WOOD"
+ }, 
+ {
+  "slug": "michael", 
+  "en": "Michael", 
+  "ar": "مايكل", 
+  "say": "MAAY-kel", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Who is like God?", 
+  "meaningAr": "من مثل الله؟", 
+  "classic": "ميخائيل", 
+  "classicSay": "mee-khaa-EEL"
+ }, 
+ {
+  "slug": "james", 
+  "en": "James", 
+  "ar": "جيمس", 
+  "say": "JEEMS", 
+  "g": "m", 
+  "origin": "English form of Jacob", 
+  "meaning": "Holder of the heel", 
+  "meaningAr": "الممسك بالعقب", 
+  "classic": "يعقوب", 
+  "classicSay": "ya'-QOOB"
+ }, 
+ {
+  "slug": "john", 
+  "en": "John", 
+  "ar": "جون", 
+  "say": "JON", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "God is gracious", 
+  "meaningAr": "الله حنّان", 
+  "classic": "يوحنا", 
+  "classicSay": "yoo-HAN-naa"
+ }, 
+ {
+  "slug": "robert", 
+  "en": "Robert", 
+  "ar": "روبرت", 
+  "say": "ROO-bert", 
+  "g": "m", 
+  "origin": "Germanic", 
+  "meaning": "Bright fame", 
+  "meaningAr": "الشهرة اللامعة"
+ }, 
+ {
+  "slug": "william", 
+  "en": "William", 
+  "ar": "ويليام", 
+  "say": "WEEL-yaam", 
+  "g": "m", 
+  "origin": "Germanic", 
+  "meaning": "Resolute protector", 
+  "meaningAr": "الحامي ذو العزيمة"
+ }, 
+ {
+  "slug": "joseph", 
+  "en": "Joseph", 
+  "ar": "جوزيف", 
+  "say": "JOO-zeef", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "He will add", 
+  "meaningAr": "يزيد", 
+  "classic": "يوسف", 
+  "classicSay": "YOO-suf"
+ }, 
+ {
+  "slug": "thomas", 
+  "en": "Thomas", 
+  "ar": "توماس", 
+  "say": "TOO-maas", 
+  "g": "m", 
+  "origin": "Aramaic", 
+  "meaning": "Twin", 
+  "meaningAr": "التوأم", 
+  "classic": "توما", 
+  "classicSay": "TOO-maa"
+ }, 
+ {
+  "slug": "christopher", 
+  "en": "Christopher", 
+  "ar": "كريستوفر", 
+  "say": "krees-TOO-fer", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Bearer of Christ", 
+  "meaningAr": "حامل المسيح"
+ }, 
+ {
+  "slug": "matthew", 
+  "en": "Matthew", 
+  "ar": "ماثيو", 
+  "say": "MAATH-yoo", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Gift of God", 
+  "meaningAr": "عطية الله", 
+  "classic": "متى", 
+  "classicSay": "MAT-taa"
+ }, 
+ {
+  "slug": "anthony", 
+  "en": "Anthony", 
+  "ar": "أنتوني", 
+  "say": "AN-too-nee", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "From the Roman family name Antonius", 
+  "meaningAr": "من اسم عائلة أنطونيوس الرومانية", 
+  "classic": "أنطونيوس", 
+  "classicSay": "an-TOON-yoos", 
+  "aliases": [
+   "Antony"
+  ]
+ }, 
+ {
+  "slug": "mark", 
+  "en": "Mark", 
+  "ar": "مارك", 
+  "say": "MAARK", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Linked to Mars, the Roman god of war", 
+  "meaningAr": "يُربط بمارس إله الحرب عند الرومان", 
+  "classic": "مرقس", 
+  "classicSay": "MUR-qus", 
+  "aliases": [
+   "Marc"
+  ]
+ }, 
+ {
+  "slug": "andrew", 
+  "en": "Andrew", 
+  "ar": "أندرو", 
+  "say": "AN-droo", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Brave", 
+  "meaningAr": "الشجاع", 
+  "classic": "أندراوس", 
+  "classicSay": "an-DRAA-wus"
+ }, 
+ {
+  "slug": "joshua", 
+  "en": "Joshua", 
+  "ar": "جوشوا", 
+  "say": "JOSH-waa", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "God is salvation", 
+  "meaningAr": "الله خلاص", 
+  "classic": "يشوع", 
+  "classicSay": "ya-SHOO'"
+ }, 
+ {
+  "slug": "kevin", 
+  "en": "Kevin", 
+  "ar": "كيفن", 
+  "say": "KEE-fen", 
+  "g": "m", 
+  "origin": "Irish", 
+  "meaning": "Of gentle birth", 
+  "meaningAr": "كريم المولد"
+ }, 
+ {
+  "slug": "brian", 
+  "en": "Brian", 
+  "ar": "برايان", 
+  "say": "BRAA-yaan", 
+  "g": "m", 
+  "origin": "Celtic", 
+  "meaning": "Possibly \"high\" or \"noble\"", 
+  "meaningAr": "قد يعني الرفيع أو النبيل", 
+  "aliases": [
+   "Bryan"
+  ]
+ }, 
+ {
+  "slug": "george", 
+  "en": "George", 
+  "ar": "جورج", 
+  "say": "JORJ", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Farmer", 
+  "meaningAr": "المزارع", 
+  "classic": "جرجس", 
+  "classicSay": "JIR-jis"
+ }, 
+ {
+  "slug": "edward", 
+  "en": "Edward", 
+  "ar": "إدوارد", 
+  "say": "ED-waard", 
+  "g": "m", 
+  "origin": "Old English", 
+  "meaning": "Guardian of wealth", 
+  "meaningAr": "حارس الثروة"
+ }, 
+ {
+  "slug": "ryan", 
+  "en": "Ryan", 
+  "ar": "رايان", 
+  "say": "RAA-yaan", 
+  "g": "m", 
+  "origin": "Irish", 
+  "meaning": "Little king", 
+  "meaningAr": "الملك الصغير", 
+  "note": "Arabic has its own name that sounds close: ريان, Rayyan. It is a different name."
+ }, 
+ {
+  "slug": "jacob", 
+  "en": "Jacob", 
+  "ar": "جيكوب", 
+  "say": "JEE-koob", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Holder of the heel", 
+  "meaningAr": "الممسك بالعقب", 
+  "classic": "يعقوب", 
+  "classicSay": "ya'-QOOB"
+ }, 
+ {
+  "slug": "nicholas", 
+  "en": "Nicholas", 
+  "ar": "نيكولاس", 
+  "say": "nee-KOO-laas", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Victory of the people", 
+  "meaningAr": "نصر الشعب", 
+  "aliases": [
+   "Nicolas"
+  ]
+ }, 
+ {
+  "slug": "eric", 
+  "en": "Eric", 
+  "ar": "إريك", 
+  "say": "EE-reek", 
+  "g": "m", 
+  "origin": "Old Norse", 
+  "meaning": "Ever ruler", 
+  "meaningAr": "الحاكم دائمًا", 
+  "aliases": [
+   "Erik"
+  ]
+ }, 
+ {
+  "slug": "jonathan", 
+  "en": "Jonathan", 
+  "ar": "جوناثان", 
+  "say": "joo-NAA-thaan", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "God has given", 
+  "meaningAr": "الله أعطى", 
+  "classic": "يوناثان", 
+  "classicSay": "yoo-naa-THAAN"
+ }, 
+ {
+  "slug": "justin", 
+  "en": "Justin", 
+  "ar": "جاستن", 
+  "say": "JAAS-ten", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Just, fair", 
+  "meaningAr": "العادل"
+ }, 
+ {
+  "slug": "benjamin", 
+  "en": "Benjamin", 
+  "ar": "بنجامين", 
+  "say": "ben-jaa-MEEN", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Son of the right hand", 
+  "meaningAr": "ابن اليد اليمنى", 
+  "classic": "بنيامين", 
+  "classicSay": "bin-yaa-MEEN"
+ }, 
+ {
+  "slug": "samuel", 
+  "en": "Samuel", 
+  "ar": "صامويل", 
+  "say": "saa-moo-WEEL", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Name of God", 
+  "meaningAr": "اسم الله", 
+  "classic": "صموئيل", 
+  "classicSay": "sa-moo-EEL"
+ }, 
+ {
+  "slug": "alexander", 
+  "en": "Alexander", 
+  "ar": "ألكسندر", 
+  "say": "a-lek-SAN-der", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Defender of people", 
+  "meaningAr": "المدافع عن الناس", 
+  "classic": "الإسكندر", 
+  "classicSay": "al-is-KAN-dar"
+ }, 
+ {
+  "slug": "patrick", 
+  "en": "Patrick", 
+  "ar": "باتريك", 
+  "say": "BAAT-reek", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Nobleman", 
+  "meaningAr": "النبيل"
+ }, 
+ {
+  "slug": "jack", 
+  "en": "Jack", 
+  "ar": "جاك", 
+  "say": "JAAK", 
+  "g": "m", 
+  "origin": "English, from John", 
+  "meaning": "God is gracious", 
+  "meaningAr": "الله حنّان"
+ }, 
+ {
+  "slug": "tyler", 
+  "en": "Tyler", 
+  "ar": "تايلر", 
+  "say": "TAAY-ler", 
+  "g": "m", 
+  "origin": "English", 
+  "meaning": "Tile maker", 
+  "meaningAr": "صانع البلاط"
+ }, 
+ {
+  "slug": "aaron", 
+  "en": "Aaron", 
+  "ar": "آرون", 
+  "say": "AA-ron", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Origin uncertain", 
+  "meaningAr": "أصله غير مؤكد", 
+  "classic": "هارون", 
+  "classicSay": "haa-ROON"
+ }, 
+ {
+  "slug": "nathan", 
+  "en": "Nathan", 
+  "ar": "ناثان", 
+  "say": "NAA-thaan", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "He gave", 
+  "meaningAr": "أعطى", 
+  "classic": "ناثان"
+ }, 
+ {
+  "slug": "noah", 
+  "en": "Noah", 
+  "ar": "نوح", 
+  "say": "NOOH", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Rest, comfort", 
+  "meaningAr": "الراحة", 
+  "classic": "نوح", 
+  "note": "This is the Arabic form of the same name, known to every Arabic reader. It ends with a deep H sound."
+ }, 
+ {
+  "slug": "liam", 
+  "en": "Liam", 
+  "ar": "ليام", 
+  "say": "LEE-yaam", 
+  "g": "m", 
+  "origin": "Irish, from William", 
+  "meaning": "Resolute protector", 
+  "meaningAr": "الحامي ذو العزيمة"
+ }, 
+ {
+  "slug": "oliver", 
+  "en": "Oliver", 
+  "ar": "أوليفر", 
+  "say": "OO-lee-fer", 
+  "g": "m", 
+  "origin": "French", 
+  "meaning": "Often linked to the olive tree", 
+  "meaningAr": "يُربط كثيرًا بشجرة الزيتون"
+ }, 
+ {
+  "slug": "lucas", 
+  "en": "Lucas", 
+  "ar": "لوكاس", 
+  "say": "LOO-kaas", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "From Lucania, a region in Italy", 
+  "meaningAr": "من منطقة لوكانيا في إيطاليا", 
+  "classic": "لوقا", 
+  "classicSay": "LOO-qaa", 
+  "aliases": [
+   "Lukas"
+  ]
+ }, 
+ {
+  "slug": "henry", 
+  "en": "Henry", 
+  "ar": "هنري", 
+  "say": "HEN-ree", 
+  "g": "m", 
+  "origin": "Germanic", 
+  "meaning": "Ruler of the home", 
+  "meaningAr": "سيد البيت"
+ }, 
+ {
+  "slug": "ethan", 
+  "en": "Ethan", 
+  "ar": "إيثان", 
+  "say": "EE-thaan", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "Strong, firm", 
+  "meaningAr": "القوي الثابت"
+ }, 
+ {
+  "slug": "leo", 
+  "en": "Leo", 
+  "ar": "ليو", 
+  "say": "LEE-yo", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Lion", 
+  "meaningAr": "الأسد"
+ }, 
+ {
+  "slug": "max", 
+  "en": "Max", 
+  "ar": "ماكس", 
+  "say": "MAAKS", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Greatest", 
+  "meaningAr": "الأعظم"
+ }, 
+ {
+  "slug": "oscar", 
+  "en": "Oscar", 
+  "ar": "أوسكار", 
+  "say": "OS-kaar", 
+  "g": "m", 
+  "origin": "Irish or Old Norse", 
+  "meaning": "Origin debated", 
+  "meaningAr": "أصله مختلف عليه", 
+  "aliases": [
+   "Oskar"
+  ]
+ }, 
+ {
+  "slug": "isaac", 
+  "en": "Isaac", 
+  "ar": "آيزاك", 
+  "say": "AAY-zaak", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "He will laugh", 
+  "meaningAr": "يضحك", 
+  "classic": "إسحاق", 
+  "classicSay": "is-HAAQ"
+ }, 
+ {
+  "slug": "peter", 
+  "en": "Peter", 
+  "ar": "بيتر", 
+  "say": "BEE-ter", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Rock", 
+  "meaningAr": "الصخرة", 
+  "classic": "بطرس", 
+  "classicSay": "BUT-rus"
+ }, 
+ {
+  "slug": "paul", 
+  "en": "Paul", 
+  "ar": "بولس", 
+  "say": "BOO-lus", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Small, humble", 
+  "meaningAr": "الصغير المتواضع", 
+  "classic": "بولس", 
+  "note": "We use the traditional Arabic form. Written purely by sound, Paul turns into an unflattering Arabic word."
+ }, 
+ {
+  "slug": "simon", 
+  "en": "Simon", 
+  "ar": "سايمون", 
+  "say": "SAAY-moon", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "He has heard", 
+  "meaningAr": "سمع", 
+  "classic": "سمعان", 
+  "classicSay": "sim-'AAN"
+ }, 
+ {
+  "slug": "martin", 
+  "en": "Martin", 
+  "ar": "مارتن", 
+  "say": "MAAR-ten", 
+  "g": "m", 
+  "origin": "Latin", 
+  "meaning": "Of Mars, the Roman god of war", 
+  "meaningAr": "نسبة إلى مارس إله الحرب عند الرومان"
+ }, 
+ {
+  "slug": "steven", 
+  "en": "Steven", 
+  "ar": "ستيفن", 
+  "say": "STEE-fen", 
+  "g": "m", 
+  "origin": "Greek", 
+  "meaning": "Crown", 
+  "meaningAr": "التاج", 
+  "classic": "إسطفان", 
+  "classicSay": "is-ti-FAAN", 
+  "aliases": [
+   "Stephen"
+  ]
+ }, 
+ {
+  "slug": "gabriel", 
+  "en": "Gabriel", 
+  "ar": "غابرييل", 
+  "say": "ghaa-bri-YEEL", 
+  "g": "m", 
+  "origin": "Hebrew", 
+  "meaning": "God is my strength", 
+  "meaningAr": "الله قوتي", 
+  "classic": "جبريل", 
+  "classicSay": "jib-REEL"
+ }
+]

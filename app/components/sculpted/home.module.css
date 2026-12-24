@@ -469,7 +469,7 @@
 @media (max-width: 880px) {
   .footer > div:nth-child(2) { padding-inline-end: 12px; }
 }
-.home .footer { grid-template-columns: 37% 30% 1fr auto; padding-block:clamp(44px,5vw,80px); border-top:0; }
+.home .footer { grid-template-columns: 29% 26% 20% 1fr auto; padding-block:clamp(44px,5vw,80px); border-top:0; }
 .home .footer > div { font-size:clamp(14px,1.1vw,16px); gap:10px; line-height:1.65; }
 .home .footer > div:first-child { gap:18px; }
 .home .footer .logo { margin:0; }
@@ -488,6 +488,9 @@
   .home .footer { grid-template-columns:56% 44%; padding-block:35px 26px; row-gap:32px; }
   .home .footer > div { font-size:13px; gap:12px; }
   .home .footer > div:first-child { grid-column:1/-1; gap:14px; }
+  /* Two short links: side by side, in line with the two columns above. */
+  .home .footer > .shelf { grid-column:1/-1; display:grid; grid-template-columns:56% 44%; column-gap:0; }
+  .home .footer > .shelf strong { grid-column:1/-1; }
   .home .footer strong { margin-bottom:2px; }
   .home .footer .circle { position:absolute; top:34px; inset-inline-end:0; }
   .home .legal :is(a,button),.home .legal > span { font-size:11px; }

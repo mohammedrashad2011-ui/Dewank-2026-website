@@ -1,3 +1,6 @@
+import { artLayout, themes } from "../../app/lib/name-gift/layout.mjs";
+import previews from "../../app/lib/name-gift/previews.json" with { type: "json" };
+
 // The picture half of each share image. Every scene is built from pictures the site already uses.
 const img = (src, css = "") => `<img src="${src}" style="${css}">`;
 const cover = (src, position = "50% 50%") => img(src, `width:100%;height:100%;object-fit:cover;object-position:${position}`);
@@ -68,5 +71,10 @@ export const scenes = {
   book: () => ({ bg: "#dfe7e4", html: img("/gifts/ai-team-guide/cover.webp", "position:absolute;width:378px;left:91px;top:48px;border-radius:6px;box-shadow:0 26px 60px #0f1f2580") }),
   check: (t) => ({ bg: "#f6dcc6", html: `<div class="find" style="top:110px;font-size:40px;font-weight:700">${t("نسيم", "Nasim")}</div>
     <div class="result ticks" style="top:222px;height:290px">${[[t("سهل النطق", "Easy to say"), 1], [t("لا يصف النشاط فقط", "Not just a description"), 1], [t("يشبه اسمًا معروفًا؟", "Close to a known name?"), 0]].map(([n, ok]) => `<p><i style="background:${ok ? "#1d7a4c" : "#e4380a"}"><svg viewBox="0 0 24 24"><path d="${ok ? "M6 12.5l4 4 8-9" : "M12 6v7M12 17v.5"}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${n}</p>`).join("")}</div>` }),
+  // The artwork of the Arabic name gift: "sarah.sand" is the name Sarah in the sand colours.
+  name: (t, detail) => {
+    const [slug, theme] = detail.split("."), shape = previews[slug].ruqaa, colour = themes[theme], { disc, name } = artLayout(shape.b, 560, 630, 0.5);
+    return { bg: colour.background, html: `<svg viewBox="0 0 560 630" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="${disc.cx}" cy="${disc.cy}" r="${disc.r}" fill="${colour.disc}"/><path d="${shape.d}" transform="translate(${name.x} ${name.y}) scale(${name.k})" fill="${colour.name}"/></svg>` };
+  },
   guide: (t, name) => ({ html: name === "ribbon" ? img("/sculpted/ribbon.webp", "position:absolute;width:470px;left:6px;top:104px") : object({ megaphone: MEGAPHONE, cursor: CURSOR, chat: CHAT }[name], 430, "left:26px;top:112px") }),
 };
