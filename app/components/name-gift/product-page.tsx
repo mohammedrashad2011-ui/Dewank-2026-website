@@ -22,7 +22,7 @@ const content = {
     faqTitle: "Before you buy",
     faq: [
       ["How do I get the files?", "The download button appears as soon as PayPal confirms the payment, usually within seconds. We also send the link to the email on your PayPal account. It works for 30 days, so save a copy of the files."],
-      ["Do I need a PayPal account?", "Payment runs on PayPal’s own page. In many countries PayPal also lets you pay there by card without an account. We never see your card details. The price is $15 in US dollars, once, with no subscription."],
+      ["Do I need a PayPal account?", "Yes. Payment runs on PayPal’s own page. If you do not have an account, you can open one there and pay with your card in the same step. We never see your card details. The price is $15 in US dollars, once, with no subscription."],
       ["Can I use it for a tattoo?", "Yes. The tattoo sheet shows the name at real sizes with a bar to check against a ruler, and a mirrored page for the stencil. Give the artist the file itself, never a retyped version. Ask them which size keeps the dots clear on your skin: the dots are part of the letters."],
       ["Is the name translated?", "It is written by sound, the way Arabic newspapers and passports write foreign names. When a name has its own traditional Arabic form, the card tells you."],
       ["My name is not in the list. What now?", "Write to hello@dewank.com with the name. We check how it is written with a native speaker first, then add it."],
@@ -41,7 +41,7 @@ const content = {
     faqTitle: "قبل أن تشتري",
     faq: [
       ["كيف أستلم الملفات؟", "يظهر زر التحميل فور تأكيد PayPal للدفع، وغالبًا خلال ثوانٍ. ونرسل الرابط أيضًا إلى البريد المسجل في حسابك على PayPal. الرابط يعمل 30 يومًا، فاحتفظ بنسخة من الملفات."],
-      ["هل يلزم حساب PayPal؟", "الدفع يتم في صفحة PayPal نفسها. وفي دول كثيرة يتيح PayPal الدفع بالبطاقة من غير حساب. لا تصلنا بيانات بطاقتك أبدًا. السعر 15 دولارًا أمريكيًا، مرة واحدة ومن غير اشتراك."],
+      ["هل يلزم حساب PayPal؟", "نعم. الدفع يتم في صفحة PayPal نفسها. وإن لم يكن لديك حساب، يمكنك فتحه هناك والدفع ببطاقتك في الخطوة نفسها. لا تصلنا بيانات بطاقتك أبدًا. السعر 15 دولارًا أمريكيًا، مرة واحدة ومن غير اشتراك."],
       ["كيف أهديها لصديق أجنبي؟", "اختر اسمه والخط، وحمّل الملفات، ثم أرسلها له أو اطبع الملصق في إطار. البطاقة بالإنجليزية وتشرح له كيف يُنطق اسمه بالعربية وما أصله."],
       ["هل الاسم مترجم؟", "الاسم مكتوب كما يُنطق، بالطريقة التي تكتب بها الصحف وجوازات السفر الأسماء الأجنبية. وإن كان للاسم صيغة عربية تراثية فالبطاقة تذكرها."],
       ["لم أجد الاسم في القائمة، ماذا أفعل؟", "أرسله إلى hello@dewank.com. نراجع كتابته أولًا ثم نضيفه."],
