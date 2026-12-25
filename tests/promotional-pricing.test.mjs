@@ -92,7 +92,7 @@ test("build snapshot selects one consistent pricing epoch", () => {
   assert.equal(pricingSnapshotTime("campaign"), expiry - 1);
   assert.equal(pricingSnapshotTime("regular"), expiry);
   assert.throws(() => pricingSnapshotTime("invalid"), RangeError);
-  const expected = process.env.NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT === "regular" ? expiry : expiry - 1;
+  const expected = process.env.NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT === "campaign" ? expiry - 1 : expiry;
   assert.equal(getPricingSnapshotTime(), expected);
   for (const key of Object.keys(offerPricing)) {
     for (const country of countries) {

@@ -196,11 +196,11 @@ export function pricingSnapshotTime(snapshot: PricingSnapshot): number {
 }
 
 /** Public build-time setting is inlined by Next.js in both server and browser bundles.
- * Default remains campaign until the production release gate is approved.
+ * Default is regular: the year-end campaign ended on 1 January 2027 (Asia/Riyadh).
  */
 export function getPricingSnapshotTime(): number {
   const configured = process.env.NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT;
-  if (configured === undefined || configured === "") return pricingSnapshotTime("campaign");
+  if (configured === undefined || configured === "") return pricingSnapshotTime("regular");
   if (configured !== "campaign" && configured !== "regular") {
     throw new RangeError("Invalid NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT");
   }
