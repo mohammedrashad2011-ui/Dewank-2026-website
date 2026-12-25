@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { inflateRawSync, inflateSync } from "node:zlib";
-import { allNames, anatomy, findName, getName, giftPrice, hasPlainMeaning, isApproved, pageSlugs, spell, styles } from "../app/lib/name-gift/catalog.mjs";
+import { allNames, anatomy, findName, getName, giftPrice, hasPlainMeaning, isApproved, meaningEnding, pageSlugs, spell, styles } from "../app/lib/name-gift/catalog.mjs";
 import { createDownloadToken, readDownloadToken } from "../app/lib/name-gift/delivery.mjs";
 import { rect, toPng } from "../app/lib/name-gift/draw.mjs";
 import { buildPack, cardScene } from "../app/lib/name-gift/pack.mjs";
@@ -40,12 +40,23 @@ test("Paul uses the traditional form and never the by-sound spelling", () => {
 test("the stencil check splits a word where its letters stop joining and counts the dots", () => {
   assert.deepEqual(anatomy("سارة"), { groups: ["سا", "ر", "ة"], dots: 2 });
   for (const { ar } of allNames) assert.equal(anatomy(ar).groups.join(""), ar);
-  assert.equal(new Set(pageSlugs.map(slug => getName(slug)?.slug)).size, 30);
+  assert.equal(new Set(pageSlugs.map(slug => getName(slug)?.slug)).size, 65);
+  assert.equal(pageSlugs.length, 65);
+  assert.ok(pageSlugs.every(isApproved));
 });
 
 test("uncertain origins are not printed as a plain meaning", () => {
   for (const slug of ["ava", "monica", "maria", "jessica", "oscar", "aaron"]) assert.equal(hasPlainMeaning(allNames.find(n => n.slug === slug)), false, slug);
   assert.equal(hasPlainMeaning(findName("Sarah")), true);
+});
+
+test("a meaning reads well inside a sentence", () => {
+  const ending = slug => meaningEnding(getName(slug));
+  assert.equal(ending("sarah"), "princess, noblewoman.");
+  assert.equal(ending("mark"), "linked to Mars, the Roman god of war.");
+  assert.equal(ending("christina"), "follower of Christ.");
+  assert.equal(ending("jack"), "God is gracious.");
+  assert.equal(ending("michelle"), "who is like God?");
 });
 
 test("the shop stays closed unless every setting is right", () => {
