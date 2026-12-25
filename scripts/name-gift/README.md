@@ -3,6 +3,7 @@
 One product: a first name in Arabic calligraphy as print, phone, tattoo and card files. $15, US dollars only, paid with PayPal.
 
 ## Names
+- `app/lib/name-gift/more-pages.json` lists the names that got a free page after the first 30. Add new ones at the end, then run `pictures.mjs` and `scripts/share-images/build.mjs`.
 - `names.tsv` is the list. After an edit run `python -I scripts/name-gift/build.py`, then `node scripts/name-gift/pictures.mjs`.
 - `app/lib/name-gift/approved.json` holds the names the owner has read and approved. Only these appear on the live site and can be sold. A preview build shows every name, for review.
 - All 100 names were approved on 24 Dec 2026. A new name goes in the list only after the owner has read it. If the list were empty, the product pages would not exist on the live site (404) and would stay out of the sitemap.
