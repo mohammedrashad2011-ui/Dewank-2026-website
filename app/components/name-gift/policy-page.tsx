@@ -12,7 +12,7 @@ const phone = <a href="https://wa.me/97339066649" target="_blank" rel="noopener 
 
 const text: Record<Locale, { shelf: string; updated: string; terms: Page; refunds: Page }> = {
   en: {
-    shelf: "Dewank Products", updated: "Last updated: 24 December 2026",
+    shelf: "Dewank Products", updated: "Last updated: 26 December 2026",
     terms: {
       h1: "Terms for digital products",
       lead: "These terms cover the digital products sold under Dewank Products. They do not cover the studio’s services.",
@@ -42,7 +42,7 @@ const text: Record<Locale, { shelf: string; updated: string; terms: Page; refund
     },
   },
   ar: {
-    shelf: "منتجات ديوانك", updated: "آخر تحديث: 24 ديسمبر 2026",
+    shelf: "منتجات ديوانك", updated: "آخر تحديث: 26 ديسمبر 2026",
     terms: {
       h1: "شروط شراء المنتجات الرقمية",
       lead: "هذه الشروط تخص المنتجات الرقمية التي تُباع في «منتجات ديوانك» فقط، ولا تشمل خدمات الاستوديو.",
