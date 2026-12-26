@@ -1,3 +1,14 @@
 {
-  "exemptions": {}
+  "exemptions": {
+    "/products/arabic-name-gift/download": {
+      "reason": "The buyer download page is noindex on purpose and in no sitemap, so it cannot carry a reviewed date. Its payment wording changed in this change.",
+      "date": "2026-12-26",
+      "commit": "fd22831b6838153bc085ca2ac828c3ad04a44dd3"
+    },
+    "/en/products/arabic-name-gift/download": {
+      "reason": "The buyer download page is noindex on purpose and in no sitemap, so it cannot carry a reviewed date. Its payment wording changed in this change.",
+      "date": "2026-12-26",
+      "commit": "fd22831b6838153bc085ca2ac828c3ad04a44dd3"
+    }
+  }
 }

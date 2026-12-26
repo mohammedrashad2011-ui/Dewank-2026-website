@@ -1,4 +1,4 @@
-import { shopSettings } from "./paypal.mjs";
+import { shopSettings } from "./payments.mjs";
 
 export const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 

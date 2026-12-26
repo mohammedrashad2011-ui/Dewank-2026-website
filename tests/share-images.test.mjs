@@ -15,7 +15,8 @@ function jpegSize(bytes) {
 }
 
 // Dated pages that are not in the sitemap. They use the general picture.
-const unlisted = ["/about/mohamed-rashad", "/privacy", "/en/privacy", "/products/arabic-name-gift/download", "/en/products/arabic-name-gift/download"];
+const unlisted = ["/about/mohamed-rashad", "/privacy", "/en/privacy", "/products/arabic-name-gift/download", "/en/products/arabic-name-gift/download",
+  "/products/terms", "/products/refunds", "/en/products/terms", "/en/products/refunds"];
 
 test("every page in the sitemap has its own share picture", async () => {
   const listed = Object.keys(JSON.parse(await read("app/lib/sitemap-lastmod.json"))).filter((page) => !unlisted.includes(page));

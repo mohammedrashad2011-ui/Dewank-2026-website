@@ -28,7 +28,7 @@ const INTENTIONALLY_UNTRACKED = {
   product_name_view: "digital product step, no GTM tag until the owner approves one; never carries the typed name",
   product_checkout_start: "digital product step, no GTM tag until the owner approves one",
   product_checkout_cancel: "digital product step, no GTM tag until the owner approves one",
-  product_purchase: "digital product sale, counted in PayPal; add a GTM trigger before reporting on it in GA4",
+  product_purchase: "digital product sale, counted by the payment provider; add a GTM trigger before reporting on it in GA4",
   product_file_download: "digital product step, no GTM tag until the owner approves one",
   brand_name_check_run: "free-tool preview, no GTM tag until the owner approves publishing it; carries score band only, never the typed name",
   brand_name_check_cta_click: "free-tool preview, no GTM tag until the owner approves publishing it",

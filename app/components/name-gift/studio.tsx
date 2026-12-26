@@ -5,7 +5,7 @@ import { giftPath, plain, spell, styles } from "@/app/lib/name-gift/product.mjs"
 import { themes } from "@/app/lib/name-gift/layout.mjs";
 import type { PickName, Shapes } from "@/app/lib/name-gift/public";
 import { Art, TattooSheet, Word, type Theme } from "./art";
-import { copy, type Locale } from "./copy";
+import { copy, type Locale, type Provider } from "./copy";
 import { track } from "./track";
 import s from "./name-gift.module.css";
 
@@ -36,7 +36,7 @@ function NameCard({ name, shape, title }: { name: Picked; shape: Shapes[string];
   </svg>;
 }
 
-export function Studio({ locale, open, names, start, startShapes, children }: { locale: Locale; open: boolean; names: PickName[]; start: string; startShapes: Shapes; children: ReactNode }) {
+export function Studio({ locale, open, provider, names, start, startShapes, pounds, policies, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; pounds?: number; policies?: { terms: string; refunds: string }; children: ReactNode }) {
   const t = copy[locale], ar = locale === "ar";
   const first = useMemo(() => match(names, start)!, [names, start]);
   const [text, setText] = useState(first.spelling);
@@ -76,7 +76,7 @@ export function Studio({ locale, open, names, start, startShapes, children }: { 
     if (wanted.current === next.slug) setDrawn({ name: next, shapes });
   }
 
-  // A name page, or PayPal's cancel button, brings the visitor here with a name and a style in the address.
+  // A name page, or the payment page's cancel button, brings the visitor here with a name and a style in the address.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search), name = params.get("name"), wantedStyle = params.get("style");
     const timer = window.setTimeout(() => {
@@ -109,7 +109,7 @@ export function Studio({ locale, open, names, start, startShapes, children }: { 
       window.location.assign(answer.url);
     } catch { setPaying(false); setMessage(t.errors.other); }
   }
-  // The browser's back button can restore the page as it was while PayPal was opening.
+  // The browser's back button can restore the page as it was while the payment page was opening.
   useEffect(() => {
     const restore = () => setPaying(false);
     window.addEventListener("pageshow", restore);
@@ -140,7 +140,7 @@ export function Studio({ locale, open, names, start, startShapes, children }: { 
           {themeKeys.map(key => <label key={key}><input type="radio" name="colour" value={key} checked={theme === key} onChange={() => setTheme(key)} /><i style={{ background: `linear-gradient(135deg, ${themes[key].background} 50%, ${themes[key].disc} 50%)` }} /><span>{t.colours[key]}</span></label>)}
         </fieldset>
         <a className={s.cta} href="#order"><span>{t.get}</span><b>{t.price}</b></a>
-        <p>{t.once}</p>
+        <p>{pounds ? <><b>{t.pounds(pounds)}</b><br /></> : null}{t.once}</p>
       </div>
     </section>
 
@@ -166,12 +166,13 @@ export function Studio({ locale, open, names, start, startShapes, children }: { 
             <div><dt>{t.orderName}</dt><dd><bdi>{ready ? picked.spelling : "…"}</bdi> <span lang="ar" dir="rtl">{ready ? picked.ar : ""}</span> <a href="#name">{t.change}</a></dd></div>
             <div><dt>{t.orderStyle}</dt><dd>{styleName}</dd></div>
             <div><dt>{t.orderFiles}</dt><dd>{t.orderFilesValue}</dd></div>
-            <div className={s.total}><dt>{t.total}</dt><dd>{t.price}</dd></div>
+            <div className={s.total}><dt>{t.total}</dt><dd>{t.price}{pounds ? <small>{t.pounds(pounds)}</small> : null}</dd></div>
           </dl>
           {open ? <><label className={s.agree}><input type="checkbox" checked={agreed} onChange={event => { setAgreed(event.target.checked); setMessage(""); }} /><span>{t.agree}</span></label>
-          <button className={s.pay} type="submit" disabled={paying}>{paying ? t.paying : t.pay}</button>
+          <button className={s.pay} type="submit" disabled={paying}>{paying ? t.paying : t.pay[provider]}</button>
           <p className={s.message} role="alert">{message}</p>
-          <p className={s.after}>{t.after}</p></> : <p className={s.soon}>{t.soon}</p>}
+          <p className={s.after}>{t.after[provider]}</p></> : <p className={s.soon}>{t.soon}</p>}
+          {policies ? <p className={s.rules}><a href={policies.terms}>{t.terms}</a><a href={policies.refunds}>{t.refunds}</a></p> : null}
         </div>
       </form>
     </section>
