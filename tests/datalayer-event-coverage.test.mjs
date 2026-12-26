@@ -24,7 +24,7 @@ const INTENTIONALLY_UNTRACKED = {
   article_share: "no reporting need decided yet; add a GTM trigger before relying on it",
   bithan_cta_click: "case-study page events, passed as a prop name; not a conversion",
   bithan_service_click: "case-study page events, passed as a prop name; not a conversion",
-  gift_download: "free guide download click; no GTM tag yet, add a trigger before reporting on it",
+  gift_download: "free guide or free tool file taken (download or copy); no GTM tag yet, add a trigger before reporting on it; never carries typed text",
   product_name_view: "digital product step, no GTM tag until the owner approves one; never carries the typed name",
   product_checkout_start: "digital product step, no GTM tag until the owner approves one",
   product_checkout_cancel: "digital product step, no GTM tag until the owner approves one",

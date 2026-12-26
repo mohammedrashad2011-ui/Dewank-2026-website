@@ -62,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/gifts", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/gifts/ai-team-guide", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/tools/brand-name-check", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/tools/claude-md-generator", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/products", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/products/arabic-name-gift", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/website-design-cost-saudi-arabia", priority: 0.75, changeFrequency: "monthly" as const },

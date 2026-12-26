@@ -1,6 +1,7 @@
 // The list of names and the rules for selling them. Server side: pages in the browser use product.mjs, which is small.
 import names from "./names.json" with { type: "json" };
 import approvals from "./approved.json" with { type: "json" };
+import morePages from "./more-pages.json" with { type: "json" };
 
 export * from "./product.mjs";
 import { plain } from "./product.mjs";
@@ -37,6 +38,15 @@ export function letterNotes(name) {
 /** A meaning short and certain enough to print. Uncertain origins stay off the poster and are explained on the page. */
 export const hasPlainMeaning = name => !/uncertain|debated|possibly|first used|invented|different|short form|family name|from the|from lucania/i.test(name.meaning);
 
-/** Names that get a free page of their own at /en/names-in-arabic, once approved. */
+/** The meaning as the end of a sentence: small first letter, names such as God, Christ and Mars kept, one closing mark. */
+export const meaningEnding = ({ meaning }) => (/^God\b/.test(meaning) ? meaning : meaning[0].toLowerCase() + meaning.slice(1)) + (meaning.endsWith("?") ? "" : ".");
+
+/** Without its last two dots, Lily reads as Layla. For the other names those dots may be left out. */
+export const needsLastDots = name => name.slug === "lily";
+
+/**
+ * Names that get a free page of their own at /en/names-in-arabic, once approved. Later names go at the end of
+ * more-pages.json: the order picks the colour of each picture and the "More names" links.
+ */
 export const pageSlugs = ["sarah", "maria", "emma", "olivia", "sophia", "anna", "jessica", "jennifer", "elizabeth", "emily", "amanda", "hannah", "grace", "rachel", "laura",
-  "adam", "daniel", "david", "michael", "james", "john", "joseph", "thomas", "matthew", "noah", "ryan", "alexander", "gabriel", "paul", "anthony"];
+  "adam", "daniel", "david", "michael", "james", "john", "joseph", "thomas", "matthew", "noah", "ryan", "alexander", "gabriel", "paul", "anthony", ...morePages];

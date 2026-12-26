@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SculptedHome from "@/app/components/sculpted/home";
-import { anatomy, hasPlainMeaning, letterNotes, spell, styles } from "@/app/lib/name-gift/catalog.mjs";
+import { anatomy, hasPlainMeaning, letterNotes, meaningEnding, needsLastDots, spell, styles } from "@/app/lib/name-gift/catalog.mjs";
 import { giftPath, giftPrice } from "@/app/lib/name-gift/product.mjs";
 import { namePath, pageNames, shapesOf, type GiftName } from "@/app/lib/name-gift/public";
 import { jsonLd, organizationId, siteUrl } from "@/app/lib/seo";
@@ -63,10 +63,10 @@ export function NamePage({ name }: { name: GiftName }) {
       <section className={`${s.wrap} ${s.facing}`}>
         <h2>Where the name comes from</h2>
         <div>
-          <p className={s.big}>{hasPlainMeaning(name) ? `Origin: ${name.origin}. Meaning: ${name.meaning.toLowerCase().replace(/\bgod\b/g, "God")}.` : `Origin: ${name.origin}. ${name.meaning}.`}</p>
+          <p className={s.big}>{hasPlainMeaning(name) ? `Origin: ${name.origin}. Meaning: ${meaningEnding(name)}` : `Origin: ${name.origin}. ${name.meaning}.`}</p>
           {name.classic === name.ar && !name.note ? <p className={s.big}><Ar>{name.ar}</Ar> is also the traditional Arabic form of the name, so Arabic readers recognize it at once.</p> : null}
           {otherForm ? <p className={s.big}>Arabic also has an older, traditional form: <Ar>{otherForm}</Ar>{name.classicSay ? `, pronounced ${name.classicSay}` : ""}. Arabic readers know it from history and scripture. For a person called {name.en} today, <Ar>{name.ar}</Ar> is the usual spelling, because it follows the sound.</p> : null}
-          {name.note ? <p className={s.big}>{name.note}</p> : null}
+          {name.note ? <p className={s.big}>{name.note.split(/([\u0600-\u06ff]+)/).map((part, i) => i % 2 ? <Ar key={i}>{part}</Ar> : part)}</p> : null}
           {missing.includes("v") ? <p className={s.big}>Arabic has no letter for V, so it is written with faa, the letter F. Readers know to say it as a V in foreign names.</p> : null}
           {missing.includes("p") ? <p className={s.big}>Arabic has no letter for P, so it is written with baa, the letter B.</p> : null}
         </div>
@@ -77,7 +77,7 @@ export function NamePage({ name }: { name: GiftName }) {
         <ul className={s.checks}>
           <li>The word starts on the right, with <Ar>{letters[0].letter}</Ar> ({letters[0].name}). If that letter is on the left, the stencil is mirrored.</li>
           <li>{groups.length === 1 ? <>All the letters join in one piece: <Ar>{name.ar}</Ar>. There should be no gap inside the word.</> : <>The letters join in {count(groups.length, "part")}: {(groups as string[]).map((group, i) => <span key={i}>{i ? ", " : ""}<Ar>{group}</Ar></span>)}. A small gap between the parts is correct. A gap anywhere else is a mistake.</>}</li>
-          <li>{dots ? `Count the dots. This name has ${count(dots, "dot")}, and a missing dot changes the letter. In quick styles such as Ruqaa, two dots can be drawn as one short dash.` : "This name has no dots at all. If you see one, something was added."}{name.ar.endsWith("ي") ? " Some styles leave the two dots off the last letter, yaa, and that is correct too." : ""}</li>
+          <li>{dots ? `Count the dots. This name has ${count(dots, "dot")}, and a missing dot changes the letter. In quick styles such as Ruqaa, two dots can be drawn as one short dash.` : "This name has no dots at all. If you see one, something was added."}{name.ar.endsWith("ي") && !needsLastDots(name) ? " Some styles leave the two dots off the last letter, yaa, and that is correct too." : ""}</li>
           <li>Give the artist a finished drawing, not typed text. Many programs break Arabic letters apart or print them backwards.</li>
         </ul>
       </section>
