@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { giftPath, plain, spell, styles } from "@/app/lib/name-gift/product.mjs";
 import { themes } from "@/app/lib/name-gift/layout.mjs";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import type { PickName, Shapes } from "@/app/lib/name-gift/public";
 import { Art, TattooSheet, Word, type Theme } from "./art";
 import { copy, type Locale, type Provider } from "./copy";
@@ -36,7 +37,7 @@ function NameCard({ name, shape, title }: { name: Picked; shape: Shapes[string];
   </svg>;
 }
 
-export function Studio({ locale, open, provider, names, start, startShapes, pounds, policies, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; pounds?: number; policies?: { terms: string; refunds: string }; children: ReactNode }) {
+export function Studio({ locale, open, provider, names, start, startShapes, pounds, policies, notify, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; pounds?: number; policies?: { terms: string; refunds: string }; notify: { label: string; message: string }; children: ReactNode }) {
   const t = copy[locale], ar = locale === "ar";
   const first = useMemo(() => match(names, start)!, [names, start]);
   const [text, setText] = useState(first.spelling);
@@ -171,7 +172,8 @@ export function Studio({ locale, open, provider, names, start, startShapes, poun
           {open ? <><label className={s.agree}><input type="checkbox" checked={agreed} onChange={event => { setAgreed(event.target.checked); setMessage(""); }} /><span>{t.agree}</span></label>
           <button className={s.pay} type="submit" disabled={paying}>{paying ? t.paying : t.pay[provider]}</button>
           <p className={s.message} role="alert">{message}</p>
-          <p className={s.after}>{t.after[provider]}</p></> : <p className={s.soon}>{t.soon}</p>}
+          <p className={s.after}>{t.after[provider]}</p></> : <><p className={s.soon}>{t.soon}</p>
+          <a className={s.notify} href={whatsappUrl(notify.message.replace("{name}", shown).replace("{style}", styleName))} target="_blank" rel="noopener noreferrer" onClick={() => track("product_notify_click", { language: locale, style })}>{notify.label}</a></>}
           {policies ? <p className={s.rules}><a href={policies.terms}>{t.terms}</a><a href={policies.refunds}>{t.refunds}</a></p> : null}
         </div>
       </form>
