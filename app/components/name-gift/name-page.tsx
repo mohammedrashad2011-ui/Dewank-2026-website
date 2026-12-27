@@ -26,7 +26,7 @@ export function NamePage({ name }: { name: GiftName }) {
       primaryImageOfPage: { "@type": "ImageObject", contentUrl: `${siteUrl}${pictureOf(name.slug)}`, width: 1200, height: 900, caption: `${name.en} in Arabic: ${name.ar}`, creditText: "Dewank", creator: { "@id": organizationId } } },
     { "@type": "BreadcrumbList", itemListElement: [["Home", "/en"], ["Names in Arabic", "/en/names-in-arabic"], [name.en, namePath(name.slug)]].map(([title, path], i) => ({ "@type": "ListItem", position: i + 1, name: title, item: `${siteUrl}${path}` })) },
   ] };
-  const gift = `/en${giftPath}?name=${encodeURIComponent(name.en)}`;
+  const gift = `/en${giftPath}?name=${encodeURIComponent(name.en)}`, seeIt = `See ${name.en} on a poster`;
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
@@ -35,7 +35,7 @@ export function NamePage({ name }: { name: GiftName }) {
         <div>
           <nav className={s.crumb} aria-label="Breadcrumb"><Link href="/en/names-in-arabic">Names in Arabic</Link></nav>
           <h1>{name.en} in Arabic</h1>
-          <div className={s.written}><strong lang="ar" dir="rtl">{name.ar}</strong><CopyName arabic={name.ar} /></div>
+          <div className={s.written}><strong lang="ar" dir="rtl">{name.ar}</strong><CopyName arabic={name.ar} href={gift} offer={seeIt} /></div>
           <p className={s.big}>{name.en} in Arabic is written <Ar>{name.ar}</Ar> and pronounced {name.say}. It has {count(letters.length, "letter")}, read from right to left: {list(letters.map(entry => entry.name.split(",")[0]))}.{name.aliases?.length ? ` ${list(name.aliases)} ${name.aliases.length > 1 ? "are" : "is"} written the same way.` : ""}</p>
         </div>
         {/* A plain image with a clear file name, so image search can show it. */}
@@ -52,12 +52,12 @@ export function NamePage({ name }: { name: GiftName }) {
 
       <section className={s.wrap} style={{ paddingTop: 0 }}>
         <div className={s.facing}><h2>{name.en} in six calligraphy styles</h2><p className={s.big}>The same word, drawn six ways. Each style has its own mood, and all of them read as <Ar>{name.ar}</Ar>.</p></div>
-        <ul className={s.six}>{(styles as { key: string; en: string; noteEn: string }[]).map(style => <li key={style.key}><Word shape={shapes[style.key]} title={`${name.en} in Arabic, ${style.en} style`} /><p><b>{style.en}</b><small>{style.noteEn}</small></p></li>)}</ul>
+        <ul className={s.six}>{(styles as { key: string; en: string; noteEn: string }[]).map(style => <li key={style.key}><Link prefetch={false} href={{ pathname: `/en${giftPath}`, query: { name: name.en, style: style.key } }}><Word shape={shapes[style.key]} title={`${name.en} in Arabic, ${style.en} style`} /><p><b>{style.en}</b><small>{style.noteEn}</small></p></Link></li>)}</ul>
       </section>
 
       <section className={s.band}><div className={s.wrap}>
         <div><h2>Get {name.en} ready to print, wear or tattoo</h2><p>Posters, phone wallpapers, a real-size tattoo sheet and a name card. Pick a style and color, and see it before you pay.</p></div>
-        <Link className={s.cta} href={gift}><span>See {name.en} on a poster</span><b>{giftPrice.label}</b></Link>
+        <Link className={s.cta} href={gift}><span>{seeIt}</span><b>{giftPrice.label}</b></Link>
       </div></section>
 
       <section className={`${s.wrap} ${s.facing}`}>
