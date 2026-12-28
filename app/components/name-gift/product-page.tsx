@@ -5,7 +5,8 @@ import { Icon } from "@/app/components/sculpted/symbols";
 import { paymentProvider, shopSettings } from "@/app/lib/name-gift/payments.mjs";
 import { giftPath, giftPrice } from "@/app/lib/name-gift/product.mjs";
 import { namePath, pageNames, pickNames, publicNames, shapesOf } from "@/app/lib/name-gift/public";
-import { refundsPath, showSeller, termsPath } from "@/app/lib/name-gift/seller";
+import { giftPounds } from "@/app/lib/name-gift/pounds";
+import { refundsPath, sellerAddress, sellerPhone, showSeller, termsPath } from "@/app/lib/name-gift/seller";
 import { jsonLd, organizationId, siteUrl } from "@/app/lib/seo";
 import { Word } from "./art";
 import type { Locale } from "./copy";
@@ -20,6 +21,7 @@ const content = {
     join: ["An Arabic letter changes its shape depending on the letters beside it, and the word runs from right to left. Design programs, engraving machines and print shops often miss this. The name then comes out as separate letters in reverse order.",
       "Our files are finished drawings, so nothing can come apart on the way to the printer. And a native Arabic speaker has read every name we sell."],
     broken: "What broken software prints: loose letters, back to front.", right: "What you receive: one joined word, read from the right.",
+    seller: { by: `Sold by Dewank, ${sellerAddress.en}.`, phoneLabel: "Phone" },
     notify: { label: "Tell me on WhatsApp when it opens", message: "Hello Dewank, please tell me when checkout opens. Name: {name}, style: {style}." },
     faqTitle: "Before you buy",
     faq: [
@@ -41,6 +43,7 @@ const content = {
     join: ["رأيت من قبل كلمة عربية مطبوعة بحروف منفصلة ومعكوسة؟ يحدث هذا كل يوم في المطابع ومحلات الحفر خارج العالم العربي، لأن البرنامج لا يعرف كيف تتصل حروفنا.",
       "ملفاتنا رسمات نهائية وليست نصًا، فلا تتفكك في الطريق إلى المطبعة. وكل اسم نبيعه قرأه متحدث بالعربية وراجعه."],
     broken: "ما يطبعه برنامج لا يدعم العربية: حروف منفصلة ومعكوسة.", right: "ما يصلك: كلمة واحدة متصلة، تُقرأ من اليمين.",
+    seller: { by: `البائع: ديوانك، ${sellerAddress.ar}.`, phoneLabel: "الهاتف" },
     notify: { label: "أبلغوني على واتساب عند فتح الشراء", message: "مرحبًا ديوانك، أبلغوني عند فتح الشراء. الاسم: {name}، الخط: {style}." },
     faqTitle: "قبل أن تشتري",
     faq: [
@@ -59,11 +62,12 @@ const content = {
 
 export const giftImage = "/names/sarah-in-arabic.png";
 
-export function ProductPage({ locale }: { locale: Locale }) {
+export async function ProductPage({ locale }: { locale: Locale }) {
   const start = publicNames.find(name => name.slug === "sarah") ?? publicNames[0];
   if (!start) notFound();
   // Read when the site is built: after the payment settings change, the site needs a new build.
   const open = shopSettings() !== null, provider = paymentProvider();
+  const pounds = showSeller ? await giftPounds() : undefined;
   const c = content[locale], faq = c.faq.map(entry => "xpay" in entry ? entry[provider] : entry), shapes = shapesOf(start.slug), prefix = locale === "ar" ? "" : "/en", url = `${siteUrl}${prefix}${giftPath}`;
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "Product", "@id": `${url}#product`, name: c.name, description: c.description, image: `${siteUrl}${giftImage}`, url, category: "Digital art prints", brand: { "@type": "Brand", name: "Dewank" },
@@ -76,7 +80,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
     <SculptedHome locale={locale}>
       <div className={s.gift}>
-        <Studio locale={locale} open={open} provider={provider} notify={c.notify} pounds={showSeller ? giftPrice.pounds : undefined} policies={showSeller ? { terms: `${prefix}${termsPath}`, refunds: `${prefix}${refundsPath}` } : undefined} names={pickNames} start={start.en} startShapes={shapes}>
+        <Studio locale={locale} open={open} provider={provider} notify={c.notify} pounds={pounds} seller={showSeller ? { ...c.seller, ...sellerPhone } : undefined} policies={showSeller ? { terms: `${prefix}${termsPath}`, refunds: `${prefix}${refundsPath}` } : undefined} names={pickNames} start={start.en} startShapes={shapes}>
           <section className={s.wrap}>
             <div className={s.facing}><h2>{c.joinTitle}</h2><div>{c.join.map(line => <p className={s.big} key={line}>{line}</p>)}</div></div>
             <div className={s.compare}>

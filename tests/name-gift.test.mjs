@@ -252,3 +252,20 @@ test("terms, refunds and the price in pounds stay off the live site until the se
     assert.match(await readFile(new URL(`../app/${path}/page.tsx`, import.meta.url), "utf8"), /robots: \{ index: false, follow: true \}/, path);
   }
 });
+
+test("the price in pounds follows the day's dollar rate, and keeps the stored amount when the rate cannot be read", async t => {
+  const { giftPounds } = await import("../app/lib/name-gift/pounds.ts");
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = async () => Response.json({ usd: { egp: 60 } });
+  assert.equal(await giftPounds(), 900);
+  for (const broken of [async () => { throw new Error("offline"); }, async () => Response.json({ usd: { egp: 0.5 } }), async () => new Response("", { status: 500 })]) {
+    globalThis.fetch = broken;
+    assert.equal(await giftPounds(), 810);
+  }
+});
+
+test("the Arabic word for pounds agrees with the amount", async () => {
+  const { poundNoun } = await import("../app/lib/name-gift/pound-noun.ts");
+  assert.deepEqual([809, 810, 815, 899, 800, 902].map(poundNoun), ["جنيهات مصرية", "جنيهات مصرية", "جنيهًا مصريًا", "جنيهًا مصريًا", "جنيه مصري", "جنيه مصري"]);
+});
