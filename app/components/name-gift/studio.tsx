@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { giftPath, plain, spell, styles } from "@/app/lib/name-gift/product.mjs";
+import { poundNoun } from "@/app/lib/name-gift/pound-noun";
 import { themes } from "@/app/lib/name-gift/layout.mjs";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import type { PickName, Shapes } from "@/app/lib/name-gift/public";
@@ -37,7 +38,7 @@ function NameCard({ name, shape, title }: { name: Picked; shape: Shapes[string];
   </svg>;
 }
 
-export function Studio({ locale, open, provider, names, start, startShapes, pounds, policies, notify, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; pounds?: number; policies?: { terms: string; refunds: string }; notify: { label: string; message: string }; children: ReactNode }) {
+export function Studio({ locale, open, provider, names, start, startShapes, pounds, seller, policies, notify, children }: { locale: Locale; open: boolean; provider: Provider; names: PickName[]; start: string; startShapes: Shapes; pounds?: number; seller?: { by: string; phoneLabel: string; display: string; tel: string }; policies?: { terms: string; refunds: string }; notify: { label: string; message: string }; children: ReactNode }) {
   const t = copy[locale], ar = locale === "ar";
   const first = useMemo(() => match(names, start)!, [names, start]);
   const [text, setText] = useState(first.spelling);
@@ -58,6 +59,7 @@ export function Studio({ locale, open, provider, names, start, startShapes, poun
   const ready = found !== null && drawn.name.slug === picked.slug && !failed;
   const chosen = styleList.find(entry => entry.key === style)!, shape = drawn.shapes[style], shown = drawn.name.spelling;
   const says = t.is(picked.ar, picked.say), styleName = ar ? chosen.ar : chosen.en, artTitle = t.artTitle(shown, styleName);
+  const egp = pounds ? t.pounds(pounds).replace("جنيهات مصرية", poundNoun(pounds)) : null;
 
   async function pick(value: string) {
     setText(value); setMessage("");
@@ -141,7 +143,7 @@ export function Studio({ locale, open, provider, names, start, startShapes, poun
           {themeKeys.map(key => <label key={key}><input type="radio" name="colour" value={key} checked={theme === key} onChange={() => setTheme(key)} /><i style={{ background: `linear-gradient(135deg, ${themes[key].background} 50%, ${themes[key].disc} 50%)` }} /><span>{t.colours[key]}</span></label>)}
         </fieldset>
         <a className={s.cta} href="#order"><span>{t.get}</span><b>{t.price}</b></a>
-        <p>{pounds ? <><b>{t.pounds(pounds)}</b><br /></> : null}{t.once}</p>
+        <p>{egp ? <><b>{egp}</b><br /></> : null}{t.once}</p>
       </div>
     </section>
 
@@ -167,7 +169,7 @@ export function Studio({ locale, open, provider, names, start, startShapes, poun
             <div><dt>{t.orderName}</dt><dd><bdi>{ready ? picked.spelling : "…"}</bdi> <span lang="ar" dir="rtl">{ready ? picked.ar : ""}</span> <a href="#name">{t.change}</a></dd></div>
             <div><dt>{t.orderStyle}</dt><dd>{styleName}</dd></div>
             <div><dt>{t.orderFiles}</dt><dd>{t.orderFilesValue}</dd></div>
-            <div className={s.total}><dt>{t.total}</dt><dd>{t.price}{pounds ? <small>{t.pounds(pounds)}</small> : null}</dd></div>
+            <div className={s.total}><dt>{t.total}</dt><dd>{t.price}{egp ? <small>{egp}</small> : null}</dd></div>
           </dl>
           {open ? <><label className={s.agree}><input type="checkbox" checked={agreed} onChange={event => { setAgreed(event.target.checked); setMessage(""); }} /><span>{t.agree}</span></label>
           <button className={s.pay} type="submit" disabled={paying}>{paying ? t.paying : t.pay[provider]}</button>
@@ -175,6 +177,7 @@ export function Studio({ locale, open, provider, names, start, startShapes, poun
           <p className={s.after}>{t.after[provider]}</p></> : <><p className={s.soon}>{t.soon}</p>
           <a className={s.notify} href={whatsappUrl(notify.message.replace("{name}", shown).replace("{style}", styleName))} target="_blank" rel="noopener noreferrer" onClick={() => track("product_notify_click", { language: locale, style })}>{notify.label}</a></>}
           {policies ? <p className={s.rules}><a href={policies.terms}>{t.terms}</a><a href={policies.refunds}>{t.refunds}</a></p> : null}
+          {seller ? <p className={s.seller}>{seller.by}<br />{seller.phoneLabel}: <a href={`tel:${seller.tel}`}><bdi dir="ltr">{seller.display}</bdi></a></p> : null}
         </div>
       </form>
     </section>
