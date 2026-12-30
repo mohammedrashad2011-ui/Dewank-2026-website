@@ -1,3 +1,4 @@
+import { PrivacyProducts } from "../../../components/name-gift/privacy-products";
 import { EnShell } from "../_en/shell";
 import { enMetadata } from "../_en/metadata";
 import "../_en/styles/privacy.en.css";
@@ -20,7 +21,7 @@ function PrivacyPage() {
         <strong>Your privacy is part of the trust you place in us.</strong> This notice explains how we handle the information
         you share when using our website or enquiring about our services, and how you can manage your choices.
       </p>
-      <p className="privacy-updated">Last updated: 17 October 2026</p>
+      <p className="privacy-updated">Last updated: 30 December 2026</p>
 
       <h2 id="about">1. Who we are</h2>
       <p>
@@ -94,6 +95,8 @@ function PrivacyPage() {
         <a href="https://wa.me/97339066649" target="_blank" rel="noopener noreferrer">+97339066649</a>.
         We update this notice when our practices or providers change and publish the new date on this page.
       </p>
+
+      <PrivacyProducts locale="en" />
       <p className="privacy-signoff"><strong>DEWANK</strong><span>Grow intelligently.</span></p>
     </section>
   );

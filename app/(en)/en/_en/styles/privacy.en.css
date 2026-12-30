@@ -25,6 +25,15 @@
   font-weight: 800;
   line-height: 1.5;
 }
+.en-site .privacy h3,
+.en-site .privacy h4 {
+  color: var(--navy);
+  font-family: "EN Alexandria", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.en-site .privacy h3 { margin: 18px 0 6px; font-size: 14px; }
+.en-site .privacy h4 { margin: 10px 0 2px; font-size: 13px; }
 .en-site .privacy p,
 .en-site .privacy li {
   color: var(--ink);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PrivacyProducts } from "../../components/name-gift/privacy-products";
 import { Footer, Header } from "../../components/site-shell";
 import { createMetadata } from "../../lib/seo";
 import { privacyPageCss } from "./privacy-page-styles";
@@ -24,7 +25,7 @@ export default function PrivacyPage() {
           <strong>خصوصيتك جزء من ثقتك بنا.</strong> في ديوانك، نوضح كيف نتعامل مع المعلومات التي تشاركها معنا عند استخدام
           الموقع أو طلب خدماتنا، وكيف يمكنك التحكم فيها.
         </p>
-        <p className="legal-updated">آخر تحديث: 17 أكتوبر 2026</p>
+        <p className="legal-updated">آخر تحديث: 30 ديسمبر 2026</p>
 
         <h2 id="about">1. من نحن</h2>
         <p>
@@ -93,6 +94,8 @@ export default function PrivacyPage() {
           <a href="https://wa.me/97339066649" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">+97339066649</bdi></a>.
           نحدّث هذه السياسة عندما تتغير ممارساتنا أو الخدمات التي نستخدمها، وننشر تاريخ التحديث هنا.
         </p>
+
+        <PrivacyProducts locale="ar" />
         <p className="legal-signoff"><strong>ديوانك | DEWANK</strong><span>نمو بذكاء.</span></p>
       </section>
       <Footer />

@@ -31,6 +31,20 @@ export const privacyPageCss = `
   font-weight: 800;
   line-height: 1.6;
 }
+.legal-shell h3 {
+  margin: 18px 0 6px;
+  color: #071a33;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.legal-shell h4 {
+  margin: 10px 0 2px;
+  color: #071a33;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+}
 .legal-shell p,
 .legal-shell li {
   margin: 0 0 8px;
