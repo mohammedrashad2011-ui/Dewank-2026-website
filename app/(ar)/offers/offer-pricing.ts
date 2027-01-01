@@ -101,8 +101,7 @@ export const offerFuturePricing = {
   "landing-page-package": gcc(1740, 174, 146, 465),
   "landing-page-package-full": gcc(2240, 224, 188, 600),
   "seo-audit": gcc(650, 65, 52, 170),
-  // Owner decision, 1 January 2027: brand naming keeps the price it had during the campaign.
-  "brand-naming": gcc(490, 49, 39, 130),
+  "brand-naming": gcc(690, 69, 55, 185),
   "whatsapp-automation-starter": gcc(1170, 117, 96, 310),
   "mini-visual-identity": gcc(1470, 147, 122, 395),
   "name-identity-bundle": gcc(1870, 187, 157, 500),
@@ -142,7 +141,9 @@ function marketPrice(config: OfferPriceConfig, country: string | null): LocalPri
 export function getOfferQuote(key: OfferPriceKey, country: string | null, at: number) {
   const normalized = normalizeOfferCountry(country);
   const campaignPrice = marketPrice(getOfferPriceConfig(key), normalized);
-  const futurePrice = isSetup(key) ? campaignPrice : marketPrice(offerFuturePricing[key], normalized);
+  // Owner decision, 1 January 2027: brand naming keeps its campaign price; its offerFuturePricing row is not used.
+  const keepsPrice = isSetup(key) || key === "brand-naming";
+  const futurePrice = keepsPrice ? campaignPrice : marketPrice(offerFuturePricing[key as keyof typeof offerFuturePricing], normalized);
   const active = !isSetup(key) && isYearEndOfferActive(at);
   const price = active ? campaignPrice : futurePrice;
   const savings = active ? futurePrice.amount - campaignPrice.amount : 0;
