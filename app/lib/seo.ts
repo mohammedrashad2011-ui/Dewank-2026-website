@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { launchHreflang } from "@/app/(en)/en/_en/lib/seo-launch";
+import { shareImages } from "./share-images";
 
 export const siteUrl = "https://dewank.com";
 export const siteName = "ديوانك | Dewank";
@@ -25,9 +26,10 @@ export function createMetadata({
   socialImagePath?: string;
 }): Metadata {
   const canonical = new URL(path, siteUrl).toString();
-  const pageSocialImage = socialImagePath
-    ? new URL(socialImagePath, siteUrl).toString()
-    : socialImage;
+  // The page's own picture (share-images.ts) wins over an older socialImagePath, then the general one.
+  const sharePicture = shareImages[path];
+  const picturePath = sharePicture ?? socialImagePath;
+  const pageSocialImage = picturePath ? new URL(picturePath, siteUrl).toString() : socialImage;
   const socialTitle = title.split("|")[0].trim();
 
   return {
@@ -56,7 +58,7 @@ export function createMetadata({
           secureUrl: pageSocialImage,
           width: 1200,
           height: 630,
-          type: "image/png",
+          type: sharePicture ? "image/jpeg" : "image/png",
           alt: `${socialTitle} — ديوانك`,
         },
       ],

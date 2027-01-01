@@ -1,3 +1,34 @@
 {
-  "exemptions": {}
+  "exemptions": {
+    "/privacy": {
+      "reason": "The privacy page is noindex on purpose and in no sitemap, so it cannot carry a reviewed date. It gained the products' terms, refunds and exchanges section.",
+      "date": "2026-12-30",
+      "commit": "c5333498c474e49601a48f71f412063a40d8c301"
+    },
+    "/products/terms": {
+      "reason": "The product terms and refund pages are noindex on purpose and in no sitemap. Their wording moved unchanged to a shared file that the privacy page also reads.",
+      "date": "2026-12-30",
+      "commit": "c5333498c474e49601a48f71f412063a40d8c301"
+    },
+    "/products/refunds": {
+      "reason": "The product terms and refund pages are noindex on purpose and in no sitemap. Their wording moved unchanged to a shared file that the privacy page also reads.",
+      "date": "2026-12-30",
+      "commit": "c5333498c474e49601a48f71f412063a40d8c301"
+    },
+    "/en/privacy": {
+      "reason": "The privacy page is noindex on purpose and in no sitemap, so it cannot carry a reviewed date. It gained the products' terms, refunds and exchanges section.",
+      "date": "2026-12-30",
+      "commit": "c5333498c474e49601a48f71f412063a40d8c301"
+    },
+    "/en/products/terms": {
+      "reason": "The product terms and refund pages are noindex on purpose and in no sitemap. Their wording moved unchanged to a shared file that the privacy page also reads.",
+      "date": "2026-12-30",
+      "commit": "c5333498c474e49601a48f71f412063a40d8c301"
+    },
+    "/en/products/refunds": {
+      "reason": "The product terms and refund pages are noindex on purpose and in no sitemap. Their wording moved unchanged to a shared file that the privacy page also reads.",
+      "date": "2026-12-30",
+      "commit": "c5333498c474e49601a48f71f412063a40d8c301"
+    }
+  }
 }

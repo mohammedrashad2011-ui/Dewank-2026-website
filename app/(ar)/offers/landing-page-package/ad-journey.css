@@ -1,0 +1,161 @@
+/* The ad journey on the landing page offer (Arabic and English): three phones on one field of colour. The colour, type and
+   shapes follow the campaign, and the photo of each campaign has the same background colour as the field. */
+
+@font-face { font-family: "Sample Lalezar"; src: url("/fonts/lalezar-subset.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sample Messiri"; src: url("/fonts/elmessiri-600-subset.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+.aj { --d: var(--font-arabic); --dw: 850; --field: #fcbb0f; --on-field: #1a1408; --soft: #ffe39a; --page: #fff8e4; --page-ink: #1a1408; --page-soft: #5b4a1c; --act: #1a1408; --on-act: #fff3cf; --floor: #fcbb0f; --r: 10px; }
+.aj[data-campaign="home"] { --d: "Sample Messiri"; --dw: 600; --field: #1f2717; --on-field: #f6eddc; --soft: #3a4a33; --page: #f5efe3; --page-ink: #243020; --page-soft: #56604d; --act: #c9a25e; --on-act: #1c2517; --floor: #6b4c2c; --r: 2px; }
+.aj[data-campaign="service"] { --d: "Sample Lalezar"; --dw: 400; --field: #bcdaea; --on-field: #0c2c46; --soft: #dceef7; --page: #f3fafd; --page-ink: #0c2c46; --page-soft: #3d5a70; --act: #0c5fb8; --on-act: #fff; --floor: #bcdaea; --r: 999px; }
+
+.aj-stage { padding: clamp(20px, 2.6vw, 40px); border-radius: 28px; background: var(--field); color: var(--on-field); transition: background-color .35s, color .35s; }
+.aj button { cursor: pointer; }
+.aj p, .aj dl, .aj dd, .aj ul, .aj figure { margin: 0; padding: 0; list-style: none; }
+
+/* The visitor's own offer */
+.aj-ask { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; }
+.aj-ask label { font: 700 clamp(17px, 1.5vw, 21px)/1.5 var(--font-arabic), sans-serif; }
+.aj .aj-ask input { min-width: 0; height: 56px; padding: 0 22px; border: 2px solid #141210; border-radius: 14px; background: #fff; color: #141210; font: 650 18px/1.4 var(--font-arabic), sans-serif; text-align: start; caret-color: #d93608; outline: 0; }
+.aj .aj-ask input::placeholder { color: #6b645d; font-weight: 500; opacity: 1; }
+.aj .aj-ask input:focus { border-color: #d93608; box-shadow: 0 0 0 3px #fff; }
+.aj-campaigns { display: flex; gap: 6px; }
+.aj .aj-campaigns button { min-height: 46px; padding: 0 18px; border: 1.5px solid currentColor; border-radius: 50px; background: none; color: inherit; font: 650 15px/1.4 var(--font-arabic), sans-serif; white-space: nowrap; transition: background-color .18s, color .18s; }
+.aj .aj-campaigns button[aria-pressed="true"] { background: var(--on-field); color: var(--field); border-color: var(--on-field); }
+
+/* Three phones, joined by the path between them */
+.aj-phones { display: grid; grid-template-columns: repeat(3, 292px); justify-content: space-between; margin: clamp(24px, 2.8vw, 40px) clamp(0px, 4vw, 60px) 0; }
+.aj-phones figure { position: relative; min-width: 0; }
+.aj-phones figcaption { margin-bottom: 12px; font: 700 17px/1.6 var(--font-arabic), sans-serif; text-align: center; }
+.aj-phones figure + figure::before { content: ""; position: absolute; top: 50%; inset-inline-end: calc(100% + 14px); width: clamp(20px, 6.4vw, 96px); height: 14px; background: currentColor; clip-path: polygon(0 50%, 14px 0, 14px calc(50% - 1.5px), 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 14px calc(50% + 1.5px), 14px 100%); }
+.aj:lang(en) .aj-phones figure + figure::before { transform: scaleX(-1); }
+.aj-phone { position: relative; height: 560px; overflow: hidden; border: 8px solid #141210; border-radius: 38px; background: #fff; color: #141210; font-family: var(--font-arabic), sans-serif; text-align: start; transition: box-shadow .25s; }
+.aj-phones figure[data-on] .aj-phone { box-shadow: 0 0 0 4px #fff, 0 26px 50px -22px #0009; }
+
+/* 1. The ad in a feed */
+.aj-feed { display: flex; flex-direction: column; }
+.aj-feed-head { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; padding: 16px 16px 12px; }
+.aj-feed-head i { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--act); color: var(--on-act); font-style: normal; font-weight: 700; font-size: 15px; }
+.aj-feed-head b { font-size: 14px; line-height: 1.5; }
+.aj-feed-head span { color: #655e57; font-size: 12px; line-height: 1.5; }
+.aj-ad { aspect-ratio: 4 / 5; padding: 18px 16px; background: var(--field) center / cover; color: var(--on-field); }
+.aj-ad p { font: var(--dw) min(44px, calc(610px / var(--len)))/1.3 var(--d), sans-serif; overflow-wrap: anywhere; text-wrap: balance; }
+.aj .aj-feed-action { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; border: 0; background: var(--soft); color: var(--on-field); font: 700 15px/1.4 var(--font-arabic), sans-serif; }
+.aj-feed-action span { font-size: 24px; line-height: 1; }
+.aj-feed-rest { display: grid; gap: 9px; padding: 18px 16px; }
+.aj-feed-rest i { height: 9px; border-radius: 9px; background: #eee9e2; }
+.aj-feed-rest i:last-child { width: 60%; }
+
+/* 2. The landing page: four screens that move under one fixed button */
+.aj-page { background: var(--page); color: var(--page-ink); }
+.aj-page-track { height: 100%; transform: translateY(calc(var(--at) * -100%)); }
+.aj-page-track > div { height: 100%; padding: 26px 20px 84px; }
+.aj-page-track > div:not(.aj-first) { display: flex; flex-direction: column; justify-content: center; }
+.aj-first { background: linear-gradient(var(--field) 17%, transparent 44%), var(--photo) 50% calc(100% - 74px) / 112% auto no-repeat, linear-gradient(var(--field) calc(100% - 78px), var(--floor) 0); color: var(--on-field); }
+.aj-first b { display: block; margin-bottom: 14px; font-size: 14px; line-height: 1.6; }
+.aj-head { font: var(--dw) 28px/1.35 var(--d), sans-serif; text-wrap: balance; overflow-wrap: anywhere; }
+.aj-first .aj-head { font-size: min(46px, calc(640px / var(--len))); line-height: 1.25; }
+.aj[data-campaign="home"] .aj-first .aj-head { font-size: min(40px, calc(560px / var(--len))); }
+.aj .aj-first p:last-child { margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.7; }
+.aj .aj-page ul { display: grid; gap: 0; margin-top: 18px; }
+.aj-page li { padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--page-ink) 22%, transparent); font-size: 16px; font-weight: 600; line-height: 1.7; }
+.aj .aj-page dl { display: grid; gap: 16px; margin-top: 18px; }
+.aj-page dt { font-size: 16px; font-weight: 700; line-height: 1.6; }
+.aj-page dd { color: var(--page-soft); font-size: 14.5px; line-height: 1.7; }
+.aj-form { display: grid; gap: 10px; margin-top: 18px; }
+.aj-form span { display: flex; align-items: center; height: 50px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--page-ink) 34%, transparent); border-radius: min(var(--r), 16px); background: #fff; color: var(--page-soft); font-size: 14.5px; }
+.aj .aj-page-action { display: grid; place-items: center; position: absolute; inset: auto 16px 16px; min-height: 52px; border: 0; border-radius: var(--r); background: var(--act); color: var(--on-act); font: 750 16px/1.4 var(--font-arabic), sans-serif; }
+
+/* 3. The request on the business owner's phone */
+.aj-chat { display: flex; flex-direction: column; background: #efe7dc; }
+.aj-chat-head { display: flex; align-items: center; gap: 10px; padding: 18px 16px 14px; background: #0b5c4c; color: #fff; }
+.aj-chat-head i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff 0 22%, #0000 23%), radial-gradient(circle at 50% 100%, #fff 0 42%, #0000 43%), #6fa79c; }
+.aj-chat-head b { font-size: 15px; }
+.aj-chat-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 20px; padding: 18px 14px 16px; }
+.aj .aj-bubble { width: 88%; padding: 12px 14px 8px; border-radius: 4px 16px 16px; background: #fff; font-size: 15.5px; line-height: 1.75; overflow-wrap: anywhere; }
+[dir="rtl"] .aj .aj-bubble, .aj:lang(ar) .aj-bubble { border-radius: 16px 4px 16px 16px; }
+.aj-bubble small { display: block; color: #655e57; font-size: 12px; text-align: end; }
+.aj-track { padding: 14px 16px; border-radius: 16px; background: #141210; color: #fff; }
+.aj-track b { display: block; margin-bottom: 8px; font-size: 14px; }
+.aj-track dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid #ffffff2e; font-size: 14px; line-height: 1.6; }
+.aj-track dt { color: #d9cfc6; }
+.aj-track dd { color: #ffb399; font-weight: 650; }
+
+/* The six steps */
+.aj .aj-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 clamp(12px, 1.7vw, 24px); margin: 22px 0 0; padding: 0; list-style: none; }
+.aj .aj-steps button { position: relative; display: block; width: 100%; min-height: 48px; padding: 10px 0 4px; border: 0; background: none; color: #141210; font: 700 17px/1.6 var(--font-arabic), sans-serif; text-align: start; }
+.aj-steps button::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: #ddd5ca; transition: background-color .18s; }
+.aj-steps button:hover::before { background: #a89d90; }
+.aj .aj-steps button[aria-pressed="true"] { color: #b83109; }
+.aj-steps button[aria-pressed="true"]::before { background: #d93608; }
+.aj .aj-steps p { color: #58534e; font-size: 14px; line-height: 1.75; }
+.aj-steps p b, .aj-turn { display: none; }
+
+.aj-close { display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: 26px; }
+.aj .aj-close p { max-width: 62ch; color: #58534e; font-size: 14px; line-height: 1.8; }
+.aj-close .button { flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aj-page-track { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .aj[data-step="request"] .aj-bubble { animation: aj-arrive .42s cubic-bezier(.2, .9, .2, 1) both; }
+  .aj[data-step="request"] .aj-track { animation: aj-arrive .42s .28s cubic-bezier(.2, .9, .2, 1) both; }
+  @keyframes aj-arrive { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+}
+
+main.lp-page .st-hero .st-head h1 { font-size: clamp(27px, 3.15vw, 46px); }
+
+/* Packages */
+.lp-plans { width: min(90%, 1300px); margin-inline: auto; padding: clamp(48px, 6vw, 92px) 0; border-top: 1px solid #ddd5ca; }
+.lp-plans h2 { margin: 0; color: #141210; font: 700 clamp(28px, 3vw, 50px)/1.4 var(--font-arabic), sans-serif; text-wrap: balance; }
+.lp-plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); margin-top: clamp(24px, 3vw, 44px); }
+.lp-plans-grid > * { display: flex; flex-direction: column; }
+.lp-plans-grid h3 { margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 700; line-height: 1.5; }
+main.lp-page .lp-plans-grid .offer-price-panel h3 { color: #fff; }
+.lp-plans-grid .button { margin-top: auto; }
+.lp-domain { padding: clamp(22px, 2.4vw, 34px); border-radius: 24px; background: #f3eadd; }
+.lp-domain h3 { margin: 0; color: #141210; font-size: clamp(20px, 1.7vw, 25px); font-weight: 700; line-height: 1.5; text-wrap: balance; }
+.lp-domain ul { display: grid; gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+.lp-domain :is(li, p) { margin: 0; color: #4a443e; font-size: 16px; line-height: 1.8; }
+.lp-domain li { padding-inline-start: 26px; background: linear-gradient(#d93608, #d93608) no-repeat; background-size: 12px 3px; background-position: 100% .82em; }
+.lp-domain:lang(en) li { background-position: 0 .82em; }
+.lp-domain details { margin-top: 16px; }
+.lp-domain summary { min-height: 44px; align-content: center; color: #a32a07; font-size: 16px; font-weight: 700; cursor: pointer; }
+.lp-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 26px; font-size: 14px; }
+.lp-links a { text-decoration: underline; text-underline-offset: 5px; }
+.lp-page.en-service .lp-links { justify-content: flex-start; }
+
+@media (max-width: 1120px) {
+  .aj-ask { grid-template-columns: auto minmax(0, 1fr); }
+  .aj-campaigns { grid-column: 1 / -1; }
+  .aj-phones { grid-template-columns: repeat(3, minmax(0, 262px)); margin-inline: 0; }
+  .aj-ad p { font-size: min(38px, calc(540px / var(--len))); }
+}
+@media (max-width: 920px) {
+  .aj-stage { padding: 16px 14px 18px; border-radius: 24px; }
+  .aj-ask { grid-template-columns: 1fr; gap: 8px; }
+  .aj .aj-ask input { width: 100%; height: 52px; padding: 0 16px; font-size: 17px; }
+  .aj .aj-campaigns button { flex: 1; min-height: 44px; padding: 0 6px; font-size: 14px; }
+  .aj-phones { display: block; margin-top: 18px; }
+  .aj-phones figure { display: none; width: min(100%, 292px); margin-inline: auto; }
+  .aj-phones figure[data-on] { display: block; }
+  .aj-phones figure + figure::before { content: none; }
+  .aj-phone { height: 510px; }
+  .aj-phones figure[data-on] .aj-phone { box-shadow: none; }
+
+  /* Progress bars, the open step, and back and next */
+  .aj .aj-steps { gap: 0 6px; margin-top: 14px; }
+  .aj-steps li { display: contents; }
+  .aj .aj-steps button { grid-row: 1; min-height: 26px; padding: 0; }
+  .aj-steps button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .aj-steps button::before { top: 8px; height: 4px; }
+  .aj .aj-steps p { display: none; grid-row: 2; grid-column: 1 / -1; min-height: 5.4em; font-size: 15px; }
+  .aj-steps p b { display: block; color: #141210; font-size: 18px; }
+  .aj .aj-steps li[data-active] p { display: block; }
+  .aj-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .aj .aj-turn button { min-height: 50px; border: 1.5px solid #141210; border-radius: 50px; background: none; color: #141210; font: 700 15px/1.4 var(--font-arabic), sans-serif; }
+  .aj .aj-turn button:last-child { background: #141210; color: #fff; }
+  .aj .aj-turn button:disabled { opacity: .35; cursor: default; }
+  .aj-close { display: grid; gap: 14px; margin-top: 18px; }
+  .aj-close .button { order: -1; width: 100%; justify-content: center; }
+  .aj .aj-close p { font-size: 13px; }
+  .lp-plans-grid { grid-template-columns: 1fr; }
+}

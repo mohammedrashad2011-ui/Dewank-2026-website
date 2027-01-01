@@ -1,0 +1,204 @@
+/* The live name preview, the project strip and the BITHAN section of the visual identity offer (Arabic and English).
+   Page layout shared with the other live offers: ../offer-studio.css. */
+
+@font-face { font-family: "Sample Lalezar"; src: url("/fonts/lalezar-subset.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sample Messiri"; src: url("/fonts/elmessiri-600-subset.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+/* ---------- The preview ---------- */
+.idn-studio { --sans: var(--font-arabic), sans-serif; position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.idn-ask { grid-column: 1 / 7; }
+.idn-pick { grid-column: span 3; }
+.idn-sign { grid-column: 1 / 9; }
+.idn-bag { grid-column: 9 / 13; }
+.idn-card { grid-column: 1 / 5; }
+.idn-sheet { grid-column: 5 / 13; }
+.idn-close { grid-column: 1 / -1; }
+
+.idn-ask label, .idn-pick legend { display: block; margin: 0 0 6px; padding: 0; color: var(--ink); font: 600 15px/1.6 var(--sans); }
+.idn-studio .idn-ask input { width: 100%; height: 62px; padding: 0 0 6px; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: 750 clamp(26px, 2.5vw, 36px)/1.4 var(--sans); text-align: start; caret-color: var(--fire); outline: 0; }
+.idn-studio .idn-ask input::placeholder { color: #766e66; font-weight: 500; opacity: 1; }
+.idn-studio .idn-ask input:focus { border-color: var(--fire); box-shadow: 0 2px 0 var(--fire); }
+
+.idn-pick { min-width: 0; margin: 0; padding: 0; border: 0; }
+.idn-pick > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.idn-pick label { position: relative; cursor: pointer; }
+.idn-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.idn-pick span { display: grid; place-items: center; min-height: 54px; padding: 4px 6px; border-radius: 12px; background: #ece4d9; color: var(--ink); font: 650 16px/1.4 var(--sans); transition: background-color .18s, color .18s; }
+.idn-pick label:hover span { background: #ded4c6; }
+.idn-pick input:checked + span { background: var(--ink); color: #fff; }
+.idn-pick input:focus-visible + span { outline: 3px solid var(--fire); outline-offset: 3px; }
+
+/* Photos with blank surfaces. Each surface is a size container, so the name is set from the surface itself. */
+.idn-tile { position: relative; container-type: inline-size; overflow: hidden; border-radius: 20px; background: var(--c1); }
+.idn-bag { background: var(--c2); }
+.idn-card { background: var(--c3); }
+.idn-tile img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.idn-sign { aspect-ratio: 1600 / 905; }
+.idn-face { position: absolute; container-type: size; display: grid; place-items: center; }
+.idn-sign .idn-face { inset: var(--sign-top) 9% auto; height: var(--sign-height); }
+.idn-bag .idn-face { inset: 31% 22.5% auto; height: 52%; }
+.idn-card .idn-face { inset: 50% 14% auto; height: 35cqw; transform: translateY(-50%); }
+
+/* The name fits the width of its surface, or the height when the name is short. --w1 and --w2 are measured in the page. */
+.idn-studio { --w: var(--w1); --rows: 1; --pad: 0; --extra: 0; --lh: 1.3; --foot: .58; }
+.idn-bag, .idn-card, .idn-logo { --w: var(--w2); --rows: var(--n); }
+.idn-lockup { display: grid; justify-items: center; gap: .1em; color: var(--on); text-align: center; white-space: nowrap;
+  font-size: min(calc(98cqw / max(var(--w) + var(--pad), var(--line) + var(--extra))), calc(94cqh / (var(--rows) * var(--lh) + var(--foot)))); }
+.idn-studio .idn-name { font: 560 1em/var(--lh) var(--sans); letter-spacing: normal; text-align: center; }
+:is(.idn-bag, .idn-card, .idn-logo) .idn-name > span { display: block; }
+/* The English pages set every element to text-align: start with !important. */
+.idn-studio .idn-lockup .idn-name > span { text-align: center !important; }
+.idn-lockup small { display: flex; align-items: center; gap: .6em; font: 500 max(.235em, 9px)/1.6 var(--sans); }
+.idn-lockup small i { display: none; width: 1.7em; height: 1px; background: currentColor; }
+
+.idn-studio[data-mood="bold"] { --lh: 1.16; --pad: .72; --foot: .86; }
+.idn-studio[data-mood="bold"] .idn-name { font: 400 1em/var(--lh) "Sample Lalezar", var(--sans); }
+[data-mood="bold"] .idn-lockup .idn-name { padding: .06em .36em .1em; border-radius: .1em; background: var(--on); color: var(--under); }
+.idn-studio[data-mood="classic"] { --lh: 1.34; --extra: 1.2; }
+.idn-studio[data-mood="classic"] .idn-name { font: 600 1em/var(--lh) "Cormorant Garamond", "EN Cormorant Garamond", "Sample Messiri", serif; }
+[data-mood="classic"] .idn-lockup small i { display: block; }
+
+/* Ink and paper of each surface */
+.idn-studio[data-sector="cafe"] { --sign-top: 8%; --sign-height: 27.5%; }
+.idn-studio[data-sector="clinic"] { --sign-top: 3.5%; --sign-height: 30.5%; }
+.idn-studio[data-sector="shop"] { --sign-top: 8.5%; --sign-height: 29%; }
+[data-sector="cafe"] .idn-sign { --on: #f8e9c9; --under: #1d3c2b; }
+[data-sector="clinic"] .idn-sign { --on: #203a57; --under: #c6d5e4; }
+[data-sector="shop"] .idn-sign { --on: #f2d3a0; --under: #5c0911; }
+[data-sector="cafe"] .idn-bag { --on: #1f3d2a; --under: #fff; }
+[data-sector="clinic"] .idn-bag { --on: #2f4a68; --under: #fff; }
+[data-sector="shop"] .idn-bag { --on: #ecc88f; --under: #6d1826; }
+[data-sector="cafe"] .idn-card { --on: #1f3d2a; --under: #fff; }
+[data-sector="clinic"] .idn-card { --on: #eef4fa; --under: #3d5774; }
+[data-sector="shop"] .idn-card { --on: #741b2b; --under: #fff; }
+/* Dark ink soaks into light paper, so the grain of the paper shows through the letters. */
+:is([data-sector="cafe"] :is(.idn-bag, .idn-card), [data-sector="clinic"] .idn-bag, [data-sector="shop"] .idn-card) .idn-face { mix-blend-mode: multiply; }
+
+/* Raised letters on the shopfront */
+.idn-sign .idn-lockup > * { text-shadow: 0 .014em 0 rgba(255, 255, 255, .28), 0 .05em .05em rgba(0, 0, 0, .5); }
+[data-sector="clinic"] .idn-sign .idn-lockup > * { text-shadow: 0 .012em 0 rgba(255, 255, 255, .7), 0 .045em .05em rgba(18, 36, 58, .42); }
+[data-mood="bold"] .idn-sign .idn-lockup .idn-name { text-shadow: none; box-shadow: 0 .045em .09em rgba(0, 0, 0, .45); }
+
+/* The package on one sheet */
+.idn-sheet { display: grid; grid-template-columns: 1.5fr .86fr .8fr 1.08fr; min-height: 292px; overflow: hidden; border-radius: 20px; }
+.idn-sheet > div { position: relative; min-width: 0; }
+.idn-sheet p { position: absolute; inset: auto 16px 12px; margin: 0; font: 600 13px/1.6 var(--sans); }
+.idn-logo { --on: var(--c3); --under: var(--c1); background: var(--c1); color: var(--c3); }
+[data-sector="shop"] .idn-logo { --on: var(--c2); }
+.idn-logo .idn-face { inset: 14% 12% 22%; }
+.idn-icon { display: grid; place-items: center; padding-bottom: 30px; background: var(--c2); color: var(--c4); }
+.idn-letter { display: grid; place-items: center; width: min(66%, 118px); aspect-ratio: 1; border-radius: 50%; background: var(--c1); color: var(--c3); font: 600 58px/1 var(--sans); }
+/* Arabic letters hang below the line, so they are lifted to sit in the middle of the mark. */
+.idn-letter[data-arabic] { padding-bottom: .2em; }
+[data-mood="bold"] .idn-letter { border-radius: 22%; font: 400 66px/1 "Sample Lalezar", var(--sans); }
+[data-mood="classic"] .idn-letter { font: 600 62px/1 "Cormorant Garamond", "EN Cormorant Garamond", "Sample Messiri", serif; box-shadow: inset 0 0 0 5px var(--c1), inset 0 0 0 6px var(--c3); }
+.idn-colours { display: grid; grid-template-rows: 1fr 1fr 1fr 1.7fr; color: #fff; }
+.idn-colours span { padding: 8px 14px; font: 500 13px/1.6 var(--sans); }
+.idn-colours span:nth-child(2), .idn-colours span:nth-child(3) { color: var(--c4); }
+.idn-type { display: grid; place-items: center; padding: 0 12px 30px; background: var(--c3); color: var(--c4); }
+.idn-letters { max-width: 100%; font: 560 clamp(24px, 2.7vw, 38px)/1.5 var(--sans); text-align: center; }
+[data-mood="bold"] .idn-letters { font: 400 clamp(28px, 3.2vw, 46px)/1.4 "Sample Lalezar", var(--sans); }
+[data-mood="classic"] .idn-letters { font: 600 clamp(26px, 3vw, 42px)/1.5 "Cormorant Garamond", "EN Cormorant Garamond", "Sample Messiri", serif; }
+
+.idn-close { display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: 8px; }
+.idn-close p { margin: 0; max-width: 68ch; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.idn-order { flex: none; max-width: 100%; }
+.idn-order .button { max-width: 100%; }
+
+.idn-described { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.idn-measure { position: absolute; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; white-space: nowrap; }
+.idn-studio .idn-measure .idn-name { position: absolute; font-size: 100px; }
+.idn-measure .idn-name > span { display: block; }
+
+/* The lights come up on the shopfront, on arrival and when the business type changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .idn-sign img { animation: idn-lights 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  [data-moved] :is(.idn-bag, .idn-card) img { animation: idn-in .5s ease backwards; }
+  @keyframes idn-lights { from { filter: brightness(.34) saturate(.7); } }
+  @keyframes idn-in { from { opacity: 0; } }
+}
+
+@media (max-width: 1180px) {
+  .idn-ask { grid-column: 1 / -1; }
+  .idn-pick { grid-column: span 6; }
+}
+@media (max-width: 920px) {
+  .idn-studio { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .idn-studio > * { grid-column: 1 / -1; order: 3; }
+  .idn-ask { order: 1; }
+  .idn-sign { order: 2; margin-inline: -2%; }
+  .idn-studio > :is(.idn-bag, .idn-card) { grid-column: auto; aspect-ratio: .873; }
+  .idn-studio .idn-card { --foot: .95; }
+  .idn-studio .idn-ask input { height: 56px; font-size: 27px; }
+  .idn-studio .idn-ask input[data-long] { font-size: 21px; }
+  .idn-pick span { min-height: 48px; }
+  .idn-sheet { grid-template-columns: 1fr 1fr; grid-auto-rows: 168px; min-height: 0; }
+  .idn-sheet p { inset-inline: 14px; bottom: 9px; }
+  .idn-logo .idn-face { inset-block: 10% 27%; }
+  .idn-letter { width: 88px; font-size: 44px; }
+  .idn-colours { grid-template-rows: 1fr 1fr 1fr 1.9fr; }
+  .idn-colours span { padding-block: 4px; }
+  .idn-close { display: grid; gap: 14px; }
+  .idn-order .button { width: 100%; justify-content: center; }
+}
+
+/* ---------- Real identities ---------- */
+.idg { padding: clamp(48px, 6vw, 92px) 0; border-top: 1px solid #ddd5ca; }
+.idg-head { display: flex; align-items: end; justify-content: space-between; gap: 20px 40px; width: min(90%, 1300px); margin: 0 auto clamp(20px, 2.4vw, 34px); }
+.idg h2 { margin: 0; color: #141210; font: 700 clamp(28px, 3vw, 50px)/1.4 var(--font-arabic), sans-serif; text-wrap: balance; }
+.idg-head p { margin: 6px 0 0; color: #58534e; font-size: 16px; line-height: 1.8; }
+.idg-move { display: flex; flex: none; gap: 8px; }
+.idg-move button { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: #141210; color: #fff; font: 500 22px/1 var(--font-arabic), sans-serif; cursor: pointer; transition: background-color .18s; }
+.idg-move button:hover { background: #d93608; }
+.idg-move button:focus-visible, .idg-strip:focus-visible { outline: 3px solid #d93608; outline-offset: 3px; }
+.idg-strip { --h: clamp(380px, 42vw, 580px); --side: max(5vw, calc((100vw - 1300px) / 2)); display: flex; gap: 18px; margin: 0; padding: 0 var(--side) 6px; overflow-x: auto; scroll-padding-inline: var(--side); scroll-snap-type: x proximity; scroll-behavior: smooth; scrollbar-width: none; list-style: none; }
+.idg-strip::-webkit-scrollbar { display: none; }
+.idg-strip li { flex: none; width: min(88vw, calc(var(--h) * var(--ratio))); scroll-snap-align: start; }
+.idg-strip figure { margin: 0; }
+.idg-strip img { display: block; width: 100%; height: var(--h); max-width: none; object-fit: cover; border-radius: 20px; background: #ece4d9; }
+.idg-strip figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 12px; }
+.idg-strip b { color: #141210; font-size: 19px; font-weight: 700; }
+.idg-strip figcaption span { color: #58534e; font-size: 15px; }
+
+/* ---------- BITHAN, on black like its own files ---------- */
+.idb { background: #050609; color: #f3eee6; }
+.idb-in { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 68px); align-items: center; width: min(90%, 1300px); margin-inline: auto; padding: clamp(52px, 6.4vw, 100px) 0; }
+.idb h2 { margin: 0; color: #fff; font: 700 clamp(28px, 3vw, 48px)/1.4 var(--font-arabic), sans-serif; text-wrap: balance; }
+.idb-text > p { margin: 14px 0 0; color: #cfc8be; font-size: 17px; line-height: 1.9; }
+.idb blockquote { margin: 26px 0 0; padding: 0; }
+.idb blockquote p { margin: 0; color: #fff; font-size: 17px; font-weight: 600; line-height: 1.9; }
+.idb cite { display: block; margin-top: 8px; color: #9dc6ee; font-size: 15px; font-style: normal; }
+.idb-text > a { display: inline-block; margin-top: 24px; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: #5b94cf; text-underline-offset: 6px; }
+.idb-text > a:focus-visible { outline: 3px solid #9dc6ee; outline-offset: 4px; }
+.idb ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.idb li img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.idb li span { display: block; margin-top: 10px; color: #cfc8be; font-size: 15px; line-height: 1.7; }
+
+.idc { position: relative; overflow: hidden; border-radius: 20px; background: #000; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.idc img { display: block; width: 100%; height: auto; pointer-events: none; }
+.idc .idc-sketch { position: absolute; inset: 0; height: 100%; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+[dir="rtl"] .idc .idc-sketch, .idc:dir(rtl) .idc-sketch { clip-path: inset(0 0 0 calc(100% - var(--cut))); }
+.idc i { position: absolute; inset-block: 0; inset-inline-start: var(--cut); width: 3px; margin-inline-start: -1.5px; background: #5b94cf; pointer-events: none; }
+.idc i::after { content: "↔"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #5b94cf; color: #04121f; font: 700 22px/1 system-ui, sans-serif; transform: translate(-50%, -50%); }
+.idc input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.idc:has(input:focus-visible) { outline: 3px solid #9dc6ee; outline-offset: 4px; }
+
+@media (max-width: 920px) {
+  .idg-strip { --h: 56vw; --side: 4.5vw; gap: 10px; }
+  .idg-head { width: 91%; }
+  .idg-head p { font-size: 15.5px; }
+  .idg-move button { width: 48px; height: 48px; }
+  .idb-in { grid-template-columns: 1fr; gap: 24px; width: 91%; }
+  .idb-text { display: contents; }
+  .idb-text > p { margin: -10px 0 0; font-size: 16px; }
+  .idb .idc { order: 1; }
+  .idb ul { order: 2; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .idb blockquote { order: 3; margin: 0; }
+  .idb-text > a { order: 4; justify-self: start; margin: 0; }
+}
+@media (max-width: 620px) {
+  .idg-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; }
+  .idg-head > div:first-child { display: contents; }
+  .idg-head p { grid-area: 2 / 1 / auto / -1; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .idg-strip { scroll-behavior: auto; } }

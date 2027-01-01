@@ -11,16 +11,15 @@ import Link from "next/link";
 import { Footer, Header } from "../../../components/site-shell";
 import { createMetadata, organizationId, siteUrl, servedMarkets, serviceId } from "../../../lib/seo";
 import { ContentOfferSticky, LocalizedInlinePrice, LocalizedOfferKicker, LocalizedWhatsAppLink } from "../localized-offer";
-import OfferVisualProof from "./offer-visual-proof";
-import ContentSystemStage from "./content-system-stage";
-import { ContentSamplePlan, ContentSectors, contentExtraFaqs } from "./content-extras";
+import { ContentGallery } from "./content-gallery";
+import { ContentSectors, contentExtraFaqs } from "./content-extras";
+import { monthCopyAr } from "./month-copy-ar";
+import { MonthOrderSync, MonthStudio } from "./month-studio";
 import "../offers-page.css";
 import "../offer-trust.css";
-import "./offer-visual-proof.css";
-import "./sales-machine.css";
-import "./sales-machine-arabic-polish.css";
-import "./content-system-stage.css";
+import "../offer-studio.css";
 import "./content-extras.css";
+import "./month-studio.css";
 
 export const metadata: Metadata = createMetadata({
   title: "صناعة محتوى وتصاميم سوشيال ميديا 30 يومًا | ديوانك",
@@ -48,10 +47,25 @@ const deliverables = [
   ["تحسين البايو وCTA", "مراجعة الرسالة الأساسية وطريقة توجيه الزائر للخطوة التالية."],
 ];
 
-const painToOutcome = [
-  ["تحتار كل مرة ماذا تنشر", "نجهز أفكار الشهر والكابشنات قبل أن تبدأ دوامة البحث اليومية."],
-  ["حسابك يظهر بشكل متقطع", "نبني اتجاهًا بصريًا متماسكًا يجعل المحتوى يظهر كجزء من علامة واحدة."],
-  ["النشر يتوقف مع ضغط العمل", "تستلم محتوى شهر وخطة نشر جاهزة بدل الاعتماد على الوقت المتاح كل أسبوع."],
+const processSteps = [
+  ["ترسل نشاطك", "نوع نشاطك وهدفك في رسالة واحدة على واتساب."],
+  ["نراجع احتياجك", "ونخبرك من البداية إذا كان خارج نطاق الباقة."],
+  ["تعتمد الاتجاه", "الأسلوب ومواعيد التسليم، قبل أن نتوسع في التنفيذ."],
+  ["تستلم محتواك", "ومعه جولتا تعديل على التصميمات ضمن النطاق."],
+];
+
+const contentFits = [
+  "لديك مشروع أو خدمة واضحة وتحتاج حضورًا أكثر احترافية.",
+  "احتياجك الأساسي هو الأفكار والتصميم والكابشنات واستمرارية المحتوى.",
+  "تريد شهرًا من المحتوى قبل الالتزام بإدارة شهرية كاملة.",
+  "يمكنك تزويدنا بصور أو فيديوهات مناسبة للريل عند الحاجة.",
+];
+
+const managementFits = [
+  "تحتاج نشرًا وجدولة مستمرة على الحساب.",
+  "تحتاج من يتولّى الرد على التعليقات والرسائل. الردود مشمولة في الباقتين الثانية والثالثة فقط.",
+  "تحتاج تقارير وتحسينًا شهريًا مستمرًا.",
+  "تحتاج نطاقًا متعدد المنصات أو فريقًا أكبر.",
 ];
 
 const faqItems = [
@@ -73,7 +87,8 @@ const showcaseSchemaItems = [
   ["تصميم محتوى لمنتجات عناية", "نموذج تصميم إعلان سوشيال ميديا لمنتجات عناية شخصية بهوية نظيفة وواضحة.", "/showcase/content/calm-root.png"],
 ];
 
-const allFaqs = [...faqItems, ...contentExtraFaqs.ar];
+const [definition, ...extraFaqs] = contentExtraFaqs.ar;
+const allFaqs = [definition, ...faqItems, ...extraFaqs];
 
 export default function ContentOfferPage() {
   const serviceSchema = {
@@ -92,7 +107,7 @@ export default function ContentOfferPage() {
   const showcaseSchema = { "@context": "https://schema.org", "@type": "ItemList", name: "نماذج تصميم سوشيال ميديا من ديوانك", itemListElement: showcaseSchemaItems.map(([name, description, image], index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "CreativeWork", name, description, image: `${siteUrl}${image}`, creator: { "@id": organizationId } } })) };
 
   return (
-    <main data-sales={sharedFrameEnabled ? "30-day-content-package" : undefined} className="inner-page offers-page sales-machine-page">
+    <main data-sales={sharedFrameEnabled ? "30-day-content-package" : undefined} className="inner-page offers-page content-offer-page st-page">
       <Header />
       {sharedFrameEnabled && <SalesTools ar={true} guide={offerGuide("30-day-content-package", true)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
@@ -100,73 +115,68 @@ export default function ContentOfferPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(showcaseSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://dewank.com" }, { "@type": "ListItem", position: 2, name: "العروض", item: "https://dewank.com/offers" }, { "@type": "ListItem", position: 3, name: "باقة محتوى 30 يوم", item: "https://dewank.com/offers/30-day-content-package" }] }) }} />
 
-      <section className="shell offer-detail-hero sales-hero">
-        <div className="sales-hero-copy">
-          <span className="sales-eyebrow">باقة صناعة محتوى السوشيال ميديا</span>
-          <h1>محتوى شهر جاهز للنشر<br/><em>تستلمه دفعة واحدة</em></h1>
-          <p className="sales-hero-lead">نجهّز الأفكار والنصوص والتصاميم وخطة 30 يومًا. يتولّى فريقك النشر والردود. الباقة كاملة بـ <span className="cp-inline-price"><LocalizedInlinePrice /></span>.</p>
-          <div className="cp-hero-actions">
-            <LocalizedWhatsAppLink id="order-cta" className="button primary offer-consultation-cta" label="ابدأ محتوى شهرك" />
-            <p className="cp-microcopy">بدون أي التزام. أرسل نوع نشاطك، ونؤكد لك أولًا أن الباقة مناسبة.</p>
+      <section className="st-hero" aria-labelledby="mst-title">
+        <div className="st-head">
+          <div>
+            <h1 id="mst-title">محتوى سوشيال ميديا لشهر كامل<br/><em>تستلمه دفعة واحدة</em></h1>
+            <p className="st-price-line">الباقة كاملة بـ <span className="cp-price"><LocalizedInlinePrice /></span>: 10 منشورات و5 ستوري وريل واحد مع خطة 30 يومًا.</p>
           </div>
-          <div className="sales-proof-strip" aria-label="ملخص الباقة"><span>10 منشورات</span><span>5 ستوري</span><span>1 ريل</span><span>خطة 30 يومًا</span></div>
+          <div className="st-lead">
+            <p>اكتب اسم مشروعك وشاهد شكل شهرك. نجهّز الأفكار والتصاميم والنصوص وخطة النشر، ويتولّى فريقك النشر.</p>
+            <LocalizedWhatsAppLink id="order-cta" className="button primary offer-consultation-cta" label="ابدأ محتوى شهرك" />
+          </div>
         </div>
+        <MonthStudio copy={monthCopyAr} locale="ar" />
+      </section>
 
-        <aside className="offer-price-panel dp-pilot-panel sales-price-panel">
-          <small>سعر الباقة الكامل</small><PromotionalPrice offerKey="30-day-content-package" decisionLayout />
-          <p className="sales-price-promise">تسليم محتوى شهر دفعة واحدة. يتولّى فريقك النشر والردود؛ لا تشمل الباقة إدارة الحساب أو الإعلانات.</p>
-          <p className="cp-assure"><Link href="/services/social-media-content#monthly-management">هل تريد أن نتولّى النشر والمتابعة؟ قارن باقات الإدارة الشهرية</Link></p>
+      <section className="shell offer-deliverables st-includes" aria-labelledby="st-includes-title">
+        <div>
+          <h2 id="st-includes-title">ماذا تشمل باقة صناعة المحتوى؟</h2>
+          <dl>{deliverables.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
+        <aside className="offer-price-panel dp-pilot-panel cp-panel" aria-label="سعر الباقة">
+          <small>سعر الباقة الكامل</small>
+          <PromotionalPrice offerKey="30-day-content-package" decisionLayout />
           <ul className="dp-pilot-benefits" aria-label="مزايا الأمان والثقة"><li>لا عقد شهري</li><li>اتجاه معتمد أولًا</li><li>جولتا تعديل</li></ul>
-          <p className="cp-assure">تعتمد الاتجاه قبل التنفيذ، وجولتا تعديل على التصميمات ضمن السعر.</p>
-          <LocalizedWhatsAppLink id="order-panel" className="button primary sales-primary-cta offer-consultation-cta" label="ابدأ محتوى شهرك" />
+          <p className="cp-assure">تعتمد الاتجاه قبل التنفيذ، وجولتا تعديل على التصميمات ضمن السعر. لا تشمل الباقة إدارة الحساب أو الإعلانات.</p>
+          <LocalizedWhatsAppLink id="order-panel" className="button primary offer-consultation-cta" label="ابدأ محتوى شهرك" />
           <PromotionalDeadline offerKey="30-day-content-package" />
-          <small className="sales-cta-note">واتساب مباشر · استشارة مبدئية مجانية</small>
+          <p className="cp-monthly"><Link href="/services/social-media-content#monthly-management">هل تريد أن نتولّى النشر والمتابعة؟ قارن باقات الإدارة الشهرية</Link></p>
         </aside>
-
-        <ContentSystemStage locale="ar" />
       </section>
 
-      <OfferVisualProof />
+      <ContentGallery locale="ar" />
 
-      <section className="shell sales-problem-solution" aria-labelledby="sales-problem-title">
-        <div className="sales-section-head"><span className="section-label">إذا كان هذا يحدث معك</span><h2 id="sales-problem-title">خدمتك جيدة، وحسابك لا يوضح ذلك باستمرار</h2></div>
-        <div className="sales-three-grid">{painToOutcome.map(([title, text], index) => <article className="sales-pain-card" key={title}><b>0{index + 1}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
-
-      <ContentSamplePlan locale="ar" />
-
-      <section className="shell offer-deliverables sales-deliverables">
-        <div><span className="section-label">ماذا تستلم؟</span><h2>كل قطعة لها وظيفة<br/>داخل خطة الشهر</h2><p>التسليم عادة خلال 10–14 يوم عمل بعد استلام المعلومات والمواد المطلوبة واعتماد الاتجاه.</p></div>
-        <div className="deliverable-list">{deliverables.map(([title, text]) => <article className="deliverable-item" key={title}><b>{title}</b><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="shell offer-fit sales-fit">
-        <span className="section-label">قبل الحجز</span><h2>هل تحتاج محتوى فقط، أم إدارة كاملة؟</h2>
-        <div className="offer-fit-grid">
-          <article className="offer-fit-card good"><h3>هذه الباقة مناسبة لك إذا</h3><ul><li>لديك مشروع أو خدمة واضحة وتحتاج حضورًا أكثر احترافية.</li><li>احتياجك الأساسي هو الأفكار والتصميم والكابشنات واستمرارية المحتوى.</li><li>تريد شهرًا من المحتوى قبل الالتزام بإدارة شهرية كاملة.</li><li>يمكنك تزويدنا بصور أو فيديوهات مناسبة للريل عند الحاجة.</li></ul></article>
-          <article className="offer-fit-card limits"><h3>اختر الإدارة الشهرية إذا</h3><ul><li>تحتاج نشرًا وجدولة مستمرة على الحساب.</li><li>تحتاج من يتولّى الرد على التعليقات والرسائل. الردود مشمولة في الباقتين الثانية والثالثة فقط.</li><li>تحتاج تقارير وتحسينًا شهريًا مستمرًا.</li><li>تحتاج نطاقًا متعدد المنصات أو فريقًا أكبر.</li></ul><p><Link href="/services/social-media-content#monthly-management">استعرض الإدارة الشهرية</Link></p></article>
+      <section className="cp-choose" aria-labelledby="cp-choose-title">
+        <h2 id="cp-choose-title">تحتاج محتوى فقط، أم إدارة كاملة؟</h2>
+        <div>
+          <article><h3>هذه الباقة مناسبة لك إذا</h3><ul>{contentFits.map((item) => <li key={item}>{item}</li>)}</ul></article>
+          <article><h3>اختر الإدارة الشهرية إذا</h3><ul>{managementFits.map((item) => <li key={item}>{item}</li>)}</ul><Link href="/services/social-media-content#monthly-management">استعرض الإدارة الشهرية ←</Link></article>
         </div>
       </section>
 
-      <section className="shell offer-confidence sales-confidence" aria-labelledby="offer-confidence-title">
-        <div className="offer-confidence-head"><span className="section-label">4 خطوات</span><h2 id="offer-confidence-title">من الرسالة الأولى إلى بداية التنفيذ</h2></div>
-        <div className="offer-confidence-grid"><article><b>01</b><span>ترسل نوع نشاطك وهدفك على واتساب.</span></article><article><b>02</b><span>نراجع احتياجك، ونخبرك من البداية إذا كان خارج نطاق الباقة.</span></article><article><b>03</b><span>تعتمد الاتجاه ومواعيد التسليم قبل أن نتوسع في التنفيذ.</span></article><article><b>04</b><span>تستلم المحتوى، ومعه جولتا تعديل على التصميمات ضمن النطاق.</span></article></div>
+      <section className="st-process" aria-labelledby="st-process-title">
+        <div className="st-facing">
+          <h2 id="st-process-title">كيف نجهّز محتوى شهرك؟</h2>
+          <p>عادة خلال 10–14 يوم عمل، تبدأ بعد استلام المعلومات والمواد المطلوبة واعتماد الاتجاه.</p>
+        </div>
+        <ol>{processSteps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
 
       <ContentSectors locale="ar" />
 
-      <section className="shell offer-faq sales-faq" aria-labelledby="offer-faq-title">
-        <div className="offer-faq-head"><span className="section-label">أسئلة قبل القرار</span><h2 id="offer-faq-title">السعر والنطاق قبل أن تبدأ</h2></div>
+      <section className="shell offer-faq" id="faq" aria-labelledby="offer-faq-title">
+        <div className="offer-faq-head"><h2 id="offer-faq-title">أسئلة عن باقة المحتوى وسعرها</h2></div>
         <div className="offer-faq-list">{allFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
-        <p><Link href="/guides/social-media-management-cost-saudi-arabia">قارن أسعار إدارة السوشيال ميديا والإدارة الشهرية</Link></p>
-        <p><Link href="/offers/ai-product-photography">تحتاج صورًا تجارية لمنتجاتك؟ تعرف على تصوير المنتجات عن بُعد</Link></p>
+        <p className="cp-links"><Link href="/guides/social-media-management-cost-saudi-arabia">قارن أسعار إدارة السوشيال ميديا والإدارة الشهرية</Link><Link href="/offers/ai-product-photography">تحتاج صورًا تجارية لمنتجاتك؟ تعرف على تصوير المنتجات عن بُعد</Link></p>
       </section>
 
-      <section id="order-final" className="shell offer-final-cta sales-final-cta">
+      <section id="order-final" className="shell offer-final-cta">
         <LocalizedOfferKicker /><h2>ابدأ شهرك القادم بمحتوى جاهز</h2><p>أرسل لنا نوع نشاطك. نراجع هل باقة 30 يومًا هي الأنسب، أو تحتاج إدارة شهرية أوسع، ثم نوضح لك الخطوة التالية.</p><CrmOfferActions enabled={crmVisible} locale="ar" offer="30-day-content-package"><LocalizedWhatsAppLink className="button primary offer-consultation-cta" label="ابدأ محتوى شهرك" /></CrmOfferActions>
       </section>
 
-      <ContentOfferSticky watchIds={["order-cta", "order-panel", "order-final", "order-footer"]} />
+      <ContentOfferSticky watchIds={["order-cta", "month-studio", "order-panel", "order-final", "order-footer"]} />
+      <MonthOrderSync copy={monthCopyAr} locale="ar" />
       <div id="order-footer"><Footer /></div>
     </main>
   );

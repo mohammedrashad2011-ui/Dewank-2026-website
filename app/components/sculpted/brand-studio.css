@@ -20,6 +20,9 @@ html body main.branding-page[data-studio] {
   & .brand-hero-actions { margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; }
   & .button { display:inline-flex; justify-content:center; align-items:center; gap:9px; color:#fff; background:var(--ink); border:0; box-shadow:none; border-radius:42px; padding:14px 22px; min-height:52px; text-align:center; line-height:1.5; font-size:14px; font-weight:650; white-space:normal; transition:background .2s,transform .2s; }
   & .brand-hero-actions .button:first-child, & .brand-cta .button { background:#d2350a; color:white; }
+  & .brand-cta .button { color:white!important; } /* the base stylesheet sets this label to the button's own red with !important */
+  & .brand-cta :has(> .button + .button) { display:flex; flex-wrap:wrap; gap:10px; }
+  & .brand-cta .section-label { background-image:none!important; }
   & .brand-hero-actions .button:nth-child(2) { background:none; border:1px solid var(--ink); color:var(--ink); }
   & .button:hover { background:#af2a07!important; color:white!important; transform:translateY(-2px); }
   & :is(a,button,input,summary):focus-visible { outline:3px solid #ff8459; outline-offset:4px; }

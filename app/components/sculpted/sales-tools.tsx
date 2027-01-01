@@ -15,7 +15,9 @@ const targets = [
 export default function SalesTools({ ar, guide }: { ar: boolean; guide?: SelectorData }) {
   const rail = useRef<HTMLElement>(null);
   function jump(selector: string) {
-    const section = rail.current?.closest("main")?.querySelector<HTMLElement>(selector);
+    const main = rail.current?.closest("main");
+    // The store offer lists its packages in their own section, so the price button falls back to it.
+    const section = main?.querySelector<HTMLElement>(selector) ?? (main?.getElementsByClassName("os-plans")[0] as HTMLElement | undefined);
     if (!section) return;
     if (!section.hasAttribute("tabindex")) section.tabIndex = -1;
     section.focus({ preventScroll: true });

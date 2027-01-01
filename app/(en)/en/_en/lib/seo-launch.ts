@@ -38,6 +38,7 @@ export const englishToArabic: Record<string, string> = {
   "/en/offers/google-ads-launch": "/offers/google-ads-launch",
   "/en/offers/instagram-14-day-upgrade": "/offers/instagram-14-day-upgrade",
   "/en/offers/small-business-website": "/offers/small-business-website",
+  "/en/offers/online-store": "/offers/online-store",
   "/en/offers/ai-product-photography": "/offers/ai-product-photography",
   "/en/guides": "/guides",
   "/en/guides/marketing-plan-template": "/guides/marketing-plan-template",
@@ -61,6 +62,9 @@ export const englishToArabic: Record<string, string> = {
   "/en/ai-automation": "/ai-automation",
   "/en/social-media-content": "/services/social-media-content",
   "/en/conversion-rate-optimization": "/conversion-rate-optimization",
+  "/en/products": "/products",
+  "/en/products/arabic-name-gift": "/products/arabic-name-gift",
+  "/en/tools/claude-md-generator": "/tools/claude-md-generator",
 };
 
 // Deliberately without an Arabic equivalent: /en/privacy (the Arabic site has no privacy page to pair with) and
@@ -75,6 +79,7 @@ export const englishOnlyPaths = [
   "/en/guides/whatsapp-message-automation",
   "/en/guides/google-ads-campaign-setup",
   "/en/guides/seo-audit-checklist",
+  "/en/names-in-arabic",
 ];
 
 // English sitemap entries for the launch commit. Riyadh stays in the root sitemap as it is today.

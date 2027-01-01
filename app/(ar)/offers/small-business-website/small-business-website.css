@@ -6,7 +6,6 @@
 }
 
 .small-website-page { --site-cyan: #22cdd0; --site-gold: #d5a843; }
-.small-website-hero { align-items: center; }
 .small-website-answer {
   display: grid;
   gap: 7px;
@@ -31,8 +30,7 @@
   content-visibility: auto;
   contain-intrinsic-size: 700px;
 }
-.small-website-proof-copy h2,
-.small-website-process-head h2 {
+.small-website-proof-copy h2 {
   margin: 14px 0 18px;
   color: var(--offer-navy);
   font-size: clamp(36px, 4.8vw, 64px);
@@ -56,35 +54,6 @@
 .small-site-pages span { padding: 13px 8px; border-radius: 13px; text-align: center; font-size: 11px; color: rgba(245,240,231,.78); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
 .small-site-path { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; color: rgba(245,240,231,.6); font-size: 11px; }
 .small-site-path b { color: var(--site-cyan); }
-
-.small-website-deliverables .deliverable-list { grid-template-columns: 1fr; }
-.small-website-process { padding-bottom: clamp(90px, 12vw, 150px); content-visibility: auto; contain-intrinsic-size: 680px; }
-.small-website-process-head { max-width: 840px; margin-bottom: 34px; overflow: visible; padding-inline: 18px; }
-.small-website-process-head h2 {
-  box-sizing: border-box;
-  max-width: min(100%, 820px);
-  overflow: visible;
-  padding-inline: .12em;
-  padding-bottom: .18em;
-  line-height: 1.3;
-  letter-spacing: -.012em;
-}
-.small-website-process-head h2 em {
-  display: block;
-  width: fit-content;
-  max-width: calc(100% - .24em);
-  margin-top: .12em;
-  padding-inline: .12em;
-  padding-bottom: .14em;
-  line-height: 1.36;
-}
-.small-website-process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
-.small-website-process-grid article { padding: clamp(20px,2.6vw,28px); border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.48); }
-.small-website-process-grid article:nth-child(2) { background: #e9f2f3; }
-.small-website-process-grid article:nth-child(3) { background: #f7f1df; }
-.small-website-process-grid b { display: block; margin-bottom: 22px; color: #147f86; font-size: 12px; }
-.small-website-process-grid h3 { margin: 0 0 10px; color: var(--offer-navy); font-size: 19px; }
-.small-website-process-grid p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 
 .small-website-scope-note {
   display: grid;
@@ -176,14 +145,9 @@
   .offers-grid-nine .small-website-offer-card h2,
   .offers-grid-nine .small-website-offer-card p { max-width: 780px; }
   .offers-grid-nine .offers-note { grid-column: 1 / -1; min-height: 220px; }
-
-  .small-website-hero h1 { font-size: clamp(56px, 5.6vw, 84px); line-height: 1.22; }
-  .small-website-hero h1 em { display: block; margin-top: .14em; line-height: 1.28; }
-  .small-website-process-head h2 { font-size: clamp(50px, 4.7vw, 70px); }
 }
 
 @media (max-width: 980px) {
-  .small-website-process-grid { grid-template-columns: repeat(2,1fr); }
   .small-website-faq > div { grid-template-columns: 1fr; }
 }
 
@@ -195,21 +159,13 @@
   .small-website-scope-note { align-items: start; gap: 26px; }
   .small-website-scope-note > div:last-child { max-width: 680px; }
   .small-site-map { max-width: 680px; }
-  .small-website-process-head { max-width: 100%; padding-inline: 12px; }
 }
 
 @media (max-width: 620px) {
-  .small-website-hero { padding-top: 58px; padding-bottom: 74px; }
-  .small-website-hero h1 { font-size: clamp(36px,10.8vw,50px); line-height: 1.36; margin-block: 22px 20px; }
-  .small-website-hero h1 em { display: block; margin-top: .14em; line-height: 1.42; }
   .small-website-answer { margin-top: 18px; padding: 14px; }
   .small-website-proof { gap: 26px; padding-bottom: 92px; }
   .small-site-map { padding: 18px; border-radius: 24px; }
   .small-site-pages { grid-template-columns: repeat(2,1fr); }
-  .small-website-process-head { padding-inline: 10px; }
-  .small-website-process-head h2 { font-size: clamp(37px,10.5vw,50px); line-height: 1.36; padding-inline: .14em; padding-bottom: .22em; }
-  .small-website-process-head h2 em { margin-top: .14em; max-width: calc(100% - .28em); line-height: 1.42; padding-inline: .14em; padding-bottom: .16em; }
-  .small-website-process-grid { grid-template-columns: 1fr; }
   .small-website-scope-note h2 { line-height: 1.34; }
   .small-website-scope-note h2 em { line-height: 1.4; }
   .small-website-faq > h2 { margin-bottom: 24px; }

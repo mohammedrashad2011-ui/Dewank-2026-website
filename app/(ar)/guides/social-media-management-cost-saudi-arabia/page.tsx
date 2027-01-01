@@ -98,7 +98,7 @@ export default function SocialMediaManagementCostGuide() {
         <div className="cost-snapshot-grid">
           {priceSnapshot.map(([label, price, text]) => <article key={label}><small>{label}</small><strong>{price}</strong><p>{text}</p></article>)}
         </div>
-        <div className="cost-snapshot-note"><strong>تحتاج المحتوى فقط؟</strong><span>قد لا تحتاج إدارة شهرية كاملة. ابدأ بنطاق محدد ثم وسّع الخدمة عند الحاجة.</span><Link href="/offers/30-day-content-package">شاهد باقة محتوى 30 يومًا</Link></div>
+        <div className="cost-snapshot-note"><strong>تحتاج المحتوى فقط؟</strong><span>قد لا تحتاج إدارة شهرية كاملة. اكتب اسم مشروعك في صفحة الباقة وشاهد شكل شهر كامل من المنشورات والستوري.</span><Link href="/offers/30-day-content-package">جرّب باقة محتوى 30 يومًا باسم مشروعك</Link></div>
       </section>
 
       <ArticleReader ar={true} />
@@ -145,7 +145,7 @@ export default function SocialMediaManagementCostGuide() {
           <section className="cost-mid-cta" aria-label="اختيار النطاق المناسب">
             <span>قبل أن تختار الباقة</span>
             <h2>لا تدفع لإدارة كاملة إذا كان احتياجك محتوى فقط</h2>
-            <p>قارن النطاق أولًا: محتوى فقط، إدارة شهرية، أو إعلانات. إذا كان هدفك تجهيز شهر كامل من المحتوى، راجع الباقة المحددة قبل التزام شهري أكبر.</p>
+            <p>قارن النطاق أولًا: محتوى فقط، إدارة شهرية، أو إعلانات. إذا كان هدفك تجهيز شهر كامل من المحتوى، اكتب اسم مشروعك في صفحة الباقة وشاهد شكل الشهر قبل التزام شهري أكبر.</p>
             <div><Link className="button primary" href="/offers/30-day-content-package">شاهد باقة 30 يومًا</Link><Link className="cost-text-link" href="/services/social-media-content">أحتاج إدارة شهرية كاملة</Link></div>
           </section>
 

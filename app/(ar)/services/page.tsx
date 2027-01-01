@@ -51,6 +51,7 @@ type Service = {
   tags: string[];
   href: string;
   cta?: string;
+  name?: string;
 };
 
 const services: Service[] = [
@@ -61,11 +62,12 @@ const services: Service[] = [
   { no: "05", en: "META & GOOGLE ADS", tone: "growth", visual: "ad-signal", title: "الإعلان لا يصلح رحلة مكسورة.", hook: "نصلح المنظومة كلها.", text: "إدارة إعلانات Meta وGoogle بمنطق يربط الجمهور والإبداع والصفحة والتتبع والمتابعة لتقليل الهدر وزيادة التحويل.", tags: ["Meta Ads", "Google Ads", "CRO"], href: "/paid-ads" },
   { no: "06", en: "WEBSITE DESIGN & CRO", tone: "web", visual: "web", title: "موقعك ليس كتالوجًا.", hook: "هو موظف مبيعات لا ينام.", text: "مواقع سريعة ومتجاوبة تجمع الرسالة وتجربة المستخدم وSEO وAEO لتقود الزائر نحو تواصل أو حجز أو شراء واضح.", tags: ["UX/UI", "Web", "Conversion"], href: "/website-design" },
   { no: "07", en: "LANDING PAGES & SALES PAGES", tone: "web", visual: "conversion-funnel", title: "صفحة واحدة.", hook: "هدف واحد واضح.", text: "صفحات هبوط ومبيعات مخصصة للحملات والخدمات، تجمع النص التسويقي والتصميم والنموذج وواتساب والتتبع لتحويل الزيارة إلى استفسار.", tags: ["Landing Page", "Copy", "Leads"], href: "/offers/landing-page-package", cta: "شاهد عرض صفحة الهبوط" },
-  { no: "08", en: "SEO & AEO", tone: "web", visual: "search", title: "لا يكفي أن تكون موجودًا.", hook: "كن الإجابة الأفضل.", text: "تحسين تقني ومحتوى وهيكلة وSchema تساعد Google ومحركات الإجابة والذكاء الاصطناعي على فهم خبرتك وإظهارها للجمهور المناسب.", tags: ["Technical SEO", "AEO", "Schema"], href: "/seo-aeo" },
-  { no: "09", en: "ANALYTICS & CONVERSION TRACKING", tone: "web", visual: "analytics-bars", title: "الأرقام لا تعني شيئًا وحدها.", hook: "اربطها بالقرار.", text: "إعداد GA4 وGoogle Tag Manager والتحويلات ولوحات القياس لتحليل رحلة العميل، معرفة مصادر النتائج، وقياس العائد بدل الاكتفاء بالنقرات والوصول.", tags: ["GA4", "GTM", "ROI"], href: "/services/analytics-conversion-tracking", cta: "اطلب إعداد التتبع" },
-  { no: "10", en: "WHATSAPP AUTOMATION & CRM", tone: "automation", visual: "automation", title: "واتساب لا يرد فقط.", hook: "يفهم، يؤهّل، ويتابع.", text: "منظومة واتساب ذكية للرد والتأهيل والحجز والتذكير والمتابعة وربط المحادثات بنظام CRM واضح وقابل للقياس.", tags: ["WhatsApp", "CRM", "Follow-up"], href: "/whatsapp-automation" },
-  { no: "11", en: "AI AUTOMATION", tone: "automation", visual: "ai", title: "لا تضف AI إلى الفوضى.", hook: "نظّم العملية ثم أتمتها.", text: "حلول أتمتة وذكاء اصطناعي تربط التسويق والمبيعات وخدمة العملاء والتشغيل لتقليل العمل اليدوي وتسريع القرار.", tags: ["AI Agents", "Workflows", "Integrations"], href: "/ai-automation" },
-  { no: "12", en: "ATS CV & CAREER BRANDING", tone: "web career-card", visual: "document", title: "سيرتك ليست ورقة.", hook: "هي أول قرار قبل المقابلة.", text: "كتابة وتطوير سيرة ذاتية متوافقة مع ATS، مخصصة للوظيفة المستهدفة، مع تحسين الإنجازات والكلمات المفتاحية وLinkedIn.", tags: ["ATS CV", "LinkedIn", "Career Branding"], href: "/ats-cv" },
+  { no: "08", en: "ONLINE STORES", tone: "web", visual: "web", title: "افتح متجرك اليوم.", hook: "واستقبل أول طلب بثقة.", text: "إنشاء متجر إلكتروني على سلة أو زد بثلاث باقات: واجهة مرتبة، منتجات مرفوعة، دفع وشحن يعملان، وطلب تجريبي كامل قبل الإطلاق.", tags: ["Salla", "Zid", "E-commerce"], href: "/offers/online-store", cta: "قارن باقات المتجر", name: "إنشاء وتصميم متجر إلكتروني على سلة وزد" },
+  { no: "09", en: "SEO & AEO", tone: "web", visual: "search", title: "لا يكفي أن تكون موجودًا.", hook: "كن الإجابة الأفضل.", text: "تحسين تقني ومحتوى وهيكلة وSchema تساعد Google ومحركات الإجابة والذكاء الاصطناعي على فهم خبرتك وإظهارها للجمهور المناسب.", tags: ["Technical SEO", "AEO", "Schema"], href: "/seo-aeo" },
+  { no: "10", en: "ANALYTICS & CONVERSION TRACKING", tone: "web", visual: "analytics-bars", title: "الأرقام لا تعني شيئًا وحدها.", hook: "اربطها بالقرار.", text: "إعداد GA4 وGoogle Tag Manager والتحويلات ولوحات القياس لتحليل رحلة العميل، معرفة مصادر النتائج، وقياس العائد بدل الاكتفاء بالنقرات والوصول.", tags: ["GA4", "GTM", "ROI"], href: "/services/analytics-conversion-tracking", cta: "اطلب إعداد التتبع" },
+  { no: "11", en: "WHATSAPP AUTOMATION & CRM", tone: "automation", visual: "automation", title: "واتساب لا يرد فقط.", hook: "يفهم، يؤهّل، ويتابع.", text: "منظومة واتساب ذكية للرد والتأهيل والحجز والتذكير والمتابعة وربط المحادثات بنظام CRM واضح وقابل للقياس.", tags: ["WhatsApp", "CRM", "Follow-up"], href: "/whatsapp-automation" },
+  { no: "12", en: "AI AUTOMATION", tone: "automation", visual: "ai", title: "لا تضف AI إلى الفوضى.", hook: "نظّم العملية ثم أتمتها.", text: "حلول أتمتة وذكاء اصطناعي تربط التسويق والمبيعات وخدمة العملاء والتشغيل لتقليل العمل اليدوي وتسريع القرار.", tags: ["AI Agents", "Workflows", "Integrations"], href: "/ai-automation" },
+  { no: "13", en: "ATS CV & CAREER BRANDING", tone: "web career-card", visual: "document", title: "سيرتك ليست ورقة.", hook: "هي أول قرار قبل المقابلة.", text: "كتابة وتطوير سيرة ذاتية متوافقة مع ATS، مخصصة للوظيفة المستهدفة، مع تحسين الإنجازات والكلمات المفتاحية وLinkedIn.", tags: ["ATS CV", "LinkedIn", "Career Branding"], href: "/ats-cv" },
 ];
 
 
@@ -104,12 +106,12 @@ export default function ServicesPage() {
         "@type": "OfferCatalog",
         "@id": `${siteUrl}/services#catalog`,
         name: "خدمات ديوانك للتسويق والنمو والأتمتة",
-        itemListElement: services.slice(0, 11).map((service) => ({
+        itemListElement: services.slice(0, 12).map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
             "@id": serviceId(service.href),
-            name: canonicalServiceNames[service.href] ?? `${service.title} ${service.hook}`,
+            name: service.name ?? canonicalServiceNames[service.href] ?? `${service.title} ${service.hook}`,
             description: service.text,
             url: `${siteUrl}${service.href}`,
             provider: { "@id": organizationId },
@@ -160,9 +162,9 @@ export default function ServicesPage() {
 
       <section id="brand-services" className="shell service-group" aria-labelledby="brand-title"><div className="service-group-head"><span className="section-label">العلامة</span><h2 id="brand-title">ابدأ بما يجعل اختيارك منطقيًا</h2><p>نوضح من أنت، لمن تقدم القيمة، ولماذا يجب أن يتذكرك العميل.</p></div><div className="services-detail-bento services-grid-refined">{services.slice(0, 2).map(renderCard)}</div></section>
       <section id="growth-services" className="shell service-group" aria-labelledby="growth-title"><div className="service-group-head"><span className="section-label">المحتوى والنمو</span><h2 id="growth-title">حوّل الحضور إلى طلب حقيقي</h2><p>نربط المحتوى والاستراتيجية والإعلانات حتى لا تعمل كل قناة في جزيرة منفصلة.</p></div><div className="services-detail-bento services-grid-refined">{services.slice(2, 5).map(renderCard)}</div></section>
-      <section id="web-services" className="shell service-group" aria-labelledby="web-title"><div className="service-group-head"><span className="section-label">الويب والقياس</span><h2 id="web-title">اجعل كل زيارة قابلة للفهم والتحويل</h2><p>نبني التجربة، نحسن الظهور، ونربط الأرقام بالنتيجة التجارية.</p></div><div className="services-detail-bento services-grid-refined">{services.slice(5, 9).map(renderCard)}</div></section>
-      <section id="automation-services" className="shell service-group" aria-labelledby="automation-title"><div className="service-group-head"><span className="section-label">الأتمتة والذكاء</span><h2 id="automation-title">لا تترك العميل ينتظر النظام اليدوي</h2><p>نربط الرد والتأهيل والمتابعة والبيانات لتعمل العمليات بسرعة واتساق.</p></div><div className="services-detail-bento services-grid-refined">{services.slice(9, 11).map(renderCard)}</div></section>
-      <section className="shell service-group career-service-group" aria-labelledby="career-services-title"><div className="service-group-head"><span className="section-label">خدمة مهنية مستقلة</span><h2 id="career-services-title">خبرتك قوية. يجب أن تظهر كذلك</h2></div><div className="services-detail-bento services-grid-refined career-service-last">{services.slice(11).map(renderCard)}</div></section>
+      <section id="web-services" className="shell service-group" aria-labelledby="web-title"><div className="service-group-head"><span className="section-label">الويب والقياس</span><h2 id="web-title">اجعل كل زيارة قابلة للفهم والتحويل</h2><p>نبني التجربة، نحسن الظهور، ونربط الأرقام بالنتيجة التجارية.</p></div><div className="services-detail-bento services-grid-refined">{services.slice(5, 10).map(renderCard)}</div></section>
+      <section id="automation-services" className="shell service-group" aria-labelledby="automation-title"><div className="service-group-head"><span className="section-label">الأتمتة والذكاء</span><h2 id="automation-title">لا تترك العميل ينتظر النظام اليدوي</h2><p>نربط الرد والتأهيل والمتابعة والبيانات لتعمل العمليات بسرعة واتساق.</p></div><div className="services-detail-bento services-grid-refined">{services.slice(10, 12).map(renderCard)}</div></section>
+      <section className="shell service-group career-service-group" aria-labelledby="career-services-title"><div className="service-group-head"><span className="section-label">خدمة مهنية مستقلة</span><h2 id="career-services-title">خبرتك قوية. يجب أن تظهر كذلك</h2></div><div className="services-detail-bento services-grid-refined career-service-last">{services.slice(12).map(renderCard)}</div></section>
 
       <section id="services-overview" className="shell services-aeo-answer" aria-labelledby="services-aeo-title">
         <small>الإجابة السريعة</small>

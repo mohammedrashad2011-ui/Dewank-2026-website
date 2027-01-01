@@ -5,6 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { pageSlugs } from "../app/lib/name-gift/catalog.mjs";
 
 const root = process.cwd();
 const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
@@ -27,7 +28,9 @@ function walk(dir) {
   const segments = dir.split(path.sep).slice(1).filter((s) => !(s.startsWith("(") && s.endsWith(")")));
   const publicPath = "/" + segments.join("/");
   const iso = git(["log", "-1", "--format=%cI", "--", `:(glob)${dir.split(path.sep).join("/")}/*`]);
-  if (iso) dates[publicPath] = new Date(iso).toISOString();
+  // One template serves every name page, so each of them gets the template's date.
+  const paths = publicPath === "/en/names-in-arabic/[name]" ? pageSlugs.map((slug) => publicPath.replace("[name]", slug)) : [publicPath];
+  if (iso) for (const entry of paths) dates[entry] = new Date(iso).toISOString();
 }
 
 walk("app");

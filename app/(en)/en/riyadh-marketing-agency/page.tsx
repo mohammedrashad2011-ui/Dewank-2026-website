@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { organizationId, siteUrl } from "../../../lib/seo";
 import { arabicEquivalent } from "../../../components/language-routes";
+import { shareImages } from "../../../lib/share-images";
 import { isPreviewBuild } from "../../../lib/site-environment";
 import "./riyadh-marketing-agency.css";
 import "./riyadh-language-switch.css";
 
 const canonical = `${siteUrl}/en/riyadh-marketing-agency`;
-const socialImage = `${siteUrl}/dewank-social-preview-2026-07.png`;
+// The page's own share picture, or the general one.
+const sharePicture = shareImages[new URL(canonical).pathname];
+const generalPicture = `${siteUrl}/dewank-social-preview-2026-07.png`;
+const socialImage = sharePicture ? `${siteUrl}${sharePicture}` : generalPicture;
 
 export const metadata: Metadata = {
   title: { absolute: "Marketing Agency Riyadh | Branding & Growth | Dewank" },
@@ -51,7 +55,7 @@ export const metadata: Metadata = {
     title: "Marketing Agency Riyadh | Branding & Growth | Dewank",
     description:
       "A connected marketing, brand, web and automation partner for companies in Riyadh and across Saudi Arabia.",
-    images: [{ url: socialImage, width: 1200, height: 630, type: "image/png", alt: "Dewank marketing agency for Riyadh and Saudi Arabia" }],
+    images: [{ url: socialImage, width: 1200, height: 630, type: sharePicture ? "image/jpeg" : "image/png", alt: "Dewank marketing agency for Riyadh and Saudi Arabia" }],
   },
   twitter: {
     card: "summary_large_image",

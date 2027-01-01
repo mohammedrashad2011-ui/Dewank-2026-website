@@ -77,6 +77,7 @@ const copy = {
       "note": "الأعداد إجمالية للحسابين، ويُكيّف المحتوى لكل منصة. تُحسب كل قصة إطارًا واحدًا، وكل كاروسيل منشورًا واحدًا (حتى 5 شرائح). توفّر أنت الصور والفيديوهات؛ التصوير الميداني غير متاح. نراجع التعليقات والرسائل مرة في يوم العمل في باقتي الردود، ونحيل الطلبات والشكاوى إلى فريقك. لباقة الحملة هدف واحد، ويتولّى فريقك الردّ على واتساب إذا كانت وجهة الإعلان. تأسيس الحسابات وتيك توك يُسعّران بشكل منفصل عند الطلب. يوضّح عرض السعر النهائي أي ضريبة واجبة التطبيق قبل الموافقة.",
       "selfLead": "فريقك ينشر ويردّ بالفعل؟",
       "selfLink": "اطّلع على باقة تجهيز المحتوى (تسليم مرة واحدة)",
+      "selfTry": "اكتب اسم مشروعك وشاهد شكل شهر محتوى كامل",
       "setupLink": "أو اطّلع على باقة تطوير الحساب القائم",
       "photoLink": "تنقصك صور لمنتجاتك؟ اطّلع على تصوير المنتجات من صور جوالك",
       "compare": "دليل أسعار الإدارة الشهرية في السعودية",
@@ -151,6 +152,7 @@ const copy = {
       "note": "Content totals are shared across both accounts and adapted to each platform. Each Story is one frame; each carousel counts as one post and can have up to five slides. You provide photos and footage; on-site shoots are not offered. Where included, we review comments and messages once each business day and pass orders and complaints to your team. The campaign has one objective. If ads lead to WhatsApp, your team handles replies there. Account setup and TikTok are quoted separately on request. We confirm any applicable tax in your quote before you approve.",
       "selfLead": "Does your team already publish and reply?",
       "selfLink": "See the one-time content delivery package",
+      "selfTry": "Type your business name and see a full month of content",
       "setupLink": "Or see the existing account upgrade package",
       "photoLink": "Short on product photos? See product photography from your phone photos",
       "compare": "",
@@ -254,7 +256,7 @@ export function SocialPaths({ locale }: { locale: Locale }) {
       </details>
       <aside className="sm-other-path">
         <strong>{t.selfLead}</strong>{" "}
-        <Link href={prefix + "/offers/30-day-content-package"}>{t.selfLink}</Link>
+        <Link href={prefix + "/offers/30-day-content-package"}>{t.selfTry}</Link>
         <Link href={prefix + "/offers/instagram-14-day-upgrade"}>{t.setupLink}</Link>
       </aside>
       <p className="sm-note"><Link href={prefix + "/offers/ai-product-photography"}>{t.photoLink}</Link></p>

@@ -2,7 +2,7 @@
 // Installs nothing: run with `npx playwright install firefox webkit` beforehand (CI does this). Exits non-zero on any non-200, horizontal overflow or real console error.
 import { chromium, firefox, webkit } from "playwright";
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3000";
-const offers = ["ai-video-production","brand-naming","30-day-content-package","visual-identity","small-business-website","landing-page-package","whatsapp-automation-starter","google-ads-launch","name-identity","seo-audit","instagram-14-day-upgrade"];
+const offers = ["ai-video-production","brand-naming","30-day-content-package","visual-identity","small-business-website","online-store","landing-page-package","whatsapp-automation-starter","google-ads-launch","name-identity","seo-audit","instagram-14-day-upgrade"];
 const extra = ["/", "/en", "/services", "/en/services", "/conversion-rate-optimization", "/en/conversion-rate-optimization"];
 const routes = ["/offers", "/en/offers", ...offers.flatMap(o => ["/offers/" + o, "/en/offers/" + o]), ...extra];
 const widths = [390, 1280];

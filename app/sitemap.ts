@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { namePath, pageNames, publicNames } from "@/app/lib/name-gift/public";
 import { siteUrl } from "./lib/seo";
 import { englishLaunchActive, englishSitemapPaths } from "@/app/(en)/en/_en/lib/seo-launch";
 import { isPreviewBuild } from "./lib/site-environment";
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/offers/google-ads-launch", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/offers/instagram-14-day-upgrade", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/offers/small-business-website", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/offers/online-store", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/offers/ai-product-photography", priority: 0.85, changeFrequency: "weekly" as const },
 
     // Trust and company pages
@@ -60,6 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/gifts", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/gifts/ai-team-guide", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/tools/brand-name-check", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/tools/claude-md-generator", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/products", priority: 0.7, changeFrequency: "monthly" as const },
+    { path: "/products/arabic-name-gift", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/website-design-cost-saudi-arabia", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/why-website-does-not-generate-leads", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/guides/choose-digital-marketing-company-saudi-arabia", priority: 0.75, changeFrequency: "monthly" as const },
@@ -84,9 +89,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const path of englishSitemapPaths) {
       pages.push({ path, priority: 0.8, changeFrequency: "monthly" as const });
     }
+    for (const { slug } of pageNames) pages.push({ path: namePath(slug), priority: 0.6, changeFrequency: "monthly" as const });
   }
 
-  return pages.map(({ path, priority, changeFrequency }) => {
+  // The product pages do not exist until the owner has approved at least one name.
+  const listed = publicNames.length ? pages : pages.filter(({ path }) => !/\/(products|names-in-arabic)(\/|$)/.test(path));
+  return listed.map(({ path, priority, changeFrequency }) => {
     const lastModified = pageLastModified(path);
     return {
       url: `${siteUrl}${path}`,
