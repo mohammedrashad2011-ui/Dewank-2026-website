@@ -19,7 +19,8 @@ test("all twenty packages have an approved current price and a future market pri
       assert.equal(before.currencyLabel, original.currencyLabel);
       assert.equal(before.active, true);
       assert.equal(before.savings, after.amount - before.amount);
-      assert.ok(before.savings > 0);
+      // Brand naming kept its price after the campaign (owner decision, 1 January 2027).
+      assert.equal(before.savings > 0, key !== "brand-naming");
       assert.equal(before.savingsPercent, Math.round(before.savings / after.amount * 100));
       assert.equal(after.active, false);
       assert.equal(after.savings, 0);
@@ -30,14 +31,14 @@ test("all twenty packages have an approved current price and a future market pri
   }
 });
 
-test("Riyadh midnight is the expiry boundary and naming retains its campaign price", () => {
+test("Riyadh midnight is the expiry boundary and naming keeps its price after it", () => {
   assert.equal(new Date(expiry).toISOString(), "2026-12-31T21:00:00.000Z");
   const quote = getOfferQuote("brand-naming", "SA", expiry - 1);
   assert.equal(quote.amount, 490);
-  assert.equal(quote.futureAmount, 690);
-  assert.equal(quote.savings, 200);
-  assert.equal(quote.savingsPercent, 29);
-  assert.equal(getOfferQuote("brand-naming", "SA", expiry).amount, 690);
+  assert.equal(quote.futureAmount, 490);
+  assert.equal(quote.savings, 0);
+  assert.equal(quote.savingsPercent, 0);
+  assert.equal(getOfferQuote("brand-naming", "SA", expiry).amount, 490);
   assert.equal(getOfferQuote("brand-naming", "EG", expiry - 1).amount, 130);
 });
 

@@ -101,7 +101,8 @@ export const offerFuturePricing = {
   "landing-page-package": gcc(1740, 174, 146, 465),
   "landing-page-package-full": gcc(2240, 224, 188, 600),
   "seo-audit": gcc(650, 65, 52, 170),
-  "brand-naming": gcc(690, 69, 55, 185),
+  // Owner decision, 1 January 2027: brand naming keeps the price it had during the campaign.
+  "brand-naming": gcc(490, 49, 39, 130),
   "whatsapp-automation-starter": gcc(1170, 117, 96, 310),
   "mini-visual-identity": gcc(1470, 147, 122, 395),
   "name-identity-bundle": gcc(1870, 187, 157, 500),

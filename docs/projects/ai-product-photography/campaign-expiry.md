@@ -10,6 +10,7 @@ Status: documented. The switch is **manual**. Nothing in this repository changes
 ## How prices are chosen
 
 - `offerPricing` holds the campaign amounts. `offerFuturePricing` holds the regular amounts.
+- Brand naming is the exception: on 1 January 2027 the owner decided that its regular price stays at the campaign amount (SAR 490).
 - `getPricingSnapshotTime()` reads the build-time variable `NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT`:
   - unset or `regular` (default since the January 2027 switch): the regular amounts are shown, whatever the date.
   - `campaign`: the campaign amounts are shown, whatever the date.
