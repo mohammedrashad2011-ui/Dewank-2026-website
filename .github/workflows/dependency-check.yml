@@ -1,0 +1,28 @@
+name: dependency-check
+on:
+  # Stops a change that brings in a library with a published advisory.
+  pull_request:
+    branches: [main]
+    paths:
+      - package.json
+      - package-lock.json
+      - scripts/dependency-check.mjs
+      - .github/workflows/dependency-check.yml
+  # New advisories appear without any change here, so look every day. GitHub emails the owner when this fails.
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/dependency-check.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

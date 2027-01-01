@@ -43,4 +43,5 @@ Operating rules for Claude Code in this repository. Durable execution rules only
 - Run a production build (`npm run build`) with dependencies installed from the lockfile (`npm ci`), not a stale `node_modules`.
 - Check the rendered HTML or a preview for every affected page.
 - Test affected flows on mobile and desktop.
+- If `package.json` or `package-lock.json` changes, `node scripts/dependency-check.mjs` must pass. Add a library only when the task needs it. An advisory may be left open only in that script's `accepted` list, with a reason and an expiry date.
 - Do not merge until the change has been built, tested and previewed, and merging has been explicitly approved.
