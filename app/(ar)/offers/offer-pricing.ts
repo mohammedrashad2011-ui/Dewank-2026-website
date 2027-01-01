@@ -141,7 +141,9 @@ function marketPrice(config: OfferPriceConfig, country: string | null): LocalPri
 export function getOfferQuote(key: OfferPriceKey, country: string | null, at: number) {
   const normalized = normalizeOfferCountry(country);
   const campaignPrice = marketPrice(getOfferPriceConfig(key), normalized);
-  const futurePrice = isSetup(key) ? campaignPrice : marketPrice(offerFuturePricing[key], normalized);
+  // Owner decision, 1 January 2027: brand naming keeps its campaign price; its offerFuturePricing row is not used.
+  const keepsPrice = isSetup(key) || key === "brand-naming";
+  const futurePrice = keepsPrice ? campaignPrice : marketPrice(offerFuturePricing[key as keyof typeof offerFuturePricing], normalized);
   const active = !isSetup(key) && isYearEndOfferActive(at);
   const price = active ? campaignPrice : futurePrice;
   const savings = active ? futurePrice.amount - campaignPrice.amount : 0;
@@ -196,11 +198,11 @@ export function pricingSnapshotTime(snapshot: PricingSnapshot): number {
 }
 
 /** Public build-time setting is inlined by Next.js in both server and browser bundles.
- * Default remains campaign until the production release gate is approved.
+ * Default is regular: the year-end campaign ended on 1 January 2027 (Asia/Riyadh).
  */
 export function getPricingSnapshotTime(): number {
   const configured = process.env.NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT;
-  if (configured === undefined || configured === "") return pricingSnapshotTime("campaign");
+  if (configured === undefined || configured === "") return pricingSnapshotTime("regular");
   if (configured !== "campaign" && configured !== "regular") {
     throw new RangeError("Invalid NEXT_PUBLIC_DEWANK_PRICING_SNAPSHOT");
   }
